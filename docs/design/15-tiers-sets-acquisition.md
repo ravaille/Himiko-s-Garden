@@ -35,6 +35,14 @@ Un set est un sous-ensemble d'**archétypes** (3 à 4). **Un booster concerne un
 - **X régions** (nombre non fixé) et **3 organisations transverses** : une **rivale finale**, une **de soutien**, une **neutre**.
 - Chaque région et organisation a un **thème autour d'archétypes**.
 
+## Précisions (Romain, 2026-11-29)
+- **Prix** : le joueur **paie** le prix d'achat et **revend** au prix de revente : on ne peut **pas gagner d'argent** en faisant du commerce de cartes ni de boosters.
+- **Départ à 250 H€** : un deck compte 40 cartes, 2 grosses cartes n'y changent pas grand-chose. On peut tout de même régler les prix pour qu'avec l'argent de départ le joueur n'achète que **1 carte de tier A ou 2 de tier B**, ou écrire que **le marchand est absent au début** pour pousser à utiliser des boosters.
+- **Boosters** : **5 cartes**, avec **3 fois les chances du shop** (3 % de légendaires, etc.). Si les 5 cartes sont communes, l'une est **montée en peu commune**. Plus fort en puissance brute que le shop, mais on ne sait pas ce qu'on obtient. Les pourcentages sont à ajuster : plus bas au début, vers **~100 % d'au moins une peu commune** en fin de jeu. Un booster est un **pari sur les archétypes** du set.
+- **Shops** : le stock est **renouvelé (reroll) toutes les 20 min de temps réel** pour commencer (à rendre peu exploitable). Un shop tire parmi les cartes de **sa région** (chaque région a un thème).
+- **Deck de départ** : un deck de l'**archétype du Général**, le Général bien au-dessus du lot, tout le reste autour du **tier D**, peut-être 1-2 gradés de tier C, rien de plus.
+- A = légendaire, S = mythique ; Général ≥ B, gradé ≥ C : **confirmés**.
+
 ## Plan de production de cartes
 1. Liste des archétypes, des mots-clés et des personnalités (Claude → Romain).
 2. Romain écrit la « personnalité » de chaque archétype : **grille archétype / tier / tags autour desquels il joue / quelle IA (personnalité) / combien vaut chaque tag en compensation de stats**.
@@ -42,8 +50,5 @@ Un set est un sous-ensemble d'**archétypes** (3 à 4). **Un booster concerne un
 4. Claude génère le reste à partir de la grille et propose, Romain valide.
 
 ## Points à confirmer
-- A = légendaire et S = mythique (le texte de Romain disait « mythiques » aux deux endroits).
-- Composition d'un booster (nombre de cartes, tiers garantis) : à définir, avec un prix de 100 H€.
-- Un colonel/lieutenant est au minimum tier C ? (« un gradé ne peut pas être commun »)
-- Les stocks des shops : fixes, ou renouvelés (quand) ?
-- Le deck de départ du joueur : cartes de tier D uniquement ?
+- Comment rendre le reroll de 20 min peu exploitable (changer l'heure du système, recharger la page) ? Piste : tirage déterminé par `floor(temps / 20 min)` et l'id du shop, jamais par un tirage à chaque visite.
+- Pourcentages exacts des boosters (début de jeu → fin de jeu).

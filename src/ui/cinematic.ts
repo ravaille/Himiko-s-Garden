@@ -189,19 +189,14 @@ function arena(c: C, t: number): void {
   // truss
   rect(c, "#2a2548", 0, 0, W, 5);
   for (let x = 0; x < W; x += 12) rect(c, "#3a3358", x, 5, 2, 4);
-  // giant screen
-  box(c, 106, 14, 172, 82, "#0e0c1c", "#3a3358");
-  rect(c, "#1a1436", 110, 18, 164, 74);
-  const ph = Math.floor(t / 600) % 2;
-  box(c, 124, 30, 26, 50, "#d9486c"); // Himiko on the screen
-  rect(c, "#f6d9c4", 132, 22, 10, 10);
-  box(c, 234, 28, 28, 52, "#a8203c"); // Demon on the screen
-  rect(c, "#efe6d4", 237, 20, 3, 8);
-  rect(c, "#efe6d4", 256, 20, 3, 8);
-  rect(c, "#ffd24a", 168, 36, 48, 6);
-  rect(c, "#ffffff", 172 + ph * 4, 38, 40 - ph * 8, 2);
-  rect(c, "#8a78d6", 160, 60, 64, 4);
-  rect(c, "#8a78d6", 160, 68, 40, 4);
+  // giant screen above the players: the game being played
+  broadcast(boardCtx, t);
+  box(c, 126, 9, 132, 76, "#0e0c1c", "#3a3358");
+  c.imageSmoothingEnabled = true;
+  c.drawImage(boardCanvas, 128, 11, 128, 72);
+  c.imageSmoothingEnabled = false;
+  c.fillStyle = "rgba(160,150,255,.07)";
+  c.fillRect(110, 9, 164, 100); // glow on the stage
   // stage
   box(c, 92, 120, 200, 10, "#3a3358");
   rect(c, "#1d1936", 92, 130, 200, 8);
@@ -233,7 +228,7 @@ function arena(c: C, t: number): void {
   c.fillRect(0, 0, W, H);
 }
 
-/** What the TV shows: a broadcast of a card game (board, king bars, a small camera on the two players). */
+/** What the giant screen above the players shows: the card game being played (board, king bars). */
 function broadcast(c: C, t: number): void {
   bands(c, 0, 0, W, H, ["#0e0b20", "#140f2c", "#1a1436"]);
   rect(c, "#d9486c", 0, 0, W, 16);
@@ -278,15 +273,6 @@ function broadcast(c: C, t: number): void {
   c.fillText("AGLOM", x0, 160);
   rect(c, "#0a0612", x0 + 70, 156, 120, 8);
   rect(c, "#e8587a", x0 + 71, 157, 118 * hp, 6);
-  // small picture-in-picture camera on the two players
-  box(c, 306, 24, 72, 42, "#0e0c1c", "#8a78d6");
-  rect(c, "#1a1436", 306, 24, 72, 42);
-  for (let i = 0; i < 6; i++) rect(c, "#2a2548", 308 + i * 12, 56 + (i % 2) * 2, 8, 8); // crowd
-  rect(c, "#8a78d6", 326, 44, 32, 3); // table
-  rect(c, "#e8587a", 322, 32, 5, 12);
-  rect(c, "#f6d9c4", 323, 28, 3, 4);
-  rect(c, "#5a8ad6", 358, 32, 5, 12);
-  rect(c, "#f6d9c4", 359, 28, 3, 4);
   // lower band
   rect(c, "#d9486c", 0, 176, W, 22);
   rect(c, "#14102a", 0, 198, W, 18);
@@ -297,7 +283,13 @@ function broadcast(c: C, t: number): void {
   c.fillText("AGLOM  ★ ★ ★", 10, 207);
 }
 
-// The broadcast is drawn once per frame on a separate canvas so the TV can show it.
+// The game shown on the giant screen is drawn on its own canvas first.
+const boardCanvas = document.createElement("canvas");
+boardCanvas.width = W;
+boardCanvas.height = H;
+const boardCtx = boardCanvas.getContext("2d")!;
+
+// The arena is drawn once per frame on a separate canvas so the TV can show it.
 const arenaCanvas = document.createElement("canvas");
 arenaCanvas.width = W;
 arenaCanvas.height = H;
@@ -306,7 +298,7 @@ const arenaCtx = arenaCanvas.getContext("2d")!;
 /** The living room: a TV showing the arena, a sofa with the player from behind, Mum standing at the right. `p` = camera pull-back 0..1. */
 const TV = { x: 128, y: 62, w: 128, h: 72 };
 function room(c: C, t: number, p: number): void {
-  broadcast(arenaCtx, t);
+  arena(arenaCtx, t);
   const s = 3 - 2 * p; // from "screen fills the view" (x3) to the whole room (x1)
   const cx = TV.x + TV.w / 2;
   const cy = TV.y + TV.h / 2;
