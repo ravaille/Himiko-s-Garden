@@ -39,3 +39,27 @@ Points par énergie nécessaires pour égaler un deck 50/50 à 20 pts : 20 % ATK
 - **Les extrêmes coûtent cher** : un deck presque tout en attaque (80 %) ou presque tout en défense (20 %) doit avoir **~4-5 pts de plus par énergie (≈ +25 %)** pour égaler un deck équilibré. L'hypothèse « tout en attaque marche mieux » n'est **pas** confirmée pour des cartes sans effets.
 - **Le premier joueur gagne 57,4 %** dans ce mirroir (compensation du second joueur incluse).
 - **Limites** : cartes neutres uniquement, une seule IA, pas de mots-clés ni d'effets. Les barèmes des mots-clés et passifs restent à mesurer (étape suivante).
+
+## Simulation n°4 : valeur des personnalités (2026-11-29, `npm run sim:perso`)
+40 créatures 50/50 à 20 pts/énergie ; la personnalité testée contre un deck 100 % Neutre. 400 duels par case (marge d'erreur ≈ ±5 points). Stratège exclu.
+
+| Personnalité | Deck entier | Moitié du deck | Pts/énergie pour égaler Neutre |
+|---|---|---|---|
+| Brave | 56 % | 54 % | 19,7 |
+| Berzerk | 54 % | 54 % | 19,7 |
+| Gardien | 52 % | 52 % | 19,1 |
+| Lâche | 52 % | 50 % | 19,1 |
+| Défensif | 42 % | 56 % | 20,2 |
+| Rancunier | 41 % | 55 % | 20,5 |
+| Fidèle | 41 % | 55 % | 20,5 |
+| **Assassin** | **17 %** | **25 %** | **25,3** |
+| Passif | 0 % | 15 % | injouable seul |
+| Démolisseur | 0 % | 20 % | injouable seul (sans bâtiment ennemi, il ne fait que riposter) |
+
+**Lecture** :
+- **Brave, Berzerk, Gardien, Lâche, Défensif, Rancunier, Fidèle valent tous ≈ Neutre** (écart de ±1 pt/énergie, dans la marge d'erreur). Les choisir ne demande **pas de compensation de stats** ; c'est un choix de style et de synergie.
+- **Assassin** (vise le Roi) est **nettement plus faible** : il faut **~25 pts/énergie au lieu de 20 (+25 %)** pour l'égaler. À réserver à des cartes avec un autre avantage (Célérité, bonus contre le Roi...).
+- **Passif et Démolisseur** n'attaquent pas (le Démolisseur seulement s'il y a un bâtiment) : jouables seulement comme **support** dans un deck qui attaque, leur valeur vient de leurs effets, pas de leur comportement.
+- Les personnalités **réactives** (Rancunier, Fidèle, Défensif) font moins bien en deck entier mais **mieux mêlées à des cartes neutres**.
+- **À vérifier** : Rancunier et Fidèle donnent des résultats identiques à la décimale près, sans doute parce qu'avec des decks neutres leur déclencheur retombe sur le comportement par défaut. À tester dans des decks où l'ordre d'attaque compte.
+- **Limites** : cartes sans effets, face à un seul adversaire type (Neutre). Une personnalité vaut surtout par la synergie avec des mots-clés (Gardien + Régénération...), pas mesurée ici.

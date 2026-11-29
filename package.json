@@ -11,7 +11,8 @@
     "test": "vitest run",
     "package:itch": "node scripts/package-itch.mjs",
     "sim": "tsx scripts/simulate.ts",
-    "sim:stats": "tsx scripts/stat-value.ts"
+    "sim:stats": "tsx scripts/stat-value.ts",
+    "sim:perso": "tsx scripts/personality-value.ts"
   },
   "devDependencies": {
     "tsx": "^4.23.15",
