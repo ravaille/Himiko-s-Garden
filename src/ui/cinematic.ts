@@ -19,8 +19,8 @@ interface Beat {
 }
 
 export const BEATS: Beat[] = [
-  { scene: "legend", who: "narrator", text: "Autrefois, Himiko affrontait le Démon à coups de cartes." },
-  { scene: "legend", who: "narrator", text: "Une légende. Un jeu. Puis le monde entier s'y est mis." },
+  { scene: "legend", who: "narrator", text: "Une légende dit que la princesse Himiko affrontait les Démons pour sauver le monde." },
+  { scene: "legend", who: "narrator", text: "La légende a donné un jeu de cartes, que le monde entier a adopté." },
   { scene: "arena", who: "narrator", text: "Aujourd'hui, chaque année, les meilleurs joueurs se retrouvent pour un seul titre." },
   { scene: "arena", who: "commentator", text: "ET C'EST AGLOOOOM ! POUR SON 3E TITRE !" },
   { scene: "tv", who: "commentator", text: "Dix titres dans une longue carrière… et le seul à en avoir trois consécutifs…" },
@@ -121,12 +121,6 @@ function legend(c: C, t: number): void {
   }
   himiko(c, 108, 207, t);
   demon(c, 276, 207, t);
-  // clash of the two cards
-  const s = 0.5 + 0.5 * Math.sin(t / 110);
-  for (let i = 0; i < 14; i++) {
-    const a = (i / 14) * Math.PI * 2 + t / 500;
-    rect(c, i % 2 ? "#ffd24a" : "#ffffff", 192 + Math.cos(a) * (14 + 12 * s), 118 + Math.sin(a) * (9 + 8 * s), 2, 2);
-  }
 }
 
 /** Himiko: long dark hair, ribbon, pink kimono, a card held out. (x = centre, y = feet) */
@@ -146,10 +140,10 @@ function himiko(c: C, x: number, y: number, t: number): void {
   rect(c, "#3a2c50", x - 9, y - 56 + sway, 5, 1);
   rect(c, "#ffd24a", x + 4, y - 62, 4, 4); // ornament
   rect(c, "#e8587a", x - 12, y - 56, 3, 3); // ribbon
-  box(c, x + 10, y - 33, 20, 5, "#f6d9c4"); // arm
-  box(c, x + 28, y - 44, 13, 19, "#ffffff"); // card
-  rect(c, "#8a78d6", x + 30, y - 42, 9, 15);
-  rect(c, "#ffd24a", x + 33, y - 37, 3, 5);
+  box(c, x + 8, y - 30, 9, 5, "#f6d9c4"); // arm, bent, hand near the chest
+  box(c, x + 14, y - 42, 11, 16, "#ffffff"); // the card, held up, not thrown
+  rect(c, "#8a78d6", x + 16, y - 40, 7, 12);
+  rect(c, "#ffd24a", x + 18, y - 36, 3, 4);
 }
 
 /** The Demon: horns, red skin, glowing eyes, dark cape. */
@@ -170,10 +164,10 @@ function demon(c: C, x: number, y: number, t: number): void {
     box(c, x + d * 8 - 2, y - 88, 4, 12, "#efe6d4");
     box(c, x + d * 11 - 2, y - 92, 3, 6, "#efe6d4");
   }
-  box(c, x - 40, y - 46, 26, 6, "#b8283f"); // arm
-  box(c, x - 52, y - 58, 13, 19, "#ffffff"); // card
-  rect(c, "#e03a3a", x - 50, y - 56, 9, 15);
-  rect(c, "#ffd24a", x - 47, y - 51, 3, 5);
+  box(c, x - 22, y - 42, 8, 5, "#b8283f"); // arm, bent
+  box(c, x - 33, y - 52, 11, 16, "#ffffff"); // card held at his side
+  rect(c, "#e03a3a", x - 31, y - 50, 7, 12);
+  rect(c, "#ffd24a", x - 29, y - 46, 3, 4);
 }
 
 /** Championship arena: giant screen above, two players at the centre, crowd around, stage lights. */
@@ -239,7 +233,71 @@ function arena(c: C, t: number): void {
   c.fillRect(0, 0, W, H);
 }
 
-// The arena is drawn once per frame on a separate canvas so the TV can show it.
+/** What the TV shows: a broadcast of a card game (board, king bars, a small camera on the two players). */
+function broadcast(c: C, t: number): void {
+  bands(c, 0, 0, W, H, ["#0e0b20", "#140f2c", "#1a1436"]);
+  rect(c, "#d9486c", 0, 0, W, 16);
+  c.font = "bold 10px monospace";
+  c.textBaseline = "middle";
+  c.textAlign = "left";
+  c.fillStyle = "#fff";
+  c.fillText("CHAMPIONNAT DU MONDE · FINALE", 8, 8);
+  rect(c, Math.floor(t / 500) % 2 ? "#ff3030" : "#901818", 340, 5, 6, 6);
+  c.fillText("LIVE", 350, 8);
+  const x0 = 22;
+  const sw = 38;
+  const gap = 4;
+  const step = Math.floor(t / 700) % 7;
+  const phase = Math.floor(t / 4000);
+  for (const [side, y] of [[0, 34], [1, 100]] as const) {
+    for (let k = 0; k < 7; k++) {
+      const x = x0 + k * (sw + gap);
+      rect(c, "#241c3e", x, y, sw, 48);
+      const occ = rnd(k + side * 7 + phase * 3) > 0.3;
+      if (!occ) continue;
+      const hue = side ? ["#d9486c", "#e8587a"] : ["#5a8ad6", "#7aa4e8"];
+      const hit = side === 1 && k === step;
+      box(c, x + 3, y + 3, sw - 6, 42, hue[hit ? 1 : 0], "#0a0612");
+      rect(c, "#0a0612", x + 8, y + 9, sw - 16, 16); // art
+      rect(c, side ? "#ffd24a" : "#cfe0ff", x + 11, y + 12, 6, 10);
+      rect(c, "#3ad06a", x + 6, y + 40, Math.max(4, (sw - 12) * (0.4 + 0.6 * rnd(k * 5 + phase))), 3); // hp
+      if (hit) {
+        rect(c, "#ffd24a", x + sw / 2 - 1, y - 14, 3, 14); // the attack goes up
+        rect(c, "#ffffff", x + sw / 2 - 3, y - 18, 7, 4);
+      }
+    }
+  }
+  // kings' health
+  const hp = 0.85 - ((t / 24000) % 1) * 0.4;
+  c.font = "bold 9px monospace";
+  c.fillStyle = "#cfe0ff";
+  c.fillText("CHALLENGER", x0, 24);
+  rect(c, "#0a0612", x0 + 70, 20, 120, 8);
+  rect(c, "#5a8ad6", x0 + 71, 21, 118 * (1.05 - hp * 0.6), 6);
+  c.fillStyle = "#ffd24a";
+  c.fillText("AGLOM", x0, 160);
+  rect(c, "#0a0612", x0 + 70, 156, 120, 8);
+  rect(c, "#e8587a", x0 + 71, 157, 118 * hp, 6);
+  // small picture-in-picture camera on the two players
+  box(c, 306, 24, 72, 42, "#0e0c1c", "#8a78d6");
+  rect(c, "#1a1436", 306, 24, 72, 42);
+  for (let i = 0; i < 6; i++) rect(c, "#2a2548", 308 + i * 12, 56 + (i % 2) * 2, 8, 8); // crowd
+  rect(c, "#8a78d6", 326, 44, 32, 3); // table
+  rect(c, "#e8587a", 322, 32, 5, 12);
+  rect(c, "#f6d9c4", 323, 28, 3, 4);
+  rect(c, "#5a8ad6", 358, 32, 5, 12);
+  rect(c, "#f6d9c4", 359, 28, 3, 4);
+  // lower band
+  rect(c, "#d9486c", 0, 176, W, 22);
+  rect(c, "#14102a", 0, 198, W, 18);
+  c.font = "bold 10px monospace";
+  c.fillStyle = "#fff";
+  c.fillText("FINALE · TOUR 7 · TITRE EN JEU", 10, 187);
+  c.fillStyle = "#ffd24a";
+  c.fillText("AGLOM  ★ ★ ★", 10, 207);
+}
+
+// The broadcast is drawn once per frame on a separate canvas so the TV can show it.
 const arenaCanvas = document.createElement("canvas");
 arenaCanvas.width = W;
 arenaCanvas.height = H;
@@ -248,7 +306,7 @@ const arenaCtx = arenaCanvas.getContext("2d")!;
 /** The living room: a TV showing the arena, a sofa with the player from behind, Mum standing at the right. `p` = camera pull-back 0..1. */
 const TV = { x: 128, y: 62, w: 128, h: 72 };
 function room(c: C, t: number, p: number): void {
-  arena(arenaCtx, t);
+  broadcast(arenaCtx, t);
   const s = 3 - 2 * p; // from "screen fills the view" (x3) to the whole room (x1)
   const cx = TV.x + TV.w / 2;
   const cy = TV.y + TV.h / 2;

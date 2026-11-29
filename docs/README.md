@@ -17,6 +17,7 @@
 | [design/12-world-and-campaign.md](design/12-world-and-campaign.md) | Monde et campagne (modèle Pokémon) | 🟡 cadrage |
 | [design/13-intro-story.md](design/13-intro-story.md) | Introduction : scénario de Romain (Olga/Aglom) | 🟡 écrit, pas implémenté |
 | [design/14-art-standard.md](design/14-art-standard.md) | Standard graphique (réf. Katana ZERO) | 🟡 décidé |
+| [design/15-tiers-sets-acquisition.md](design/15-tiers-sets-acquisition.md) | Tiers, sets, obtention des cartes, plan de production | 🟡 cadre validé |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Structure du code, choix techniques | 🟢 initial |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Publier sur GitHub Pages et itch.io | 🟢 initial |
 | [ITCH-PAGE.md](ITCH-PAGE.md) | Texte et réglages de la page itch.io | 🟢 |
