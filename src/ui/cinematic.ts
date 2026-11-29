@@ -266,7 +266,7 @@ function broadcast(c: C, t: number): void {
   const hp = 0.85 - ((t / 24000) % 1) * 0.4;
   c.font = "bold 9px monospace";
   c.fillStyle = "#cfe0ff";
-  c.fillText("CHALLENGER", x0, 24);
+  c.fillText("LAISHI", x0, 24);
   rect(c, "#0a0612", x0 + 70, 20, 120, 8);
   rect(c, "#5a8ad6", x0 + 71, 21, 118 * (1.05 - hp * 0.6), 6);
   c.fillStyle = "#ffd24a";

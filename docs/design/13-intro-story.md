@@ -74,6 +74,8 @@ Monnaie : le **H-euro** (Himiko's euro).
 - Duel d'Olga : **provisoire** (deck aléatoire, étape 4 = deck « ~30 de stats par énergie, Samouraï/bushido »). Le résultat (`lastDuelWon`) choisit la réaction d'Olga.
 - Maman donne 200 H€ au retour (une seule fois). Après 2 duels, Olga refuse. Le HUD affiche l'objectif et les H€.
 
+- **Finale de l'intro** : Aglom affronte **LaiShi** (nom affiché sur l'écran géant de la cinématique).
+
 ## Points techniques déduits (à confirmer)
 - Une **scène scriptée** (dialogues, choix, ellipses, changements de lieu) doit être décrite en **données** (`src/data/`), pas en code.
 - Le choix du Général de départ fixe le deck de départ (les 5 archétypes restent à définir).
