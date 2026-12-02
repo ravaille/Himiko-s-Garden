@@ -296,28 +296,44 @@ function resolve(state: GameState, c: Ctx, sel: Selector, ev: GameEvent | null, 
   }
 }
 
+/** Records a visual "projectile" from the card (or the king, for spells) carrying the effect to one of its targets. */
+function projectile(state: GameState, c: Ctx, r: Ref, kind: "damage" | "heal", burst: boolean): void {
+  const fromSlot: number | "king" = (c.unit || c.building) && c.slot >= 0 ? c.slot : "king";
+  const toSlot: number | "king" = r.kind === "king" ? "king" : r.kind === "building" ? r.slot : state.players[r.side].board.indexOf(r.unit);
+  if (toSlot !== "king" && toSlot < 0) return;
+  if (fromSlot === toSlot && r.side === c.side) return; // a card healing itself: nothing travels
+  state.trace.push({ type: "projectile", side: c.side, fromSlot, toSide: r.side, toSlot, kind, ...(burst ? { burst: true } : {}) });
+}
+
 function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): void {
   const n = (a: Amount | undefined) => amount(state, c, a, ev);
   switch (action.kind) {
     case "damage": {
       const dmg = n(action.amount);
-      for (const r of resolve(state, c, action.to, ev, action.to === "enemies")) {
+      const targets = resolve(state, c, action.to, ev, action.to === "enemies");
+      for (const r of targets) {
         if (state.winner !== null) return;
+        projectile(state, c, r, "damage", targets.length > 1);
         if (r.kind === "king") hurtKing(state, r.side, dmg);
         else if (r.kind === "building") hurtBuilding(state, r.side, r.building, dmg);
         else hurtUnit(state, r.side, r.unit, dmg, c.unit, c.side);
       }
       return;
     }
-    case "destroy":
-      for (const r of resolve(state, c, action.to, ev, action.to === "enemies")) {
+    case "destroy": {
+      const targets = resolve(state, c, action.to, ev, action.to === "enemies");
+      for (const r of targets) {
+        projectile(state, c, r, "damage", targets.length > 1);
         if (r.kind === "unit") hurtUnit(state, r.side, r.unit, Math.max(1, r.unit.hp), c.unit, c.side);
         else if (r.kind === "building") hurtBuilding(state, r.side, r.building, Math.max(1, r.building.hp));
       }
       return;
+    }
     case "heal": {
       const amt = n(action.amount);
-      for (const r of resolve(state, c, action.to, ev)) {
+      const targets = resolve(state, c, action.to, ev);
+      for (const r of targets) {
+        projectile(state, c, r, "heal", targets.length > 1);
         if (r.kind === "king") state.players[r.side].kingHp += amt;
         else if (r.kind === "building") r.building.hp = Math.min(r.building.maxHp, r.building.hp + amt);
         else healUnit(state, r.side, r.unit, amt);

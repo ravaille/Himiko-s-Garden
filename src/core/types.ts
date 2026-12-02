@@ -386,7 +386,12 @@ export type GameEvent =
   /** A card of `side` recovered HP. */
   | { type: "healed"; side: 0 | 1; slot: number; uid: number; amount: number }
   /** The king of `side` took damage. */
-  | { type: "kingHit"; side: 0 | 1; amount: number };
+  | { type: "kingHit"; side: 0 | 1; amount: number }
+  /**
+   * Visual only: an effect (not combat) sends something from a card, a building or the king (`fromSlot`) to its target.
+   * Recorded in the trace right before the damage or healing; nothing reacts to it. `burst`: one of several at once.
+   */
+  | { type: "projectile"; side: 0 | 1; fromSlot: number | "king"; toSide: 0 | 1; toSlot: number | "king"; kind: "damage" | "heal"; burst?: boolean };
 
 export interface GameState {
   players: [PlayerState, PlayerState];

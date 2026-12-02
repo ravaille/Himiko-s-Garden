@@ -272,12 +272,12 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 /* ---- duel: clear attacks ---- */
 #fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 40; }
-.fx-attacker { outline: 3px solid #ffd24a; outline-offset: 2px; border-radius: 8px; position: relative; z-index: 3; }
-.fx-target { outline: 3px solid #ff5a5a; outline-offset: 2px; border-radius: 8px; position: relative; z-index: 2; }
-.lunge { animation: lungeTo .26s ease-out; position: relative; z-index: 6; }
-@keyframes lungeTo { 45% { transform: translate(var(--lx, 0), var(--ly, 0)) scale(1.12); } 100% { transform: none; } }
 .hit { animation: hitflash .5s; }
 @keyframes hitflash { 0% { filter: brightness(2.2) saturate(1.5); } 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } 100% { filter: none; } }
 .dying { animation: dyingfade .3s forwards; }
 @keyframes dyingfade { to { opacity: .15; filter: grayscale(1); } }
 .float { font-size: 26px; }
+/* an orb sent by an effect (a Skeleton Mage, a spell, a building) */
+.orb { position: fixed; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; pointer-events: none; z-index: 45; }
+.orb-damage { background: radial-gradient(circle, #ffffff 0%, #c9a0ff 35%, #7a3cff 70%, transparent 100%); box-shadow: 0 0 16px 7px #8a4aff99; }
+.orb-heal { background: radial-gradient(circle, #ffffff 0%, #b5ffd2 35%, #3cd88a 70%, transparent 100%); box-shadow: 0 0 16px 7px #3cd88a88; }

@@ -679,10 +679,11 @@ export function actionPhase(state: GameState): void {
 /**
  * Who a card on the board will hit when its owner's turn ends, for the UI's target arrows.
  * `random`: it picks among several targets (Berserk), so there is no single one. `target` null: it will not attack.
+ * `ignoreDeploy`: for the cards of the next turn (the opponent's cards will all be able to act when their turn comes).
  */
-export function predictTarget(state: GameState, pi: 0 | 1, slot: number): { target: Target | null; random: boolean } {
+export function predictTarget(state: GameState, pi: 0 | 1, slot: number, ignoreDeploy = false): { target: Target | null; random: boolean } {
   const unit = state.players[pi].board[slot];
-  if (!unit || isDeploying(state.players[pi], unit) || unit.def.personality === "passive") return { target: null, random: false };
+  if (!unit || (!ignoreDeploy && isDeploying(state.players[pi], unit)) || unit.def.personality === "passive") return { target: null, random: false };
   if (unit.def.personality === "berserk") return { target: null, random: true };
   const chosen = chooseTarget(state, pi, slot, unit, []);
   if (!chosen) return { target: null, random: false };

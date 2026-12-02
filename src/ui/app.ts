@@ -484,7 +484,7 @@ function render(): void {
     <div class="msg">${message}</div>
     <div class="actions">
       ${myTurn && me.freePlays.length ? `<button data-act="free" class="${freeMode ? "primary" : ""}">🎁 Pose gratuite ×${me.freePlays.length}${freeMode ? " (active)" : ""}</button>` : ""}
-      <button data-act="arrows" title="Montre ou cache les flèches « qui frappera qui » avant la fin du tour">🎯 Cibles : ${options.arrows ? "oui" : "non"}</button>
+      <button data-act="arrows" title="Montre ou cache les flèches « qui frappera qui » (les tiennes et celles de l'adversaire)">🎯 Intentions : ${options.hideArrows ? "cachées" : "visibles"}</button>
       <button data-act="offer" ${canOffer ? "" : "disabled"}>🔥 Sacrifier la carte (+1⚡)${me.offered ? " — déjà fait ce tour" : ""}</button>
       <button data-act="end" class="primary" ${myTurn ? "" : "disabled"}>Fin du tour ▶</button>
     </div>
@@ -572,7 +572,7 @@ function onClick(e: MouseEvent): void {
     return render();
   }
   if (act === "arrows") {
-    options.arrows = !options.arrows;
+    options.hideArrows = !options.hideArrows;
     saveOptions();
     return render();
   }
@@ -711,7 +711,7 @@ function onClick(e: MouseEvent): void {
         message = "⚔ Maintenant, choisis l'ennemi à défier (surbrillance).";
         return render();
       }
-      playCard(game, selected!, 0, duelFirst ?? choice, duel ? choice : undefined);
+      withEffects(() => playCard(game, selected!, 0, duelFirst ?? choice, duel ? choice : undefined));
       message = `${picked.name} est lancé${picked.spell?.target ? "" : " (effet immédiat)"}.`;
       selected = null;
       duelFirst = null;
@@ -737,7 +737,7 @@ function onClick(e: MouseEvent): void {
       if (freeMode) {
         playFree(game, selected, Number(slotEl.dataset.slot));
         if (!me.freePlays.length) freeMode = false;
-      } else playCard(game, selected, Number(slotEl.dataset.slot));
+      } else withEffects(() => playCard(game, selected!, Number(slotEl.dataset.slot)));
       message = c.kind === "building" ? `${c.name} est posé : actif tout de suite.` : `${c.name} est posée. ${c.keywords?.haste ? "Elle agit dès ce tour (Célérité)." : "Elle agira au prochain tour."}`;
       selected = null;
       tutoEvent("place");
@@ -749,7 +749,8 @@ function onClick(e: MouseEvent): void {
   }
 }
 
-const wait = (ms: number) => sleep(ms * (options.speed === 2 ? 0.62 : 1));
+const speedFactor = () => (options.speed === 2 ? 0.62 : 1);
+const wait = (ms: number) => sleep(ms * speedFactor());
 const slotEl = (side: number, slot: number) => root.querySelector<HTMLElement>(`.slot[data-side="${side}"][data-slot="${slot}"]`);
 const kingEl = (side: number) => root.querySelector<HTMLElement>(`.king[data-side="${side}"]`);
 
@@ -763,77 +764,157 @@ function floatText(el: Element | null, text: string, color = "#ff5a5a"): void {
   el.appendChild(f);
 }
 
-/**
- * Runs the attacks of the active player's turn, then shows them one by one on a copy of the board as it was before:
- * every blow is announced (arrow from the attacker to its target, a line saying who hits whom), then lands, and only then
- * do the HP, the king's gauge and the dead cards change. At the end the real state takes over.
- */
+/** The attacker that has just bumped into its target and still has to come back to its place. */
+let returning: { side: number; slot: number; x: number; y: number } | null = null;
+
+/** Brings the attacker back (called right after the screen was redrawn for the impact). */
+function settleAttacker(): void {
+  const r = returning;
+  returning = null;
+  if (!r) return;
+  slotEl(r.side, r.slot)?.animate([{ transform: `translate(${r.x}px, ${r.y}px) scale(1.14)` }, { transform: "none" }], { duration: 220 * speedFactor(), easing: "ease-out" });
+}
+
+/** The attacking card lifts, goes to its target and bumps into it (the king, if that is the target). */
+async function bump(fromEl: HTMLElement, toEl: HTMLElement, side: number, slot: number): Promise<void> {
+  const a = fromEl.getBoundingClientRect();
+  const t = toEl.getBoundingClientRect();
+  const x = (t.left + t.width / 2 - a.left - a.width / 2) * 0.82;
+  const y = (t.top + t.height / 2 - a.top - a.height / 2) * 0.82;
+  fromEl.style.position = "relative";
+  fromEl.style.zIndex = "8";
+  const anim = fromEl.animate(
+    [
+      { transform: "none" },
+      { transform: "translate(0, -10px) scale(1.14)", offset: 0.3 },
+      { transform: `translate(${x}px, ${y}px) scale(1.14)` },
+    ],
+    { duration: 500 * speedFactor(), easing: "ease-in", fill: "forwards" },
+  );
+  await anim.finished;
+  returning = { side, slot, x, y };
+}
+
+/** An orb flies from a card (or the king) to its target when an effect fires. */
+async function flyOrb(fromEl: Element, toEl: Element, kind: "damage" | "heal", wait_ = true): Promise<void> {
+  const a = fromEl.getBoundingClientRect();
+  const b = toEl.getBoundingClientRect();
+  const sx = a.left + a.width / 2;
+  const sy = a.top + a.height / 2;
+  const ex = b.left + b.width / 2;
+  const ey = b.top + b.height / 2;
+  const orb = document.createElement("div");
+  orb.className = `orb orb-${kind}`;
+  document.body.appendChild(orb);
+  const anim = orb.animate(
+    [
+      { transform: `translate(${sx}px, ${sy}px) scale(.5)`, opacity: 0.8 },
+      { transform: `translate(${(sx + ex) / 2}px, ${(sy + ey) / 2 - 34}px) scale(1.15)`, offset: 0.5, opacity: 1 },
+      { transform: `translate(${ex}px, ${ey}px) scale(.8)`, opacity: 1 },
+    ],
+    { duration: 440 * speedFactor(), easing: "ease-in" },
+  );
+  const done = anim.finished.then(() => orb.remove());
+  if (wait_) await done;
+}
+
+/** Does the event show something worth replaying? (a plain placement of a card does not) */
+const isVisual = (ev: GameEvent): boolean => ev.type === "projectile" || ev.type === "damaged" || ev.type === "kingHit" || ev.type === "died" || ev.type === "healed" || ev.type === "attack";
+
+/** Shows `events` one by one, on `before` (the board as it was). At the end the real state takes over. */
+async function runReplay(before: GameState, events: GameEvent[]): Promise<void> {
+  shown = before;
+  for (const ev of events) await replayEvent(ev);
+  settleAttacker();
+  shown = null;
+  clearArrows();
+}
+
+/** Runs the active player's attacks, then shows them blow by blow (see runReplay). */
 async function playActionPhase(): Promise<void> {
   render();
   const before = structuredClone(game);
   const from = game.trace.length;
   actionPhase(game);
-  const trace = game.trace.slice(from);
-  shown = before;
-  for (const ev of trace) {
-    if (!(await replayEvent(ev))) break;
-  }
-  shown = null;
-  clearArrows();
+  await runReplay(before, game.trace.slice(from));
 }
 
-/** One event of the replay. Returns false when the replay should stop (the page changed). */
-async function replayEvent(ev: GameEvent): Promise<boolean> {
+/**
+ * A move of the player (a card, a spell) whose effects are worth seeing (an orb from a Skeleton Mage...): it is applied at
+ * once, then replayed on a copy of the board of before. The screen redraws itself as soon as the replay is over.
+ */
+function withEffects(act: () => void): void {
+  const before = structuredClone(game);
+  const from = game.trace.length;
+  act();
+  const events = game.trace.slice(from);
+  if (!events.some(isVisual)) return;
+  shown = before;
+  busy = true;
+  void runReplay(before, events).then(() => {
+    busy = false;
+    render();
+  });
+}
+
+/** One event of the replay. */
+async function replayEvent(ev: GameEvent): Promise<void> {
   const b = shown!;
   switch (ev.type) {
     case "attack": {
       const foe = ev.side === 0 ? 1 : 0;
+      settleAttacker();
       const attacker = b.players[ev.side].board[ev.slot];
-      const targetUnit = ev.target === "king" ? null : ev.building ? null : b.players[foe].board[ev.target];
-      const targetName = ev.target === "king" ? "le Roi" : ev.building ? (b.players[foe].buildings[ev.target]?.def.name ?? "un bâtiment") : (targetUnit?.def.name ?? "une carte");
+      const targetName = ev.target === "king" ? "le Roi" : ev.building ? (b.players[foe].buildings[ev.target]?.def.name ?? "un bâtiment") : (b.players[foe].board[ev.target]?.def.name ?? "une carte");
       message = `⚔ <b>${attacker?.def.name ?? "?"}</b> attaque <b>${targetName}</b>`;
       render();
       const fromEl = slotEl(ev.side, ev.slot);
       const toEl = ev.target === "king" ? kingEl(foe) : slotEl(foe, ev.target);
-      if (!fromEl || !toEl) return true;
-      fromEl.classList.add("fx-attacker");
-      toEl.classList.add("fx-target");
-      arrow(fromEl, toEl, { color: ev.side === HUMAN ? "#ffd24a" : "#ff5a5a", width: 4 });
-      await wait(480); // the player sees who is going to hit whom
-      const a = fromEl.getBoundingClientRect();
-      const t = toEl.getBoundingClientRect();
-      fromEl.style.setProperty("--lx", `${(t.left + t.width / 2 - a.left - a.width / 2) * 0.4}px`);
-      fromEl.style.setProperty("--ly", `${(t.top + t.height / 2 - a.top - a.height / 2) * 0.4}px`);
-      fromEl.classList.add("lunge");
-      await wait(220);
-      return true;
+      if (fromEl && toEl) await bump(fromEl, toEl, ev.side, ev.slot);
+      return;
     }
+    case "projectile": {
+      const fromEl = ev.fromSlot === "king" ? kingEl(ev.side) : slotEl(ev.side, ev.fromSlot);
+      const toEl = ev.toSlot === "king" ? kingEl(ev.toSide) : slotEl(ev.toSide, ev.toSlot);
+      if (fromEl && toEl) {
+        if (ev.burst) {
+          void flyOrb(fromEl, toEl, ev.kind, false);
+          await wait(70); // several at once: they leave one after the other
+        } else await flyOrb(fromEl, toEl, ev.kind);
+      }
+      return;
+    }
+    case "spell":
+      message = `✨ <b>${ev.card.name}</b>`;
+      render();
+      await wait(360);
+      return;
     case "damaged": {
       applyEvent(b, ev, game);
       render();
-      clearArrows();
+      settleAttacker();
       const el = slotEl(ev.side, ev.slot);
       el?.classList.add("hit");
       floatText(el, `-${ev.amount}`);
       await wait(420);
-      return true;
+      return;
     }
     case "kingHit": {
       applyEvent(b, ev, game);
       render();
-      clearArrows();
+      settleAttacker();
       const el = kingEl(ev.side);
       el?.classList.add("hit");
       floatText(el, `-${ev.amount}`);
       await wait(480);
-      return true;
+      return;
     }
     case "healed": {
       applyEvent(b, ev, game);
       render();
       floatText(slotEl(ev.side, ev.slot), `+${ev.amount}`, "#6fe39a");
       await wait(300);
-      return true;
+      return;
     }
     case "died": {
       const el = slotEl(ev.side, ev.slot);
@@ -842,35 +923,38 @@ async function replayEvent(ev: GameEvent): Promise<boolean> {
       await wait(320);
       applyEvent(b, ev, game);
       render();
-      return true;
+      return;
     }
-    case "played": {
+    case "played":
       applyEvent(b, ev, game);
       render();
       await wait(260);
-      return true;
-    }
-    case "buildingDestroyed": {
+      return;
+    case "buildingDestroyed":
       applyEvent(b, ev, game);
       render();
       await wait(260);
-      return true;
-    }
+      return;
     default:
-      return true;
+      return;
   }
 }
 
-/** Before the end of the turn: an arrow from each of the player's cards to the card (or the king) it will hit. */
+/**
+ * The intentions: an arrow from every card that will act to what it will hit, if nothing changes. Blue for the player's cards
+ * (this turn's end), red for the opponent's (their next turn). Hidden while things move, and with the option "hide".
+ */
 function drawPreviewArrows(): void {
   clearArrows();
-  if (shown || !options.arrows || busy || game.current !== HUMAN || game.winner !== null || screen !== "duel") return;
-  for (let slot = 0; slot < BOARD_SIZE; slot++) {
-    const { target } = predictTarget(game, HUMAN, slot);
-    if (!target) continue;
-    const from = slotEl(HUMAN, slot);
-    const to = target.kind === "king" ? kingEl(1) : slotEl(1, target.slot);
-    if (from && to) arrow(from, to, { color: "#5aa8d8", width: 2, dash: "7 5", opacity: 0.9 });
+  if (shown || options.hideArrows || busy || game.current !== HUMAN || game.winner !== null || screen !== "duel") return;
+  for (const side of [HUMAN, 1] as const) {
+    for (let slot = 0; slot < BOARD_SIZE; slot++) {
+      const { target } = predictTarget(game, side, slot, side !== HUMAN);
+      if (!target) continue;
+      const from = slotEl(side, slot);
+      const to = target.kind === "king" ? kingEl(side === HUMAN ? 1 : 0) : slotEl(side === HUMAN ? 1 : 0, target.slot);
+      if (from && to) arrow(from, to, side === HUMAN ? { color: "#5aa8d8", width: 2, dash: "7 5", opacity: 0.9 } : { color: "#e8587a", width: 2, dash: "7 5", opacity: 0.75 });
+    }
   }
 }
 
@@ -948,9 +1032,11 @@ async function endPlayerTurn(): Promise<void> {
   if (game.winner === null) endTurn(game);
   if (game.winner === null) {
     // Opponent turn
+    const beforePose = structuredClone(game);
     beginTurn(game);
     poseAI(game);
     message = "L'adversaire pose ses cartes…";
+    if (game.trace.some(isVisual)) await runReplay(beforePose, game.trace.slice());
     render();
     await sleep(900 / options.speed);
     message = "L'adversaire attaque !";
