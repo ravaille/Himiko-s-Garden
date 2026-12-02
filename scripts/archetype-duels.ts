@@ -19,12 +19,12 @@ const ids = (list: CardDef[], ...wanted: string[]) => wanted.map((id) => byId(li
 
 const skeletons: CardDef[] = [
   A.XOL_TOL_OK,
-  ...triple([A.SK_GUARDIAN, A.SK_MAGE, A.SK_WARRIOR, A.SK_ARCHER, A.SK_ARMY, A.BONE_TOWER_SK, A.BONE_TOWER, ...ids(A.SKELETON_SPELLS, "sk-scythe", "sk-sacrifice", "sk-bolt", "sk-ritual", "sk-glean", "sk-mist")]),
+  ...triple([A.SK_GUARDIAN, A.SK_MAGE, A.SK_WARRIOR, A.SK_ARCHER, A.SK_LANCER, A.SK_ARMY, A.BONE_TOWER_SK, A.BONE_TOWER, ...ids(A.SKELETON_SPELLS, "sk-scythe", "sk-sacrifice", "sk-glean", "sk-shard", "sk-mist")]),
 ];
 
 const demons: CardDef[] = [
   A.SYLFUR,
-  ...triple([A.DM_IMP, A.DM_DOG, A.DM_SPAWN, A.DM_MINOR, A.DM_CULTIST, A.DM_BUTCHER, A.DM_BRUTE, A.DM_SUMMONER, byId(A.DEMON_BUILDINGS, "dm-altar"), ...ids(A.DEMON_SPELLS, "dm-pact", "dm-condemn", "dm-furnace-spell", "dm-offering")]),
+  ...triple([A.DM_IMP, A.DM_DOG, A.DM_SPAWN, A.DM_MINOR, A.DM_CULTIST, A.DM_BUTCHER, A.DM_BRUTE, A.DM_SUMMONER, A.DM_SPLIT, byId(A.DEMON_BUILDINGS, "dm-altar"), ...ids(A.DEMON_SPELLS, "dm-pact", "dm-condemn", "dm-furnace-spell")]),
 ];
 
 const samurai: CardDef[] = [

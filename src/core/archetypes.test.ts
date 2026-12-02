@@ -5,7 +5,7 @@ import { actionPhase, beginTurn, hurtUnit, kw, newGame, playCard, summonUnit } f
 import type { CardDef, Effect, GameState, Unit } from "./types";
 
 // Sylfur's Concoction: damage dealt to the killer and (separately) to a random enemy.
-const CONCOCTION_DAMAGE = 7;
+const CONCOCTION_DAMAGE = 5;
 
 const filler: CardDef[] = Array.from({ length: 30 }, (_, i) => ({ id: `f${i}`, name: `f${i}`, cost: 1, attack: 1, hp: 1, personality: "none" as const }));
 const plain = (id: string, attack: number, hp: number, effects: Effect[] = []): CardDef => ({ id, name: id, cost: 1, attack, hp, personality: "brave", effects });

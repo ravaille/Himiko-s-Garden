@@ -29,6 +29,7 @@ export const SK_MAGE = card("sk-mage", "Squelette mage", 1, 8, 4, "brave", {
 });
 export const SK_WARRIOR = card("sk-warrior", "Squelette guerrier", 2, 8, 12, "brave", { types: SK });
 export const SK_ARCHER = card("sk-archer", "Archer squelette", 2, 23, 7, "coward", { types: SK });
+export const SK_LANCER = card("sk-lancer", "Squelette lancier", 3, 12, 16, "brave", { types: SK });
 export const SK_ARMY = card("sk-army", "Armée squelettique", 4, 28, 37, "brave", { types: SK, absorbs: { type: "skeleton" } });
 
 const RELIQUARY: CardDef = card("sk-reliquary", "Reliquaire", 1, 5, 5, "coward", { token: true, types: ["relic"] });
@@ -88,7 +89,8 @@ export const SKELETON_SPELLS: CardDef[] = [
   spell("sk-bolt", "Éclair nécrotique", 1, SK, { target: "enemyAny", do: [{ kind: "damage", to: "chosen", amount: { per: 5, of: { of: "allyUnits", filter: { type: "skeleton" } } } }] }),
   spell("sk-sacrifice", "Sacrifice d'os", 2, SK, { ...skeletonTarget, do: [{ kind: "destroy", to: "chosen" }, { kind: "draw", count: 3 }] }),
   spell("sk-ritual", "Rituel d'os", 1, SK, { ...skeletonTarget, do: [{ kind: "destroy", to: "chosen" }, { kind: "draw", count: 3 }] }),
-  // Common versions (starter deck): weaker copies of the two uncommon cards below.
+  // Common versions (starter deck): weaker copies of cards Romain kept out of the starter (Éclair nécrotique, Moisson funèbre, zone damage).
+  spell("sk-shard", "Éclat d'os", 1, SK, { target: "enemyAny", do: [{ kind: "damage", to: "chosen", amount: { per: 3, of: { of: "allyUnits", filter: { type: "skeleton" } } } }] }),
   spell("sk-glean", "Glanage", 3, SK, { target: "enemyUnit", do: [{ kind: "damage", to: "chosen", amount: 25 }, { kind: "summon", card: SK_MAGE }] }),
   spell("sk-mist", "Brume d'os", 4, SK, { do: [{ kind: "damage", to: "enemies", amount: 10 }] }),
   // Uncommon: stronger, not part of the starter deck.
@@ -99,7 +101,7 @@ export const SKELETON_SPELLS: CardDef[] = [
 /** Every skeleton card, for the collection. */
 export const SKELETON_CARDS: CardDef[] = [
   XOL_TOL_OK, SWOT, XIMO, NOB, NAB, NIB,
-  SK_GUARDIAN, SK_MAGE, SK_WARRIOR, SK_ARCHER, SK_ARMY,
+  SK_GUARDIAN, SK_MAGE, SK_WARRIOR, SK_ARCHER, SK_LANCER, SK_ARMY,
   BONE_TOWER_SK, BONE_TOWER, ...SKELETON_SPELLS,
 ];
 
@@ -109,10 +111,10 @@ const DM = ["demon"];
 const demon = (id: string, name: string, cost: number, attack: number, hp: number, personality: Personality, extra: Partial<CardDef> = {}) =>
   card(id, name, cost, attack, hp, personality, { race: "demon", types: DM, ...extra });
 
-/** Unstable concoction: dies -> 7 damage to a random enemy (king included); killed by a card -> that card loses 5 HP. */
+/** Unstable concoction: dies -> 5 damage to a random enemy (king included); killed by a card -> that card loses 5 HP. */
 const CONCOCTION: Effect = {
   on: "death",
-  do: [{ kind: "damage", to: "randomEnemyAny", amount: 7 }, { kind: "damage", to: "source", amount: 7 }],
+  do: [{ kind: "damage", to: "randomEnemyAny", amount: 5 }, { kind: "damage", to: "source", amount: 5 }],
 };
 
 export const DM_IMP = demon("dm-imp", "Diablotin", 1, 11, 6, "brave");
@@ -127,6 +129,10 @@ export const DM_BUTCHER = demon("dm-butcher", "Bouchère du clan", 2, 9, 9, "bra
 });
 export const DM_SUMMONER = demon("dm-summoner", "Démon invocateur dément", 6, 17, 50, "brave", {
   effects: [{ on: "turnStart", do: [{ kind: "summon", card: DM_DOG }] }],
+});
+// Small common version of the splitting demons (Brute, Colosse): dies into a single Rejeton.
+export const DM_SPLIT = demon("dm-split", "Démon fendu", 2, 9, 9, "brave", {
+  effects: [{ on: "death", do: [{ kind: "summon", card: DM_SPAWN }] }],
 });
 export const DM_BRUTE = demon("dm-brute", "Brute fendue", 4, 21, 37, "brave", {
   effects: [{ on: "death", do: [{ kind: "summon", card: DM_SPAWN, count: 2 }] }],
@@ -177,7 +183,7 @@ export const DEMON_SPELLS: CardDef[] = [
 /** Every demon card, for the collection. */
 export const DEMON_CARDS: CardDef[] = [
   SYLFUR, DM_CAT, DM_KEEPER, DM_MIKA, DM_SITA, DM_PITA,
-  DM_IMP, DM_DOG, DM_SPAWN, DM_MINOR, DM_CULTIST, DM_BUTCHER, DM_SUMMONER, DM_BRUTE, DM_COLOSSUS, DM_DEVOURER, DM_COLLECTOR,
+  DM_IMP, DM_DOG, DM_SPAWN, DM_MINOR, DM_CULTIST, DM_BUTCHER, DM_SUMMONER, DM_BRUTE, DM_SPLIT, DM_COLOSSUS, DM_DEVOURER, DM_COLLECTOR,
   ...DEMON_BUILDINGS, ...DEMON_SPELLS,
 ];
 

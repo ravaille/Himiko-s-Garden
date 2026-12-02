@@ -160,3 +160,20 @@ Nouvelle règle de Romain : général + 39 communes, aucun colonel ni lieutenant
 - Avant les versions communes, les Squelettes étaient à 65-77 % contre les Démons et les Bêtes : **les deux cartes rares dans le deck de départ en étaient la cause principale** (plus que leurs stats).
 - ⚠ Olga : 89 % contre Himura et 86 % contre les Bêtes ; hors barème pour Romain.
 - Points bas : Démons contre Ronins (36 %) et contre Samouraïs (42 %).
+
+## Simulation n°11 : deck des Squelettes corrigé (2026-12-02, 200 duels par sens)
+Erreur de Claude corrigée : le deck de départ des Squelettes contenait des cartes que Romain avait exclues du deck de base (Éclair nécrotique, Rituel d'os, Moisson funèbre, Linceul d'os) ; les Démons contenaient l'Offrande (exclue aussi). Voir [design/21](design/21-decks-de-depart.md). Remplacements : Éclat d'os, Glanage, Brume d'os, Squelette lancier ; Démon fendu. Sylfur revenu à 5.
+
+| Ligne contre colonne | Squelettes | Démons | Samouraïs | Ronins (Himura) | Bêtes | Olga |
+|---|---|---|---|---|---|---|
+| **Squelettes** | - | 45 % | 43 % | 46 % | 61 % | 1 % |
+| **Démons** | 53 % | - | 43 % | 46 % | 76 % | 1 % |
+| **Samouraïs** | 57 % | 60 % | - | 40 % | 43 % | 5 % |
+| **Ronins (Himura)** | 54 % | 57 % | 62 % | - | 42 % | 12 % |
+| **Bêtes** | 45 % | 24 % | 59 % | 63 % | - | 19 % |
+| **Olga** | 99 % | 100 % | 99 % | 89 % | 86 % | - |
+
+- ✅ Presque tout est entre 40 et 62 %.
+- ⚠ **Démons contre Bêtes : 76 %** (au-delà de 70 %).
+- Les Squelettes sans leurs cartes exclues tombaient à 27-31 % contre les Démons (avant que les Démons soient aussi corrigés).
+- Leçon : l'Offrande (sort de sacrifice) était mal jouée par l'IA ; la remplacer par une unité a fait monter les Démons de 15-20 points.
