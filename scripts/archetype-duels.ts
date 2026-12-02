@@ -1,64 +1,25 @@
-// Balance experiment: win rates between the archetype decks (Skeletons, Demons) and a generic starter deck.
+// Balance experiment: win rates between the five starter decks and Olga's deck.
 // Usage: npx tsx scripts/archetype-duels.ts [gamesPerPair]
 import { playDuel } from "../src/core/ai";
 import { validateDeck } from "../src/core/deckrules";
 import { newGame } from "../src/core/engine";
 import type { CardDef } from "../src/core/types";
-import * as A from "../src/data/archetypes";
-import * as B from "../src/data/beasts";
-import * as R from "../src/data/ronins";
-import * as S from "../src/data/samurai";
+import { OLGA_DECK, starterDeckOf } from "../src/data/starters";
 
 const N = Number(process.argv[2] ?? 300);
-const times = (card: CardDef, n: number) => Array.from({ length: n }, () => card);
-const byId = (list: CardDef[], id: string) => list.find((c) => c.id === id)!;
 
-// Starter decks (Romain, 2026-12-02): the General and nothing but common cards (no colonel, no lieutenant), 3 copies each.
-const triple = (cards: CardDef[]) => cards.flatMap((c) => times(c, 3));
-const ids = (list: CardDef[], ...wanted: string[]) => wanted.map((id) => byId(list, id));
-
-const skeletons: CardDef[] = [
-  A.XOL_TOL_OK,
-  ...triple([A.SK_GUARDIAN, A.SK_MAGE, A.SK_WARRIOR, A.SK_ARCHER, A.SK_LANCER, A.SK_ARMY, A.BONE_TOWER_SK, A.BONE_TOWER, ...ids(A.SKELETON_SPELLS, "sk-scythe", "sk-sacrifice", "sk-glean", "sk-shard", "sk-mist")]),
-];
-
-const demons: CardDef[] = [
-  A.SYLFUR,
-  ...triple([A.DM_IMP, A.DM_DOG, A.DM_SPAWN, A.DM_MINOR, A.DM_CULTIST, A.DM_BUTCHER, A.DM_BRUTE, A.DM_SUMMONER, A.DM_SPLIT, byId(A.DEMON_BUILDINGS, "dm-altar"), ...ids(A.DEMON_SPELLS, "dm-pact", "dm-condemn", "dm-furnace-spell")]),
-];
-
-const samurai: CardDef[] = [
-  S.TOMOE,
-  ...triple([S.ASHIGARU, S.RONIN_ERRANT, S.CLAN_GUARD, S.HORSEMAN, S.SOHEI, S.STANDARD_BEARER, S.ELITE_HORSEMAN, S.ARMS_MASTER, S.ARQUEBUSIER, S.ASHIGARU_ARCHER, S.DOJO, S.WAR_CRY, S.RALLY]),
-];
-
-// Olga: Nobunaga and brute force (tier A cards).
-const olga: CardDef[] = [
-  S.NOBUNAGA, S.IEYASU, S.KENSHIN, S.TAKEKO, S.KOMATSUHIME, S.GINCHIYO, S.MASAMUNE,
-  ...[S.SHOGUN_GUARD, S.SEKIGAHARA, S.BANNER_GUARD, S.SHOGUN_MASTER, S.SHOGUN_RIDER, S.SHOGUN_ERRANT, S.CUIRASSIER, S.STANDARD_BEARER, S.SHOGUN_ASHIGARU, S.DOJO, S.WAR_CRY].flatMap((c) => times(c, 3)),
-];
-
-// Ronins: duelists who want to stand alone. The general varies (the player picks one); the rest is shared.
-const ronins = (general: CardDef): CardDef[] => [
-  general,
-  ...triple([R.RN_VAGABOND, R.RN_DUELIST, R.RN_SWORDSMAN, R.RN_YOJIMBO, R.RN_BLADE, R.RN_SHADOW, R.RN_MASTER, R.RN_LEGEND, R.RO_DUEL, R.RO_BLADE_SWAP, R.RO_FOCUS, R.RO_RESOLVE, R.RO_TEMPLE]),
-];
-
-// Beasts: volume and pack effects (the Wolf is the last General Olga offers).
-const beasts: CardDef[] = [
-  B.BIG_BAD_WOLF,
-  ...triple([B.BUNNY, B.PUP, B.JACKAL, B.HYENA, B.GREY_WOLF, B.DOE, B.SHE_WOLF, B.BEAR, B.PANTHER, B.PACK_LEADER, B.TIGER, B.HOWL, B.LITTER]),
-];
+// The decks come from src/data/starters.ts (the same ones the game uses).
+const deckOf = (id: string): CardDef[] => starterDeckOf(id)!;
 
 const all: Record<string, CardDef[]> = {
-  Squelettes: skeletons,
-  Démons: demons,
-  "Samouraïs (Tomoe)": samurai,
-  "Ronins (Himura)": ronins(R.HIMURA), // only Himura is a starter general (Musashi and Kojiro are not starters)
-  "Bêtes (Loup)": beasts,
-  "Olga (Nobunaga)": olga,
+  Squelettes: deckOf("gen-xol-tol-ok"),
+  Démons: deckOf("gen-sylfur"),
+  "Samouraïs (Tomoe)": deckOf("gen-tomoe"),
+  "Ronins (Himura)": deckOf("gen-himura"),
+  "Bêtes (Loup)": deckOf("gen-wolf"),
+  "Olga (Nobunaga)": OLGA_DECK,
 };
-// Optional filter: npx tsx scripts/archetype-duels.ts 150 Ronins   (only the decks whose name contains "Ronins" plus the others as opponents)
+// Optional filter: npx tsx scripts/archetype-duels.ts 150 Ronins   (only the rows whose name contains "Ronins"; the others stay as opponents)
 const only = process.argv[3];
 const decks = all;
 for (const [name, d] of Object.entries(decks)) {

@@ -1,7 +1,7 @@
 # Introduction du jeu : scénario (écrit par Romain)
 
 > Source : texte de Romain. Les dialogues ci-dessous sont **sa rédaction**, à reprendre tels quels (corrections de forme seulement).
-> Statut : ✅ scénario validé et implémenté (le choix de la carte de départ utilise encore 5 Shogun provisoires : priorité 1 de la [feuille de route](../ROADMAP.md)).
+> Statut : ✅ scénario validé et implémenté (les vrais Généraux de départ et le vrai deck d'Olga sont branchés).
 
 ## Le monde
 Himiko's Garden est devenu un jeu **populaire** dans le monde du jeu. Il existe un **championnat du monde annuel**.
@@ -70,8 +70,8 @@ Monnaie : le **H-euro** (Himiko's euro).
 - Scènes en données : `src/data/scenes.ts` (interprète : `src/core/story.ts`). Les répliques marquées DRAFT (réaction d'Olga si le joueur gagne, refus après 2 duels, mot de la mère au retour) sont de Claude, à réécrire par Romain.
 - Saisie du nom après la cinématique ; nouvelle partie : le joueur commence chez lui (objectif : voir le vieil homme).
 - Olga : devant sa maison (présente tant que `olgaMet` est faux), puis à l'intérieur. Cartons dans le jardin jusqu'à la visite.
-- Choix de la carte : 5 fois Shogun (placeholder) → deck de départ = Shogun + cartes communes compatibles (`starterDeck`).
-- Duel d'Olga : **provisoire** (deck aléatoire, étape 4 = deck « ~30 de stats par énergie, Samouraï/bushido »). Le résultat (`lastDuelWon`) choisit la réaction d'Olga.
+- Choix du Général : **les 5 vrais Généraux** (Tomoe Gozen, Xol Tol Ok, Sylfur, Himura Kenshin, Le Grand méchant loup), chacun avec son deck de 40 cartes ([design/21](21-decks-de-depart.md), `src/data/starters.ts`, `starterDeck`).
+- Duel d'Olga : **son vrai deck** (Nobunaga, cartes rares de force brute, `OLGA_DECK`) ; elle gagne 85 à 99 % contre les decks de départ. Le résultat (`lastDuelWon`) choisit la réaction d'Olga.
 - Maman donne 200 H# au retour (une seule fois). Après 2 duels, Olga refuse. Le HUD affiche l'objectif et les H#.
 
 - **Finale de l'intro** : Aglom affronte **LaiShi** (nom affiché sur l'écran géant de la cinématique).

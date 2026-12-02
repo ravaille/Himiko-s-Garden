@@ -5,6 +5,8 @@
 ## Correction du 2026-12-02 (erreur de Claude)
 Le deck de départ des Squelettes avait été joué avec des cartes que Romain avait **explicitement exclues du deck de base** (doc 16 : « Éclair nécrotique : trop fort pour le deck de base », « hors deck de base » : *tue une cible*, *sorts de dégâts de zone*, et Sacrifice d'os à 1 énergie = version « plus rare »). Les résultats des simulations n°5 à 10 pour les Squelettes n'étaient donc pas représentatifs. Corrigé : Éclair nécrotique, Rituel d'os, Moisson funèbre et Linceul d'os sortent du deck de départ ; les Démons perdent l'Offrande (« hors deck de base », doc 17). Les cartes de remplacement sont des **versions communes plus faibles** (principe validé par Romain). 🟡 Les Samouraïs et les Démons gardent quelques cartes que *j'ai* étiquetées tier B/C (Arquebusier, Cavalier d'élite, Maître d'armes, Dojo, Cri de guerre, Rassemblement ; Fournaise, Condamnation…) : à confirmer par Romain, qui sait lesquelles sont vraiment communes.
 
+> **Source unique dans le code : `src/data/starters.ts`** (le jeu et la simulation `npm run sim:archetypes` lisent le même fichier ; il contient aussi le deck d'Olga). Si cette liste et le code divergent, le code fait foi : corriger la liste.
+
 ## Règles (Romain)
 - Un deck de départ = **le Général + 39 cartes communes** (3 exemplaires de 13 cartes). **Aucun colonel ni lieutenant** : ils sont des cartes plus rares.
 - Les Généraux offerts par Olga : **Tomoe Gozen** (Samouraïs), **Xol Tol Ok** (Squelettes), **Sylfur** (Démons), **Himura Kenshin** (Ronins), **Le Grand méchant loup** (Bêtes). Musashi et Kojiro existent mais ne sont pas des Généraux de départ.

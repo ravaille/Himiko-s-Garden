@@ -1,3 +1,4 @@
+import { OLGA_DECK, STARTER_GENERAL_IDS, starterDeckOf } from "./starters";
 import { autoFill } from "../core/deckrules";
 import { nextRandom } from "../core/rng";
 import type { CardDef } from "../core/types";
@@ -147,11 +148,13 @@ export const MAPS: Maps = Object.fromEntries([hamlet(), home(), shop(), olga(), 
 export const START: WorldState = { map: "hamlet", x: 10, y: 7, dir: "down", defeated: [] };
 
 // ------------------------------------------------------------------ decks
-/** The five cards in Olga's casket (placeholder: five times the same General until the real starter Generals are designed). */
-export const STARTER_GENERALS = ["gen-shogun", "gen-shogun", "gen-shogun", "gen-shogun", "gen-shogun"];
+/** The five Generals in Olga's casket (docs/design/21-decks-de-depart.md). */
+export const STARTER_GENERALS = STARTER_GENERAL_IDS;
 
-/** The player's starting deck: the chosen General plus common cards that fit its rule, always the same for a given General. */
+/** The player's starting deck: the chosen starter General's 40-card deck (a General outside the five gets a filled-up deck). */
 export function starterDeck(generalId: string): CardDef[] {
+  const known = starterDeckOf(generalId);
+  if (known) return known;
   const general = cardById(generalId);
   if (!general) return [];
   const holder = { rngState: 7919 };
@@ -160,6 +163,7 @@ export function starterDeck(generalId: string): CardDef[] {
 
 /** A deck drawn once from the collection with a fixed seed: the same key always gives the same 40 cards (no officers). */
 export function seededDeck(key: string): CardDef[] {
+  if (key === "olga") return OLGA_DECK.slice(); // the real deck of Olga (Nobunaga)
   let h = 2166136261;
   for (const ch of key) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   const holder = { rngState: h >>> 0 };

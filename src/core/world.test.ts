@@ -108,6 +108,19 @@ describe("the introduction", () => {
       expect(deck.some((c) => c.id === id)).toBe(true);
     }
   });
+  it("the five starter Generals are different, and their decks hold no other ranked card", () => {
+    expect(new Set(STARTER_GENERALS).size).toBe(5);
+    for (const id of STARTER_GENERALS) {
+      const deck = starterDeck(id);
+      expect(deck).toHaveLength(40);
+      expect(deck.filter((c) => c.rank).map((c) => c.id)).toEqual([id]);
+    }
+  });
+  it("Olga fights with her real deck (Nobunaga), which is legal", () => {
+    const deck = seededDeck("olga");
+    expect(validateDeck(deck)).toEqual([]);
+    expect(deck.some((c) => c.id === "gen-nobunaga")).toBe(true);
+  });
   it("Olga's house is reachable from the hamlet and the way back is free", () => {
     const s: WorldState = { map: "hamlet", x: 15, y: 11, dir: "up", defeated: [], flags: {} };
     expect(move(MAPS, s, "up")).toEqual({ moved: true, warped: true });

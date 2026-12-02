@@ -2,8 +2,8 @@ import { poseAI } from "../core/ai";
 import { BOARD_SIZE, KING_START_HP, actionPhase, beginTurn, canOrder, endTurn, giveOrder, isDeploying, newGame, offer, orderTargets, playCard, playFree, previewTargets, spellSecondTargets, spellTargets } from "../core/engine";
 import type { CardDef, Choice, GameState } from "../core/types";
 import { cardMatchesFilter } from "../core/effects";
-import { MAPS, STARTER_GENERALS, seededDeck, starterDeck } from "../data/world";
-import { cardById } from "../data/collection";
+import { STARTERS } from "../data/starters";
+import { MAPS, seededDeck, starterDeck } from "../data/world";
 import { cardHtml } from "./card";
 import { currentDeck, deckbuilderClick, deckbuilderFilter, deckbuilderHtml, duelBlockers, setDeck } from "./deckbuilder";
 import { playCinematic } from "./cinematic";
@@ -116,8 +116,8 @@ function startAdventure(name: string): void {
 
 function chooserHtml(): string {
   if (!chooser) return "";
-  return `<div class="overlay"><div class="menu chooser"><h2>Choisis une carte</h2>
-    <div class="gallery">${STARTER_GENERALS.map((id, k) => `<div class="handcard" data-general="${id}" data-k="${k}">${cardHtml(cardById(id)!)}</div>`).join("")}</div></div></div>`;
+  return `<div class="overlay"><div class="menu chooser"><h2>Choisis ton Général</h2>
+    <div class="gallery">${STARTERS.map((s, k) => `<div class="handcard" data-general="${s.general.id}" data-k="${k}">${cardHtml(s.general)}<div class="muted">${s.archetype}</div></div>`).join("")}</div></div></div>`;
 }
 
 function onFilter(e: Event): void {

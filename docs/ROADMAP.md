@@ -3,7 +3,7 @@
 > Mise à jour : 2026-12-02. **Règle de Romain : cette page et les docs doivent être mises à jour au fur et à mesure**, dans le même commit que le travail.
 
 ## Priorités (décidées par Romain, 2026-12-02)
-1. **Brancher les vrais decks de départ et le duel d'Olga dans le jeu** *(Claude, priorité absolue)* : choix du Général de départ (Tomoe Gozen, Xol Tol Ok, Sylfur, Himura Kenshin, Le Grand méchant loup) avec son deck de 40 cartes ([design/21](design/21-decks-de-depart.md)) à la place des 5 Shogun provisoires ; vrai deck d'Olga (Nobunaga) à la place du deck provisoire.
+1. ✅ **Fait (2026-12-02) — Vrais decks de départ et duel d'Olga branchés** (`src/data/starters.ts`, partagé avec la simulation) : choix du Général de départ (Tomoe Gozen, Xol Tol Ok, Sylfur, Himura Kenshin, Le Grand méchant loup) avec son deck de 40 cartes ([design/21](design/21-decks-de-depart.md)) à la place des 5 Shogun provisoires ; vrai deck d'Olga (Nobunaga) à la place du deck provisoire.
 2. **Visualiseur de cartes** *(Claude, 2ᵉ priorité absolue)* : tri/filtre par type de carte (unité, bâtiment, sort), grade, archétype/type, tier (rareté), coût ; compteurs par catégorie, courbe de coût. Outil nécessaire à Romain pour décider des raretés (communes, peu communes…). À spécifier avec Romain avant de coder.
 3. **Monde et campagne** *(priorité de Romain : c'est lui qui le conçoit)* : régions et leurs thèmes, 3 organisations (rivale finale, soutien, neutre), zones suivantes, 70 à 100 duels, histoire du monde réel, boss.
 4. **Économie** *(après 3)* : boosters de 5 cartes par set, machines à boosters (100 H#), vendeurs de 12 cartes, prix d'achat/revente, reroll déterministe de 20 min, champions régionaux et quêtes, collection possédée par le joueur, échanges. Champ de **rareté/tier** dans les données des cartes. *(Le symbole de la monnaie, le « H# » (dièse barré), est dans `src/ui/currency.ts` ; dans les docs on l'écrit H#.)*
@@ -29,8 +29,8 @@ Les **Ninjas** viendront plus tard, peut-être dans un autre set.
 - [x] **M0 — Infra** : repo, build, tests, déploiement, docs
 - [~] **M1 — Specs** : vision, règles, cartes, hiérarchie validés ; **cinq archétypes de départ conçus** (design/16 à 21) ; reste la campagne
 - [~] **M2 — Moteur** : fait : stats, personnalités, ciblage, offrande, mots-clés, effets (déclencheurs, conditions, passifs, effets depuis le deck), sorts, équipements, bâtiments, jetons, Stratège, duels, magies à deux cibles, Résurrection, cadence « tous les N tours », duplication, IA qui joue sorts/bâtiments, simulateurs (`sim:archetypes`…). Reste : voir « Cartes à finir » et « Technique »
-- [~] **M3 — Prototype jouable** : en ligne (duel joueur vs IA, plateau de 14 cases = 7 par camp). Reste : decks réels branchés (priorité 1)
+- [~] **M3 — Prototype jouable** : en ligne (duel joueur vs IA, plateau de 14 cases = 7 par camp). Decks réels branchés
 - [~] **M3b — Deck-building & partie hors duel** : écran de deck-building v0 (collection de test, règles 40-50, gradés, contrainte de Général, menu Échap). Reste : multi-decks, visualiseur (priorité 2), boosters
-- [~] **M3c — Monde & campagne** (modèle Pokémon, voir design/12 et 13) : overworld jouable, introduction scénarisée implémentée (cinématique, nom, mère, Olga, choix de la carte de départ, H#), écran titre, options, sauvegarde exportable. Reste : priorités 1, 3 et 4
+- [~] **M3c — Monde & campagne** (modèle Pokémon, voir design/12 et 13) : overworld jouable, introduction scénarisée implémentée (cinématique, nom, mère, Olga, choix de la carte de départ, H#), écran titre, options, sauvegarde exportable. Reste : priorités 3 et 4
 - [~] **M4 — Contenu & polish** : sons et musique générés par code (placeholder) ; standard graphique (design/14) ; 150 cartes environ dans la collection de test, dont les cinq archétypes. Reste : priorité 5
 - [~] **M5 — Release** : icône, métadonnées, texte de la page itch.io prêts (ITCH-PAGE.md). Reste : images de couverture/captures, retours joueurs
