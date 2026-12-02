@@ -32,13 +32,15 @@ export function actorSprite(a: Actor): Surface {
 
 const SHADOW = "#00000040";
 
-/** Draws one actor with its feet on the bottom of its tile; people get a soft shadow. */
+/** Draws one actor with its feet on the bottom of its tile; people get a soft oval shadow. */
 export function paintActor(target: Surface, a: Actor, ox: number, oy: number): void {
   const px = Math.round(ox + a.x * TILE);
   const py = Math.round(oy + a.y * TILE);
   const isProp = typeof a.look === "string" && PROP_LOOKS.has(a.look);
-  if (!isProp) for (let i = 0; i < 8; i++) for (let j = 0; j < 2; j++) if (!(j === 0 && (i === 0 || i === 7))) target.set(px + 4 + i, py + 14 + j, SHADOW);
-  target.blit(actorSprite(a), px + (TILE - CHAR_W) / 2, py + TILE - CHAR_H + (isProp ? 0 : 1));
+  if (!isProp) {
+    for (let y = 0; y < 8; y++) for (let x = 0; x < TILE; x++) if (((x - TILE / 2 + 0.5) / 9) ** 2 + ((y - 3.5) / 3.6) ** 2 <= 1) target.set(px + x, py + TILE - 8 + y, SHADOW);
+  }
+  target.blit(actorSprite(a), px + (TILE - CHAR_W) / 2, py + TILE - CHAR_H + (isProp ? 0 : 2));
 }
 
 /** Tiles of a map region and actors on top (sorted by row so that the ones further south hide the others). */
@@ -59,15 +61,16 @@ export function paintScene(target: Surface, rows: Rows, actors: Actor[], cx: num
 
 /** The "!" bubble above a trainer who has spotted the player (px, py: top-left of the 16x24 sprite area). */
 export function drawAlert(target: Surface, px: number, py: number): void {
-  const b = new Surface(11, 13);
-  b.rect(1, 0, 9, 10, "#ffffff");
-  b.rect(0, 1, 11, 8, "#ffffff");
-  b.rect(4, 10, 3, 2, "#ffffff");
-  b.rect(5, 12, 1, 1, "#ffffff");
-  b.rect(5, 2, 1, 4, "#d8453d");
-  b.rect(5, 7, 1, 1, "#d8453d");
+  const small = new Surface(11, 13);
+  small.rect(1, 0, 9, 10, "#ffffff");
+  small.rect(0, 1, 11, 8, "#ffffff");
+  small.rect(4, 10, 3, 2, "#ffffff");
+  small.rect(5, 12, 1, 1, "#ffffff");
+  small.rect(5, 2, 1, 4, "#d8453d");
+  small.rect(5, 7, 1, 1, "#d8453d");
+  const b = small.scale2x();
   b.outline("#1d1a2b");
-  target.blit(b, px + 2, py);
+  target.blit(b, px + 4, py);
 }
 
 let vignetteTable: Float32Array | null = null;

@@ -3,6 +3,8 @@
 > Source : texte de Romain. Les dialogues ci-dessous sont **sa rédaction**, à reprendre tels quels (corrections de forme seulement).
 > Statut : ✅ scénario validé et implémenté (les vrais Généraux de départ et le vrai deck d'Olga sont branchés).
 
+> **Ajouts du 2026-12-02** (brouillons de Claude, à réécrire par Romain) : après le prénom et la création du personnage, un écran « **Le lendemain matin…** » fait le lien avec la nuit de la cinématique ; chez Olga, la maison est d'abord **en désordre** (cartons, livres) puis un « … » montre le temps qui passe et la maison rangée ; la maman de la cinématique ressemble à celle du jeu (chignon, blouse violette, tablier rose) ; le **premier duel a un tutoriel guidé** ([24](24-tutoriel-premier-duel.md)).
+
 ## Le monde
 Himiko's Garden est devenu un jeu **populaire** dans le monde du jeu. Il existe un **championnat du monde annuel**.
 Monnaie : le **H-euro** (Himiko's euro).

@@ -10,6 +10,9 @@
 5. **Contenu et finition** *(au fil de l'eau, pas prioritaire ; ✅ premier jet du monde en pixel art moderne le 2026-12-02, voir [design/23](design/23-art-et-monde.md) : ville, intérieurs meublés, personnages animés, créateur de personnage, remplacement par PNG)* : catalogue complet, vrai art, animations d'effets, sons non placeholder, captures pour itch.io. Les dialogues affichent encore « H€ » en texte brut : il faudra un rendu du texte qui accepte le symbole.
 6. **Technique** *(pas prioritaire, deviendra important au prochain checkpoint)* : animation des attaques du Cyclope hors de son tour ; IA qui joue mieux les sorts de sacrifice et de duel ; simulations n°1 à 4 à refaire (à 150 PV) ; scène scriptée perdue au rechargement en plein duel ; multi-decks.
 
+## Démo des 5 premières minutes (état au 2026-12-02)
+✅ Intro, nom et créateur de personnage, **le lendemain matin**, maison, quartier, chez Olga (maison en désordre puis « … »), choix du Général parmi 5, **premier duel avec tutoriel guidé** ([design/24](design/24-tutoriel-premier-duel.md)), retour chez la maman. Reste : tester le parcours de bout en bout, réécrire les textes provisoires (Romain), rythme et sons.
+
 ## Sets (décidés par Romain, 2026-12-02)
 | Set | Archétypes |
 |---|---|

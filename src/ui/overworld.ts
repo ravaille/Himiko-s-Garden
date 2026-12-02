@@ -11,7 +11,7 @@ import { saveStory, story } from "./storystore";
 
 /**
  * Overworld screen: a character walking on tile maps, Pokémon style (docs/design/12-world-and-campaign.md).
- * Graphics: code-drawn pixel art at 16 px per tile (ui/art/), drawn at native size and enlarged without smoothing. Rules live in core/world.ts; this file draws and handles input.
+ * Graphics: code-drawn pixel art at 32 px per tile (ui/art/), drawn at native size and enlarged without smoothing. Rules live in core/world.ts; this file draws and handles input.
  */
 
 const VIEW_W = 15;
@@ -206,6 +206,11 @@ export function mountWorld(stage: HTMLElement, h: WorldHooks): void {
     stepScript();
   }
   raf = requestAnimationFrame(frame);
+  if (story.flags.adventure && !story.flags.wakeSeen && !script) {
+    story.flags.wakeSeen = true;
+    saveStory();
+    playScene("wake");
+  }
 }
 
 export function unmountWorld(): void {
@@ -432,7 +437,7 @@ function draw(now: number): void {
   const actors: Actor[] = visibleNpcs(m, story.flags).map((n) => ({ x: n.x, y: n.y, facing: n.dir, frame: 0, look: n.look ?? "villager" }));
   actors.push({ x: px, y: py, facing: state.dir, frame: anim ? 1 + stepParity : 0, look: story.look });
   paintScene(surface, m.rows, actors, cx, cy, Math.floor(now / 350) % 4);
-  if (alert) drawAlert(surface, Math.round((alert.npc.x - cx) * TILE), Math.round((alert.npc.y - cy) * TILE) - 22);
+  if (alert) drawAlert(surface, Math.round((alert.npc.x - cx) * TILE), Math.round((alert.npc.y - cy) * TILE) - 40);
   vignette(surface, indoors ? 0.16 : 0.2);
 
   const fade = 1 - Math.min(1, (now - fadeStart) / 260);

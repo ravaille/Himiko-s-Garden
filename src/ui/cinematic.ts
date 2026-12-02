@@ -356,16 +356,30 @@ function room(c: C, t: number, p: number): void {
   box(c, 176, 140, 32, 30, "#2a2a58", "#0a0a1c"); // body
   box(c, 182, 126, 20, 18, "#e8c8a8", "#0a0a1c"); // head
   rect(c, "#1a1030", 182, 126, 20, 8);
-  // Mum: standing at the right, hair bun, apron
-  box(c, 300, 106, 26, 50, "#c8704a", "#1a0a0a");
-  rect(c, "#f2e6d0", 304, 122, 18, 32);
-  box(c, 304, 88, 18, 18, "#f6d9c4", "#1a0a0a");
-  rect(c, "#4a2a1a", 303, 86, 20, 6);
-  box(c, 307, 80, 12, 8, "#4a2a1a", "#1a0a0a");
-  rect(c, "#2a2038", 311, 97, 2, 2);
-  rect(c, "#2a2038", 317, 97, 2, 2);
-  rect(c, "#1a0a0a", 304, 156, 8, 12);
-  rect(c, "#1a0a0a", 316, 156, 8, 12);
+  // Mum, like in the game: brown hair in a bun, purple blouse, pink apron, beige skirt
+  rect(c, "#e9b98f", 305, 156, 6, 10); // legs
+  rect(c, "#e9b98f", 315, 156, 6, 10);
+  rect(c, "#1a0a0a", 304, 164, 8, 4); // shoes
+  rect(c, "#1a0a0a", 314, 164, 8, 4);
+  box(c, 301, 134, 24, 24, "#cfc6b0", "#1a0a0a"); // skirt
+  box(c, 302, 106, 22, 32, "#6a4cc0", "#1a0a0a"); // blouse
+  box(c, 297, 108, 6, 22, "#6a4cc0", "#1a0a0a"); // sleeves
+  box(c, 323, 108, 6, 22, "#5a3eaa", "#1a0a0a");
+  rect(c, "#e9b98f", 298, 128, 4, 5); // hands
+  rect(c, "#e9b98f", 324, 128, 4, 5);
+  rect(c, "#f1d9e0", 306, 120, 14, 28); // apron
+  rect(c, "#d8bcc6", 306, 146, 14, 2);
+  rect(c, "#f1d9e0", 308, 108, 2, 12); // apron straps
+  rect(c, "#f1d9e0", 316, 108, 2, 12);
+  box(c, 304, 88, 18, 18, "#e9b98f", "#1a0a0a"); // face
+  rect(c, "#5a3a22", 303, 86, 20, 7); // hair
+  rect(c, "#5a3a22", 303, 90, 3, 9);
+  rect(c, "#5a3a22", 320, 90, 3, 9);
+  box(c, 307, 77, 12, 10, "#5a3a22", "#1a0a0a"); // bun
+  rect(c, "#2a2038", 310, 97, 2, 3); // eyes
+  rect(c, "#2a2038", 316, 97, 2, 3);
+  rect(c, "#e88a9a", 307, 101, 3, 1); // blush
+  rect(c, "#e88a9a", 318, 101, 3, 1);
   c.restore();
 }
 

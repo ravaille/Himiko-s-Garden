@@ -4,6 +4,7 @@ import type { CardDef, Choice, GameState } from "../core/types";
 import { cardMatchesFilter } from "../core/effects";
 import { BOTTOM_COLORS, BOTTOM_NAMES, HAIR_COLORS, HAIR_COLOR_NAMES, HAIR_NAMES, HAIR_STYLES, SKINS, TOP_COLORS, defaultLook, type BottomStyle, type Look } from "../core/look";
 import { STARTERS } from "../data/starters";
+import { TUTORIAL_STEPS, type TutoWait } from "./tutorial";
 import { characterFrame } from "./art/chars";
 import { loadArtSheets } from "./art/sheets";
 import { MAPS, seededDeck, starterDeck } from "../data/world";
@@ -33,6 +34,8 @@ let screen: "title" | "intro" | "name" | "world" | "deck" | "duel" = "title";
 let optionsOpen = false;
 /** The card-choice overlay of the starting scene (null when closed). */
 let chooser: { resume: () => void } | null = null;
+/** The guided tutorial of the first duel: which step is shown (null = none). */
+let tuto: { i: number } | null = null;
 const INTRO_KEY = "himiko.intro.v1";
 let stopIntro: (() => void) | null = null;
 let menuOpen = false;
@@ -256,6 +259,9 @@ function newDuel(enemyDeck: CardDef[] = ENEMY_DECK, trainer: string | null = nul
   busy = false;
   beginTurn(game); // the human plays first
   message = "À toi : pose des cartes, ou sacrifie-en une pour gagner de l'énergie.";
+  // The very first duel (against Olga) comes with a guided tutorial.
+  tuto = trainer === "olga" && !story.flags.tutorialDone ? { i: 0 } : null;
+  if (tuto) ensureCheapCard();
   render();
 }
 
@@ -437,6 +443,11 @@ function render(): void {
   const over = game.winner !== null;
   if (over && !resultHandled) {
     resultHandled = true;
+    if (tuto) {
+      tuto = null;
+      story.flags.tutorialDone = true;
+      saveStory();
+    }
     sfx(game.winner === HUMAN ? "win" : "lose");
     if (currentTrainer === "olga") sceneDuelResult(game.winner === HUMAN);
     else if (game.winner === HUMAN && currentTrainer) markDefeated(currentTrainer);
@@ -446,6 +457,7 @@ function render(): void {
   root.innerHTML = `
     <header><h1>Himiko's Garden <small>prototype</small></h1>
       <button data-act="speed">Vitesse ×${options.speed}</button></header>
+    ${tutoHtml()}
     ${kingHtml(1)}
     ${boardHtml(1)}
     <div class="vs">⚔ VS ⚔</div>
@@ -468,6 +480,7 @@ function render(): void {
     ${modal ? modalHtml() : ""}
     ${over ? `<div class="overlay"><div><h2>${result}</h2>${currentTrainer ? `<p class="muted">${game.winner === HUMAN ? "Tu as battu ce dresseur." : "Tu peux le défier de nouveau."}</p>` : ""}<button data-act="menu-world" class="primary">🗺️ Retour au monde</button> ${currentTrainer ? "" : '<button data-act="again">Rejouer</button> '}<button data-act="menu-deck">🃏 Deck-building</button></div></div>` : ""}
     ${menuHtml()}`;
+  applyTutoLight();
 }
 
 function modalHtml(): string {
@@ -538,6 +551,8 @@ function onClick(e: MouseEvent): void {
     menuOpen = false;
     return render();
   }
+  if (act === "tuto-next") return tutoNext();
+  if (act === "tuto-skip") return tutoFinish();
   if (act === "name-ok") return submitName();
   const lookEl = t.closest<HTMLElement>("[data-look]");
   if (lookEl && screen === "name") return editLook(lookEl);
@@ -620,6 +635,7 @@ function onClick(e: MouseEvent): void {
   if (act === "offer" && selected !== null && !me.offered) {
     const c = me.hand[selected];
     offer(game, selected);
+    tutoEvent("offer");
     message = `Offrande : ${c.name} est sacrifiée (+${c.offering ?? 1}⚡ permanent).`;
     selected = null;
     return render();
@@ -697,6 +713,7 @@ function onClick(e: MouseEvent): void {
       } else playCard(game, selected, Number(slotEl.dataset.slot));
       message = c.kind === "building" ? `${c.name} est posé : actif tout de suite.` : `${c.name} est posée. ${c.keywords?.haste ? "Elle agit dès ce tour (Célérité)." : "Elle agira au prochain tour."}`;
       selected = null;
+      tutoEvent("place");
     } catch (err) {
       const m = (err as Error).message;
       message = `⚠️ ${m === "Not enough energy" ? "Pas assez d'énergie." : m === "No free placement for this card" ? "Cette carte n'est pas éligible à la pose gratuite." : "Case indisponible."}`;
@@ -728,7 +745,69 @@ async function animateAttacks(): Promise<void> {
   }
 }
 
+// ------------------------------------------------------------------ tutorial of the first duel
+
+/** Makes sure the tutorial player can still place a card after the first sacrifice: two creatures costing 1 in hand. */
+function ensureCheapCard(): void {
+  const p = game.players[HUMAN];
+  const cheap = (c: CardDef) => (!c.kind || c.kind === "creature") && c.cost <= 1;
+  while (p.hand.filter(cheap).length < 2) {
+    const k = p.deck.findIndex(cheap);
+    const swap = p.hand.findIndex((c) => !cheap(c));
+    if (k < 0 || swap < 0) return;
+    const [card] = p.deck.splice(k, 1);
+    p.deck.push(p.hand[swap]);
+    p.hand[swap] = card;
+  }
+}
+
+function tutoHtml(): string {
+  if (!tuto) return "";
+  const s = TUTORIAL_STEPS[tuto.i];
+  const last = tuto.i === TUTORIAL_STEPS.length - 1;
+  return `<div class="tuto"><div class="tutohead"><b>🎓 ${s.title}</b><small>${tuto.i + 1}/${TUTORIAL_STEPS.length}</small></div><p>${s.text}</p>
+    <div class="tutoactions">${s.wait ? '<i class="muted">À toi de jouer pour continuer…</i>' : `<button class="primary" data-act="tuto-next">${last ? "Terminer" : "Suivant ▶"}</button>`}
+    <button data-act="tuto-skip">Passer le tutoriel</button></div></div>`;
+}
+
+/** Lights up the parts of the screen the current step is about. */
+function applyTutoLight(): void {
+  if (!tuto) return;
+  const all = (sel: string) => [...root.querySelectorAll(sel)];
+  const parts: Record<string, () => Element[]> = {
+    kings: () => all(".king"),
+    boards: () => all(".board"),
+    myBoard: () => all(".board").slice(1),
+    hand: () => all(".hand"),
+    offer: () => all('[data-act="offer"]'),
+    end: () => all('[data-act="end"]'),
+  };
+  for (const l of TUTORIAL_STEPS[tuto.i].light) for (const el of parts[l]()) el.classList.add("tuto-hl");
+}
+
+function tutoNext(): void {
+  if (!tuto) return;
+  if (tuto.i >= TUTORIAL_STEPS.length - 1) return tutoFinish();
+  tuto.i++;
+  render();
+}
+
+function tutoFinish(): void {
+  tuto = null;
+  story.flags.tutorialDone = true;
+  saveStory();
+  render();
+}
+
+/** The player did something the tutorial may be waiting for. */
+function tutoEvent(ev: TutoWait): void {
+  if (!tuto) return;
+  const step = TUTORIAL_STEPS[tuto.i];
+  if (step.wait === ev || (ev === "end" && step.wait === "place")) tuto.i++;
+}
+
 async function endPlayerTurn(): Promise<void> {
+  tutoEvent("end");
   busy = true;
   selected = null;
   ordering = null;
@@ -756,6 +835,7 @@ async function endPlayerTurn(): Promise<void> {
     beginTurn(game);
     message = game.players[HUMAN].fatigued ? "Pioche vide : −10 PV pour ton Roi ! À toi de jouer." : "À toi de jouer.";
   }
+  tutoEvent("turn");
   busy = false;
   render();
 }

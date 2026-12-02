@@ -2,11 +2,14 @@ import { Surface, mix, noise, shade } from "./surface";
 
 /**
  * Code-drawn pixel art for the world's tiles: a modern town (streets, sidewalks, houses, trees, cars) and furnished
- * interiors. Native size 16x16, drawn on a `Surface`; the screen shows it enlarged without smoothing.
+ * interiors, drawn on a `Surface`.
+ * Drawn on a 16 px grid, then doubled to 32 px with a smoothing rule (see Surface.scale2x).
  * Tiles may look at their neighbours (roof edges, joined sofas...). Replaceable by PNG files (docs/design/23).
  */
 
-export const TILE = 16;
+/** Size of a tile on screen (pixels). The drawings are made on a 16 px grid and enlarged to 32 (4 times the pixels, smoothed). */
+export const TILE = 32;
+const NATIVE = 16;
 
 export interface TileCtx {
   /** Character of the neighbour at (dx, dy); " " outside the map. */
@@ -395,7 +398,8 @@ function rug(s: Surface, c: TileCtx): void {
   }
 }
 
-function indoorWall(s: Surface, _c: TileCtx, win = false): void {
+/** The wall as seen from the room: wallpaper, crown moulding on top, baseboard at the bottom. */
+function wallFace(s: Surface, win: boolean): void {
   s.rect(0, 0, 16, 16, "#dcc9ac");
   for (let x = 0; x < 16; x += 4) s.rect(x, 0, 2, 16, "#d6c2a3");
   s.rect(0, 0, 16, 2, "#f4eadb");
@@ -414,14 +418,38 @@ function indoorWall(s: Surface, _c: TileCtx, win = false): void {
   }
 }
 
+/** The wall below the room: only its top edge shows, then the dark outside. */
+function wallFront(s: Surface): void {
+  s.rect(0, 0, 16, 16, "#14121c");
+  s.rect(0, 0, 16, 2, "#b08a62");
+  s.rect(0, 2, 16, 4, "#8a6a4a");
+  s.rect(0, 6, 16, 1, "#6b4f35");
+}
+
+/**
+ * Walls of a room: the back wall shows its face, the side walls are that same face turned by 90 degrees (so the
+ * baseboard runs along the floor on each side), the front wall only shows its edge.
+ */
+function indoorWall(s: Surface, c: TileCtx, win = false): void {
+  const outsideBelow = c.nb(0, 1) === " ";
+  const outsideAbove = c.nb(0, -1) === " ";
+  if (outsideBelow && !outsideAbove) return wallFront(s);
+  const face = new Surface(NATIVE, NATIVE);
+  wallFace(face, win && outsideAbove);
+  if (!outsideAbove && c.nb(-1, 0) === " ") return void s.blit(face.rotate(false), 0, 0); // left wall
+  if (!outsideAbove && c.nb(1, 0) === " ") return void s.blit(face.rotate(true), 0, 0); // right wall
+  s.blit(face, 0, 0);
+}
+
 function indoorDoor(s: Surface, c: TileCtx): void {
-  indoorWall(s, c);
-  s.rect(3, 2, 10, 14, "#6b4f35");
-  s.rect(4, 3, 8, 13, "#a8743f");
-  s.rect(4, 3, 8, 1, "#c28a4e");
-  s.rect(5, 5, 6, 10, "#97683a");
-  s.set(10, 10, "#f2d36a");
-  s.rect(1, 15, 14, 1, "#4a6a8a"); // doormat
+  wallFront(s);
+  void c;
+  s.rect(4, 0, 8, 16, "#e8d9a0"); // the way out, in the daylight
+  s.rect(4, 0, 8, 2, "#c9b27a");
+  s.rect(3, 0, 1, 16, "#6b4f35");
+  s.rect(12, 0, 1, 16, "#6b4f35");
+  s.rect(4, 9, 8, 6, "#4a6a8a"); // doormat
+  s.rect(4, 9, 8, 1, "#6a8aaa");
 }
 
 /** Floor under a piece of furniture. */
@@ -676,6 +704,21 @@ const NEIGHBOUR_AWARE = new Set(["r", "a", "e", "m", "n", "z", "~", "K", "Y", "X
 const ANIMATED = new Set(["~"]);
 
 const cache = new Map<string, Surface>();
+
+/** A fine grain at the full resolution (a few pixels a little lighter or darker), so surfaces do not look flat or blocky. */
+function grain(s: Surface, tx: number, ty: number): void {
+  for (let y = 0; y < s.h; y++) {
+    for (let x = 0; x < s.w; x++) {
+      const n = noise(x + tx * s.w, y + ty * s.h, 200);
+      if (n > 0.9 || n < 0.1) {
+        const [r, g, b, a] = s.get(x, y);
+        if (a < 255) continue;
+        const k = n > 0.9 ? 1.05 : 0.95;
+        s.set(x, y, `#${[r * k, g * k, b * k].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("")}`);
+      }
+    }
+  }
+}
 const overrides = new Map<string, Surface>();
 
 /** A picture (from a PNG sheet) that replaces the drawn tile, whatever its neighbours. */
@@ -693,8 +736,10 @@ export function renderTile(ch: string, c: TileCtx): Surface {
   const key = `${ch}|${aware}|${run}|${c.x},${c.y}|${ANIMATED.has(ch) ? c.f : 0}`;
   const hit = cache.get(key);
   if (hit) return hit;
-  const s = new Surface(TILE, TILE);
-  (PAINTERS[ch] ?? grass)(s, c);
+  const drawn = new Surface(NATIVE, NATIVE);
+  (PAINTERS[ch] ?? grass)(drawn, c);
+  const s = drawn.scale2x(true);
+  grain(s, c.x, c.y);
   cache.set(key, s);
   return s;
 }

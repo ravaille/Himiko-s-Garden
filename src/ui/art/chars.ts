@@ -9,8 +9,11 @@ import { Surface, shade } from "./surface";
 
 export type Facing = "down" | "up" | "left" | "right";
 export const FACINGS: Facing[] = ["down", "up", "left", "right"];
-export const CHAR_W = 16;
-export const CHAR_H = 24;
+/** Size on screen. The drawings are made on a 16x24 grid and doubled (smoothed), then outlined with a thin line. */
+export const CHAR_W = 32;
+export const CHAR_H = 48;
+const NW = 16;
+const NH = 24;
 
 const OUT = "#1d1a2b";
 const EYE = "#2a2230";
@@ -43,7 +46,7 @@ type View = "front" | "back" | "side";
 
 /** The hair as a flat-coloured shape (shading is added after). */
 function hairShape(p: HairParams, view: View, longBody: boolean): Surface {
-  const h = new Surface(CHAR_W, CHAR_H);
+  const h = new Surface(NW, NH);
   const v = p.vol ?? 0;
   const R = (x: number, y: number, w: number, hh: number) => h.rect(x, y, w, hh, "#ffffff");
   if (view === "front") {
@@ -84,8 +87,8 @@ function hairShape(p: HairParams, view: View, longBody: boolean): Surface {
 function paintHair(fig: Surface, shape: Surface, color: string): void {
   const dark = shade(color, 0.72);
   const light = shade(color, 1.28);
-  for (let y = 0; y < CHAR_H; y++) {
-    for (let x = 0; x < CHAR_W; x++) {
+  for (let y = 0; y < NH; y++) {
+    for (let x = 0; x < NW; x++) {
       if (!shape.opaque(x, y)) continue;
       let c = color;
       if (!shape.opaque(x, y - 1)) c = light;
@@ -124,7 +127,7 @@ function partsOf(look: Look): Parts {
 export function drawCharacter(look: Look, facing: Facing, frame: number): Surface {
   if (facing === "right") return drawCharacter(look, "left", frame).flipH();
   const p = partsOf(look);
-  const fig = new Surface(CHAR_W, CHAR_H);
+  const fig = new Surface(NW, NH);
   const R = (x: number, y: number, w: number, h: number, c: string) => fig.rect(x, y + 1, w, h, c);
   const side = facing === "left";
   const back = facing === "up";
@@ -169,16 +172,28 @@ export function drawCharacter(look: Look, facing: Facing, frame: number): Surfac
   // ---- torso and arms
   const tx = side ? 5 : 4;
   const tw = side ? 6 : 8;
-  R(tx, 11, tw, 6, p.top);
-  R(tx + tw - 1, 11, 1, 6, shade(p.top, 0.82));
-  R(tx, 16, tw, 1, shade(p.top, 0.78));
-  R(tx, 11, tw, 1, shade(p.top, 1.15));
-  if (!side) R(7, 11, 2, 1, p.skinShade); // neck
+  if (!side) {
+    R(tx, 11, tw, 6, p.top);
+    R(tx + tw - 1, 11, 1, 6, shade(p.top, 0.82));
+    R(tx, 16, tw, 1, shade(p.top, 0.78));
+    R(tx, 11, tw, 1, shade(p.top, 1.15));
+    R(7, 11, 2, 1, p.skinShade); // neck
+  }
   const armTop = (back ? 11 : 11) + (swing > 0 ? -1 : 0);
   if (side) {
+    // the far arm swings behind the body, the near arm in front of it
+    const far = 8 - swing;
+    R(far, 11, 2, 5, shade(p.top, 0.7));
+    R(far, 16, 2, 1, p.skinShade);
+    R(tx, 11, tw, 6, p.top);
+    R(tx + tw - 1, 11, 1, 6, shade(p.top, 0.82));
+    R(tx, 16, tw, 1, shade(p.top, 0.78));
+    R(tx, 11, tw, 1, shade(p.top, 1.15));
     const ax = 6 + swing;
-    R(ax, 11, 2, 5, shade(p.top, 0.9));
-    R(ax, 16, 2, 1, p.skin);
+    R(ax, 11, 3, 5, shade(p.top, 1.04));
+    R(ax, 11, 3, 1, shade(p.top, 1.2));
+    R(ax, 15, 3, 1, shade(p.top, 0.85));
+    R(ax, 16, 3, 1, p.skin);
   } else {
     R(2, armTop, 2, 5, p.top);
     R(2, armTop + 5, 2, 1, p.skin);
@@ -202,10 +217,13 @@ export function drawCharacter(look: Look, facing: Facing, frame: number): Surfac
   // ---- head
   if (side) {
     R(4, 5, 7, 6, p.skin);
-    R(5, 11, 3, 1, p.skinShade);
+    R(4, 10, 6, 1, p.skinShade); // jaw line
+    R(5, 11, 3, 1, p.skinShade); // neck
     R(3, 8, 1, 2, p.skin); // nose
+    R(3, 9, 1, 1, p.skinShade);
     R(5, 8, 1, 2, EYE);
-    R(9, 8, 1, 2, p.skinShade); // ear
+    R(8, 8, 2, 3, p.skinShade); // ear
+    R(10, 6, 1, 4, p.skinShade);
   } else {
     R(4, 5, 8, 6, p.skin);
     R(5, 11, 6, 1, p.skin);
@@ -226,7 +244,7 @@ export function drawCharacter(look: Look, facing: Facing, frame: number): Surfac
   if (!bald) {
     const sh = hairShape(hairParams, view, false);
     // shift the shape by one row (the figure starts one pixel down), then paint with shading
-    const moved = new Surface(CHAR_W, CHAR_H);
+    const moved = new Surface(NW, NH);
     moved.blit(sh, 0, 1);
     paintHair(fig, moved, p.hair);
   }
@@ -290,14 +308,15 @@ export function drawCharacter(look: Look, facing: Facing, frame: number): Surfac
     else R(14, 15, 1, 8, "#6b4a2a");
   }
 
-  fig.outline(OUT);
-  return fig;
+  const big = fig.scale2x();
+  big.outline(OUT);
+  return big;
 }
 
 // ------------------------------------------------------------------ props (objects standing in the world)
 
 function drawVending(): Surface {
-  const s = new Surface(CHAR_W, CHAR_H);
+  const s = new Surface(NW, NH);
   s.rect(2, 2, 12, 21, "#c93b34");
   s.rect(2, 2, 12, 2, "#e0584f");
   s.rect(12, 4, 2, 19, "#a62e29");
@@ -311,13 +330,12 @@ function drawVending(): Surface {
   s.rect(10, 16, 1, 1, "#ffd24a");
   s.rect(4, 19, 8, 3, "#14121c");
   s.rect(4, 19, 8, 1, "#3a3358");
-  s.outline(OUT);
   s.rect(2, 23, 12, 1, "#00000040");
   return s;
 }
 
 function drawPc(): Surface {
-  const s = new Surface(CHAR_W, CHAR_H);
+  const s = new Surface(NW, NH);
   s.rect(1, 17, 14, 6, "#8a5a34");
   s.rect(1, 17, 14, 1, "#b0804e");
   s.rect(2, 22, 2, 2, "#5a3a22");
@@ -330,30 +348,27 @@ function drawPc(): Surface {
   s.rect(7, 16, 2, 1, "#2a2d38");
   s.rect(4, 18, 8, 2, "#e8e4d6");
   s.rect(4, 18, 8, 1, "#ffffff");
-  s.outline(OUT);
   return s;
 }
 
 function drawBox(): Surface {
-  const s = new Surface(CHAR_W, CHAR_H);
+  const s = new Surface(NW, NH);
   s.rect(2, 14, 12, 9, "#c9a06b");
   s.rect(2, 14, 12, 2, "#dcb67c");
   s.rect(7, 14, 2, 9, "#e8d9b8");
   s.rect(3, 19, 3, 2, "#f4f1ea");
   s.rect(10, 22, 4, 1, "#9c774a");
-  s.outline(OUT);
   return s;
 }
 
 function drawSign(): Surface {
-  const s = new Surface(CHAR_W, CHAR_H);
+  const s = new Surface(NW, NH);
   s.rect(7, 15, 2, 8, "#6b707b");
   s.rect(2, 7, 12, 8, "#2f6ab8");
   s.rect(2, 7, 12, 1, "#5a8ad8");
   s.rect(3, 8, 10, 6, "#3b7fd0");
   s.rect(7, 9, 2, 1, "#ffffff");
   s.rect(7, 11, 2, 3, "#ffffff");
-  s.outline(OUT);
   return s;
 }
 
@@ -365,7 +380,8 @@ const propCache = new Map<string, Surface>();
 export function drawProp(name: string): Surface {
   let s = propCache.get(name);
   if (!s) {
-    s = (PROP_DRAW[name] ?? drawBox)();
+    s = (PROP_DRAW[name] ?? drawBox)().scale2x();
+    s.outline(OUT);
     propCache.set(name, s);
   }
   return s;

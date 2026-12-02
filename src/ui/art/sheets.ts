@@ -1,4 +1,4 @@
-import { FACINGS, characterFrame, setCharacterOverride } from "./chars";
+import { CHAR_H, CHAR_W, FACINGS, characterFrame, setCharacterOverride } from "./chars";
 import { NPC_LOOKS } from "./looks";
 import { Surface } from "./surface";
 import { PAINTERS, TILE, renderTile, setTileOverride } from "./tiles";
@@ -8,8 +8,8 @@ import { PAINTERS, TILE, renderTile, setTileOverride } from "./tiles";
  * art in exactly this layout (folder art-export/template/), so an artist can start from it. Dropped into
  * public/art/world/, the files take over without touching the code.
  *
- *  tileset.png    : 16x16 tiles, 8 per row, in the order of TILE_ORDER (the characters of the map rows).
- *  characters.png : one row per character of CHARACTER_ORDER; 12 frames of 16x24 per row:
+ *  tileset.png    : 32x32 tiles, 8 per row, in the order of TILE_ORDER (the characters of the map rows).
+ *  characters.png : one row per character of CHARACTER_ORDER; 12 frames of 32x48 per row:
  *                   down (stand, step, step), up (...), left (...), right (...).
  */
 
@@ -17,8 +17,8 @@ export const TILE_COLUMNS = 8;
 export const TILE_ORDER: string[] = Object.keys(PAINTERS);
 export const CHARACTER_ORDER: string[] = Object.keys(NPC_LOOKS);
 
-const CW = 16;
-const CH = 24;
+const CW = CHAR_W;
+const CH = CHAR_H;
 
 /** The tile sheet of the current art (as is: the first look of each tile, neighbours ignored). */
 export function buildTileSheet(): Surface {

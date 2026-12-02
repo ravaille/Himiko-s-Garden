@@ -60,6 +60,13 @@ const duelOffer = (first: boolean): Step[] => [
 ];
 
 export const SCENES: Record<string, Step[]> = {
+  /** The first thing the player sees in the world: the night of the cinematic is over. */
+  wake: [
+    { t: "cut", text: "Le lendemain matin…" },
+    // DRAFT
+    { t: "say", text: "Le soleil entre par la fenêtre. Maman t'a demandé d'aller aider le nouveau voisin, au bout du chemin." },
+  ],
+
   /** In the living room: the mother. Before the visit she repeats the task; afterwards she gives the first H-euros. */
   mom: [
     {
@@ -92,8 +99,13 @@ export const SCENES: Record<string, Step[]> = {
     olga("Ah, c'est donc toi que madame m'envoie. Entre, entre !"),
     olga("Je dois bien avouer que quelques bras supplémentaires ne seraient pas de refus."),
     { t: "set", flag: "olgaMet" },
-    { t: "prompt", kind: "teleport", arg: "olga:4:5:up" },
+    { t: "prompt", kind: "teleport", arg: "olga:4:6:up" },
+    // DRAFT: the messy house, then time passes
+    { t: "say", text: "Tu entres chez Olga. Des cartons partout, des piles de livres, des câbles qui traînent… on dirait qu'un déménagement vient d'exploser." },
+    olga("Hehe… Je t'avais prévenu. Allez, au travail !"),
+    { t: "say", text: "Vous portez les cartons, un par un, en les posant là où Olga vous le dit." },
     { t: "cut", text: "…" },
+    { t: "set", flag: "olgaTidy" },
     olga("Eh bien ! Voilà qui est déjà beaucoup mieux."),
     olga("Merci, jeune homme. Je commençais à me demander si j'allais devoir vivre au milieu de ces cartons jusqu'à la fin de mes jours !"),
     { t: "say", text: "Olga se dirige vers un vieux meuble et en sort un coffret." },

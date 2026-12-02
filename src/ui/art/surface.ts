@@ -121,6 +121,19 @@ export class Surface {
     return out;
   }
 
+  /** Turned by 90 degrees (clockwise or counter-clockwise). */
+  rotate(clockwise: boolean): Surface {
+    const out = new Surface(this.h, this.w);
+    for (let y = 0; y < this.h; y++) {
+      for (let x = 0; x < this.w; x++) {
+        const nx = clockwise ? this.h - 1 - y : y;
+        const ny = clockwise ? x : this.w - 1 - x;
+        out.data.set(this.data.subarray((y * this.w + x) * 4, (y * this.w + x) * 4 + 4), (ny * out.w + nx) * 4);
+      }
+    }
+    return out;
+  }
+
   /** Mirrored left-right copy. */
   flipH(): Surface {
     const out = new Surface(this.w, this.h);
@@ -138,6 +151,42 @@ export class Surface {
       }
     }
     for (const [x, y] of edge) this.set(x, y, c);
+  }
+
+  /**
+   * Doubles the resolution (4 times the pixels) with the EPX pixel-art rule: shapes keep their colours but diagonals
+   * and curves get finer steps instead of fat squares. `extendEdges`: the outside counts as a copy of the edge pixels.
+   */
+  scale2x(extendEdges = false): Surface {
+    const out = new Surface(this.w * 2, this.h * 2);
+    /** The pixel as one comparable number (0 = transparent). */
+    const key = (x: number, y: number): number => {
+      // for a tile that fills its whole square, the outside is a continuation of the edge (no rounded corners)
+      const c = extendEdges ? this.get(Math.max(0, Math.min(this.w - 1, x)), Math.max(0, Math.min(this.h - 1, y))) : this.get(x, y);
+      return c[3] === 0 ? 0 : ((c[0] << 24) | (c[1] << 16) | (c[2] << 8) | c[3]) >>> 0;
+    };
+    const write = (x: number, y: number, k: number, fx: number, fy: number) => {
+      if (extendEdges) {
+        fx = Math.max(0, Math.min(this.w - 1, fx));
+        fy = Math.max(0, Math.min(this.h - 1, fy));
+      } else if (fx < 0 || fy < 0 || fx >= this.w || fy >= this.h) return;
+      const i = (fy * this.w + fx) * 4;
+      out.data.set(this.data.subarray(i, i + 4), ((y * 2 + (k >> 1)) * out.w + x * 2 + (k & 1)) * 4);
+    };
+    for (let y = 0; y < this.h; y++) {
+      for (let x = 0; x < this.w; x++) {
+        const a = key(x, y - 1);
+        const b = key(x + 1, y);
+        const c = key(x - 1, y);
+        const d = key(x, y + 1);
+        // each of the 4 new pixels is the old pixel, unless two neighbours on its corner agree against the others
+        write(x, y, 0, c === a && c !== d && a !== b ? x : x, c === a && c !== d && a !== b ? y - 1 : y);
+        write(x, y, 1, x, a === b && a !== c && b !== d ? y - 1 : y);
+        write(x, y, 2, d === c && d !== b && c !== a ? x - 1 : x, y);
+        write(x, y, 3, b === d && b !== a && d !== c ? x + 1 : x, y);
+      }
+    }
+    return out;
   }
 
   /** Integer-scaled copy (for previews). */

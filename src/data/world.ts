@@ -122,7 +122,13 @@ function olga(): WorldMap {
     name: "Chez Olga",
     rows: ["##w####w##", "#hhhffvfp#", "#ffffffff#", "#ffuuuuff#", "#ffuuuuff#", "#ssfffftt#", "#ffffffff#", "####d#####"],
     warps: [{ x: 4, y: 7, to: "hamlet", tx: 19, ty: 12, dir: "down" }],
-    npcs: [npc("olga-in", "Olga", 4, 3, "down", "script", "olga", [], { script: "olgaInside", when: "olgaMet" })],
+    npcs: [
+      npc("olga-in", "Olga", 4, 3, "down", "script", "olga", [], { script: "olgaInside", when: "olgaMet" }),
+      // the mess of the move: the boxes disappear once the player has helped (scene olgaOutside sets olgaTidy)
+      ...[[2, 2], [3, 2], [7, 2], [6, 3], [7, 4], [2, 4], [5, 5], [3, 6], [7, 6]].map(([x, y], k) =>
+        npc(`mess${k}`, "Carton", x, y, "down", "sign", "box", [k % 2 ? "Des livres, pêle-mêle." : "Un carton plein à craquer."], { unless: "olgaTidy" }),
+      ),
+    ],
   };
 }
 
