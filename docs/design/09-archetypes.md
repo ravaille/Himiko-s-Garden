@@ -12,7 +12,7 @@
 | **Ninja** ✅ | [ninja] | Haste, frappe du Roi. |
 | **Classroom** ✅ | [tutor], [student] | Élèves moyens (coût 3) qui profitent d'être ensemble ; Général Professeur. |
 | **Moderne / IRL** ✅ | [IRL] | Parodie de générique : les cartes sont des personnes que Romain connaît, ou lui-même. |
-| **Ronin** ✅ | [ronin] | Peu d'unités, beaucoup d'équipements. |
+| **Ronin** ✅ | [ronin] | Duellistes qui veulent être **isolés** (aucun allié adjacent) ; magies de duel ; peu d'unités. Voir [19](19-archetype-ronins.md). |
 | **Mage** ✅ | [mage] | Beaucoup de sorts (commun avec Demon). |
 
 ## Demon
@@ -38,6 +38,9 @@
 | **Tsukumogami** | ✅ Des **objets** qui, sur une **case vide**, deviennent des unités. 💡 C'est un *bâtiment qui se transforme en unité* ; attention : c'est justement la cible du Démolisseur (bâtiment sur case vide). |
 | **Beast** | ✅ Haste et nombre. 💡 [pack] : jetons, bonus par nombre de Beasts. |
 | **Robot** | ✅ Partage de stats, sacrifice pour renforcer un autre, recyclage. 💡 [z-bot] ; recyclage = retour du cimetière vers le deck. |
+
+## Archétypes de départ conçus (2026-12-02)
+Cinq decks de départ, un par Général : **Squelettes** (16), **Démons** (17), **Samouraïs** (18), **Ronins** (19), **Bêtes** (20), voir [21-decks-de-depart.md](21-decks-de-depart.md). Regroupés en trois sets : voir [15](15-tiers-sets-acquisition.md). Les **Squelettes sont avec les Démons**. Le **Ninja** viendra plus tard.
 
 ## Décisions (2026-11-27)
 - **Déclencheur « à chaque sort lancé »** : validé (mages, Démons, bâtiments).

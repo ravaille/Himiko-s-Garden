@@ -11,10 +11,10 @@ Un ensemble de cartes prévues pour fonctionner ensemble autour d'un concept. Li
 
 | Tier | Rareté | Puissance | Passif | Achat (shop) | Revente |
 |---|---|---|---|---|---|
-| **D** | Commune | 15 à 20 pts/énergie, strict | non | 20 H€ | 5 H€ |
-| **C** | Peu commune | 20 à 25 pts, ou 20 + un passif en contrepartie | parfois | ~50 H€ | 15 H€ |
-| **B** | Rare | 25 à 30 pts | souvent | ~80 H€ | 20 H€ |
-| **A** | Légendaire | ~30 pts | oui | 150 H€ | 30 H€ |
+| **D** | Commune | 15 à 20 pts/énergie, strict | non | 20 H# | 5 H# |
+| **C** | Peu commune | 20 à 25 pts, ou 20 + un passif en contrepartie | parfois | ~50 H# | 15 H# |
+| **B** | Rare | 25 à 30 pts | souvent | ~80 H# | 20 H# |
+| **A** | Légendaire | ~30 pts | oui | 150 H# | 30 H# |
 | **S** | Mythique | 35+ pts, cartes exceptionnelles | oui | pas en vente normale | n/a |
 
 - La revente vaut **le quart du prix ou moins**.
@@ -25,11 +25,22 @@ Un ensemble de cartes prévues pour fonctionner ensemble autour d'un concept. Li
 ## 2. Sets
 Un set est un sous-ensemble d'**archétypes** (3 à 4). **Un booster concerne un set** et garantit d'y voir des cartes de ce set.
 
+**Sets décidés (Romain, 2026-12-02)** :
+| Set | Archétypes |
+|---|---|
+| **Himiko's protector** | Ronins + Samouraïs |
+| **Earth invader** | Démons + Squelettes |
+| **Beast and creature** | Bêtes (le plus vide pour l'instant) |
+
+Les **Ninjas** seront ajoutés plus tard, peut-être dans un autre set. Le joueur prend ses boosters dans ces sets.
+
+*Monnaie : le **H#** (« H-euro », dont le symbole maison ressemble à un dièse ; voir `src/ui/currency.ts`).*
+
 ## 3. Comment obtenir des cartes
-- **a. Machines à boosters** : 100 H€. Un peu partout ; chaque gros shop en contient une.
+- **a. Machines à boosters** : 100 H#. Un peu partout ; chaque gros shop en contient une.
 - **b. Shops** : une machine à boosters + un **vendeur** qui propose **12 cartes** : **1 garantie de tier B, 2 garanties de tier C**, le reste tiré au sort : mythique 0,1 %, légendaire 1 %, rare 5 %, peu commune 20 %, le reste commun.
 - **c. Champions régionaux** : après avoir battu l'équivalent d'un boss, il propose ses **cartes fétiches** à l'achat (mythiques). Des **quêtes** donnent des cartes exceptionnelles.
-- Départ : 50 H€ + 200 de la mère.
+- Départ : 50 H# + 200 de la mère.
 
 ## Structure du monde envisagée (Romain)
 - **X régions** (nombre non fixé) et **3 organisations transverses** : une **rivale finale**, une **de soutien**, une **neutre**.
@@ -37,7 +48,7 @@ Un set est un sous-ensemble d'**archétypes** (3 à 4). **Un booster concerne un
 
 ## Précisions (Romain, 2026-11-29)
 - **Prix** : le joueur **paie** le prix d'achat et **revend** au prix de revente : on ne peut **pas gagner d'argent** en faisant du commerce de cartes ni de boosters.
-- **Départ à 250 H€** : un deck compte 40 cartes, 2 grosses cartes n'y changent pas grand-chose. On peut tout de même régler les prix pour qu'avec l'argent de départ le joueur n'achète que **1 carte de tier A ou 2 de tier B**, ou écrire que **le marchand est absent au début** pour pousser à utiliser des boosters.
+- **Départ à 250 H#** : un deck compte 40 cartes, 2 grosses cartes n'y changent pas grand-chose. On peut tout de même régler les prix pour qu'avec l'argent de départ le joueur n'achète que **1 carte de tier A ou 2 de tier B**, ou écrire que **le marchand est absent au début** pour pousser à utiliser des boosters.
 - **Boosters** : **5 cartes**, avec **3 fois les chances du shop** (3 % de légendaires, etc.). Si les 5 cartes sont communes, l'une est **montée en peu commune**. Plus fort en puissance brute que le shop, mais on ne sait pas ce qu'on obtient. Les pourcentages sont à ajuster : plus bas au début, vers **~100 % d'au moins une peu commune** en fin de jeu. Un booster est un **pari sur les archétypes** du set.
 - **Shops** : le stock est **renouvelé (reroll) toutes les 20 min de temps réel** pour commencer (à rendre peu exploitable). Un shop tire parmi les cartes de **sa région** (chaque région a un thème).
 - **Deck de départ** : un deck de l'**archétype du Général**, le Général bien au-dessus du lot, tout le reste autour du **tier D**, peut-être 1-2 gradés de tier C, rien de plus.

@@ -1,7 +1,7 @@
 # Introduction du jeu : scénario (écrit par Romain)
 
 > Source : texte de Romain. Les dialogues ci-dessous sont **sa rédaction**, à reprendre tels quels (corrections de forme seulement).
-> Statut : 🟡 scénario validé, pas encore implémenté.
+> Statut : ✅ scénario validé et implémenté (le choix de la carte de départ utilise encore 5 Shogun provisoires : priorité 1 de la [feuille de route](../ROADMAP.md)).
 
 ## Le monde
 Himiko's Garden est devenu un jeu **populaire** dans le monde du jeu. Il existe un **championnat du monde annuel**.
@@ -55,7 +55,7 @@ Monnaie : le **H-euro** (Himiko's euro).
 - **Power scaling** : les cartes gagnent en puissance au fil du jeu. Le deck d'Olga a en moyenne **~30 de stats par point d'énergie**, avec des effets qui synergisent. Probablement un deck **Samouraï (bushido)**.
 - **Duel d'Olga** : injouable grâce à la puissance du deck. Si le joueur gagne quand même : Olga semble **triste** et **très impressionné**, et lui demande d'aller voir le monde plus large pour trouver des joueurs plus forts.
 - **Retour chez Olga** : même avec un booster de plus acheté grâce à l'argent de la mère, le duel **reste ingagnable** (il ne s'agit pas d'une pioche en plus dans le duel).
-- **Économie de départ** : le joueur commence avec **50 H€**, la mère en donne **200**, un **booster coûte 100 H€**, une carte à l'unité **25 / 50 / 75 H€** selon rareté et grade. Les boutiques seront détaillées plus tard.
+- **Économie de départ** : le joueur commence avec **50 H#**, la mère en donne **200**, un **booster coûte 100 H#**, une carte à l'unité **25 / 50 / 75 H#** selon rareté et grade. Les boutiques seront détaillées plus tard.
 - **Nom du joueur** : **choisi par le joueur** (saisie au début).
 - **Style** : référence **Katana ZERO**, sans copier sa patte graphique : ambiance et finesse de détails proches de ce niveau, dialogues **vivants** (rythme, personnalité, silences), pas des phrases plates.
 
@@ -72,7 +72,7 @@ Monnaie : le **H-euro** (Himiko's euro).
 - Olga : devant sa maison (présente tant que `olgaMet` est faux), puis à l'intérieur. Cartons dans le jardin jusqu'à la visite.
 - Choix de la carte : 5 fois Shogun (placeholder) → deck de départ = Shogun + cartes communes compatibles (`starterDeck`).
 - Duel d'Olga : **provisoire** (deck aléatoire, étape 4 = deck « ~30 de stats par énergie, Samouraï/bushido »). Le résultat (`lastDuelWon`) choisit la réaction d'Olga.
-- Maman donne 200 H€ au retour (une seule fois). Après 2 duels, Olga refuse. Le HUD affiche l'objectif et les H€.
+- Maman donne 200 H# au retour (une seule fois). Après 2 duels, Olga refuse. Le HUD affiche l'objectif et les H#.
 
 - **Finale de l'intro** : Aglom affronte **LaiShi** (nom affiché sur l'écran géant de la cinématique).
 

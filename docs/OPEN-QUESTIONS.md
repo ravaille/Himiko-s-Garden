@@ -36,8 +36,8 @@ Journal vivant du cadrage. ✅ = décidé (et reporté dans design/), ❓ = ouve
 - **Partie « hors duel »** (monde réel moderne, histoire, rivaux) : à concevoir pour estimer la campagne
 - Règles des **sorts** et **bâtiments** (quand/où/coût)
 - Ghostly : qui peut la cibler ? Plafond de mots-clés par carte ?
-- Liste complète des types/archétypes (races v1 fixées dans 02-cards ; reste à créer les archétypes Humain et Demon)
+- Liste complète des types/archétypes : cinq archétypes de départ conçus (design/16 à 21), trois sets décidés ; reste Ninja, Mage, Vampire, Oni, Yurei, Robot… et le contenu du set « Beast and creature »
 - Format de données des effets (langage commun pour créer beaucoup de cartes)
 - Grades : libres ou catégorie à part (décision après tests)
-- Boosters : types, taux, prix, pitié
+- Boosters : types, taux, prix, pitié (par set : voir design/15)
 - Sauvegarde locale, mobile
