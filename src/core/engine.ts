@@ -184,11 +184,19 @@ export function spellTargets(state: GameState, side: 0 | 1, card: CardDef): Choi
     state.players[s].board.flatMap((u, slot) => (u && cardMatchesFilter({ ...u.def, types: effectiveTypes(u) }, f) ? [{ kind: "unit" as const, side: s, slot }] : []));
   const buildingsOf = (s: 0 | 1): Choice[] =>
     state.players[s].buildings.flatMap((b, slot) => (b ? [{ kind: "building" as const, side: s, slot }] : []));
+  if (kind === "duel") return state.players[foe].board.some((u) => u) ? unitsOf(side) : [];
   if (kind === "allyUnit") return unitsOf(side);
   if (kind === "enemyUnit") return unitsOf(foe);
   if (kind === "anyUnit") return [...unitsOf(side), ...unitsOf(foe)];
   if (kind === "enemyBuilding") return buildingsOf(foe);
   return [...unitsOf(foe), ...buildingsOf(foe), { kind: "king", side: foe }];
+}
+
+/** Second pick of a duel spell: the enemy cards the chosen friendly card can be set against. */
+export function spellSecondTargets(state: GameState, side: 0 | 1, card: CardDef): Choice[] {
+  if (card.spell?.target !== "duel") return [];
+  const foe = side === 0 ? 1 : 0;
+  return state.players[foe].board.flatMap((u, slot) => (u ? [{ kind: "unit" as const, side: foe, slot }] : []));
 }
 
 const sameChoice = (a: Choice, b: Choice): boolean =>
@@ -213,7 +221,7 @@ export function orderTargets(state: GameState, side: 0 | 1, unit: Unit): Choice[
 export function giveOrder(state: GameState, slot: number, choice: Choice | null): void {
   const side = state.current;
   const unit = state.players[side].board[slot];
-  if (!unit || unit.def.personality !== "strategist") throw new Error("Not a strategist");
+  if (!unit || !canOrder(unit)) throw new Error("Not a strategist");
   if (choice === null) {
     unit.order = undefined;
     return;
@@ -231,7 +239,7 @@ export function giveOrder(state: GameState, slot: number, choice: Choice | null)
  * Plays a card from the hand. Creatures need a free `slot`. Spells that need a target take a `choice`
  * (one of `spellTargets`); spells without target ignore both (the UI lets the player drop them anywhere).
  */
-export function playCard(state: GameState, handIndex: number, slot: number, choice?: Choice): void {
+export function playCard(state: GameState, handIndex: number, slot: number, choice?: Choice, choice2?: Choice): void {
   const side = state.current;
   const p = state.players[side];
   const card = p.hand[handIndex];
@@ -243,10 +251,11 @@ export function playCard(state: GameState, handIndex: number, slot: number, choi
       const ok = choice && spellTargets(state, side, card).some((t) => sameChoice(t, choice));
       if (!ok) throw new Error("Invalid target");
       chosen = choice!;
+      if (card.spell.target === "duel" && !(choice2 && spellSecondTargets(state, side, card).some((t) => sameChoice(t, choice2)))) throw new Error("Invalid target");
     }
     p.hand.splice(handIndex, 1);
     p.energy -= card.cost;
-    castSpell(state, side, card, chosen);
+    castSpell(state, side, card, chosen, choice2 ?? null);
     p.graveyard.push(card);
     emit(state, { type: "spell", side, card });
     return;
@@ -292,6 +301,27 @@ export function healUnit(state: GameState, side: 0 | 1, unit: Unit, amount: numb
 // ---------------------------------------------------------------- targeting
 
 const isCoward = (u: Unit) => u.def.personality === "coward";
+
+/** Can the player give this card attack orders? (Strategists, and cards under a "grantOrders" passive.) */
+export const canOrder = (u: Unit): boolean => u.def.personality === "strategist" || !!u.auraOrders;
+
+/** Follows the player's standing order, if the target is still reachable; clears it otherwise. */
+function followOrder(enemy: PlayerState, attacker: Unit): Target | null {
+  const o = attacker.order;
+  if (!o) return null;
+  if (o.kind === "king") return KING;
+  if (o.kind === "unit") {
+    const s = enemy.board.findIndex((u) => u?.uid === o.uid);
+    const u = enemy.board[s];
+    if (u && canTarget(attacker, u)) return { kind: "unit", slot: s, unit: u };
+  } else {
+    const s = enemy.buildings.findIndex((b) => b?.uid === o.uid);
+    const b = enemy.buildings[s];
+    if (b) return { kind: "building", slot: s, building: b };
+  }
+  attacker.order = undefined;
+  return null;
+}
 
 type UnitTarget = Extract<Target, { kind: "unit" }>;
 
@@ -359,6 +389,10 @@ function chooseTarget(
     return defensive();
   };
 
+  if (attacker.auraOrders && attacker.def.personality !== "passive" && attacker.def.personality !== "strategist") {
+    const ordered = followOrder(enemy, attacker);
+    if (ordered) return ordered;
+  }
   switch (attacker.def.personality) {
     case "passive":
       return null;
@@ -366,20 +400,8 @@ function chooseTarget(
       return KING;
     case "strategist": {
       // Follows the player's order; once the target is gone (or with no order) it fights like a Brave.
-      const o = attacker.order;
-      if (o) {
-        if (o.kind === "king") return KING;
-        if (o.kind === "unit") {
-          const s = enemy.board.findIndex((u) => u?.uid === o.uid);
-          const u = enemy.board[s];
-          if (u && canTarget(attacker, u)) return { kind: "unit", slot: s, unit: u };
-        } else {
-          const s = enemy.buildings.findIndex((b) => b?.uid === o.uid);
-          const b = enemy.buildings[s];
-          if (b) return { kind: "building", slot: s, building: b };
-        }
-        attacker.order = undefined;
-      }
+      const ordered = followOrder(enemy, attacker);
+      if (ordered) return ordered;
       return cards.length > 0 ? (beefiest(cards) ?? KING) : KING;
     }
     case "brave":
@@ -570,10 +592,44 @@ function deal(state: GameState, pi: 0 | 1, from: number, attacker: Unit, t: Targ
   return { killed, excess: killed ? amount - before : 0 };
 }
 
+/**
+ * Two cards fight to the death: `first` strikes, then they trade blows in turn until one is gone.
+ * Plain blows (Lifesteal and Bushido apply), no "attack" event (so a duel cannot start another duel).
+ */
+export function duelToDeath(state: GameState, firstSide: 0 | 1, first: Unit, second: Unit): void {
+  let a = first;
+  let aSide = firstSide;
+  let b = second;
+  for (let i = 0; i < 200 && state.winner === null; i++) {
+    const foeSide = aSide === 0 ? 1 : 0;
+    const from = state.players[aSide].board.indexOf(a);
+    const to = state.players[foeSide].board.indexOf(b);
+    if (from < 0 || to < 0) return;
+    if (a.attack <= 0 && b.attack <= 0) return;
+    deal(state, aSide, from, a, { kind: "unit", slot: to, unit: b }, a.attack);
+    [a, b] = [b, a];
+    aSide = foeSide;
+  }
+}
+
+/** The card attacks once more, right now (an effect granting an extra attack). */
+export function attackAgain(state: GameState, side: 0 | 1, unit: Unit): void {
+  const slot = state.players[side].board.indexOf(unit);
+  if (slot < 0 || state.winner !== null) return;
+  const chosen = nextTarget(state, side, slot, unit);
+  attackWith(state, side, slot, unit, chosen, []);
+}
+
 /** One strike: the blow, plus Piercing overflow to the next targets. */
 function strike(state: GameState, pi: 0 | 1, from: number, attacker: Unit, first: Target): void {
   state.stats.attacks++;
-  emit(state, { type: "attack", side: pi, slot: from, uid: attacker.uid, target: first.kind === "king" ? "king" : first.slot });
+  emit(state, { type: "attack", side: pi, slot: from, uid: attacker.uid, target: first.kind === "king" ? "king" : first.slot, building: first.kind === "building" });
+  // Reactions to the attack (a duel, an evasion) may have killed the attacker or cancelled the blow.
+  if (state.players[pi].board[from] !== attacker || state.winner !== null) return;
+  if (first.kind === "unit" && first.unit.evade) {
+    first.unit.evade = false;
+    return;
+  }
   let target = first;
   let amount = attacker.attack;
   for (;;) {

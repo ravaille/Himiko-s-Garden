@@ -5,6 +5,7 @@ import { validateDeck } from "../src/core/deckrules";
 import { newGame } from "../src/core/engine";
 import type { CardDef } from "../src/core/types";
 import * as A from "../src/data/archetypes";
+import * as R from "../src/data/ronins";
 import * as S from "../src/data/samurai";
 
 const N = Number(process.argv[2] ?? 300);
@@ -40,7 +41,24 @@ const olga: CardDef[] = [
   ...[S.SHOGUN_GUARD, S.SEKIGAHARA, S.BANNER_GUARD, S.SHOGUN_MASTER, S.SHOGUN_RIDER, S.SHOGUN_ERRANT, S.CUIRASSIER, S.STANDARD_BEARER, S.SHOGUN_ASHIGARU, S.DOJO, S.WAR_CRY].flatMap((c) => times(c, 3)),
 ];
 
-const decks: Record<string, CardDef[]> = { Squelettes: skeletons, Démons: demons, "Samouraïs (Tomoe)": samurai, "Olga (Nobunaga)": olga };
+// Ronins: duelists who want to stand alone. The general varies (the player picks one); the rest is shared.
+const ronins = (general: CardDef): CardDef[] => [
+  general, R.BOKUDEN, R.MUNENORI, R.OKITA, R.ITTOSAI,
+  ...[R.RN_VAGABOND, R.RN_DUELIST, R.RN_SWORDSMAN, R.RN_BLADE, R.RN_SHADOW, R.RN_MASTER, R.RN_LEGEND, R.RO_DUEL, R.RO_BLADE_SWAP, R.RO_FOCUS, R.RO_RESOLVE, R.RO_TEMPLE].flatMap((c) => times(c, 3)),
+];
+
+const all: Record<string, CardDef[]> = {
+  Squelettes: skeletons,
+  Démons: demons,
+  "Samouraïs (Tomoe)": samurai,
+  "Ronins (Musashi)": ronins(R.MUSASHI),
+  "Ronins (Kojiro)": ronins(R.KOJIRO),
+  "Ronins (Himura)": ronins(R.HIMURA),
+  "Olga (Nobunaga)": olga,
+};
+// Optional filter: npx tsx scripts/archetype-duels.ts 150 Ronins   (only the decks whose name contains "Ronins" plus the others as opponents)
+const only = process.argv[3];
+const decks = all;
 for (const [name, d] of Object.entries(decks)) {
   const issues = validateDeck(d);
   console.log(`${name}: ${d.length} cartes${issues.length ? ` — PROBLÈMES : ${issues.map((i) => i.message).join(" | ")}` : " (legal)"}`);
@@ -62,7 +80,7 @@ function winRate(a: CardDef[], b: CardDef[], n = N): { a: number; draws: number;
 
 const names = Object.keys(decks);
 console.log(`\nVictoires de la ligne contre la colonne (${N} duels, positions alternées) — [durée moyenne en tours]`);
-for (const a of names) {
+for (const a of names.filter((n) => !only || n.includes(only))) {
   const row = names.map((b) => {
     if (a === b) return "-".padStart(16);
     const r = winRate(decks[a], decks[b]);

@@ -1,4 +1,4 @@
-import { BOARD_SIZE, SUMMON_ORDER, canTarget, drawCard, healUnit, hurtBuilding, hurtKing, hurtUnit, kw, placeUnit, playFree, playFromDeck, summonUnit } from "./engine";
+import { BOARD_SIZE, SUMMON_ORDER, attackAgain, canTarget, duelToDeath, drawCard, healUnit, hurtBuilding, hurtKing, hurtUnit, kw, placeUnit, playFree, playFromDeck, summonUnit } from "./engine";
 import { onEvent, onSettled } from "./events";
 import { nextRandom } from "./rng";
 import type {
@@ -41,6 +41,8 @@ interface Ctx {
   spell: boolean;
   /** The target the player picked when casting a spell. */
   chosen: Choice | null;
+  /** Second target of a duel spell. */
+  chosen2?: Choice | null;
 }
 
 type Ref =
@@ -73,6 +75,8 @@ function matches(state: GameState, e: Effect, c: Ctx, ev: GameEvent): boolean {
       return ev.type === "died" && ev.killerUid != null && ev.side !== c.side && !!state.players[c.side].board.some((u) => u?.uid === ev.killerUid);
     case "allyPlay":
       return ev.type === "played" && ev.side === c.side && ev.uid !== uid;
+    case "attacked":
+      return ev.type === "attack" && ev.side !== c.side && !!c.unit && !ev.building && ev.target === c.slot;
     case "allyDeath":
       return ev.type === "died" && ev.side === c.side && ev.uid !== uid;
     case "enemyDeath":
@@ -148,6 +152,14 @@ function measure(state: GameState, c: Ctx, m: Measure): number {
     }
     case "slotFree":
       return c.slot >= 0 && !me.board[c.slot] ? 1 : 0;
+    case "ownFreeSlots":
+      return me.board.filter((u) => !u).length;
+    case "chosenIsolated": {
+      const ch = c.chosen;
+      if (!ch || ch.kind !== "unit") return 0;
+      const row = state.players[ch.side].board;
+      return [ch.slot - 1, ch.slot + 1].some((s) => row[s]) ? 0 : 1;
+    }
     case "ownKingHp":
       return me.kingHp;
     case "enemyKingHp":
@@ -162,7 +174,14 @@ function measure(state: GameState, c: Ctx, m: Measure): number {
 function amount(state: GameState, c: Ctx, a: Amount | undefined, ev: GameEvent | null): number {
   if (a === undefined) return 0;
   if (typeof a === "number") return a;
-  if ("pct" in a) return ev?.type === "damaged" ? Math.floor((ev.amount * a.pct) / 100) : 0;
+  if ("pct" in a) {
+    if (a.of === "chosenAttack") {
+      const ch = c.chosen;
+      const u = ch && ch.kind === "unit" ? state.players[ch.side].board[ch.slot] : null;
+      return u ? Math.floor((u.attack * a.pct) / 100) : 0;
+    }
+    return ev?.type === "damaged" ? Math.floor((ev.amount * a.pct) / 100) : 0;
+  }
   return (a.base ?? 0) + a.per * measure(state, c, a.of);
 }
 
@@ -218,6 +237,11 @@ function resolve(state: GameState, c: Ctx, sel: Selector, ev: GameEvent | null, 
       }
       const u = state.players[ch.side].board[ch.slot];
       return u ? [{ kind: "unit", side: ch.side, unit: u }] : [];
+    }
+    case "chosen2": {
+      const ch = c.chosen2;
+      const u = ch && ch.kind === "unit" ? state.players[ch.side].board[ch.slot] : null;
+      return u && ch ? [{ kind: "unit", side: ch.side, unit: u }] : [];
     }
     case "facing": {
       const u = c.slot >= 0 ? state.players[foe].board[c.slot] : null;
@@ -300,7 +324,7 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       for (const r of resolve(state, c, action.to, ev)) {
         if (r.kind === "unit" && !unitMatches(r.unit, action.where)) continue;
         if (r.kind === "unit") {
-          r.unit.attack += atk;
+          r.unit.attack = Math.max(0, r.unit.attack + atk);
           r.unit.maxHp += hp;
           r.unit.hp += hp;
         } else if (r.kind === "building") {
@@ -353,9 +377,23 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       back.hp = Math.max(1, Math.ceil((back.maxHp * action.hpPct) / 100));
       return;
     }
+    case "duel": {
+      const f = resolve(state, c, action.fighter, ev)[0];
+      const o = resolve(state, c, action.foe, ev)[0];
+      if (f?.kind === "unit" && o?.kind === "unit" && f.unit !== o.unit) duelToDeath(state, f.side, f.unit, o.unit);
+      return;
+    }
+    case "evade":
+      if (c.unit) c.unit.evade = true;
+      return;
+    case "extraAttack":
+      if (c.unit) attackAgain(state, c.side, c.unit);
+      return;
     case "echo":
     case "grantEffect":
     case "grantKeyword":
+    case "grantMultihit":
+    case "grantOrders":
       return; // passive only
     case "win":
       if (state.winner === null) state.winner = c.side;
@@ -384,8 +422,8 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
 }
 
 /** Resolves a spell's actions for `side` (the engine moves the card and emits the `spell` event). */
-export function castSpell(state: GameState, side: 0 | 1, def: CardDef, chosen: Choice | null): void {
-  const ctx: Ctx = { side, slot: -1, unit: null, building: null, spell: true, chosen, def, deck: false };
+export function castSpell(state: GameState, side: 0 | 1, def: CardDef, chosen: Choice | null, chosen2: Choice | null = null): void {
+  const ctx: Ctx = { side, slot: -1, unit: null, building: null, spell: true, chosen, chosen2, def, deck: false };
   for (const action of def.spell?.do ?? []) {
     if (state.winner !== null) return;
     apply(state, ctx, action, null);
@@ -555,9 +593,32 @@ export function refreshAuras(state: GameState): void {
       }
     }
   }
+  // Extra strikes (Multihit) and order rights.
+  const orders = new Set<Unit>();
+  for (const c of carriers) {
+    for (const e of passives(c)) {
+      for (const a of e.do) {
+        if (a.kind !== "grantMultihit" && a.kind !== "grantOrders") continue;
+        for (const r of resolve(state, c, a.to, null)) {
+          if (r.kind !== "unit" || !unitMatches(r.unit, a.where)) continue;
+          if (a.kind === "grantOrders") orders.add(r.unit);
+          else {
+            const g = granted.get(r.unit) ?? {};
+            const base = g.multihit ?? (r.unit.keywords ?? r.unit.def.keywords)?.multihit ?? 1;
+            const more = Math.max(0, amount(state, c, a.strikes, null));
+            if (more > 0) granted.set(r.unit, { ...g, multihit: base + more });
+          }
+        }
+      }
+    }
+  }
   for (const u of all) {
     const g = granted.get(u);
     if (JSON.stringify(g ?? null) !== JSON.stringify(u.auraKw ?? null)) u.auraKw = g;
+    if (!!u.auraOrders !== orders.has(u)) {
+      u.auraOrders = orders.has(u);
+      if (!u.auraOrders) u.order = undefined;
+    }
   }
 
   const want = new Map<Unit, { atk: number; hp: number }>();

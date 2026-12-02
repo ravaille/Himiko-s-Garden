@@ -1,5 +1,5 @@
 import { poseAI } from "../core/ai";
-import { BOARD_SIZE, KING_START_HP, actionPhase, beginTurn, endTurn, giveOrder, isDeploying, newGame, offer, orderTargets, playCard, playFree, previewTargets, spellTargets } from "../core/engine";
+import { BOARD_SIZE, KING_START_HP, actionPhase, beginTurn, canOrder, endTurn, giveOrder, isDeploying, newGame, offer, orderTargets, playCard, playFree, previewTargets, spellSecondTargets, spellTargets } from "../core/engine";
 import type { CardDef, Choice, GameState } from "../core/types";
 import { cardMatchesFilter } from "../core/effects";
 import { MAPS, STARTER_GENERALS, seededDeck, starterDeck } from "../data/world";
@@ -203,12 +203,16 @@ function newDuel(enemyDeck: CardDef[] = ENEMY_DECK, trainer: string | null = nul
 // ------------------------------------------------------------------ rendering
 
 /** Highlighted targets: for a selected targeted spell, or for the Strategist being ordered. */
+/** Duel spells: the friendly card already picked, while the player now picks the enemy one. */
+let duelFirst: Choice | null = null;
+
 function validTargets(): Choice[] {
   if (ordering !== null) {
     const u = game.players[HUMAN].board[ordering];
     return u ? orderTargets(game, HUMAN, u) : [];
   }
   const c = selected !== null ? game.players[HUMAN].hand[selected] : undefined;
+  if (c && c.kind === "spell" && duelFirst) return spellSecondTargets(game, HUMAN, c);
   return c && c.kind === "spell" ? spellTargets(game, HUMAN, c) : [];
 }
 
@@ -566,6 +570,7 @@ function onClick(e: MouseEvent): void {
     const i = Number(handEl.dataset.hand);
     selected = selected === i ? null : i;
     ordering = null;
+    duelFirst = null;
     return render();
   }
   if (ordering !== null) {
@@ -587,11 +592,19 @@ function onClick(e: MouseEvent): void {
   const picked = selected !== null ? me.hand[selected] : undefined;
   if (picked && picked.kind === "spell" && (anySlot || kingEl)) {
     // Spells are played on the board: on their target, or anywhere when they need none (avoids mis-clicks).
-    const choice = pickChoice(t, spellTargets(game, HUMAN, picked));
+    const duel = picked.spell?.target === "duel";
+    const choice = pickChoice(t, duelFirst ? spellSecondTargets(game, HUMAN, picked) : spellTargets(game, HUMAN, picked));
     try {
-      playCard(game, selected!, 0, choice);
+      if (duel && !duelFirst) {
+        if (!choice || !spellTargets(game, HUMAN, picked).some((l) => l.kind === choice.kind && l.side === choice.side && l.kind !== "king" && l.slot === (choice as { slot: number }).slot)) throw new Error("bad");
+        duelFirst = choice;
+        message = "⚔ Maintenant, choisis l'ennemi à défier (surbrillance).";
+        return render();
+      }
+      playCard(game, selected!, 0, duelFirst ?? choice, duel ? choice : undefined);
       message = `${picked.name} est lancé${picked.spell?.target ? "" : " (effet immédiat)"}.`;
       selected = null;
+      duelFirst = null;
     } catch (err) {
       const m = (err as Error).message;
       message = `⚠️ ${m === "Not enough energy" ? "Pas assez d'énergie." : "Cible invalide : clique sur une cible en surbrillance."}`;
@@ -602,7 +615,7 @@ function onClick(e: MouseEvent): void {
   if (slotEl && selected === null) {
     // No card selected: clicking one of our Strategists lets the player choose its target.
     const strat = me.board[Number(slotEl.dataset.slot)];
-    if (strat && strat.def.personality === "strategist") {
+    if (strat && canOrder(strat)) {
       ordering = Number(slotEl.dataset.slot);
       message = `🧠 Choisis la cible de ${strat.def.name} : une carte, un bâtiment ou le Roi adverse (surbrillance bleue).`;
       return render();
@@ -652,6 +665,7 @@ async function endPlayerTurn(): Promise<void> {
   busy = true;
   selected = null;
   ordering = null;
+  duelFirst = null;
   freeMode = false;
   message = "Tes cartes passent à l'attaque…";
   render();

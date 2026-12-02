@@ -1,11 +1,25 @@
 import { cardMatchesFilter } from "./effects";
-import { BOARD_SIZE, DEFAULT_CONFIG, actionPhase, beginTurn, endTurn, offer, playCard, playFree, spellTargets } from "./engine";
+import { BOARD_SIZE, DEFAULT_CONFIG, actionPhase, beginTurn, endTurn, offer, playCard, playFree, spellSecondTargets, spellTargets } from "./engine";
 import type { CardDef, Choice, Config, GameState } from "./types";
 
 /** Slot preference: centre first (most exposed but most protective), outer slots last. */
 const SLOT_ORDER = [3, 2, 4, 1, 5, 0, 6];
 
 const isCreature = (c: CardDef) => !c.kind || c.kind === "creature";
+
+/** Does a card get stronger when none of its neighbours is a friendly card? (a passive conditioned on "adjacent cards == 0") */
+const wantsIsolation = (c: CardDef): boolean =>
+  !!c.effects?.some((e) => e.on === "passive" && e.if?.some((k) => k.of.of === "adjacentUnits" && k.op === "==" && k.value === 0));
+
+/** Where to put a creature: the first free slot by preference; cards that want isolation take a slot with no neighbour when one exists. */
+function creatureSlot(board: (unknown | null)[], card: CardDef): number {
+  const free = SLOT_ORDER.filter((s) => !board[s]);
+  if (wantsIsolation(card)) {
+    const alone = free.find((s) => !board[s - 1] && !board[s + 1]);
+    if (alone !== undefined) return alone;
+  }
+  return free[0];
+}
 
 /** Rough worth of a card in hand, in stat points: creatures by their stats, other cards by what their cost buys (~20/energy). */
 const value = (c: CardDef) => (isCreature(c) ? c.attack + c.hp : 20 * c.cost);
@@ -27,6 +41,7 @@ function standing(state: GameState, side: 0 | 1): number {
 interface SpellMove {
   index: number;
   choice?: Choice;
+  choice2?: Choice;
   gain: number;
 }
 
@@ -39,15 +54,18 @@ function spellMoves(state: GameState): SpellMove[] {
   p.hand.forEach((card, index) => {
     if (card.kind !== "spell" || card.cost > p.energy) return;
     const targets: (Choice | undefined)[] = card.spell?.target ? spellTargets(state, side, card) : [undefined];
+    const seconds: (Choice | undefined)[] = card.spell?.target === "duel" ? spellSecondTargets(state, side, card) : [undefined];
     for (const choice of targets) {
-      const copy = structuredClone(state);
-      try {
-        playCard(copy, index, 0, choice);
-      } catch {
-        continue;
+      for (const choice2 of seconds) {
+        const copy = structuredClone(state);
+        try {
+          playCard(copy, index, 0, choice, choice2);
+        } catch {
+          continue;
+        }
+        const gain = copy.winner === side ? 1e6 : copy.winner !== null ? -1e6 : standing(copy, side) - before;
+        moves.push({ index, choice, choice2, gain });
       }
-      const gain = copy.winner === side ? 1e6 : copy.winner !== null ? -1e6 : standing(copy, side) - before;
-      moves.push({ index, choice, gain });
     }
   });
   return moves.sort((a, b) => b.gain - a.gain);
@@ -98,17 +116,16 @@ export function poseAI(state: GameState): void {
     const spells = spellMoves(state);
     const top = spells[0];
     if (top && top.gain >= GREAT) {
-      playCard(state, top.index, 0, top.choice);
+      playCard(state, top.index, 0, top.choice, top.choice2);
       continue;
     }
-    const slot = SLOT_ORDER.find((s) => !p.board[s]);
-    if (slot !== undefined) {
+    if (SLOT_ORDER.some((s) => !p.board[s])) {
       const creature = p.hand
         .map((card, index) => ({ card, index }))
         .filter((o) => o.card.cost <= p.energy && isCreature(o.card))
         .sort((a, b) => value(b.card) - value(a.card))[0];
       if (creature) {
-        playCard(state, creature.index, slot);
+        playCard(state, creature.index, creatureSlot(p.board, creature.card));
         continue;
       }
     }
@@ -124,7 +141,7 @@ export function poseAI(state: GameState): void {
       }
     }
     if (top && top.gain >= WORTH) {
-      playCard(state, top.index, 0, top.choice);
+      playCard(state, top.index, 0, top.choice, top.choice2);
       continue;
     }
     break;

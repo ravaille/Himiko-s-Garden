@@ -9,6 +9,7 @@ const TRIGGER: Record<Trigger, string> = {
   kill: "Quand elle tue une carte au combat",
   allyKill: "Quand un allié tue une carte",
   allyPlay: "Quand un allié est posé",
+  attacked: "Quand elle est attaquée",
   allyDeath: "Quand un allié meurt",
   enemyDeath: "Quand un ennemi meurt",
   kingHit: "Quand ton Roi est touché",
@@ -39,6 +40,7 @@ const SELECTOR: Record<Selector, string> = {
   randomAlly: "un allié au hasard",
   adjacentOne: "l'allié adjacent le plus faible",
   killer: "celui qui a tué",
+  chosen2: "la seconde cible",
 };
 
 const COUNTER: Record<Counter, string> = {
@@ -58,6 +60,8 @@ const COUNTER: Record<Counter, string> = {
   adjacentUnits: "carte alliée adjacente",
   slotUnit: "carte sur cette case",
   slotFree: "case libre",
+  ownFreeSlots: "case libre sur ton terrain",
+  chosenIsolated: "isolement de ta carte choisie",
 };
 
 function filterText(f: CardFilter | undefined): string {
@@ -73,7 +77,7 @@ function measureText(m: Measure): string {
 
 function amountText(a: Amount): string {
   if (typeof a === "number") return String(a);
-  if ("pct" in a) return `${a.pct} % des dégâts reçus`;
+  if ("pct" in a) return a.of === "chosenAttack" ? `${a.pct} % de l'attaque de ta carte choisie` : `${a.pct} % des dégâts reçus`;
   return `${a.base ? `${a.base} + ` : ""}${a.per} par ${measureText(a.of)}`;
 }
 
@@ -108,6 +112,16 @@ function actionText(a: Action): string {
       return "tu gagnes la partie";
     case "grantKeyword":
       return `${SELECTOR[a.to]}${a.where ? ` ${filterText(a.where)}` : ""} gagnent ${a.keyword === "haste" ? "Célérité" : "Bushido"}${a.ifHas ? ` (s'ils ont ${a.ifHas === "haste" ? "Célérité" : "Bushido"})` : ""}`;
+    case "grantMultihit":
+      return `${SELECTOR[a.to]}${a.where ? ` ${filterText(a.where)}` : ""} frappent ${amountText(a.strikes)} fois de plus`;
+    case "grantOrders":
+      return `tu choisis la cible de ${SELECTOR[a.to]}${a.where ? ` ${filterText(a.where)}` : ""}`;
+    case "duel":
+      return `duel à mort : ${SELECTOR[a.fighter]} frappe en premier contre ${SELECTOR[a.foe]}, jusqu'à la mort de l'un des deux`;
+    case "evade":
+      return "esquive le coup";
+    case "extraAttack":
+      return "attaque une seconde fois";
     case "triggerDeath":
       return `déclenche l'effet de mort de ${SELECTOR[a.to]}`;
     case "devour":
@@ -139,6 +153,7 @@ export function effectLines(def: CardDef): string[] {
       enemyBuilding: "Cible : un bâtiment ennemi.",
       enemyAny: "Cible : un ennemi, un bâtiment ou le Roi adverse.",
       anyUnit: "Cible : n'importe quelle carte.",
+      duel: "Cibles : un allié, puis un ennemi.",
     };
     const first = def.spell.target ? who[def.spell.target] : "Se joue n'importe où.";
     lines.push(`${first} ${def.spell.do.map(actionText).join(", ")}.`);

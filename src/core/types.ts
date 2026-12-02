@@ -51,6 +51,7 @@ export type Trigger =
   | "kill" // when it kills a card (alive at that moment)
   | "allyKill" // when another card of its side kills a card in combat; `subject` narrows the killer
   | "allyPlay" // when another card of its side is placed; `subject` narrows the placed card
+  | "attacked" // when an enemy attacks this card (before the blow lands; the attacker is the "source")
   | "allyDeath" // when another card of its side dies
   | "enemyDeath" // when a card of the other side dies
   | "kingHit" // when its owner's king is hit
@@ -80,7 +81,8 @@ export type Selector =
   | "randomEnemyAny" // a random enemy card or the enemy king
   | "randomAlly" // a random other friendly card
   | "adjacentOne" // the weakest friendly card next to it
-  | "killer"; // the card that just killed (allyKill)
+  | "killer" // the card that just killed (allyKill)
+  | "chosen2"; // the second target picked by the player (duel spells: the enemy card)
 
 /** Things that can be counted (docs/design/08-effects-format.md: conditions and scaling). */
 export type Counter =
@@ -104,7 +106,11 @@ export type Counter =
   /** 1 if the friendly card on the same slot (buildings) matches the filter, else 0. */
   | "slotUnit"
   /** 1 if no friendly card stands on the same slot (buildings), else 0. */
-  | "slotFree";
+  | "slotFree"
+  /** Empty slots on the owner's board. */
+  | "ownFreeSlots"
+  /** Spells: 1 if the friendly card picked first has no friendly card next to it, else 0. */
+  | "chosenIsolated";
 
 /** Restricts which cards are counted or affected. */
 export interface CardFilter {
@@ -124,7 +130,7 @@ export interface Measure {
 }
 
 /** A number, or one that depends on the game: base + per x (count), or a % of the damage that triggered the effect. */
-export type Amount = number | { base?: number; per: number; of: Measure } | { pct: number; of: "eventDamage" };
+export type Amount = number | { base?: number; per: number; of: Measure } | { pct: number; of: "eventDamage" | "chosenAttack" };
 
 export type Comparison = "<" | "<=" | ">" | ">=" | "==";
 
@@ -168,6 +174,16 @@ export type Action =
    */
   /** Passive: the affected cards have this keyword (only those already having `ifHas`, if given). */
   | { kind: "grantKeyword"; to: Selector; where?: CardFilter; keyword: "haste" | "bushido"; ifHas?: "haste" | "bushido" }
+  /** Passive: the affected cards strike `strikes` more times per attack (added to their own Multihit). */
+  | { kind: "grantMultihit"; to: Selector; where?: CardFilter; strikes: Amount }
+  /** Passive: the player may give the affected cards attack orders, like a Strategist's. */
+  | { kind: "grantOrders"; to: Selector; where?: CardFilter }
+  /** The two cards fight to the death: `fighter` strikes first, then they trade blows until one dies. */
+  | { kind: "duel"; fighter: Selector; foe: Selector }
+  /** The carrying card cancels the next blow aimed at it (use with "attacked"). */
+  | { kind: "evade" }
+  /** The carrying card attacks once more, right now. */
+  | { kind: "extraAttack" }
   /** Fires the "death" effects of the targets as if they had just died (they stay on the board). */
   | { kind: "triggerDeath"; to: Selector }
   /** The carrying card absorbs the stats of its adjacent friendly cards and destroys them. */
@@ -184,7 +200,8 @@ export type Action =
 
 /** What a spell asks the player to pick when it is cast (none = it can be dropped on any slot). */
 /** enemyAny = an enemy card, an enemy building or the enemy king (spells may hit buildings unless a card says otherwise). */
-export type SpellTarget = "enemyUnit" | "allyUnit" | "enemyBuilding" | "enemyAny" | "anyUnit";
+/** duel = two picks: a friendly card (matching `filter`), then an enemy card. */
+export type SpellTarget = "enemyUnit" | "allyUnit" | "enemyBuilding" | "enemyAny" | "anyUnit" | "duel";
 
 export interface Spell {
   target?: SpellTarget;
@@ -292,6 +309,10 @@ export interface Unit {
   auraTypes?: string[];
   /** Keywords granted by passive effects. */
   auraKw?: Keywords;
+  /** Passive effects let the player order this card like a Strategist. */
+  auraOrders?: boolean;
+  /** The next blow aimed at it is cancelled. */
+  evade?: boolean;
   /** Equipment spells resolved on this card. */
   equipped?: number;
   /** Strategist only: the target the player picked; kept until the target is gone or a new order is given. */
@@ -347,7 +368,7 @@ export type GameEvent =
   | { type: "buildingPlaced"; side: 0 | 1; slot: number; uid: number }
   | { type: "buildingDestroyed"; side: 0 | 1; slot: number; uid: number; card: CardDef; building: Building }
   /** `side` attacks; `target` is a slot on the other side or the king. */
-  | { type: "attack"; side: 0 | 1; slot: number; uid: number; target: number | "king" }
+  | { type: "attack"; side: 0 | 1; slot: number; uid: number; target: number | "king"; building?: boolean }
   /** A card of `side` took damage. */
   | { type: "damaged"; side: 0 | 1; slot: number; uid: number; amount: number; sourceUid: number | null }
   | { type: "died"; side: 0 | 1; slot: number; uid: number; card: CardDef; unit: Unit; killerUid?: number | null }

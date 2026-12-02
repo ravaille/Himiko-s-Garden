@@ -115,3 +115,19 @@ Démons du deck de base remontés d'environ 10 % (Diablotin 9/4, Chien 8/6, Dém
 
 - ✅ Olga : **94 à 97 %** contre les trois decks de départ (objectif ≥ 90 %).
 - ✅ Squelettes / Démons / Samouraïs : dans la fourchette 45-55 % entre eux, sauf **Démons contre Samouraïs (34 %)**, encore trop bas.
+
+## Simulation n°8 : le 4ᵉ archétype, les Ronins (2026-12-02, 150 duels par sens)
+Trois variantes du même deck Ronin (41 cartes), avec Musashi, Kojiro ou Himura comme Général. L'IA de simulation espace maintenant les cartes qui veulent être isolées (sans cela : 25-30 %). Stats des unités remontées d'environ 10 % après un premier essai.
+
+| Ligne contre colonne | Squelettes | Démons | Samouraïs | Olga |
+|---|---|---|---|---|
+| **Ronins (Musashi)** | 32 % | 53 % | 55 % | 9 % |
+| **Ronins (Kojiro)** | 43 % | 54 % | 54 % | 9 % |
+| **Ronins (Himura)** | 34 % | 52 % | 54 % | 12 % |
+| **Olga** | 94 % | 97 % | 94 % | 86-89 % contre les Ronins |
+
+- Entre elles, les trois variantes sont à 47-53 % : aucun Général ne domine.
+- ✅ Contre Démons et Samouraïs : 52-55 %.
+- ⚠ Contre les Squelettes : 32-43 % (un contre naturel : essaim contre peu d'unités). Kojiro tient le mieux.
+- ⚠ **Olga est à 86-89 % contre les Ronins**, juste sous l'objectif de 90 %. Piste : un clone rare de plus dans son deck.
+- Le résultat dépend de l'IA : elle n'utilise pas les magies de duel aussi bien qu'un joueur.
