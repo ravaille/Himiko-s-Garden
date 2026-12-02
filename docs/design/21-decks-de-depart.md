@@ -30,4 +30,4 @@ Les cartes en gras sont nouvelles (ajoutées pour compléter le deck à 40 carte
 **Bêtes** (le pouvoir passe des stats brutes aux passifs de meute) : Lapereau 6/5 (+3 PV aux autres bêtes) · Louveteau 7/5 (+3 ATK) · Chacal 12/9 (+2 ATK par bête posée) · **Hyène 11/8** (+3/+3 quand une bête alliée meurt) · Loup gris 10/9 (+3/+3) · Lapine mère 7/8 · Mère louve 14/16 · Ours brun 25/25 · Panthère 29/19 · Chef de meute 20/28 (aura +5 ATK) · Tigre 36/31 (+4 ATK) · Hurlement +6 ATK.
 
 ## Résultats
-Voir [BALANCE.md](../BALANCE.md) n°10.
+Voir [BALANCE.md](../BALANCE.md) n°11 (n°10 est périmé pour les Squelettes et les Démons).
