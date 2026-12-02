@@ -1,0 +1,99 @@
+import type { CardDef, Effect, Keywords, Personality } from "../core/types";
+
+/**
+ * Samurai archetype (docs/design/18-archetype-samourais.md): Bushido and brute force.
+ * Names and traits come from Romain; stats and the effects of the officers are Claude's proposals, to be tuned by simulation.
+ */
+
+const SA = ["samurai"];
+
+function sam(id: string, name: string, cost: number, attack: number, hp: number, personality: Personality, extra: Partial<CardDef> & { kw?: Keywords } = {}): CardDef {
+  const { kw, ...rest } = extra;
+  return { id, name, cost, attack, hp, personality, race: "human", types: SA, ...(kw ? { keywords: kw } : {}), ...rest };
+}
+
+const spell = (id: string, name: string, cost: number, spec: CardDef["spell"]): CardDef => ({
+  id, name, cost, attack: 0, hp: 0, personality: "none", kind: "spell", types: SA, spell: spec,
+});
+const building = (id: string, name: string, cost: number, hp: number, effects: Effect[]): CardDef => ({
+  id, name, cost, attack: 0, hp, personality: "none", kind: "building", types: SA, effects,
+});
+
+// ------------------------------------------------------------------ generals
+export const NOBUNAGA = sam("gen-nobunaga", "Oda Nobunaga, le shogun", 6, 40, 90, "brave", {
+  rank: "general",
+  deckRule: { types: SA },
+  effects: [{ on: "passive", do: [{ kind: "grantKeyword", to: "allies", where: { type: "samurai" }, keyword: "haste", ifHas: "bushido" }] }],
+});
+export const TOMOE = sam("gen-tomoe", "Tomoe Gozen, la juste", 5, 30, 70, "brave", {
+  rank: "general",
+  effects: [{ on: "allyKill", subject: { type: "samurai" }, do: [{ kind: "heal", to: "killer", amount: 10 }] }],
+});
+export const HIDEYOSHI = sam("gen-hideyoshi", "Toyotomi Hideyoshi, le charmeur", 5, 20, 60, "none", {
+  rank: "general",
+  effects: [{ on: "allyPlay", subject: { type: "samurai" }, do: [{ kind: "draw", count: 1 }] }],
+});
+
+// ------------------------------------------------------------------ colonels
+export const IEYASU = sam("sa-ieyasu", "Tokugawa Ieyasu, le patient", 4, 15, 60, "defensive", {
+  rank: "colonel",
+  effects: [{ on: "passive", do: [{ kind: "aura", to: "allies", where: { type: "samurai" }, hp: 10 }] }],
+});
+export const SHINGEN = sam("sa-shingen", "Takeda Shingen, le tigre de Kai", 5, 25, 55, "strategist", {
+  rank: "colonel",
+  effects: [{ on: "passive", if: [{ of: { of: "allyUnits", filter: { type: "samurai" } }, op: ">=", value: 3 }], do: [{ kind: "aura", to: "allies", where: { type: "samurai" }, attack: 10 }] }],
+});
+export const KENSHIN = sam("sa-kenshin", "Uesugi Kenshin, le dragon d'Echigo", 5, 40, 40, "brave", {
+  rank: "colonel",
+  kw: { bushido: true },
+  effects: [{ on: "kill", do: [{ kind: "heal", to: "ownKing", amount: 20 }] }],
+});
+export const MASAKO = sam("sa-masako", "Hojo Masako", 4, 15, 45, "strategist", {
+  rank: "colonel",
+  effects: [{ on: "passive", do: [{ kind: "grantKeyword", to: "adjacent", where: { type: "samurai" }, keyword: "bushido" }] }],
+});
+
+// ------------------------------------------------------------------ lieutenants
+export const GINCHIYO = sam("sa-ginchiyo", "Tachibana Ginchiyo", 3, 35, 25, "none", {
+  rank: "lieutenant",
+  effects: [{ on: "passive", if: [{ of: { of: "adjacentUnits" }, op: "==", value: 0 }], do: [{ kind: "aura", to: "self", attack: 20 }] }],
+});
+export const MASAMUNE = sam("sa-masamune", "Date Masamune", 3, 40, 15, "berserk", { rank: "lieutenant", kw: { haste: true } });
+export const TAKEKO = sam("sa-takeko", "Nakano Takeko", 3, 25, 30, "faithful", {
+  rank: "lieutenant",
+  kw: { bushido: true },
+  effects: [{ on: "allyDeath", do: [{ kind: "buff", to: "self", attack: 5, hp: 5 }] }],
+});
+export const KOMATSUHIME = sam("sa-komatsuhime", "Komatsuhime", 3, 20, 30, "brave", { rank: "lieutenant", kw: { bushido: true, revive: 1 } });
+
+// ------------------------------------------------------------------ units
+export const ASHIGARU = sam("sa-ashigaru", "Ashigaru", 1, 9, 7, "none", { kw: { bushido: true } });
+export const ASHIGARU_ARCHER = sam("sa-archer", "Archer ashigaru", 2, 22, 11, "coward");
+export const RONIN_ERRANT = sam("sa-errant", "Samouraï errant", 2, 20, 14, "brave", { kw: { bushido: true } });
+export const CLAN_GUARD = sam("sa-guard", "Garde de clan", 2, 11, 23, "guardian");
+export const HORSEMAN = sam("sa-horseman", "Cavalier", 3, 31, 22, "brave", { kw: { bushido: true } });
+export const SOHEI = sam("sa-sohei", "Moine guerrier", 3, 16, 36, "guardian");
+export const STANDARD_BEARER = sam("sa-standard", "Porte-étendard", 2, 13, 13, "none", {
+  effects: [{ on: "passive", do: [{ kind: "aura", to: "adjacent", attack: 5 }] }],
+});
+export const ELITE_HORSEMAN = sam("sa-elite", "Cavalier d'élite", 3, 32, 27, "brave", { kw: { bushido: true, haste: true } });
+export const VENGEFUL_RONIN = sam("sa-ronin", "Ronin vengeur", 3, 27, 29, "vengeful", { kw: { bushido: true } });
+export const ARMS_MASTER = sam("sa-master", "Maître d'armes", 4, 36, 50, "brave", { kw: { bushido: true } });
+export const ARQUEBUSIER = sam("sa-arquebus", "Arquebusier", 3, 40, 27, "coward");
+export const BANNER_GUARD = sam("sa-banner", "Garde de bannière", 4, 45, 50, "brave", { kw: { bushido: true } });
+export const SHOGUN_GUARD = sam("sa-shogun-guard", "Garde du shogun", 4, 60, 60, "brave", { kw: { bushido: true } });
+export const SEKIGAHARA = sam("sa-sekigahara", "Champion de Sekigahara", 5, 80, 75, "brave", { kw: { bushido: true, haste: true } });
+export const HACHIMAN = sam("sa-hachiman", "Hachiman, dieu de la guerre", 6, 120, 100, "brave", { kw: { bushido: true } });
+
+// ------------------------------------------------------------------ buildings and spells
+export const DOJO = building("sa-dojo", "Dojo", 2, 15, [{ on: "turnStart", do: [{ kind: "buff", to: "slotUnit", attack: 5 }] }]);
+export const CASTLE = building("sa-castle", "Château", 4, 40, [{ on: "turnStart", do: [{ kind: "heal", to: "slotUnit", amount: 15 }] }]);
+export const WAR_CRY = spell("sa-war-cry", "Cri de guerre", 3, { do: [{ kind: "buff", to: "allies", where: { type: "samurai" }, attack: 5 }] });
+export const ARROW_RAIN = spell("sa-arrows", "Pluie de flèches", 4, { do: [{ kind: "damage", to: "enemies", amount: 10 }] });
+export const RALLY = spell("sa-rally", "Rassemblement", 3, { do: [{ kind: "draw", count: 2 }, { kind: "heal", to: "ownKing", amount: 20 }] });
+
+export const SAMURAI_CARDS: CardDef[] = [
+  NOBUNAGA, TOMOE, HIDEYOSHI, IEYASU, SHINGEN, KENSHIN, MASAKO, GINCHIYO, MASAMUNE, TAKEKO, KOMATSUHIME,
+  ASHIGARU, ASHIGARU_ARCHER, RONIN_ERRANT, CLAN_GUARD, HORSEMAN, SOHEI, STANDARD_BEARER, ELITE_HORSEMAN, VENGEFUL_RONIN,
+  ARMS_MASTER, ARQUEBUSIER, BANNER_GUARD, SHOGUN_GUARD, SEKIGAHARA, HACHIMAN, DOJO, CASTLE, WAR_CRY, ARROW_RAIN, RALLY,
+];

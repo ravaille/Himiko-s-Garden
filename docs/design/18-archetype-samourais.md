@@ -1,13 +1,14 @@
 # Archétype Samouraïs (deck d'Olga et deck du joueur) — brouillon
 
 > Source : brouillon de Romain (2026-12-02) + **propositions de Claude (🟡 à valider)**. Aucune carte codée.
+> **Décisions de Romain (2026-12-02)** : Takeko = +5 ATK / +5 PV à chaque mort d'un allié ; Hideyoshi pioche **sans limite** quand un samouraï est posé ; **contrainte de deck : uniquement pour Nobunaga** (que des samouraïs) ; **Olga est la seule à avoir Nobunaga** (le joueur ne l'aura que bien plus tard) ; la Célérité ne coûte pas de stats en plus (la puissance d'Olga est délibérée) ; les Généraux proposés par Olga au joueur sont **Tomoe Gozen, Xol Tol Ok, Sylfur + 2 autres** (les autres personnages sont des colonels et lieutenants).
 > Bases : les samouraïs jouent sur **Bushido** et la **force brute**. Olga a des cartes rares à la force brute très élevée.
 > Barème : D 15-20 pts/énergie · C 20-25 (ou 20 + passif) · B 25-30 · A ~30 · S 35+. Les valeurs de Bushido et de Célérité ne sont pas encore mesurées : à simuler.
 
 ## Généraux (Romain)
 - **Nobunaga, le shogun** (maître du deck d'Olga) : tous les samouraïs gagnent **Célérité** s'ils ont **Bushido** (délibérément très fort). Proposition : coût 6, 40/90.
 - **Tomoe Gozen, la juste** (offerte par Olga au joueur) : quand un samouraï tue une cible, il se soigne de 10 PV. Proposition : coût 5, 30/70.
-- **Toyotomi Hideyoshi, le charmeur** : effet à définir. Deux pistes : (A) *quand tu poses un samouraï, pioche 1 (une fois par tour)* ; (B) *+1 énergie au début de ton tour si tu as 3 samouraïs ou plus* (le paysan devenu seigneur). Je recommande A : le « charme » attire les cartes.
+- **Toyotomi Hideyoshi, le charmeur** : effet à définir. Deux pistes : (A, **choisi, sans limite**) *quand tu poses un samouraï, pioche 1* ; (B) *+1 énergie au début de ton tour si tu as 3 samouraïs ou plus* (le paysan devenu seigneur). Je recommande A : le « charme » attire les cartes.
 
 ## Colonels (traits de Romain → personnalité de jeu)
 | Carte | Trait | Personnalité | Coût, stats | Effet proposé |
@@ -22,7 +23,7 @@
 |---|---|---|---|---|
 | **Tachibana Ginchiyo** | fière, indépendante | Neutre | 3, 35/25 | +20 ATK tant qu'aucun allié n'est adjacent. |
 | **Date Masamune** | impulsif | Berzerk, Célérité | 3, 40/15 | — (pure agressivité). |
-| **Nakano Takeko** | loyale, combative | Fidèle, Bushido | 3, 25/30 | +10 ATK à chaque mort d'un allié. |
+| **Nakano Takeko** | loyale, combative | Fidèle, Bushido | 3, 25/30 | +5 ATK / +5 PV à chaque mort d'un allié. |
 | **Komatsuhime** | courageuse, incorruptible | Brave, Bushido | 3, 20/30 | Résurrection (1) : revient une fois avec ses PV complets. |
 
 ## Unités
@@ -61,7 +62,10 @@ Nobunaga + Ieyasu + Kenshin + 4 commandants + Garde du shogun et Champion de Sek
 - Déclencheur « un allié tue une carte » + sélecteur « celui qui a tué ».
 - Déclencheur « un allié est posé ».
 
-## Questions pour Romain
+## Implémentation (2026-12-02) — `src/data/samurai.ts`
+✅ Tout est codé et testé, avec les nouveautés moteur : mot-clé donné par aura (Célérité aux Bushido, Bushido aux voisins), déclencheurs « un allié tue » / « un allié est posé », sélecteur « celui qui a tué », filtre sur les bonus ponctuels. Voir BALANCE.md n°6 pour les résultats de simulation.
+
+## Questions pour Romain (réponses ci-dessus)
 1. Le Général a-t-il une contrainte de deck (que des samouraïs) ?
 2. Tomoe est offerte par Olga : le choix de 5 Généraux de l'intro change-t-il (5 samouraïs différents, ou un seul : Tomoe) ?
 3. Les samouraïs de Nobunaga ont Célérité + Bushido : veux-tu que Célérité rende le Bushido plus cher en stats (je mesurerai) ?

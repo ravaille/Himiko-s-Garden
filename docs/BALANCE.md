@@ -84,3 +84,21 @@ Durée : 10 à 12 tours en moyenne.
 - **Limite** : l'IA de base ne sait pas jouer les sacrifices (elle juge un sort qui détruit sa propre carte comme une perte). Les decks de sacrifice sont donc *sous*-estimés par la simulation, pas surestimés.
 
 **Mise à jour (2026-12-02, Démons −25 %)** : à la demande de Romain, les Démons non gradés du deck de base perdent environ 25 % de leurs stats (Diablotin 8/4, Chien 7/5, Rejeton 8/8, Démon mineur 15/15, Cultiste 8/8, Bouchère 8/8, Invocateur 15/45, Brute 19/34, Colosse 23/45 ; gradés inchangés). Nouvelle mesure (200 duels par sens) : Squelettes ≈ 56 % contre Démons (61 % / 49 % selon le sens, bruit de ±5 %), Démons ≈ 67 % contre le deck générique. Seule la comparaison avec les Squelettes compte (le deck générique disparaîtra) : **dans la fourchette 45-55 %**.
+
+## Simulation n°6 : les 4 decks (2026-12-02, `npm run sim:archetypes`, 150 duels par sens)
+Decks : Squelettes, Démons (−25 %), **Samouraïs de départ** (Tomoe) et **Olga** (Nobunaga, cartes de force brute). Après un premier passage où les Samouraïs étaient trop forts (60 % contre les Squelettes, 85 % contre les Démons), leurs non-gradés ont été réduits d'environ 10 % (Ashigaru 9/7, Samouraï errant 20/14, Cavalier 31/22, Maître d'armes 36/50, Arquebusier 40/27, Garde de bannière 45/50, etc.).
+
+| Ligne contre colonne | Squelettes | Démons | Samouraïs | Olga |
+|---|---|---|---|---|
+| **Squelettes** | - | 63 % | 53 % | 21 % |
+| **Démons** | 49 % | - | 26 % | 3 % |
+| **Samouraïs** | 47 % | 81 % | - | 9 % |
+| **Olga** | 89 % | 95 % | 92 % | - |
+
+(Les cases symétriques ne somment pas à 100 % : bruit de ±5 %.)
+
+**Objectifs de Romain** : Olga gagne **≥ 90 %** contre tous les decks de départ ; le **deck de départ Samouraï doit être équilibré** (45-55 %).
+- ✅ Olga : 89 à 95 % (à la limite contre les Squelettes : un peu de marge si besoin).
+- ✅ Samouraïs de départ ≈ 50 % contre les Squelettes.
+- ⚠ **Les Démons sont en retrait** : environ 44 % contre les Squelettes et 20-26 % contre les Samouraïs. Après le −25 %, il leur faudrait environ +10 % de stats pour rejoindre les deux autres.
+- Durée : 8 à 13 tours.

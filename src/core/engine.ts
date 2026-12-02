@@ -268,7 +268,10 @@ export function playCard(state: GameState, handIndex: number, slot: number, choi
 // ---------------------------------------------------------------- keywords
 
 /** The keywords a unit has right now. */
-export const kw = (u: Unit): Keywords => u.keywords ?? u.def.keywords ?? {};
+export const kw = (u: Unit): Keywords => {
+  const base = u.keywords ?? u.def.keywords ?? {};
+  return u.auraKw ? { ...base, ...u.auraKw } : base;
+};
 
 /** Deployment delay: a unit placed this turn does not act, unless it has Haste. */
 export const isDeploying = (p: PlayerState, u: Unit): boolean => u.deployedOn >= p.turnsPlayed && !kw(u).haste;

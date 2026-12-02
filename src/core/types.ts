@@ -49,6 +49,8 @@ export type Trigger =
   | "damaged" // when it is hit
   | "death" // when it dies
   | "kill" // when it kills a card (alive at that moment)
+  | "allyKill" // when another card of its side kills a card in combat; `subject` narrows the killer
+  | "allyPlay" // when another card of its side is placed; `subject` narrows the placed card
   | "allyDeath" // when another card of its side dies
   | "enemyDeath" // when a card of the other side dies
   | "kingHit" // when its owner's king is hit
@@ -77,7 +79,8 @@ export type Selector =
   | "slotUnit" // the friendly card on the same slot as this building
   | "randomEnemyAny" // a random enemy card or the enemy king
   | "randomAlly" // a random other friendly card
-  | "adjacentOne"; // the weakest friendly card next to it
+  | "adjacentOne" // the weakest friendly card next to it
+  | "killer"; // the card that just killed (allyKill)
 
 /** Things that can be counted (docs/design/08-effects-format.md: conditions and scaling). */
 export type Counter =
@@ -136,7 +139,7 @@ export type Action =
   | { kind: "damage"; to: Selector; amount: Amount }
   | { kind: "heal"; to: Selector; amount: Amount }
   /** Permanent stat change (docs: stat changes are permanent by default). */
-  | { kind: "buff"; to: Selector; attack?: Amount; hp?: Amount }
+  | { kind: "buff"; to: Selector; where?: CardFilter; attack?: Amount; hp?: Amount }
   /** Passive effects only: a stat bonus that lives as long as the effect's conditions hold (recomputed continuously). */
   | { kind: "aura"; to: Selector; where?: CardFilter; attack?: Amount; hp?: Amount }
   /** Passive effects only: the affected cards count as having this type (for synergies and counting). */
@@ -163,6 +166,8 @@ export type Action =
    * from the owner's deck at once (the deck shrinks). `from: "hand"` lets the player pick one in hand during the
    * placement phase (unused picks expire at the end of the turn), or a random one with `random`.
    */
+  /** Passive: the affected cards have this keyword (only those already having `ifHas`, if given). */
+  | { kind: "grantKeyword"; to: Selector; where?: CardFilter; keyword: "haste" | "bushido"; ifHas?: "haste" | "bushido" }
   /** Fires the "death" effects of the targets as if they had just died (they stay on the board). */
   | { kind: "triggerDeath"; to: Selector }
   /** The carrying card absorbs the stats of its adjacent friendly cards and destroys them. */
@@ -285,6 +290,8 @@ export interface Unit {
   auraHp?: number;
   /** Types granted by passive effects. */
   auraTypes?: string[];
+  /** Keywords granted by passive effects. */
+  auraKw?: Keywords;
   /** Equipment spells resolved on this card. */
   equipped?: number;
   /** Strategist only: the target the player picked; kept until the target is gone or a new order is given. */

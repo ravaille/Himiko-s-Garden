@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { ASHIGARU, ASHIGARU_ARCHER, GINCHIYO, HIDEYOSHI, MASAKO, NOBUNAGA, TOMOE } from "../data/samurai";
 import { DM_CAT, DM_DEVOURER, DM_IMP, DM_KEEPER, DM_MIKA, NOB, SK_ARMY, SK_GUARDIAN, SK_MAGE, SK_WARRIOR, SYLFUR, BONE_TOWER, BONE_TOWER_SK, XOL_TOL_OK, XIMO, SKELETON_SPELLS, DEMON_SPELLS } from "../data/archetypes";
-import { actionPhase, beginTurn, hurtUnit, newGame, playCard, summonUnit } from "./engine";
+import { actionPhase, beginTurn, hurtUnit, kw, newGame, playCard, summonUnit } from "./engine";
 import type { CardDef, Effect, GameState, Unit } from "./types";
 
 const filler: CardDef[] = Array.from({ length: 30 }, (_, i) => ({ id: `f${i}`, name: `f${i}`, cost: 1, attack: 1, hp: 1, personality: "none" as const }));
@@ -215,5 +216,54 @@ describe("demon spells", () => {
     s.players[0].hand = [DEMON_SPELLS.find((c) => c.id === "dm-condemn")!];
     playCard(s, 0, 0, { kind: "unit", side: 1, slot: 3 });
     expect(s.players[1].board[3]).toBeNull();
+  });
+});
+
+describe("samurai archetype", () => {
+  it("Nobunaga gives Haste to samurai that have Bushido, including the ones Masako grants it to", () => {
+    const s = game([NOBUNAGA, ...filler]);
+    s.players[0].turnsPlayed = 1;
+    summonUnit(s, 0, NOBUNAGA, 0);
+    const withBushido = summonUnit(s, 0, ASHIGARU, 2)!;
+    const without = summonUnit(s, 0, ASHIGARU_ARCHER, 4)!;
+    summonUnit(s, 0, MASAKO, 3);
+    withBushido.deployedOn = 1;
+    without.deployedOn = 1;
+    actionPhase(s);
+    expect(kw(withBushido).haste).toBe(true);
+    expect(kw(without).bushido).toBe(true); // next to Masako
+    expect(kw(without).haste).toBe(true); // and so it gets Haste too
+    const far = summonUnit(s, 0, ASHIGARU_ARCHER, 6)!;
+    actionPhase(s);
+    expect(kw(far).haste).toBeFalsy();
+  });
+  it("Tomoe heals a samurai that kills a card in combat", () => {
+    const s = game([TOMOE, ...filler]);
+    summonUnit(s, 0, TOMOE, 0);
+    const a = summonUnit(s, 0, ASHIGARU, 3)!;
+    a.deployedOn = 0;
+    a.hp = 3;
+    summonUnit(s, 1, plain("weak", 1, 5), 3);
+    actionPhase(s);
+    // heals 10, capped at its max HP
+    expect(a.hp).toBe(a.maxHp);
+  });
+  it("Hideyoshi draws a card each time a samurai is placed, without limit", () => {
+    const s = game([HIDEYOSHI, ...filler]);
+    summonUnit(s, 0, HIDEYOSHI, 0);
+    const before = s.players[0].hand.length;
+    summonUnit(s, 0, ASHIGARU, 1);
+    summonUnit(s, 0, ASHIGARU, 2);
+    summonUnit(s, 0, plain("not-a-samurai", 1, 1), 3);
+    expect(s.players[0].hand.length).toBe(before + 2);
+  });
+  it("Ginchiyo is stronger while no ally stands next to her", () => {
+    const s = game();
+    const g = summonUnit(s, 0, GINCHIYO, 3)!;
+    actionPhase(s);
+    expect(g.attack).toBe(55);
+    summonUnit(s, 0, ASHIGARU, 4);
+    actionPhase(s);
+    expect(g.attack).toBe(35);
   });
 });

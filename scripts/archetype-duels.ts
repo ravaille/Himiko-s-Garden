@@ -5,7 +5,7 @@ import { validateDeck } from "../src/core/deckrules";
 import { newGame } from "../src/core/engine";
 import type { CardDef } from "../src/core/types";
 import * as A from "../src/data/archetypes";
-import { starterDeck } from "../src/data/world";
+import * as S from "../src/data/samurai";
 
 const N = Number(process.argv[2] ?? 300);
 const times = (card: CardDef, n: number) => Array.from({ length: n }, () => card);
@@ -27,9 +27,20 @@ const demons: CardDef[] = [
   ...times(A.DM_SPAWN, 2),
 ];
 
-const generic = starterDeck("gen-shogun");
+const samurai: CardDef[] = [
+  S.TOMOE, S.IEYASU, S.SHINGEN, S.TAKEKO, S.KOMATSUHIME, S.GINCHIYO,
+  ...[S.ASHIGARU, S.RONIN_ERRANT, S.CLAN_GUARD, S.HORSEMAN, S.SOHEI, S.STANDARD_BEARER, S.ELITE_HORSEMAN, S.ARMS_MASTER, S.ARQUEBUSIER, S.ASHIGARU_ARCHER, S.DOJO].flatMap((c) => times(c, 3)),
+  S.WAR_CRY,
+  ...times(S.RALLY, 2),
+];
 
-const decks: Record<string, CardDef[]> = { Squelettes: skeletons, Démons: demons, "Deck générique": generic };
+// Olga: Nobunaga and brute force (tier A cards).
+const olga: CardDef[] = [
+  S.NOBUNAGA, S.IEYASU, S.KENSHIN, S.TAKEKO, S.KOMATSUHIME, S.GINCHIYO, S.MASAMUNE,
+  ...[S.SHOGUN_GUARD, S.SEKIGAHARA, S.BANNER_GUARD, S.ARMS_MASTER, S.ELITE_HORSEMAN, S.RONIN_ERRANT, S.HORSEMAN, S.STANDARD_BEARER, S.ASHIGARU, S.DOJO, S.WAR_CRY].flatMap((c) => times(c, 3)),
+];
+
+const decks: Record<string, CardDef[]> = { Squelettes: skeletons, Démons: demons, "Samouraïs (Tomoe)": samurai, "Olga (Nobunaga)": olga };
 for (const [name, d] of Object.entries(decks)) {
   const issues = validateDeck(d);
   console.log(`${name}: ${d.length} cartes${issues.length ? ` — PROBLÈMES : ${issues.map((i) => i.message).join(" | ")}` : " (legal)"}`);
@@ -53,9 +64,9 @@ const names = Object.keys(decks);
 console.log(`\nVictoires de la ligne contre la colonne (${N} duels, positions alternées) — [durée moyenne en tours]`);
 for (const a of names) {
   const row = names.map((b) => {
-    if (a === b) return "-".padStart(18);
+    if (a === b) return "-".padStart(16);
     const r = winRate(decks[a], decks[b]);
-    return `${(100 * r.a).toFixed(0)}% [${r.rounds.toFixed(0)}]`.padStart(18);
+    return `${(100 * r.a).toFixed(0)}% [${r.rounds.toFixed(0)}]`.padStart(16);
   });
-  console.log(a.padEnd(16) + row.join(""));
+  console.log(a.padEnd(20) + row.join(""));
 }

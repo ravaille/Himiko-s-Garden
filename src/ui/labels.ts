@@ -7,6 +7,8 @@ const TRIGGER: Record<Trigger, string> = {
   damaged: "Quand elle est touchée",
   death: "À sa mort",
   kill: "Quand elle tue une carte au combat",
+  allyKill: "Quand un allié tue une carte",
+  allyPlay: "Quand un allié est posé",
   allyDeath: "Quand un allié meurt",
   enemyDeath: "Quand un ennemi meurt",
   kingHit: "Quand ton Roi est touché",
@@ -36,6 +38,7 @@ const SELECTOR: Record<Selector, string> = {
   randomEnemyAny: "un ennemi au hasard (Roi inclus)",
   randomAlly: "un allié au hasard",
   adjacentOne: "l'allié adjacent le plus faible",
+  killer: "celui qui a tué",
 };
 
 const COUNTER: Record<Counter, string> = {
@@ -103,6 +106,8 @@ function actionText(a: Action): string {
       return `+${amountText(a.amount)}⚡ ce tour`;
     case "win":
       return "tu gagnes la partie";
+    case "grantKeyword":
+      return `${SELECTOR[a.to]}${a.where ? ` ${filterText(a.where)}` : ""} gagnent ${a.keyword === "haste" ? "Célérité" : "Bushido"}${a.ifHas ? ` (s'ils ont ${a.ifHas === "haste" ? "Célérité" : "Bushido"})` : ""}`;
     case "triggerDeath":
       return `déclenche l'effet de mort de ${SELECTOR[a.to]}`;
     case "devour":

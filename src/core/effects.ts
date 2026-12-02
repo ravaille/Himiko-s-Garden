@@ -11,6 +11,7 @@ import type {
   Condition,
   Effect,
   GameEvent,
+  Keywords,
   GameState,
   Measure,
   Selector,
@@ -47,7 +48,7 @@ type Ref =
   | { kind: "building"; side: 0 | 1; slot: number; building: Building }
   | { kind: "king"; side: 0 | 1 };
 
-function matches(e: Effect, c: Ctx, ev: GameEvent): boolean {
+function matches(state: GameState, e: Effect, c: Ctx, ev: GameEvent): boolean {
   const uid = c.unit?.uid ?? c.building?.uid;
   switch (e.on) {
     case "passive":
@@ -68,6 +69,10 @@ function matches(e: Effect, c: Ctx, ev: GameEvent): boolean {
       return (ev.type === "died" || ev.type === "buildingDestroyed") && ev.uid === uid;
     case "kill":
       return ev.type === "died" && ev.killerUid === uid && ev.side !== c.side;
+    case "allyKill":
+      return ev.type === "died" && ev.killerUid != null && ev.side !== c.side && !!state.players[c.side].board.some((u) => u?.uid === ev.killerUid);
+    case "allyPlay":
+      return ev.type === "played" && ev.side === c.side && ev.uid !== uid;
     case "allyDeath":
       return ev.type === "died" && ev.side === c.side && ev.uid !== uid;
     case "enemyDeath":
@@ -236,6 +241,10 @@ function resolve(state: GameState, c: Ctx, sel: Selector, ev: GameEvent | null, 
       return [{ kind: "king", side: foe }];
     case "ownKing":
       return [{ kind: "king", side: c.side }];
+    case "killer": {
+      const r = ev?.type === "died" && ev.killerUid != null ? findByUid(state, ev.killerUid) : null;
+      return r ? [r] : [];
+    }
     case "randomEnemyAny": {
       const list: Ref[] = [...asRefs(foe, targetable()), { kind: "king", side: foe }];
       return [list[Math.floor(nextRandom(state) * list.length)]];
@@ -289,6 +298,7 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       const atk = n(action.attack);
       const hp = n(action.hp);
       for (const r of resolve(state, c, action.to, ev)) {
+        if (r.kind === "unit" && !unitMatches(r.unit, action.where)) continue;
         if (r.kind === "unit") {
           r.unit.attack += atk;
           r.unit.maxHp += hp;
@@ -345,6 +355,7 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
     }
     case "echo":
     case "grantEffect":
+    case "grantKeyword":
       return; // passive only
     case "win":
       if (state.winner === null) state.winner = c.side;
@@ -389,6 +400,14 @@ export function castSpell(state: GameState, side: 0 | 1, def: CardDef, chosen: C
 /** For effects about another card: does the card the event is about match the effect's `subject` filter? */
 function subjectOk(state: GameState, e: Effect, ev: GameEvent): boolean {
   if (!e.subject) return true;
+  if (e.on === "allyKill" && ev.type === "died") {
+    const killer = ev.killerUid == null ? null : findByUid(state, ev.killerUid);
+    return !!killer && killer.kind === "unit" && unitMatches(killer.unit, e.subject);
+  }
+  if (e.on === "allyPlay" && ev.type === "played") {
+    const played = findByUid(state, ev.uid);
+    return !!played && played.kind === "unit" && unitMatches(played.unit, e.subject);
+  }
   const u = ev.type === "damaged" ? findByUid(state, ev.uid) : ev.type === "died" ? { kind: "unit" as const, unit: ev.unit } : null;
   return !!u && u.kind === "unit" && unitMatches(u.unit, e.subject);
 }
@@ -484,7 +503,7 @@ function runEffects(state: GameState, ev: GameEvent): void {
       const p = state.players[c.side];
       const alive = c.deck || (c.unit ? p.board[c.slot] === c.unit : p.buildings[c.slot] === c.building);
       if (!alive && e.on !== "death") continue;
-      if (!(matches(e, c, ev) && holds(state, c, e.if) && subjectOk(state, e, ev))) continue;
+      if (!(matches(state, e, c, ev) && holds(state, c, e.if) && subjectOk(state, e, ev))) continue;
       if (e.oncePerTurn && owner) {
         if (owner.fired?.[i] === state.turn) continue;
         (owner.fired ??= {})[i] = state.turn;
@@ -518,6 +537,27 @@ export function refreshAuras(state: GameState): void {
   for (const u of all) {
     const granted = types.get(u) ?? [];
     if ((u.auraTypes ?? []).join() !== granted.join()) u.auraTypes = granted;
+  }
+
+  // Granted keywords: unconditional grants first, then the ones that need a keyword the card already has.
+  const granted = new Map<Unit, Keywords>();
+  const hasKw = (u: Unit, k: "haste" | "bushido") => !!(u.keywords ?? u.def.keywords)?.[k] || !!granted.get(u)?.[k];
+  for (const pass of [false, true]) {
+    for (const c of carriers) {
+      for (const e of passives(c)) {
+        for (const a of e.do) {
+          if (a.kind !== "grantKeyword" || !!a.ifHas !== pass) continue;
+          for (const r of resolve(state, c, a.to, null)) {
+            if (r.kind !== "unit" || !unitMatches(r.unit, a.where) || (a.ifHas && !hasKw(r.unit, a.ifHas))) continue;
+            granted.set(r.unit, { ...(granted.get(r.unit) ?? {}), [a.keyword]: true });
+          }
+        }
+      }
+    }
+  }
+  for (const u of all) {
+    const g = granted.get(u);
+    if (JSON.stringify(g ?? null) !== JSON.stringify(u.auraKw ?? null)) u.auraKw = g;
   }
 
   const want = new Map<Unit, { atk: number; hp: number }>();
