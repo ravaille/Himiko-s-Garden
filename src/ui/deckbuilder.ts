@@ -83,7 +83,9 @@ export function duelBlockers(): string[] {
 const sortCards = compareBy("cost");
 
 /** Does the player have this card? (admin mode: every card is available) */
-const has = (c: CardDef): boolean => options.admin || ownedCount(inventory(), c.id) > 0;
+const owns = (c: CardDef): boolean => ownedCount(inventory(), c.id) > 0;
+/** Is the card available to the player? (admin mode: all of them) */
+const has = (c: CardDef): boolean => options.admin || owns(c);
 
 /** How many copies may go in the deck: the rank's limit, and what is owned. */
 const cap = (c: CardDef): number => (options.admin ? maxCopies(c.rank) : Math.min(maxCopies(c.rank), ownedCount(inventory(), c.id)));
@@ -95,6 +97,7 @@ function addCheck(c: CardDef): { ok: true } | { ok: false; reason: string } {
 }
 
 function matches(c: CardDef): boolean {
+  if (!has(c)) return false; // a card the player does not own is not shown at all (surprise); admin mode owns everything
   if (!matchesQuery(c, filters.text)) return false;
   if (filters.kind && kindOf(c) !== filters.kind) return false;
   if (filters.rank && (filters.rank === "none" ? !!c.rank : c.rank !== filters.rank)) return false;
@@ -102,8 +105,8 @@ function matches(c: CardDef): boolean {
   if (filters.set && (filters.set === "other" ? !!arch : arch?.set !== filters.set)) return false;
   if (filters.archetype && (filters.archetype === "other" ? !!arch : arch?.label !== filters.archetype)) return false;
   if (filters.tier && tierOf(c) !== filters.tier) return false;
-  if (filters.own === "owned" && !has(c)) return false;
-  if (filters.own === "missing" && has(c)) return false;
+  if (filters.own === "owned" && !owns(c)) return false;
+  if (filters.own === "missing" && owns(c)) return false;
   if (filters.race && c.race !== filters.race) return false;
   if (filters.cost && (filters.cost === "6" ? c.cost < 6 : c.cost !== Number(filters.cost))) return false;
   return true;
@@ -115,10 +118,8 @@ function count(id: string): number {
 
 function collectionCard(c: CardDef): string {
   const check = addCheck(c);
-  const locked = !has(c);
-  const title = locked ? "Tu ne possèdes pas encore cette carte." : check.ok ? "Ajouter au deck" : check.reason;
-  const badge = locked ? "🔒" : `${count(c.id)}/${cap(c)}`;
-  return `<div class="handcard dbcard${check.ok ? "" : " dim"}${locked ? " locked" : ""}" data-add="${c.id}" title="${title}">${cardHtml(c)}<span class="copies">${badge}</span></div>`;
+  const title = check.ok ? "Ajouter au deck" : check.reason;
+  return `<div class="handcard dbcard${check.ok ? "" : " dim"}" data-add="${c.id}" title="${title}">${cardHtml(c)}<span class="copies">${count(c.id)}/${cap(c)}</span></div>`;
 }
 
 function section(title: string, cards: CardDef[]): string {
@@ -151,14 +152,14 @@ function collectionHtml(): string {
       ${select("rank", filters.rank, [pair("", "Tous grades"), pair("general", "Généraux"), pair("colonel", "Colonels"), pair("lieutenant", "Lieutenants"), pair("none", "Sans grade")])}
       ${select("set", filters.set, [pair("", "Tous les sets"), ...SETS.map((n) => pair(n, n)), pair("other", "Hors sets (test)")])}
       ${select("archetype", filters.archetype, [pair("", "Tous archétypes"), ...ARCHETYPES.map((a) => pair(a.label, a.label)), pair("other", "Autres (test)")])}
-      ${options.admin ? "" : select("own", filters.own, [pair("", "Toutes les cartes"), pair("owned", "Que celles que j'ai"), pair("missing", "Celles qui me manquent")])}
+      ${options.admin ? select("own", filters.own, [pair("", "Toutes les cartes"), pair("owned", "Que celles que j'ai"), pair("missing", "Celles qui me manquent")]) : ""}
       ${select("tier", filters.tier, [pair("", "Toutes raretés"), ...TIER_ORDER.map((t) => pair(t, `${TIER_LABEL[t]} (${t})`))])}
       ${select("race", filters.race, [pair("", "Toutes races"), ...races.map((r) => pair(r, RACE[r]))])}
       ${select("cost", filters.cost, [pair("", "Tout coût"), ...[1, 2, 3, 4, 5].map((n) => pair(String(n), `Coût ${n}`)), pair("6", "Coût 6+")])}
       ${select("sort", filters.sort, (Object.keys(SORT_LABEL) as SortKey[]).map((k) => pair(k, `Trier : ${SORT_LABEL[k]}`)))}
       ${changed ? '<button data-act="filters-reset" title="Effacer la recherche et les filtres">✕ Réinitialiser</button>' : ""}
     </div>
-    <p class="summary"><b>${all.length}</b> carte${all.length > 1 ? "s" : ""} affichée${all.length > 1 ? "s" : ""} sur ${COLLECTION.length} · ${options.admin ? "🛠 mode admin : toutes disponibles" : `<b>${COLLECTION.filter(has).length}</b> possédée${COLLECTION.filter(has).length > 1 ? "s" : ""}`} · ${kinds} · ${tiers}</p>
+    <p class="summary"><b>${all.length}</b> carte${all.length > 1 ? "s" : ""} affichée${all.length > 1 ? "s" : ""} · ${options.admin ? "🛠 mode admin : toutes les cartes" : `<b>${COLLECTION.filter(owns).length}</b> possédée${COLLECTION.filter(owns).length > 1 ? "s" : ""} · ✨ ${COLLECTION.filter((c) => archetypeOf(c) && !owns(c)).length} à découvrir`} · ${kinds} · ${tiers}</p>
     ${section("Généraux (1 par deck, contrainte possible)", generals)}
     ${section("Gradés : Colonels et Lieutenants", officers)}
     ${section("Unités", ofKind("unit"))}

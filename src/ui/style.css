@@ -269,5 +269,3 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 @keyframes tutopulse { from { box-shadow: 0 0 6px #ffd24a66; } to { box-shadow: 0 0 20px #ffd24aee; } }
 
 /* ---- inventory: cards the player does not own yet ---- */
-.dbcard.locked { filter: grayscale(.85) brightness(.7); opacity: .6; }
-.dbcard.locked .copies { background: #000d; }

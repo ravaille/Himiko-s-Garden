@@ -2,6 +2,20 @@
 
 > Mise à jour : 2026-12-02. **Règle de Romain : cette page et les docs doivent être mises à jour au fur et à mesure**, dans le même commit que le travail.
 
+## État des lieux (2026-12-02, fin de journée)
+**Fait** : 5 archétypes de départ conçus, codés et équilibrés (decks de 40 cartes) ; moteur de jeu ; visualiseur de cartes avec recherche dans le texte, rareté, sets ; inventaire (cartes possédées, cachées sinon) et mode admin ; monde moderne en pixel art (quartier, intérieurs meublés, personnages animés, créateur de personnage) ; parcours des 5 premières minutes (intro, lendemain matin, chez Olga, choix du Général, premier duel avec tutoriel) ; remplacement des graphismes par PNG.
+
+**Du côté de Romain (en cours)** : l'**histoire** et la **carte du monde** ; **beaucoup de cartes et leurs tiers** (idées épuisées pour l'instant) ; réécriture des textes provisoires (scènes, tutoriel, pensées du joueur, sortie bloquée, vendeur) ; contenu du set « Beast and creature » ; archétype Ninja ; dire quelle carte est de quel tier (`src/data/tiers.ts`).
+
+**Du côté de Claude (à faire, par ordre d'utilité)** :
+1. **Quand le monde et l'histoire existent** : construire les vraies cartes du monde, les personnages, les duels (70-100) avec de vrais decks de dresseurs (aujourd'hui des decks tirés au hasard), les zones et organisations.
+2. **Économie** : borne à boosters (1 par set, 100 H#), boutique (12 cartes, reroll de 20 min non exploitable, prix d'achat/revente), récompenses de victoire (cartes, H#), échanges, champions régionaux et quêtes. Elle alimente l'inventaire, aujourd'hui limité au deck de départ.
+3. **Cartes à coder** : Invocation macabre (mot-clé temporaire), Sylfur ascendant (silence des morts adverses), Duel d'honneur (la mécanique de duel existe), puis les cartes que Romain écrira.
+4. **Équilibrage** : Ronins trop forts pour un humain qui joue bien (remarque de Romain, 2026-12-02) ; Démons contre Bêtes à 76 % ; Olga à 86-89 % contre les Ronins de Himura et les Bêtes ; refaire les simulations n°1 à 4 (à 150 PV) ; mesurer la valeur de Bushido et de Célérité ; anomalie Rancunier/Fidèle ; IA qui joue mal les sorts de sacrifice et de duel.
+5. **Tutoriel et confort** : rejouer le tutoriel depuis un menu ; aide sur les sorts à cible ; rappel « Bushido : frappe la carte en face, sinon le Roi » à la pose (proposé, non décidé) ; commandes tactiles.
+6. **Technique** : animation des attaques du Cyclope hors de son tour ; scène scriptée perdue au rechargement en plein duel ; symbole H# dans les dialogues (texte brut aujourd'hui) ; vrai art fait main, portraits de dialogue, sons non provisoires, captures et images pour la page itch.io.
+7. **Documentation** : continuer à tout mettre à jour au fur et à mesure (consigne de Romain).
+
 ## Priorités (décidées par Romain, 2026-12-02)
 1. ✅ **Fait (2026-12-02) — Vrais decks de départ et duel d'Olga branchés** (`src/data/starters.ts`, partagé avec la simulation) : choix du Général de départ (Tomoe Gozen, Xol Tol Ok, Sylfur, Himura Kenshin, Le Grand méchant loup) avec son deck de 40 cartes ([design/21](design/21-decks-de-depart.md)) à la place des 5 Shogun provisoires ; vrai deck d'Olga (Nobunaga) à la place du deck provisoire.
 2. ✅ **v1 faite (2026-12-02) — Visualiseur de cartes** ([design/22](design/22-visualiseur-de-cartes.md)) : outil central du **joueur** pour construire son deck. Recherche dans le nom et le **texte des cartes** (« vol de vie »…), filtres (genre, grade, set, archétype, rareté, race, coût), tris, compteurs, rareté affichée sur chaque carte (non modifiable). **Affichage à vérifier par Romain.** Le champ de rareté existe maintenant (`tier`, table dans `src/data/tiers.ts`) ; reste à Romain à dire quelle carte est de quel tier.
