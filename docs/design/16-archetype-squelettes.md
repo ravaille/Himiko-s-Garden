@@ -53,3 +53,12 @@ Chaque jeton est la version « jeton » d'une **vraie carte** (à créer aussi).
 - ✅ Sacrifice d'os : deux versions (1 énergie, plus rare ; 2 énergie, plus commune). **Copies : 3 pour tous les tiers, 1 pour le tier S** (sorts compris).
 - 🟡 Quelle case reçoit une invocation de Xol / NIB (condition de la fusion) ? Proposition : priorité à la case de l'Armée si elle existe.
 - 🟡 Objectif d'équilibrage : un deck est équilibré si son taux de victoire contre les autres est de **45 à 55 %**. Le deck d'Olga doit être soigné (tier A, ~30 pts/énergie).
+
+## Implémentation (2026-12-02) — `src/data/archetypes.ts`
+✅ Codé et testé (`src/core/archetypes.test.ts`) : tout le deck ci-dessus, sauf les points ci-dessous.
+- **Xol Tol Ok n'est pas de type Squelette** (c'est le nécromancien) : il ne compte donc pas dans les « 4 squelettes ».
+- **Fusion de l'Armée** : un squelette non gradé que le moteur ne peut pas placer (**plus aucune case libre**) fusionne avec l'Armée. Les invocations normales vont sur une case libre. (La Tour squelettique n'a pas de fusion : sur un squelette, elle le fait grandir.) À confirmer par Romain.
+- Cartes ajoutées : Squelette guerrier (coût 2, 10/15), Archer squelette (coût 2, 25/10, Lâche), Moisson funèbre (3 énergie : tue un ennemi, invoque un Mage de votre côté), Linceul d'os (5 énergie, 20 dégâts à tous les ennemis).
+- ❌ Non codé : « 4 énergie, invoque un Mage, pioche 2, les Mages gagnent Vol de vie ce tour » (il faut un mot-clé temporaire, pas encore dans le moteur).
+- Mots-clés / mécaniques ajoutés au moteur : personnalités **Achèveur** (NOB) et **Achèveur-assassin** (NAB), déclencheur « quand elle tue au combat », « Écho » (doublement des effets), invocation alternée, transformation après N tours (Ximo), carte créée dans la main (Bone Fetch), fusion, sélecteurs et compteurs de case.
+- Simulation : voir BALANCE.md n°5 (≈ 50 % contre le deck générique : équilibré).
