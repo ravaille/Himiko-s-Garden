@@ -83,6 +83,12 @@ export const ARQUEBUSIER = sam("sa-arquebus", "Arquebusier", 3, 40, 27, "coward"
 export const BANNER_GUARD = sam("sa-banner", "Garde de bannière", 4, 45, 50, "brave", { kw: { bushido: true } });
 export const SHOGUN_GUARD = sam("sa-shogun-guard", "Garde du shogun", 4, 60, 60, "brave", { kw: { bushido: true } });
 export const SEKIGAHARA = sam("sa-sekigahara", "Champion de Sekigahara", 5, 80, 75, "brave", { kw: { bushido: true, haste: true } });
+// Rare "clones" for Olga: same idea as a common card, much more raw stats (tier B/A).
+export const SHOGUN_ASHIGARU = sam("sa-shogun-ashigaru", "Ashigaru du shogun", 1, 15, 11, "none", { kw: { bushido: true } });
+export const SHOGUN_ERRANT = sam("sa-shogun-errant", "Samouraï du shogun", 2, 29, 22, "brave", { kw: { bushido: true } });
+export const CUIRASSIER = sam("sa-cuirassier", "Cavalier cuirassé", 3, 43, 36, "brave", { kw: { bushido: true } });
+export const SHOGUN_RIDER = sam("sa-shogun-rider", "Cavalier du shogun", 3, 44, 36, "brave", { kw: { bushido: true, haste: true } });
+export const SHOGUN_MASTER = sam("sa-shogun-master", "Maître d'armes du shogun", 4, 54, 49, "brave", { kw: { bushido: true } });
 export const HACHIMAN = sam("sa-hachiman", "Hachiman, dieu de la guerre", 6, 120, 100, "brave", { kw: { bushido: true } });
 
 // ------------------------------------------------------------------ buildings and spells
@@ -95,5 +101,5 @@ export const RALLY = spell("sa-rally", "Rassemblement", 3, { do: [{ kind: "draw"
 export const SAMURAI_CARDS: CardDef[] = [
   NOBUNAGA, TOMOE, HIDEYOSHI, IEYASU, SHINGEN, KENSHIN, MASAKO, GINCHIYO, MASAMUNE, TAKEKO, KOMATSUHIME,
   ASHIGARU, ASHIGARU_ARCHER, RONIN_ERRANT, CLAN_GUARD, HORSEMAN, SOHEI, STANDARD_BEARER, ELITE_HORSEMAN, VENGEFUL_RONIN,
-  ARMS_MASTER, ARQUEBUSIER, BANNER_GUARD, SHOGUN_GUARD, SEKIGAHARA, HACHIMAN, DOJO, CASTLE, WAR_CRY, ARROW_RAIN, RALLY,
+  ARMS_MASTER, ARQUEBUSIER, BANNER_GUARD, SHOGUN_GUARD, SEKIGAHARA, SHOGUN_ASHIGARU, SHOGUN_ERRANT, CUIRASSIER, SHOGUN_RIDER, SHOGUN_MASTER, HACHIMAN, DOJO, CASTLE, WAR_CRY, ARROW_RAIN, RALLY,
 ];

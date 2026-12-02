@@ -37,7 +37,7 @@ const samurai: CardDef[] = [
 // Olga: Nobunaga and brute force (tier A cards).
 const olga: CardDef[] = [
   S.NOBUNAGA, S.IEYASU, S.KENSHIN, S.TAKEKO, S.KOMATSUHIME, S.GINCHIYO, S.MASAMUNE,
-  ...[S.SHOGUN_GUARD, S.SEKIGAHARA, S.BANNER_GUARD, S.ARMS_MASTER, S.ELITE_HORSEMAN, S.RONIN_ERRANT, S.HORSEMAN, S.STANDARD_BEARER, S.ASHIGARU, S.DOJO, S.WAR_CRY].flatMap((c) => times(c, 3)),
+  ...[S.SHOGUN_GUARD, S.SEKIGAHARA, S.BANNER_GUARD, S.SHOGUN_MASTER, S.SHOGUN_RIDER, S.SHOGUN_ERRANT, S.CUIRASSIER, S.STANDARD_BEARER, S.SHOGUN_ASHIGARU, S.DOJO, S.WAR_CRY].flatMap((c) => times(c, 3)),
 ];
 
 const decks: Record<string, CardDef[]> = { Squelettes: skeletons, Démons: demons, "Samouraïs (Tomoe)": samurai, "Olga (Nobunaga)": olga };

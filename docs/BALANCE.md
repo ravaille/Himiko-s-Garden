@@ -102,3 +102,16 @@ Decks : Squelettes, Démons (−25 %), **Samouraïs de départ** (Tomoe) et **Ol
 - ✅ Samouraïs de départ ≈ 50 % contre les Squelettes.
 - ⚠ **Les Démons sont en retrait** : environ 44 % contre les Squelettes et 20-26 % contre les Samouraïs. Après le −25 %, il leur faudrait environ +10 % de stats pour rejoindre les deux autres.
 - Durée : 8 à 13 tours.
+
+## Simulation n°7 : Démons +10 %, Olga renforcée (2026-12-02, 150 duels par sens)
+Démons du deck de base remontés d'environ 10 % (Diablotin 9/4, Chien 8/6, Démon mineur 17/17, Invocateur 17/50, Brute 21/37, Colosse 25/50…). Olga reçoit des **clones rares** de cartes communes, avec beaucoup plus de stats brutes : Ashigaru du shogun (1, 15/11), Samouraï du shogun (2, 29/22), Cavalier cuirassé (3, 43/36), Cavalier du shogun (3, 44/36 Célérité), Maître d'armes du shogun (4, 54/49). Les gradés ne changent pas. (Un premier essai plus fort donnait 99 %, trop : le joueur doit pouvoir gagner de temps en temps.)
+
+| Ligne contre colonne | Squelettes | Démons | Samouraïs | Olga |
+|---|---|---|---|---|
+| **Squelettes** | - | 58 % | 53 % | 7 % |
+| **Démons** | 51 % | - | 34 % | 0 % |
+| **Samouraïs** | 47 % | 66 % | - | 3 % |
+| **Olga** | **94 %** | **97 %** | **95 %** | - |
+
+- ✅ Olga : **94 à 97 %** contre les trois decks de départ (objectif ≥ 90 %).
+- ✅ Squelettes / Démons / Samouraïs : dans la fourchette 45-55 % entre eux, sauf **Démons contre Samouraïs (34 %)**, encore trop bas.

@@ -69,3 +69,6 @@ Nobunaga + Ieyasu + Kenshin + 4 commandants + Garde du shogun et Champion de Sek
 1. Le Général a-t-il une contrainte de deck (que des samouraïs) ?
 2. Tomoe est offerte par Olga : le choix de 5 Généraux de l'intro change-t-il (5 samouraïs différents, ou un seul : Tomoe) ?
 3. Les samouraïs de Nobunaga ont Célérité + Bushido : veux-tu que Célérité rende le Bushido plus cher en stats (je mesurerai) ?
+
+## Cartes rares d'Olga (clones, 2026-12-02)
+Ashigaru du shogun (1, 15/11), Samouraï du shogun (2, 29/22), Cavalier cuirassé (3, 43/36), Cavalier du shogun (3, 44/36, Célérité), Maître d'armes du shogun (4, 54/49) : même idée qu'une carte commune, bien plus de stats brutes (tier B/A). Olga gagne 94-97 % (BALANCE.md n°7).
