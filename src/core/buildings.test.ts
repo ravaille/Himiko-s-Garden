@@ -45,7 +45,7 @@ describe("placing buildings", () => {
     const s = game();
     s.players[0].hand = [building("b", 15, [{ on: "play", do: [{ kind: "damage", to: "enemyKing", amount: 9 }] }])];
     playCard(s, 0, 0);
-    expect(s.players[1].kingHp).toBe(141);
+    expect(s.players[1].kingHp).toBe(241);
   });
 });
 
@@ -54,7 +54,7 @@ describe("targeting buildings", () => {
     const s = game({ 3: unitDef("brave", 10, 10) }, {}, { 3: building("b", 20) });
     actionPhase(s);
     expect(s.players[1].buildings[3]!.hp).toBe(20);
-    expect(s.players[1].kingHp).toBe(140);
+    expect(s.players[1].kingHp).toBe(240);
   });
   it("Demolisher hits a building on an empty slot first", () => {
     const s = game({ 3: unitDef("d", 10, 10, "demolisher") }, { 1: unitDef("blocker", 1, 100) }, { 5: building("b", 25), 1: building("under", 25) });
@@ -72,7 +72,7 @@ describe("targeting buildings", () => {
     const s = game({ 3: unitDef("d", 10, 100, "demolisher") }, { 3: unitDef("foe", 1, 50) });
     actionPhase(s);
     expect(s.players[1].board[3]!.hp).toBe(50);
-    expect(s.players[1].kingHp).toBe(150);
+    expect(s.players[1].kingHp).toBe(250);
     s.players[0].board[3]!.lastAttackerUid = s.players[1].board[3]!.uid;
     actionPhase(s);
     expect(s.players[1].board[3]!.hp).toBe(40);
@@ -99,7 +99,7 @@ describe("targeting buildings", () => {
     actionPhase(s);
     expect(s.players[1].buildings[5]).toBeNull();
     expect(s.players[1].graveyard.map((c) => c.id)).toEqual(["b"]);
-    expect(s.players[1].kingHp).toBe(150 - 25);
+    expect(s.players[1].kingHp).toBe(250 - 25);
   });
 });
 
@@ -156,6 +156,6 @@ describe("building effects", () => {
     s.current = 0;
     actionPhase(s);
     expect(s.players[1].buildings[2]).toBeNull();
-    expect(s.players[0].kingHp).toBe(139); // the building belongs to side 1: its "enemy king" is ours
+    expect(s.players[0].kingHp).toBe(239); // the building belongs to side 1: its "enemy king" is ours
   });
 });

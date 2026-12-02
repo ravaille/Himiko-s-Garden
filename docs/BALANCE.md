@@ -63,3 +63,5 @@ Points par énergie nécessaires pour égaler un deck 50/50 à 20 pts : 20 % ATK
 - Les personnalités **réactives** (Rancunier, Fidèle, Défensif) font moins bien en deck entier mais **mieux mêlées à des cartes neutres**.
 - **À vérifier** : Rancunier et Fidèle donnent des résultats identiques à la décimale près, sans doute parce qu'avec des decks neutres leur déclencheur retombe sur le comportement par défaut. À tester dans des decks où l'ordre d'attaque compte.
 - **Limites** : cartes sans effets, face à un seul adversaire type (Neutre). Une personnalité vaut surtout par la synergie avec des mots-clés (Gardien + Régénération...), pas mesurée ici.
+
+> **Note 2026-12-02** : les PV du Roi passent de 150 à 250. Les simulations n°1 à 4 ci-dessus ont été faites à 150 PV : leurs chiffres (surtout Assassin, durée des duels, avantage du premier joueur) sont à refaire.

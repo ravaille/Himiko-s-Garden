@@ -28,7 +28,7 @@ describe("conditions", () => {
     const s = game({ 3: unitDef("r", 5, 50, [rage]) }, { 3: unitDef("a", 1, 50, [], {}, "assassin") });
     s.current = 1;
     s.players[1].turnsPlayed = 5;
-    actionPhase(s); // king 150 -> 149: above 50 %
+    actionPhase(s); // king 250 -> 249: above 50 %
     expect(s.players[0].board[3]!.attack).toBe(5);
     s.players[0].kingHp = 70; // 47 % after the next hit
     actionPhase(s);
@@ -47,11 +47,11 @@ describe("conditions", () => {
     const s = game({ 0: sam, 1: sam });
     s.players[0].hand = [unitDef("hero", 1, 5, [e], { types: ["samurai"] })];
     playCard(s, 0, 3);
-    expect(s.players[1].kingHp).toBe(140);
+    expect(s.players[1].kingHp).toBe(240);
     const t = game({ 0: sam });
     t.players[0].hand = [unitDef("hero", 1, 5, [e], { types: ["samurai"] })];
     playCard(t, 0, 3); // only one other samurai
-    expect(t.players[1].kingHp).toBe(150);
+    expect(t.players[1].kingHp).toBe(250);
   });
 });
 
@@ -61,7 +61,7 @@ describe("scaling amounts", () => {
     const s = game({ 0: unitDef("a", 1, 5), 1: unitDef("b", 1, 5) });
     s.players[0].hand = [unitDef("boom", 1, 5, [e])];
     playCard(s, 0, 3);
-    expect(s.players[1].kingHp).toBe(150 - 7);
+    expect(s.players[1].kingHp).toBe(250 - 7);
   });
   it("counts the graveyard and the hand", () => {
     const e: Effect = { on: "turnStart", do: [{ kind: "buff", to: "self", attack: { per: 5, of: { of: "ownGraveyard" } } }] };

@@ -29,7 +29,7 @@ describe("Haste", () => {
     playCard(s, 0, 2);
     playCard(s, 0, 4);
     actionPhase(s);
-    expect(s.players[1].kingHp).toBe(150 - 10);
+    expect(s.players[1].kingHp).toBe(250 - 10);
   });
 });
 
@@ -38,7 +38,7 @@ describe("Ghostly", () => {
     const s = setup({ 3: card("a", 10, 10) }, { 3: card("ghost", 1, 5, { ghostly: true }) });
     actionPhase(s);
     expect(s.players[1].board[3]!.hp).toBe(5);
-    expect(s.players[1].kingHp).toBe(140);
+    expect(s.players[1].kingHp).toBe(240);
   });
   it("can be targeted by another ghostly card", () => {
     const s = setup({ 3: card("g1", 10, 10, { ghostly: true }) }, { 3: card("g2", 1, 5, { ghostly: true }) });
@@ -60,7 +60,7 @@ describe("Multihit", () => {
     expect(s.players[1].board[2]!.hp).toBe(90);
     const s2 = setup({ 3: card("a", 10, 100, { multihit: 2 }) }, { 3: card("t1", 1, 5) });
     actionPhase(s2);
-    expect(s2.players[1].kingHp).toBe(140);
+    expect(s2.players[1].kingHp).toBe(240);
   });
 });
 
@@ -72,13 +72,13 @@ describe("Piercing", () => {
     expect(s.players[1].board[2]!.hp).toBe(80);
     const s2 = setup({ 3: card("a", 30, 100, { piercing: true }) }, { 3: card("t1", 1, 10) });
     actionPhase(s2);
-    expect(s2.players[1].kingHp).toBe(150 - 20);
+    expect(s2.players[1].kingHp).toBe(250 - 20);
   });
   it("does nothing special without excess", () => {
     const s = setup({ 3: card("a", 5, 100, { piercing: true }) }, { 3: card("t1", 1, 10) });
     actionPhase(s);
     expect(s.players[1].board[3]!.hp).toBe(5);
-    expect(s.players[1].kingHp).toBe(150);
+    expect(s.players[1].kingHp).toBe(250);
   });
 });
 
@@ -124,7 +124,7 @@ describe("Bushido", () => {
     const s = setup({ 1: card("b", 10, 100, { bushido: true }) }, { 3: card("c", 1, 100) });
     actionPhase(s);
     expect(s.players[1].board[3]!.hp).toBe(100);
-    expect(s.players[1].kingHp).toBe(140);
+    expect(s.players[1].kingHp).toBe(240);
   });
   it("heals fully after killing a target nobody else touched", () => {
     const s = setup({ 3: card("b", 30, 100, { bushido: true }) }, { 3: card("t", 1, 20) });

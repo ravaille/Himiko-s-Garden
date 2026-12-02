@@ -45,7 +45,7 @@ describe("AI and spells", () => {
     const suicide = spell("suicide", 1, { do: [{ kind: "damage", to: "ownKing", amount: 40 }] });
     const s = setup([suicide]);
     poseAI(s);
-    expect(s.players[0].kingHp).toBe(150);
+    expect(s.players[0].kingHp).toBe(250);
     expect(s.players[0].hand).toHaveLength(1);
   });
 

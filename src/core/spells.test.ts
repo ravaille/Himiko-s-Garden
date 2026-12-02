@@ -34,7 +34,7 @@ describe("targeted spells", () => {
   it("can hit the enemy king", () => {
     const s = game([fireball]);
     playCard(s, 0, 0, { kind: "king", side: 1 });
-    expect(s.players[1].kingHp).toBe(130);
+    expect(s.players[1].kingHp).toBe(230);
   });
   it("refuses an invalid target without consuming the card or the energy", () => {
     const s = game([fireball], { 1: unitDef("mine", 1, 10) }, { 2: unitDef("t", 1, 50) });
@@ -91,8 +91,8 @@ describe("spell triggers", () => {
     const study = spell("study", 1, { do: [{ kind: "draw", count: 1 }] });
     const s = game([study, study], { 0: unitDef("mage", 1, 5, [zap, watch]) }, { 0: unitDef("foe-mage", 1, 5, [zap, watch]) });
     playCard(s, 0, 0);
-    expect(s.players[1].kingHp).toBe(150 - 5);
-    expect(s.players[0].kingHp).toBe(150); // the opponent's mage did not react (own spells only)
+    expect(s.players[1].kingHp).toBe(250 - 5);
+    expect(s.players[0].kingHp).toBe(250); // the opponent's mage did not react (own spells only)
     expect(s.players[0].board[0]!.attack).toBe(2);
     expect(s.players[1].board[0]!.attack).toBe(2);
   });
@@ -104,7 +104,7 @@ describe("summon (tokens)", () => {
     const pact = spell("pact", 1, { do: [{ kind: "damage", to: "ownKing", amount: 20 }, { kind: "summon", card: token, count: 2 }] });
     const s = game([pact]);
     playCard(s, 0, 0);
-    expect(s.players[0].kingHp).toBe(130);
+    expect(s.players[0].kingHp).toBe(230);
     expect(s.players[0].board[3]!.def.id).toBe("skeleton");
     expect(s.players[0].board[2]!.def.id).toBe("skeleton");
     for (let i = 0; i < 7; i++) s.players[0].board[i] ??= s.players[0].board[3];

@@ -36,7 +36,7 @@ describe("Strategist orders", () => {
     const s = game({ 3: unitDef("strat", 10, 50, "strategist") }, { 3: unitDef("big", 1, 100) }, { 5: bldDef("b", 30) });
     giveOrder(s, 3, { kind: "king", side: 1 });
     actionPhase(s);
-    expect(s.players[1].kingHp).toBe(140);
+    expect(s.players[1].kingHp).toBe(240);
     giveOrder(s, 3, { kind: "building", side: 1, slot: 5 });
     actionPhase(s);
     expect(s.players[1].buildings[5]!.hp).toBe(20);

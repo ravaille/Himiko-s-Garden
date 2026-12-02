@@ -8,8 +8,10 @@ export const FATIGUE_DAMAGE = 10;
 /** Central slots in priority order: middle, then left, then right. */
 export const CENTER_SLOTS = [3, 2, 4] as const;
 
+export const KING_START_HP = 250;
+
 export const DEFAULT_CONFIG: Config = {
-  kingHp: 150,
+  kingHp: KING_START_HP,
   deckSize: 30,
   handSize: 7,
   maxRounds: 60,

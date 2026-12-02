@@ -13,7 +13,7 @@ describe("effects working from the deck (Demon General)", () => {
     const s = newGame([filler(40), filler(40)], 1);
     s.players[0].deck = [];
     drawCard(s, 0);
-    expect(s.players[0].kingHp).toBe(140);
+    expect(s.players[0].kingHp).toBe(240);
     expect(s.winner).toBeNull();
   });
 
@@ -22,7 +22,7 @@ describe("effects working from the deck (Demon General)", () => {
     s.players[0].deck = [];
     drawCard(s, 0);
     expect(s.winner).toBe(0);
-    expect(s.players[0].kingHp).toBe(150);
+    expect(s.players[0].kingHp).toBe(250);
   });
 
   it("damage version: the opponent loses 10 HP instead of you, on every failed draw", () => {
@@ -30,8 +30,8 @@ describe("effects working from the deck (Demon General)", () => {
     s.players[0].deck = [];
     drawCard(s, 0);
     drawCard(s, 0);
-    expect(s.players[0].kingHp).toBe(150);
-    expect(s.players[1].kingHp).toBe(130);
+    expect(s.players[0].kingHp).toBe(250);
+    expect(s.players[1].kingHp).toBe(230);
     expect(s.winner).toBeNull();
   });
 
@@ -62,7 +62,7 @@ describe("effects working from the deck (Demon General)", () => {
     t.players[1].deck = [];
     drawCard(t, 1); // the opponent has no Demon: he simply pays the 10 HP
     expect(t.winner).toBeNull();
-    expect(t.players[1].kingHp).toBe(140);
+    expect(t.players[1].kingHp).toBe(240);
   });
 
   it("a normal draw does not trigger it", () => {
@@ -78,7 +78,7 @@ describe("effects working from the deck (Demon General)", () => {
     s.players[0].deck = [];
     drawCard(s, 0);
     expect(s.winner).toBeNull(); // the card is not on the board
-    expect(s.players[0].kingHp).toBe(140);
+    expect(s.players[0].kingHp).toBe(240);
     s.players[0].hand = [d];
     s.players[0].energy = 9;
     playCard(s, 0, 3);

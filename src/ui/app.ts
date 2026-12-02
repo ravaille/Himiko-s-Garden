@@ -1,5 +1,5 @@
 import { poseAI } from "../core/ai";
-import { BOARD_SIZE, actionPhase, beginTurn, endTurn, giveOrder, isDeploying, newGame, offer, orderTargets, playCard, playFree, previewTargets, spellTargets } from "../core/engine";
+import { BOARD_SIZE, KING_START_HP, actionPhase, beginTurn, endTurn, giveOrder, isDeploying, newGame, offer, orderTargets, playCard, playFree, previewTargets, spellTargets } from "../core/engine";
 import type { CardDef, Choice, GameState } from "../core/types";
 import { cardMatchesFilter } from "../core/effects";
 import { MAPS, STARTER_GENERALS, seededDeck, starterDeck } from "../data/world";
@@ -268,7 +268,7 @@ function boardHtml(side: 0 | 1): string {
 
 function kingHtml(side: 0 | 1): string {
   const p = game.players[side];
-  const pct = Math.min(100, Math.max(0, Math.round((100 * p.kingHp) / 150)));
+  const pct = Math.min(100, Math.max(0, Math.round((100 * p.kingHp) / KING_START_HP)));
   const who = side === HUMAN ? "👑 Toi" : "👹 Adversaire";
   const ok = validTargets().some((t) => t.kind === "king" && t.side === side) ? " valid" : "";
   const marked = side === 1 && orderMarks().king ? " ordered" : "";

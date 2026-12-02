@@ -49,7 +49,7 @@ describe("event bus", () => {
     const def = card("a", 1, 10, 10);
     s.players[0].board[3] = { uid: s.nextUid++, def, attack: 25, maxHp: 10, hp: 10, deployedOn: 1, lastAttackerUid: null };
     actionPhase(s);
-    expect(s.players[1].kingHp).toBe(150 - 25);
+    expect(s.players[1].kingHp).toBe(250 - 25);
   });
 
   it("lets handlers react immediately, and cuts infinite chains", () => {

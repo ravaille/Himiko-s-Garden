@@ -41,13 +41,13 @@ describe("targeting", () => {
     const k = setup({ 0: card("a", 10, 10) }, { 1: card("outer", 1, 100) });
     actionPhase(k);
     expect(k.players[1].board[1]!.hp).toBe(100);
-    expect(k.players[1].kingHp).toBe(140);
+    expect(k.players[1].kingHp).toBe(240);
   });
 
   it("assassin goes straight for the king", () => {
     const s = setup({ 0: card("a", 10, 10, "assassin") }, { 0: card("face", 1, 100) });
     actionPhase(s);
-    expect(s.players[1].kingHp).toBe(140);
+    expect(s.players[1].kingHp).toBe(240);
   });
 
   it("brave picks the beefiest reachable card", () => {
@@ -82,7 +82,7 @@ describe("targeting", () => {
   it("passive never attacks", () => {
     const s = setup({ 0: card("a", 10, 10, "passive") }, {});
     actionPhase(s);
-    expect(s.players[1].kingHp).toBe(150);
+    expect(s.players[1].kingHp).toBe(250);
   });
 });
 
@@ -94,7 +94,7 @@ describe("turn rules", () => {
     s.players[0].energy = 1;
     playCard(s, 0, 3);
     actionPhase(s);
-    expect(s.players[1].kingHp).toBe(150);
+    expect(s.players[1].kingHp).toBe(250);
   });
 
   it("allows one offering per turn and energy persists", () => {
@@ -121,7 +121,7 @@ describe("graveyard and fatigue", () => {
     s.turn = 2;
     s.players[0].deck = [];
     beginTurn(s);
-    expect(s.players[0].kingHp).toBe(140);
+    expect(s.players[0].kingHp).toBe(240);
     expect(s.players[0].fatigued).toBe(true);
   });
 });

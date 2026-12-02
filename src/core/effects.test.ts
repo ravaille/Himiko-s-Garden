@@ -31,7 +31,7 @@ describe("triggers", () => {
     s.players[0].energy = 9;
     s.players[0].hand = [card("priest", 1, 1, [{ on: "play", do: [{ kind: "damage", to: "enemyKing", amount: 12 }] }])];
     playCard(s, 0, 3);
-    expect(s.players[1].kingHp).toBe(138);
+    expect(s.players[1].kingHp).toBe(238);
   });
 
   it("turnStart: only on its owner's turn", () => {
@@ -117,7 +117,7 @@ describe("actions and selectors", () => {
     s.players[0].energy = 9;
     s.players[0].hand = [card("scribe", 1, 1, [{ on: "play", do: [{ kind: "draw", count: 2 }] }])];
     playCard(s, 0, 3);
-    expect(s.players[0].kingHp).toBe(130);
+    expect(s.players[0].kingHp).toBe(230);
   });
 
   it("an infinite effect loop is cut instead of freezing the game", () => {
