@@ -81,9 +81,9 @@ describe("the placeholder world", () => {
   });
   it("can walk from the hamlet to route 1 and back", () => {
     const s: WorldState = { ...START, defeated: [] };
-    for (let i = 0; i < 7; i++) move(MAPS, s, "up");
+    for (let i = 0; i < 14; i++) move(MAPS, s, "right");
     expect(s.map).toBe("route1");
-    for (let i = 0; i < 11; i++) move(MAPS, s, "down");
+    for (let i = 0; i < 3; i++) move(MAPS, s, "left");
     expect(s.map).toBe("hamlet");
   });
   it("trainers on route 1 spot the player on the road", () => {
@@ -122,14 +122,14 @@ describe("the introduction", () => {
     expect(deck.some((c) => c.id === "gen-nobunaga")).toBe(true);
   });
   it("Olga's house is reachable from the hamlet and the way back is free", () => {
-    const s: WorldState = { map: "hamlet", x: 15, y: 11, dir: "up", defeated: [], flags: {} };
+    const s: WorldState = { map: "hamlet", x: 19, y: 12, dir: "up", defeated: [], flags: {} };
     expect(move(MAPS, s, "up")).toEqual({ moved: true, warped: true });
     expect(s.map).toBe("olga");
     expect(move(MAPS, s, "down").warped).toBe(true); // the door is right below the arrival point
-    expect(s).toMatchObject({ map: "hamlet", x: 15, y: 11 });
+    expect(s).toMatchObject({ map: "hamlet", x: 19, y: 12 });
   });
   it("characters appear and disappear with the story flags", () => {
-    const before: WorldState = { map: "hamlet", x: 16, y: 12, dir: "up", defeated: [], flags: {} };
+    const before: WorldState = { map: "hamlet", x: 20, y: 13, dir: "up", defeated: [], flags: {} };
     expect(interact(MAPS, before)).toEqual({ type: "script", id: "olgaOutside" });
     const after: WorldState = { ...before, flags: { olgaMet: true } };
     expect(interact(MAPS, after)).toBeNull();

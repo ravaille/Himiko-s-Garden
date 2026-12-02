@@ -2,7 +2,10 @@ import { poseAI } from "../core/ai";
 import { BOARD_SIZE, KING_START_HP, actionPhase, beginTurn, canOrder, endTurn, giveOrder, isDeploying, newGame, offer, orderTargets, playCard, playFree, previewTargets, spellSecondTargets, spellTargets } from "../core/engine";
 import type { CardDef, Choice, GameState } from "../core/types";
 import { cardMatchesFilter } from "../core/effects";
+import { BOTTOM_COLORS, BOTTOM_NAMES, HAIR_COLORS, HAIR_COLOR_NAMES, HAIR_NAMES, HAIR_STYLES, SKINS, TOP_COLORS, defaultLook, type BottomStyle, type Look } from "../core/look";
 import { STARTERS } from "../data/starters";
+import { characterFrame } from "./art/chars";
+import { loadArtSheets } from "./art/sheets";
 import { MAPS, seededDeck, starterDeck } from "../data/world";
 import { cardHtml } from "./card";
 import { currentDeck, deckbuilderClick, deckbuilderFilter, deckbuilderHtml, duelBlockers, setDeck } from "./deckbuilder";
@@ -44,6 +47,8 @@ const ENEMY_DECK = seededDeck("default");
 const HUMAN = 0;
 
 export function startGame(el: HTMLElement): void {
+  // PNG sheets in public/art/world/ (if any) replace the code-drawn art; the drawn art is used meanwhile.
+  void loadArtSheets(import.meta.env.BASE_URL);
   root = el;
   root.onclick = onClick;
   root.onmouseover = onHover;
@@ -90,16 +95,66 @@ function playIntro(): void {
   });
 }
 
-/** Name entry, right after the cinematic. */
+/** Name entry and character creation, right after the cinematic. */
+const draft: { name: string; look: Look } = { name: "", look: defaultLook("m") };
+let previewTimer = 0;
+let previewTick = 0;
+
+const swatches = (key: keyof Look, colors: string[], names?: string[]): string =>
+  `<div class="swatches">${colors.map((c, i) => `<button class="sw${draft.look[key] === i ? " on" : ""}" style="background:${c}" data-look="${key}" data-v="${i}" title="${names?.[i] ?? ""}"></button>`).join("")}</div>`;
+
 function nameScreenHtml(): string {
-  return `<div class="namebox"><h2>Comment t'appelles-tu ?</h2>
-    <input id="namein" maxlength="14" placeholder="Ton nom" autofocus>
+  const l = draft.look;
+  return `<div class="namebox creator"><h2>Qui es-tu ?</h2>
+    <div class="creator-body">
+      <div class="preview"><canvas id="previewcv" width="16" height="24"></canvas></div>
+      <div class="controls">
+        <div class="row"><span>Je suis</span>
+          <button class="${l.sex === "m" ? "on" : ""}" data-look="sex" data-v="m">♂ Un garçon</button>
+          <button class="${l.sex === "f" ? "on" : ""}" data-look="sex" data-v="f">♀ Une fille</button></div>
+        <div class="row"><span>Coupe</span>
+          <button data-look="hair" data-d="-1">◀</button><b>${HAIR_NAMES[l.hair]}</b><button data-look="hair" data-d="1">▶</button></div>
+        <div class="row"><span>Cheveux</span>${swatches("hairColor", HAIR_COLORS, HAIR_COLOR_NAMES)}</div>
+        <div class="row"><span>Peau</span>${swatches("skin", SKINS)}</div>
+        <div class="row"><span>Haut</span>${swatches("top", TOP_COLORS)}</div>
+        <div class="row"><span>Bas</span>${BOTTOM_NAMES.map((n, i) => `<button class="${l.bottomStyle === i ? "on" : ""}" data-look="bottomStyle" data-v="${i}">${n}</button>`).join("")}</div>
+        <div class="row"><span></span>${swatches("bottom", BOTTOM_COLORS)}</div>
+      </div>
+    </div>
+    <input id="namein" maxlength="14" placeholder="Ton prénom" value="${draft.name.replace(/"/g, "&quot;")}" autofocus>
     <button class="primary" data-act="name-ok">Valider</button></div>`;
+}
+
+/** Updates the character being created after a click on one of the creator's buttons. */
+function editLook(el: HTMLElement): void {
+  const key = el.dataset.look as keyof Look;
+  if (key === "sex") draft.look = defaultLook(el.dataset.v === "f" ? "f" : "m");
+  else if (key === "hair") draft.look.hair = (draft.look.hair + Number(el.dataset.d) + HAIR_STYLES) % HAIR_STYLES;
+  else if (key === "bottomStyle") draft.look.bottomStyle = Number(el.dataset.v) as BottomStyle;
+  else (draft.look[key] as number) = Number(el.dataset.v);
+  render();
+}
+
+/** The little walking preview of the character being created. */
+function startPreview(): void {
+  const draw = () => {
+    const cv = root.querySelector<HTMLCanvasElement>("#previewcv");
+    if (screen !== "name" || !cv) {
+      clearInterval(previewTimer);
+      previewTimer = 0;
+      return;
+    }
+    const frame = characterFrame(draft.look, "down", [0, 1, 0, 2][previewTick++ % 4]);
+    cv.getContext("2d")!.putImageData(new ImageData(new Uint8ClampedArray(frame.data), frame.w, frame.h), 0, 0);
+  };
+  draw();
+  if (!previewTimer) previewTimer = window.setInterval(draw, 260);
 }
 
 function submitName(): void {
   const v = (root.querySelector<HTMLInputElement>("#namein")?.value ?? "").trim();
   if (!v) return;
+  story.look = { ...draft.look };
   startAdventure(v);
 }
 
@@ -125,6 +180,10 @@ function onFilter(e: Event): void {
   if (el.id === "importfile") {
     const f = (el as HTMLInputElement).files?.[0];
     if (f) void importSave(f).then((err) => err && alert(err));
+    return;
+  }
+  if (el.id === "namein") {
+    draft.name = (el as HTMLInputElement).value;
     return;
   }
   if (el.dataset.opt) {
@@ -346,7 +405,10 @@ function render(): void {
   }
   if (screen === "name") {
     root.innerHTML = nameScreenHtml();
-    root.querySelector<HTMLInputElement>("#namein")?.focus();
+    const input = root.querySelector<HTMLInputElement>("#namein");
+    input?.focus();
+    input?.setSelectionRange(input.value.length, input.value.length);
+    startPreview();
     return;
   }
   if (screen !== "world" && worldOn) {
@@ -477,6 +539,8 @@ function onClick(e: MouseEvent): void {
     return render();
   }
   if (act === "name-ok") return submitName();
+  const lookEl = t.closest<HTMLElement>("[data-look]");
+  if (lookEl && screen === "name") return editLook(lookEl);
   const pick = t.closest<HTMLElement>("[data-general]")?.dataset.general;
   if (pick && chooser) {
     setDeck(starterDeck(pick));

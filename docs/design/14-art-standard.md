@@ -11,5 +11,8 @@ Référence : **Katana ZERO** — pixel art détaillé, éclairage marqué, form
 ## Honnêteté technique
 Le pixel art actuel est **dessiné par le code** (formes, contours, tramage) : il suit le standard (résolution, style) mais n'atteint pas la finesse d'un artiste. Pour la qualité finale : images faites à la main/outil (Aseprite…) à ce format, déposées dans `public/art/`.
 
+## Overworld (2026-12-02)
+Décidé et fait : tuiles de **16 px**, personnages **16×24** style Pokémon, 4 directions, marche animée, ville moderne : voir [23-art-et-monde.md](23-art-et-monde.md).
+
 ## À définir plus tard
-Sprites de personnages (taille, animations de marche) pour l'overworld, portraits de dialogue, style des cartes et du plateau de duel.
+Portraits de dialogue, style des cartes et du plateau de duel.

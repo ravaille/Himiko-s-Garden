@@ -3,8 +3,12 @@
  * No DOM here: the UI shows what `advance` returns and calls `answer` for choices and prompts.
  */
 
+import { defaultLook, type Look } from "./look";
+
 export interface StoryState {
   name: string;
+  /** How the player looks (chosen with the name, ui/app.ts creator). */
+  look: Look;
   money: number;
   /** Boolean/number markers set by scenes ("introDone", "olgaDuels"...). */
   flags: Record<string, boolean | number>;
@@ -34,7 +38,7 @@ export interface Runner {
   stack: { steps: Step[]; i: number }[];
 }
 
-export const newStory = (): StoryState => ({ name: "", money: 50, flags: {}, objective: null });
+export const newStory = (): StoryState => ({ name: "", look: defaultLook(), money: 50, flags: {}, objective: null });
 
 export const start = (steps: Step[]): Runner => ({ stack: [{ steps, i: 0 }] });
 

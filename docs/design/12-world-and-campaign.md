@@ -37,6 +37,8 @@
 - **À rédiger par Romain** (en attente) : lieu de départ et premier compagnon/point de départ, but de l'histoire et place du monde d'Himiko, nature des adversaires (dresseurs, boss, rival).
 - **Rythme** : pas pressé ; le travail d'écriture passe avant.
 
+> **Graphismes (2026-12-02)** : le monde n'est plus fait de carrés et d'émojis : ville moderne en pixel art, intérieurs meublés, personnages animés et créateur de personnage. Voir [23-art-et-monde.md](23-art-et-monde.md). Le texte ci-dessous décrit le fonctionnement (toujours valable), pas l'aspect.
+
 ## Overworld v0 (placeholder, codé)
 - **Déplacement** : flèches ou **ZQSD/WASD** (clavier français inclus) ; boutons à l'écran sur mobile. Marche case par case, animée ; arbres, eau, murs, personnages bloquent ; la caméra suit le joueur.
 - **Parler / lire / utiliser** : Entrée, Espace ou E devant un personnage, un panneau, le PC… (bouton A sur mobile). Dialogues page par page.

@@ -1,0 +1,15 @@
+import type { Look } from "../../core/look";
+
+/** Looks of the people of the world, by the `look` id of the NPC (data/world.ts). Placeholders until the cast is written. */
+export const NPC_LOOKS: Record<string, Look> = {
+  mom: { sex: "f", hair: 5, hairColor: 1, skin: 1, top: 6, bottom: 6, bottomStyle: 2, extras: ["apron"] },
+  olga: { sex: "m", hair: 0, hairColor: 4, skin: 0, top: 4, bottom: 1, bottomStyle: 0, extras: ["mustache", "cane", "jacket"] },
+  villager: { sex: "m", hair: 1, hairColor: 3, skin: 1, top: 2, bottom: 0, bottomStyle: 0, extras: ["glasses"] },
+  shopkeeper: { sex: "f", hair: 4, hairColor: 0, skin: 2, top: 0, bottom: 1, bottomStyle: 0, extras: ["apron:#4fae5a"] },
+  hiker: { sex: "m", hair: 0, hairColor: 2, skin: 2, top: 4, bottom: 2, bottomStyle: 1, extras: ["cap", "backpack"] },
+  student: { sex: "f", hair: 3, hairColor: 0, skin: 0, top: 5, bottom: 0, bottomStyle: 2 },
+  guard: { sex: "m", hair: 0, hairColor: 1, skin: 1, top: 7, bottom: 0, bottomStyle: 0, extras: ["cap:#2a3a6a"] },
+};
+
+/** Things that are not people: drawn as objects. */
+export const PROP_LOOKS = new Set(["vending", "pc", "box", "sign"]);

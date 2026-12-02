@@ -1,0 +1,1 @@
+Mets ici tileset.png et characters.png pour remplacer les graphismes dessinés par le code (voir docs/design/23-art-et-monde.md).

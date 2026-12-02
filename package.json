@@ -13,6 +13,7 @@
     "sim": "tsx scripts/simulate.ts",
     "sim:stats": "tsx scripts/stat-value.ts",
     "sim:perso": "tsx scripts/personality-value.ts",
+    "art:export": "tsx scripts/art-export.ts",
     "sim:archetypes": "tsx scripts/archetype-duels.ts"
   },
   "devDependencies": {

@@ -15,23 +15,57 @@ export const DIRS: Record<Dir, { dx: number; dy: number }> = {
 export interface TileDef {
   name: string;
   walkable: boolean;
-  /** Placeholder look: background colour and optional emoji. */
-  color: string;
-  icon?: string;
 }
 
-/** Tile alphabet used by the map rows. */
+/**
+ * Tile alphabet used by the map rows. The look of each tile is drawn by ui/art/tiles.ts (same letters);
+ * here only the rules: can the player walk on it?
+ * Outdoors: . grass, "," sidewalk, r a e m n z road (a/e: lanes with the dashes between them, m/n: vertical lanes,
+ * z: crosswalk), ~ water, T tree, B bush, F flowers, K hedge, P fence, U lamp post, C O parked car (left/right half),
+ * Y X roofs, H wall with windows, J shop front, D door.
+ * Indoors: # wall, w window, d door, f wood floor, k tiles, u rug, b bed, s sofa, t table, h bookshelf, p plant,
+ * q kitchen counter, R fridge, x shop counter, i shop shelf, v TV unit, g chair.
+ */
 export const TILES: Record<string, TileDef> = {
-  ".": { name: "herbe", walkable: true, color: "#4f8f4a" },
-  ",": { name: "chemin", walkable: true, color: "#c9b27a" },
-  F: { name: "fleurs", walkable: true, color: "#4f8f4a", icon: "🌼" },
-  T: { name: "arbre", walkable: false, color: "#3a6b38", icon: "🌲" },
-  "~": { name: "eau", walkable: false, color: "#3b78c4", icon: "🌊" },
-  "#": { name: "mur", walkable: false, color: "#5a4a3a" },
-  H: { name: "bâtiment", walkable: false, color: "#a0523d", icon: "🧱" },
-  D: { name: "porte", walkable: true, color: "#6b4a2a", icon: "🚪" },
-  f: { name: "sol", walkable: true, color: "#d8c8a8" },
-  c: { name: "tapis", walkable: true, color: "#b04a5a" },
+  ".": { name: "herbe", walkable: true },
+  ",": { name: "trottoir", walkable: true },
+  r: { name: "route", walkable: true },
+  a: { name: "route", walkable: true },
+  e: { name: "route", walkable: true },
+  m: { name: "route", walkable: true },
+  n: { name: "route", walkable: true },
+  z: { name: "passage piéton", walkable: true },
+  "~": { name: "eau", walkable: false },
+  T: { name: "arbre", walkable: false },
+  B: { name: "buisson", walkable: false },
+  F: { name: "fleurs", walkable: true },
+  K: { name: "haie", walkable: false },
+  P: { name: "clôture", walkable: false },
+  U: { name: "lampadaire", walkable: false },
+  C: { name: "voiture", walkable: false },
+  O: { name: "voiture", walkable: false },
+  Y: { name: "toit", walkable: false },
+  X: { name: "toit", walkable: false },
+  H: { name: "façade", walkable: false },
+  J: { name: "vitrine", walkable: false },
+  D: { name: "porte", walkable: true },
+  "#": { name: "mur", walkable: false },
+  w: { name: "fenêtre", walkable: false },
+  d: { name: "porte", walkable: true },
+  f: { name: "parquet", walkable: true },
+  k: { name: "carrelage", walkable: true },
+  u: { name: "tapis", walkable: true },
+  b: { name: "lit", walkable: false },
+  s: { name: "canapé", walkable: false },
+  t: { name: "table", walkable: false },
+  h: { name: "étagère", walkable: false },
+  p: { name: "plante", walkable: false },
+  q: { name: "plan de travail", walkable: false },
+  R: { name: "frigo", walkable: false },
+  x: { name: "comptoir", walkable: false },
+  i: { name: "rayon", walkable: false },
+  v: { name: "meuble télé", walkable: false },
+  g: { name: "chaise", walkable: false },
 };
 
 export type NpcKind = "trainer" | "talk" | "sign" | "pc" | "shop" | "vending" | "script";
@@ -46,8 +80,10 @@ export interface Npc {
   y: number;
   dir: Dir;
   kind: NpcKind;
-  /** Emoji used as placeholder sprite. */
-  icon: string;
+  /** How the character is drawn: a look of ui/art/looks.ts (people) or an object ("pc", "vending", "box", "sign"). */
+  look?: string;
+  /** Old placeholder emoji (unused by the drawing now). */
+  icon?: string;
   lines: string[];
   /** Trainers: how many tiles ahead they see the player (they challenge on sight). */
   sight?: number;

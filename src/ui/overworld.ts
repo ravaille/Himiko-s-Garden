@@ -2,16 +2,18 @@ import { advance, choose, fill, start as startScene, type Output, type PromptKin
 import { DIRS, TILES, challenge, height, interact, move, spotter, visibleNpcs, width, type Dir, type Npc, type WorldEvent, type WorldState } from "../core/world";
 import { SCENES } from "../data/scenes";
 import { MAPS, START } from "../data/world";
+import { Surface } from "./art/surface";
+import { TILE } from "./art/tiles";
+import { drawAlert, paintScene, vignette, type Actor } from "./art/scene";
 import { sfx } from "./audio";
 import { H_EURO } from "./currency";
 import { saveStory, story } from "./storystore";
 
 /**
  * Overworld screen: a character walking on tile maps, Pokémon style (docs/design/12-world-and-campaign.md).
- * Placeholder graphics (coloured tiles + emoji). Rules live in core/world.ts; this file draws and handles input.
+ * Graphics: code-drawn pixel art at 16 px per tile (ui/art/), drawn at native size and enlarged without smoothing. Rules live in core/world.ts; this file draws and handles input.
  */
 
-const TILE = 32;
 const VIEW_W = 15;
 const VIEW_H = 11;
 const STEP_MS = 150;
@@ -96,6 +98,10 @@ let cleanup: (() => void)[] = [];
 
 let dialog: Dialog | null = null;
 let anim: { fx: number; fy: number; start: number } | null = null;
+/** Alternates the walking frame from one step to the next. */
+let stepParity = 0;
+let surface: Surface;
+let image: ImageData;
 let alert: { npc: Npc; until: number } | null = null;
 let fadeStart = 0;
 let titleUntil = 0;
@@ -131,6 +137,8 @@ export function mountWorld(stage: HTMLElement, h: WorldHooks): void {
   </div>`;
   canvas = stage.querySelector("canvas")!;
   ctx = canvas.getContext("2d")!;
+  surface = new Surface(canvas.width, canvas.height);
+  image = ctx.createImageData(canvas.width, canvas.height);
   dialogEl = stage.querySelector(".dlg")!;
   titleEl = stage.querySelector(".maptitle")!;
   hudEl = stage.querySelector(".hud")!;
@@ -371,7 +379,10 @@ function step(dir: Dir, now: number): void {
     fadeStart = now;
     titleUntil = now + 2200;
     onArrive(now);
-  } else anim = { fx: before.x, fy: before.y, start: now };
+  } else {
+    anim = { fx: before.x, fy: before.y, start: now };
+    stepParity ^= 1;
+  }
 }
 
 function onArrive(now: number): void {
@@ -414,51 +425,20 @@ function draw(now: number): void {
   const cam = (p: number, view: number, size: number) => (size <= view ? (size - view) / 2 : Math.max(0, Math.min(size - view, p + 0.5 - view / 2)));
   const cx = cam(px, VIEW_W, w);
   const cy = cam(py, VIEW_H, h);
-  const sx = (x: number) => Math.round((x - cx) * TILE);
-  const sy = (y: number) => Math.round((y - cy) * TILE);
 
-  ctx.fillStyle = "#0d0b14";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.font = `${Math.round(TILE * 0.72)}px system-ui, "Segoe UI Emoji", sans-serif`;
-
-  for (let y = Math.max(0, Math.floor(cy)); y < Math.min(h, Math.ceil(cy + VIEW_H)); y++) {
-    for (let x = Math.max(0, Math.floor(cx)); x < Math.min(w, Math.ceil(cx + VIEW_W)); x++) {
-      const t = TILES[m.rows[y][x]];
-      ctx.fillStyle = t.color;
-      ctx.fillRect(sx(x), sy(y), TILE, TILE);
-      ctx.strokeStyle = "rgba(0,0,0,.08)";
-      ctx.strokeRect(sx(x) + 0.5, sy(y) + 0.5, TILE - 1, TILE - 1);
-      if (t.icon) ctx.fillText(t.icon, sx(x) + TILE / 2, sy(y) + TILE / 2 + 1);
-    }
-  }
-  for (const n of visibleNpcs(m, story.flags)) {
-    ctx.fillText(n.icon, sx(n.x) + TILE / 2, sy(n.y) + TILE / 2 + 1);
-    if (alert?.npc === n) {
-      ctx.fillStyle = "#ffd24a";
-      ctx.font = `bold ${TILE * 0.8}px system-ui, sans-serif`;
-      ctx.fillText("!", sx(n.x) + TILE / 2, sy(n.y) - 4);
-      ctx.font = `${Math.round(TILE * 0.72)}px system-ui, "Segoe UI Emoji", sans-serif`;
-    }
-  }
-  // player: emoji + a small arrow showing where they look
-  const ox = sx(px);
-  const oy = sy(py);
-  ctx.fillText("🧑", ox + TILE / 2, oy + TILE / 2 + 1);
-  const d = DIRS[state.dir];
-  ctx.fillStyle = "#e8587a";
-  ctx.beginPath();
-  const ax = ox + TILE / 2 + d.dx * (TILE * 0.42);
-  const ay = oy + TILE / 2 + d.dy * (TILE * 0.42);
-  ctx.arc(ax, ay, 3.5, 0, Math.PI * 2);
-  ctx.fill();
+  const indoors = /#/.test(m.rows[0] ?? "");
+  surface.data.fill(0);
+  surface.rect(0, 0, surface.w, surface.h, "#0d0b14");
+  const actors: Actor[] = visibleNpcs(m, story.flags).map((n) => ({ x: n.x, y: n.y, facing: n.dir, frame: 0, look: n.look ?? "villager" }));
+  actors.push({ x: px, y: py, facing: state.dir, frame: anim ? 1 + stepParity : 0, look: story.look });
+  paintScene(surface, m.rows, actors, cx, cy, Math.floor(now / 350) % 4);
+  if (alert) drawAlert(surface, Math.round((alert.npc.x - cx) * TILE), Math.round((alert.npc.y - cy) * TILE) - 22);
+  vignette(surface, indoors ? 0.16 : 0.2);
 
   const fade = 1 - Math.min(1, (now - fadeStart) / 260);
-  if (fade > 0) {
-    ctx.fillStyle = `rgba(0,0,0,${fade})`;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-  }
+  if (fade > 0) surface.rect(0, 0, surface.w, surface.h, `#000000${Math.round(fade * 255).toString(16).padStart(2, "0")}`);
+  image.data.set(surface.data);
+  ctx.putImageData(image, 0, 0);
   const hud = `${story.objective ? `🎯 ${story.objective}` : ""}<span>${story.money}${H_EURO}</span>`;
   if (hud !== lastHud) {
     lastHud = hud;
