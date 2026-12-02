@@ -20,6 +20,7 @@
 | [design/15-tiers-sets-acquisition.md](design/15-tiers-sets-acquisition.md) | Tiers, sets, obtention des cartes, plan de production | 🟡 cadre validé |
 | [design/16-archetype-squelettes.md](design/16-archetype-squelettes.md) | Archétype Squelettes (Xol Tol Ok), premier deck de départ | 🟡 brouillon |
 | [design/17-archetype-demons.md](design/17-archetype-demons.md) | Archétype Démons / sacrifices (Sylfur), deck de départ n°2 | 🟡 brouillon |
+| [design/18-archetype-samourais.md](design/18-archetype-samourais.md) | Archétype Samouraïs (Olga, Nobunaga, Tomoe), propositions | 🟡 brouillon |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Structure du code, choix techniques | 🟢 initial |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Publier sur GitHub Pages et itch.io | 🟢 initial |
 | [ITCH-PAGE.md](ITCH-PAGE.md) | Texte et réglages de la page itch.io | 🟢 |

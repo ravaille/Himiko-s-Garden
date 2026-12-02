@@ -112,23 +112,23 @@ const CONCOCTION: Effect = {
   do: [{ kind: "damage", to: "randomEnemyAny", amount: 5 }, { kind: "damage", to: "source", amount: 5 }],
 };
 
-export const DM_IMP = demon("dm-imp", "Diablotin", 1, 10, 5, "brave");
-export const DM_DOG = demon("dm-dog", "Chien démon", 1, 9, 7, "brave", { keywords: { haste: true } });
-export const DM_SPAWN = demon("dm-spawn", "Rejeton démon", 1, 10, 10, "brave");
-export const DM_MINOR = demon("dm-minor", "Démon mineur", 2, 20, 20, "brave");
-export const DM_CULTIST = demon("dm-cultist", "Cultiste fanatique", 1, 10, 10, "brave", {
+export const DM_IMP = demon("dm-imp", "Diablotin", 1, 8, 4, "brave");
+export const DM_DOG = demon("dm-dog", "Chien démon", 1, 7, 5, "brave", { keywords: { haste: true } });
+export const DM_SPAWN = demon("dm-spawn", "Rejeton démon", 1, 8, 8, "brave");
+export const DM_MINOR = demon("dm-minor", "Démon mineur", 2, 15, 15, "brave");
+export const DM_CULTIST = demon("dm-cultist", "Cultiste fanatique", 1, 8, 8, "brave", {
   effects: [{ on: "allyDeath", do: [{ kind: "buff", to: "self", attack: 5 }] }],
 });
-export const DM_BUTCHER = demon("dm-butcher", "Bouchère du clan", 2, 10, 10, "brave", {
+export const DM_BUTCHER = demon("dm-butcher", "Bouchère du clan", 2, 8, 8, "brave", {
   effects: [{ on: "play", if: [{ of: { of: "adjacentUnits" }, op: ">=", value: 1 }], do: [{ kind: "destroy", to: "adjacentOne" }, { kind: "draw", count: 1 }] }],
 });
-export const DM_SUMMONER = demon("dm-summoner", "Démon invocateur dément", 6, 20, 60, "brave", {
+export const DM_SUMMONER = demon("dm-summoner", "Démon invocateur dément", 6, 15, 45, "brave", {
   effects: [{ on: "turnStart", do: [{ kind: "summon", card: DM_DOG }] }],
 });
-export const DM_BRUTE = demon("dm-brute", "Brute fendue", 4, 25, 45, "brave", {
+export const DM_BRUTE = demon("dm-brute", "Brute fendue", 4, 19, 34, "brave", {
   effects: [{ on: "death", do: [{ kind: "summon", card: DM_SPAWN, count: 2 }] }],
 });
-export const DM_COLOSSUS = demon("dm-colossus", "Colosse éclaté", 6, 30, 60, "brave", {
+export const DM_COLOSSUS = demon("dm-colossus", "Colosse éclaté", 6, 23, 45, "brave", {
   effects: [{ on: "death", do: [{ kind: "summon", card: DM_SPAWN, count: 4 }] }],
 });
 export const DM_DEVOURER = demon("dm-devourer", "Dévoreur", 3, 15, 15, "brave", { effects: [{ on: "play", do: [{ kind: "devour" }] }] });

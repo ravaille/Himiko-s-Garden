@@ -84,3 +84,5 @@ Remarques : Dévoreur et Collecteur sont **peu communs**, un sacrifice « de voi
 - Ajouts (demande de Romain : gros démon qui se divise) : **Brute fendue** (4 énergie, 25/45, à sa mort 2 Rejetons) et **Colosse éclaté** (6 énergie, 30/60, à sa mort 4 Rejetons), **Rejeton démon** (1 énergie, 10/10). Avec le Gardien du cimetière : 4 et 8 Rejetons.
 - Apocalypse détruit aussi les bâtiments ennemis (le sélecteur « tous les ennemis » les inclut).
 - **Déséquilibre mesuré** : les Démons gagnent 73-76 % contre le deck générique, à cause de la Concoction instable (BALANCE.md n°5). À corriger avant de les proposer comme deck de départ : voir options dans le message à Romain.
+
+**Équilibrage (2026-12-02)** : stats des Démons non gradés du deck de base réduites d'environ 25 % à la demande de Romain (BALANCE.md n°5). Squelettes ≈ 56 % contre Démons.
