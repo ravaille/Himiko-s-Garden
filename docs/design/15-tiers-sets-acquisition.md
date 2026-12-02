@@ -7,6 +7,8 @@
 Un ensemble de cartes prévues pour fonctionner ensemble autour d'un concept. Liste actuelle : [09-archetypes.md](09-archetypes.md).
 
 ## 1. Tiers (puissance de la carte)
+*Implémentation (2026-12-02) : champ `tier` sur les cartes, table des exceptions dans `src/data/tiers.ts`, valeur par défaut = le minimum du grade (`src/core/tiers.ts`), affiché sur chaque carte. Le tier est intrinsèque : le joueur ne peut pas le modifier. Voir [22](22-visualiseur-de-cartes.md).*
+
 « Points » = **ATK + PV par point d'énergie** (la mesure de Romain, vérifiée sur la collection de test : 12 à 20 par énergie, donc tout y est actuellement de tier D).
 
 | Tier | Rareté | Puissance | Passif | Achat (shop) | Revente |

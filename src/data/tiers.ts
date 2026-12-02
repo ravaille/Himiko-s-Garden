@@ -1,0 +1,38 @@
+import type { Tier } from "../core/types";
+
+/**
+ * Tiers of the cards that are not common (docs/design/15-tiers-sets-acquisition.md; the tier belongs to the card).
+ * A card absent from this table has the lowest tier its rank allows: common for ordinary cards, uncommon for colonels
+ * and lieutenants, rare for Generals (the five starter Generals are rare).
+ * Romain's rule: every starter-deck card is common, so none of them is listed here.
+ * 🟡 Proposals by Claude from the design docs, to be corrected by Romain card by card.
+ */
+export const TIER_OVERRIDES: Record<string, Tier> = {
+  // Skeletons: cards kept out of the starter deck (a common, weaker version stands in the deck).
+  "sk-bolt": "B",
+  "sk-ritual": "C",
+  "sk-reap": "B",
+  "sk-shroud": "B",
+  // Demons
+  "dm-offering": "C",
+  "dm-devourer": "B",
+  "dm-collector": "B",
+  "dm-furnace": "B",
+  "dm-resonance": "B",
+  "dm-market": "B",
+  "dm-apocalypse": "A",
+  // Samurai (Olga's cards and the ones outside the starter deck)
+  "gen-nobunaga": "A",
+  "sa-ronin": "C",
+  "sa-banner": "B",
+  "sa-castle": "B",
+  "sa-arrows": "B",
+  "sa-shogun-guard": "A",
+  "sa-sekigahara": "A",
+  "sa-hachiman": "S",
+  "sa-shogun-ashigaru": "B",
+  "sa-shogun-errant": "B",
+  "sa-cuirassier": "B",
+  "sa-shogun-rider": "B",
+  "sa-shogun-master": "B",
+};

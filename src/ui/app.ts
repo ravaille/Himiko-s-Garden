@@ -355,7 +355,10 @@ function render(): void {
   }
   if (screen === "world") return renderWorld();
   if (screen === "deck") {
+    const scroll = root.querySelector(".collection")?.scrollTop ?? 0;
     root.innerHTML = deckbuilderHtml() + menuHtml();
+    const col = root.querySelector(".collection");
+    if (col) col.scrollTop = scroll;
     return;
   }
   const me = game.players[HUMAN];

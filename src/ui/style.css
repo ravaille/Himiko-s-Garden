@@ -55,7 +55,7 @@ button.primary { background: var(--accent); border-color: var(--accent); font-we
   position: absolute; top: 3cqw; left: 3cqw; width: 18cqw; height: 18cqw; border-radius: 50%;
   background: #3a63d8; display: grid; place-items: center; font-weight: 700; font-size: 11cqw; z-index: 1;
 }
-.card .name { font-weight: 600; padding: 0 0 0 18cqw; line-height: 1.15; min-height: 2.3em; display: flex; align-items: center; justify-content: center; }
+.card .name { font-weight: 600; padding: 0 11cqw 0 18cqw; line-height: 1.15; min-height: 2.3em; display: flex; align-items: center; justify-content: center; }
 .card .art { font-size: 30cqw; display: grid; place-items: center; }
 .card .pers { font-size: 8cqw; color: var(--muted); }
 .card .stats { display: flex; justify-content: space-between; font-weight: 700; font-size: 10.5cqw; padding-top: 1cqw; }
@@ -231,3 +231,15 @@ button.primary { background: var(--accent); border-color: var(--accent); font-we
 .decktabs button.on { background: var(--accent); border-color: var(--accent); }
 
 button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* Rarity badge: the tier belongs to the card (D common, C uncommon, B rare, A legendary, S mythic). */
+.tier { position: absolute; top: 3cqw; right: 3cqw; width: 11cqw; height: 11cqw; border-radius: 50%; display: grid; place-items: center; font-size: 6.5cqw; font-weight: 800; color: #111; z-index: 1; }
+.tier-D { background: #9aa0aa; }
+.tier-C { background: #5ecb7a; }
+.tier-B { background: #4aa3ff; }
+.tier-A { background: #c77dff; box-shadow: 0 0 6px #c77dffaa; }
+.tier-S { background: linear-gradient(135deg, #ffd24a, #ff7a3a); box-shadow: 0 0 8px #ffb347cc; }
+.tier.inline { position: static; display: inline-grid; width: 1.35em; height: 1.35em; font-size: .7rem; vertical-align: middle; }
+.filters .search { flex: 1 1 280px; min-width: 200px; }
+.filters button { background: var(--panel); color: var(--ink); border: 1px solid #3a3358; border-radius: 6px; padding: 6px 10px; font: inherit; cursor: pointer; }
+.summary { margin: 4px 0 0; font-size: .85rem; color: var(--muted); }

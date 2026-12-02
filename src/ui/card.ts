@@ -1,4 +1,5 @@
 import type { CardDef } from "../core/types";
+import { TIER_LABEL, tierOf } from "../core/tiers";
 import { PERSONALITY, effectLines, keywordLabels } from "./labels";
 
 /** Rules text shown on the card. Effects will plug in here; for now: the special offering value. */
@@ -12,10 +13,16 @@ function cardText(def: CardDef): string {
   return lines.join(" ");
 }
 
+/** Rarity badge (the tier belongs to the card; the player cannot change it). */
+function tierBadge(def: CardDef): string {
+  const t = tierOf(def);
+  return `<div class="tier tier-${t}" title="${TIER_LABEL[t]}">${t}</div>`;
+}
+
 function buildingHtml(def: CardDef, hp: number): string {
   const text = cardText(def);
   return `<div class="card kind-building has-text" title="Bâtiment : se pose sur l'une de tes cases, actif tout de suite. Les attaques automatiques l'ignorent (sauf Démolisseur et Berzerk).">
-    <div class="cost">${def.cost}</div>
+    <div class="cost">${def.cost}</div>${tierBadge(def)}
     <div class="name">${def.name}</div>
     <div class="art">🏯</div>
     <div class="text">${text}</div>
@@ -29,7 +36,7 @@ function spellHtml(def: CardDef): string {
   const isEquip = def.equipment ?? (def.spell?.target === "allyUnit" && def.spell.do.some((a) => a.kind === "buff"));
   const label = isEquip ? "Équipement" : "Sort";
   return `<div class="card kind-spell has-text" title="${label} : se joue depuis la main, puis va au cimetière.">
-    <div class="cost">${def.cost}</div>
+    <div class="cost">${def.cost}</div>${tierBadge(def)}
     <div class="name">${def.name}</div>
     <div class="art">${isEquip ? "🗡️" : "✨"}</div>
     <div class="text">${text}</div>
@@ -52,7 +59,7 @@ export function cardHtml(def: CardDef, hp: number = def.hp, attack: number = def
   const rank = def.rank ? ` rank-${def.rank}` : "";
   const text = cardText(def);
   return `<div class="card pers-${def.personality}${rank}${text ? " has-text" : ""}" title="${p.label} : ${p.help}">
-    <div class="cost">${def.cost}</div>
+    <div class="cost">${def.cost}</div>${tierBadge(def)}
     <div class="name">${def.name}</div>
     <div class="art">${p.icon}</div>
     <div class="text">${text}</div>

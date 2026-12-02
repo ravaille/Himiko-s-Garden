@@ -1,6 +1,9 @@
 import { DECK_MAX, DECK_MIN, RANK_LIMIT, activeRule, autoFill, canAdd, maxCopies, validateDeck } from "../core/deckrules";
 import type { CardDef, Rank } from "../core/types";
+import { TIER_LABEL, TIER_ORDER, tierOf } from "../core/tiers";
 import { COLLECTION, cardById } from "../data/collection";
+import { ARCHETYPES, SETS, archetypeOf } from "../data/sets";
+import { KIND_LABEL, SORT_LABEL, compareBy, kindOf, matchesQuery, type Kind, type SortKey } from "./cardsearch";
 import { cardHtml } from "./card";
 import { RACE, RANK } from "./labels";
 
@@ -38,7 +41,9 @@ function loadStore(): Store {
 
 let store: Store = loadStore();
 let deck: CardDef[] = loadDeck();
-const filters = { race: "", type: "", cost: "", text: "" };
+/** The viewer's filters: the text search also reads the rules text of the cards (« vol de vie », « pioche »...). */
+const FILTER_DEFAULTS = { text: "", kind: "", rank: "", set: "", archetype: "", tier: "", race: "", cost: "", sort: "cost" };
+const filters = { ...FILTER_DEFAULTS };
 let notice = "";
 
 function loadDeck(): CardDef[] {
@@ -70,13 +75,18 @@ export function duelBlockers(): string[] {
   return validateDeck(deck).map((i) => i.message);
 }
 
-const sortCards = (a: CardDef, b: CardDef) => a.cost - b.cost || a.name.localeCompare(b.name);
+const sortCards = compareBy("cost");
 
 function matches(c: CardDef): boolean {
+  if (!matchesQuery(c, filters.text)) return false;
+  if (filters.kind && kindOf(c) !== filters.kind) return false;
+  if (filters.rank && (filters.rank === "none" ? !!c.rank : c.rank !== filters.rank)) return false;
+  const arch = archetypeOf(c);
+  if (filters.set && (filters.set === "other" ? !!arch : arch?.set !== filters.set)) return false;
+  if (filters.archetype && (filters.archetype === "other" ? !!arch : arch?.label !== filters.archetype)) return false;
+  if (filters.tier && tierOf(c) !== filters.tier) return false;
   if (filters.race && c.race !== filters.race) return false;
-  if (filters.type && !c.types?.includes(filters.type)) return false;
   if (filters.cost && (filters.cost === "6" ? c.cost < 6 : c.cost !== Number(filters.cost))) return false;
-  if (filters.text && !c.name.toLowerCase().includes(filters.text.toLowerCase())) return false;
   return true;
 }
 
@@ -101,21 +111,37 @@ function select(id: string, value: string, opts: [string, string][]): string {
 }
 
 function collectionHtml(): string {
-  const all = COLLECTION.filter(matches).sort(sortCards);
+  const all = COLLECTION.filter(matches).sort(compareBy(filters.sort as SortKey));
   const generals = all.filter((c) => c.rank === "general");
   const officers = all.filter((c) => c.rank === "colonel" || c.rank === "lieutenant");
   const normal = all.filter((c) => !c.rank);
+  const ofKind = (k: Kind) => normal.filter((c) => kindOf(c) === k);
   const races = [...new Set(COLLECTION.map((c) => c.race).filter(Boolean))] as (keyof typeof RACE)[];
-  const types = [...new Set(COLLECTION.flatMap((c) => c.types ?? []))].sort();
+  const pair = (v: string, l: string): [string, string] => [v, l];
+  const kinds = (Object.keys(KIND_LABEL) as Kind[]).map((k) => `${all.filter((c) => kindOf(c) === k).length} ${KIND_LABEL[k].toLowerCase()}s`).join(" · ");
+  const tiers = TIER_ORDER.map((t) => [t, all.filter((c) => tierOf(c) === t).length] as const)
+    .filter(([, n]) => n > 0)
+    .map(([t, n]) => `<span class="tier tier-${t} inline" title="${TIER_LABEL[t]}">${t}</span> ${n}`)
+    .join(" ");
+  const changed = (Object.keys(FILTER_DEFAULTS) as (keyof typeof FILTER_DEFAULTS)[]).some((k) => filters[k] !== FILTER_DEFAULTS[k]);
   return `<div class="filters">
-      <input data-filter="text" placeholder="Nom…" value="${filters.text}">
-      ${select("race", filters.race, [["", "Toutes races"], ...races.map((r): [string, string] => [r, RACE[r]])])}
-      ${select("type", filters.type, [["", "Tous types"], ...types.map((t): [string, string] => [t, `[${t}]`])])}
-      ${select("cost", filters.cost, [["", "Tout coût"], ...[1, 2, 3, 4, 5].map((n): [string, string] => [String(n), `Coût ${n}`]), ["6", "Coût 6+"]])}
+      <input data-filter="text" placeholder="Rechercher : nom, effet, mot-clé (vol de vie, pioche…)" value="${filters.text.replace(/"/g, "&quot;")}" class="search">
+      ${select("kind", filters.kind, [pair("", "Tous genres"), ...(Object.keys(KIND_LABEL) as Kind[]).map((k) => pair(k, `${KIND_LABEL[k]}s`))])}
+      ${select("rank", filters.rank, [pair("", "Tous grades"), pair("general", "Généraux"), pair("colonel", "Colonels"), pair("lieutenant", "Lieutenants"), pair("none", "Sans grade")])}
+      ${select("set", filters.set, [pair("", "Tous les sets"), ...SETS.map((n) => pair(n, n)), pair("other", "Hors sets (test)")])}
+      ${select("archetype", filters.archetype, [pair("", "Tous archétypes"), ...ARCHETYPES.map((a) => pair(a.label, a.label)), pair("other", "Autres (test)")])}
+      ${select("tier", filters.tier, [pair("", "Toutes raretés"), ...TIER_ORDER.map((t) => pair(t, `${TIER_LABEL[t]} (${t})`))])}
+      ${select("race", filters.race, [pair("", "Toutes races"), ...races.map((r) => pair(r, RACE[r]))])}
+      ${select("cost", filters.cost, [pair("", "Tout coût"), ...[1, 2, 3, 4, 5].map((n) => pair(String(n), `Coût ${n}`)), pair("6", "Coût 6+")])}
+      ${select("sort", filters.sort, (Object.keys(SORT_LABEL) as SortKey[]).map((k) => pair(k, `Trier : ${SORT_LABEL[k]}`)))}
+      ${changed ? '<button data-act="filters-reset" title="Effacer la recherche et les filtres">✕ Réinitialiser</button>' : ""}
     </div>
-    ${section("Registre des gradés : Généraux (1 par deck, contrainte possible)", generals)}
-    ${section("Registre des gradés : Colonels et Lieutenants", officers)}
-    ${section("Cartes", normal)}
+    <p class="summary"><b>${all.length}</b> carte${all.length > 1 ? "s" : ""} sur ${COLLECTION.length} · ${kinds} · ${tiers}</p>
+    ${section("Généraux (1 par deck, contrainte possible)", generals)}
+    ${section("Gradés : Colonels et Lieutenants", officers)}
+    ${section("Unités", ofKind("unit"))}
+    ${section("Bâtiments", ofKind("building"))}
+    ${section("Sorts et équipements", ofKind("spell"))}
     ${all.length ? "" : '<p class="muted">Aucune carte ne correspond.</p>'}`;
 }
 
@@ -189,6 +215,10 @@ export function deckbuilderClick(t: HTMLElement): "duel" | "render" | null {
     return "render";
   }
   const act = t.closest<HTMLElement>("[data-act]")?.dataset.act;
+  if (act === "filters-reset") {
+    Object.assign(filters, FILTER_DEFAULTS);
+    return "render";
+  }
   if (act === "rename") {
     const n = prompt("Nom du deck :", store.names[store.active]);
     if (n && n.trim()) store.names[store.active] = n.trim().slice(0, 20);

@@ -18,6 +18,9 @@ export type Personality =
 
 export type Rank = "general" | "colonel" | "lieutenant";
 
+/** Rarity tier (docs/design/15): D common, C uncommon, B rare, A legendary, S mythic. */
+export type Tier = "D" | "C" | "B" | "A" | "S";
+
 /** Races (docs/design/02-cards.md). Types are free-form strings (open list, docs/design/09-archetypes.md). */
 export type Race = "human" | "henge" | "yurei" | "tsukumogami" | "oni" | "beast" | "demon" | "robot";
 
@@ -257,6 +260,8 @@ export interface CardDef {
   attack: number;
   hp: number;
   personality: Personality;
+  /** Rarity tier, intrinsic to the card; absent = the lowest tier its rank allows (see core/tiers.ts). */
+  tier?: Tier;
   /** Optional rank. Any card may have any rank for now (see docs/design/05-hierarchy.md). */
   rank?: Rank;
   race?: Race;

@@ -24,6 +24,7 @@
 | [design/19-archetype-ronins.md](design/19-archetype-ronins.md) | Archétype Ronins (duels, isolement), propositions | 🟡 brouillon |
 | [design/20-archetype-betes.md](design/20-archetype-betes.md) | Archétype Bêtes (meute, reproduction), propositions | 🟡 brouillon |
 | [design/21-decks-de-depart.md](design/21-decks-de-depart.md) | Decks de départ des cinq Généraux (général + 39 communes) | 🟡 brouillon |
+| [design/22-visualiseur-de-cartes.md](design/22-visualiseur-de-cartes.md) | Visualiseur de cartes du deck-building : recherche, filtres, tris, rareté | ✅ v1 |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Structure du code, choix techniques | 🟢 initial |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Publier sur GitHub Pages et itch.io | 🟢 initial |
 | [ITCH-PAGE.md](ITCH-PAGE.md) | Texte et réglages de la page itch.io | 🟢 |
