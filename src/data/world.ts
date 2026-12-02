@@ -48,6 +48,9 @@ const house = (g: Grid, x: number, y: number, w: number, door: number | null, ro
   if (door !== null) put(g, door, y + 2, "D");
 };
 
+// What the player thinks when trying to leave the neighbourhood before helping Olga (DRAFT, to be rewritten by Romain).
+const BLOCKED = ["Si je n'aide pas le vieux crouton, ma mère va me buter…", "Je préfère la vie. Direction la maison au bout du chemin."];
+
 // ------------------------------------------------------------------ the neighbourhood (a modern town)
 function hamlet(): WorldMap {
   const g = grid(24, 16, ".");
@@ -69,10 +72,7 @@ function hamlet(): WorldMap {
   put(g, 7, 7, "O");
   for (const y of [5, 6, 7, 8]) put(g, 0, y, "T"); // the street ends in the trees on the west side
   const warps: Warp[] = [
-    { x: 23, y: 5, to: "route1", tx: 1, ty: 5, dir: "right" },
-    { x: 23, y: 6, to: "route1", tx: 1, ty: 6, dir: "right" },
-    { x: 23, y: 7, to: "route1", tx: 1, ty: 7, dir: "right" },
-    { x: 23, y: 8, to: "route1", tx: 1, ty: 8, dir: "right" },
+    ...[5, 6, 7, 8].map((y) => ({ x: 23, y, to: "route1", tx: 1, ty: y, dir: "right" as Dir, needs: "olgaDone", blocked: BLOCKED })),
     { x: 4, y: 4, to: "home", tx: 5, ty: 6, dir: "up" },
     { x: 15, y: 4, to: "shop", tx: 4, ty: 5, dir: "up" },
     { x: 19, y: 11, to: "olga", tx: 4, ty: 6, dir: "up" },
@@ -85,7 +85,7 @@ function hamlet(): WorldMap {
     npcs: [
       npc("sign-hamlet", "Panneau", 9, 5, "down", "sign", "sign", ["Quartier (nom provisoire).", "Avenue : vers l'est →"]),
       npc("villager", "Habitant", 11, 8, "right", "talk", "villager", ["Bienvenue ! Ce quartier est un décor provisoire.", "Le vrai monde arrivera quand l'histoire sera écrite."]),
-      npc("vending", "Distributeur", 21, 8, "up", "vending", "vending", ["Un distributeur de boosters."]),
+      npc("vending", "Distributeur", 21, 8, "up", "vending", "vending", ["Une borne à boosters."]),
       npc("olga-out", "Olga", 20, 12, "left", "script", "olga", [], { script: "olgaOutside", unless: "olgaMet" }),
       npc("box1", "Carton", 18, 12, "down", "sign", "box", ["Un carton. Il est lourd."], { unless: "olgaMet" }),
       npc("box2", "Carton", 21, 12, "down", "sign", "box", ["Encore un carton. Qu'est-ce qu'il y a dedans ?"], { unless: "olgaMet" }),
@@ -97,7 +97,7 @@ function home(): WorldMap {
   return {
     id: "home",
     name: "Maison (provisoire)",
-    rows: ["##w#####w##", "#bfhhfvffp#", "#ffffffffR#", "#fffuuuffq#", "#fffuuuffq#", "#sssuuuffq#", "#fffffffff#", "#####d#####"],
+    rows: ["##w#####w##", "#bfhhfvffp#", "#fffffffff#", "#fffuuufff#", "#fffuuufff#", "#fffsssfff#", "#fffffffff#", "#####d#####"],
     warps: [{ x: 5, y: 7, to: "hamlet", tx: 4, ty: 5, dir: "down" }],
     npcs: [
       npc("pc", "PC", 8, 1, "down", "pc", "pc", ["Tu allumes le PC : c'est ici que tu gères tes decks."]),
@@ -112,7 +112,7 @@ function shop(): WorldMap {
     name: "Boutique (provisoire)",
     rows: ["##w####w##", "#iiiffiii#", "#ffffffff#", "#fxxxxfff#", "#ffffffff#", "#fffffffp#", "####d#####"],
     warps: [{ x: 4, y: 6, to: "hamlet", tx: 15, ty: 5, dir: "down" }],
-    npcs: [npc("shopkeeper", "Vendeur", 6, 3, "left", "shop", "shopkeeper", ["Bienvenue ! La boutique ouvrira bientôt."])],
+    npcs: [npc("shopkeeper", "Vendeur", 6, 3, "left", "shop", "shopkeeper", ["Bienvenue ! Désolé, la boutique n'ouvre que très bientôt.", "En attendant, tu peux essayer notre borne à boosters, dans la rue, à l'est. Elle vend des boosters pour trois séries."])],
   };
 }
 

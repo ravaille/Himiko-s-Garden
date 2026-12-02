@@ -31,7 +31,7 @@ export const BEATS: Beat[] = [
   {
     scene: "room",
     who: "Maman",
-    text: "Tu pourrais aller lui donner un coup de main ? Ça ne devrait pas te prendre bien longtemps.",
+    text: "Tu pourrais aller lui donner un coup de main demain matin ? Ça ne devrait pas te prendre bien longtemps.",
     choice: [
       { label: "Ok" },
       { label: "Pourquoi moi ?", reply: ["Parce que tu as beaucoup à apprendre d'un homme de cet âge ! Et puis, ça te fera sortir un peu."] },

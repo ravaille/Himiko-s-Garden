@@ -26,6 +26,8 @@ const afterDuel: Step[] = [
       olga("Mais ne fais pas cette tête. Tout le monde commence quelque part."),
       olga("Ce qui compte, ce n'est pas de gagner son premier duel. C'est d'avoir envie de livrer le suivant."),
       olga("Si tu veux progresser il te faudra voir du monde, voir le monde et rencontrer plus de joueurs !"),
+      // DRAFT (Romain's idea): what the player thinks after losing
+      { t: "say", text: "(Ce vieux crouton m'a donné les cartes qu'il ne voulait plus… son deck n'est évidemment pas du même niveau. Un jour, je lui montrerai.)" },
     ],
   },
 ];

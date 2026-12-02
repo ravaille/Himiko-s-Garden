@@ -110,7 +110,7 @@ function nameScreenHtml(): string {
   const l = draft.look;
   return `<div class="namebox creator"><h2>Qui es-tu ?</h2>
     <div class="creator-body">
-      <div class="preview"><canvas id="previewcv" width="16" height="24"></canvas></div>
+      <div class="preview"><canvas id="previewcv" width="32" height="48"></canvas></div>
       <div class="controls">
         <div class="row"><span>Je suis</span>
           <button class="${l.sex === "m" ? "on" : ""}" data-look="sex" data-v="m">♂ Un garçon</button>
@@ -167,7 +167,7 @@ function startAdventure(name: string): void {
   story.objective = "Aller voir le vieil homme, au bout du chemin.";
   story.flags.adventure = true;
   saveStory();
-  placeAt("home", 4, 5, "up");
+  placeAt("home", 5, 6, "up");
   screen = "world";
   render();
 }

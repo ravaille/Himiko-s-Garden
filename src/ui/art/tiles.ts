@@ -328,28 +328,46 @@ function door(s: Surface, c: TileCtx): void {
   s.rect(2, 15, 12, 1, "#bdb9b0"); // step
 }
 
+/** 5x5 pixel letters for the shop sign. */
+const LETTERS: Record<string, string[]> = {
+  S: [".####", "#....", ".###.", "....#", "####."],
+  H: ["#...#", "#...#", "#####", "#...#", "#...#"],
+  O: [".###.", "#...#", "#...#", "#...#", ".###."],
+  P: ["####.", "#...#", "####.", "#....", "#...."],
+};
+
+/** A trading card seen from the front, as shown in the window. */
+function miniCard(s: Surface, x: number, y: number, col: string): void {
+  s.rect(x, y, 5, 7, "#f4f1ea");
+  s.rect(x + 1, y + 1, 3, 3, col);
+  s.rect(x + 1, y + 1, 3, 1, shade(col, 1.3));
+  s.rect(x + 1, y + 5, 3, 1, shade(col, 0.8));
+  s.rect(x, y + 6, 5, 1, "#c9c3b4");
+}
+
 function shopFront(s: Surface, c: TileCtx): void {
   wallBase(s, c, "#d8dbe2");
-  // striped awning
+  // sign "SHOP" over the door: one letter per window tile (the door tile has none)
+  let idx = 0;
+  for (let n = 1; isWall(c.nb(-n, 0)); n++) if (c.nb(-n, 0) === "J") idx++;
+  s.rect(0, 0, 16, 7, "#2a3050");
+  s.rect(0, 6, 16, 1, "#12162c");
+  const letter = LETTERS["SHOP"[idx]];
+  if (letter) {
+    letter.forEach((row, y) => [...row].forEach((ch, x) => ch === "#" && s.set(5 + x, 1 + y, "#ffe58a")));
+  }
+  // striped awning under the sign
   for (let x = 0; x < 16; x++) {
     const stripe = (Math.floor((x + c.x * 16) / 4) % 2) === 0;
-    s.rect(x, 0, 1, 5, stripe ? "#d8453d" : "#f4f1ea");
-    s.set(x, 5, stripe ? "#d8453d" : "#f4f1ea");
-    if (x % 4 === 0 || x % 4 === 3) s.set(x, 6, stripe ? "#b8362f" : "#d9d5cc");
+    s.rect(x, 7, 1, 3, stripe ? "#d8453d" : "#f4f1ea");
   }
-  s.rect(0, 0, 16, 1, "#ffffff55");
-  // big shop window
-  s.rect(1, 7, 14, 7, "#2f3340");
-  s.rect(2, 8, 12, 5, "#8fc4ea");
-  s.rect(2, 8, 12, 1, "#bfe2f7");
-  for (let i = 0; i < 4; i++) s.set(3 + i, 12 - i, "#dff2fc");
-  // cards on display
+  // the window: trading cards on display, nothing else
+  s.rect(1, 10, 14, 5, "#2f3340");
+  s.rect(2, 11, 12, 4, "#8fc4ea");
+  s.rect(2, 11, 12, 1, "#bfe2f7");
   const cols = ["#e8587a", "#ffd24a", "#6ab8ff", "#9be07a"];
-  for (let i = 0; i < 3; i++) {
-    const x = 4 + i * 3 + (c.x % 2);
-    s.rect(x, 10, 2, 3, cols[(i + c.x) % 4]);
-    s.rect(x, 10, 2, 1, "#ffffffaa");
-  }
+  miniCard(s, 3, 11, cols[(c.x + idx) % 4]);
+  miniCard(s, 9, 11, cols[(c.x + idx + 2) % 4]);
 }
 
 // ------------------------------------------------------------------ interiors
@@ -458,18 +476,18 @@ const onFloor = (inner: Painter): Painter => (s, c) => {
   inner(s, c);
 };
 
-function bed(s: Surface): void {
+/** A rolled-up futon, tied with two straps, leaning in a corner. */
+function futon(s: Surface): void {
   const t = new Surface(16, 16);
-  t.rect(1, 1, 14, 14, "#7a5232");
-  t.rect(2, 2, 12, 12, "#f1efe8");
-  t.rect(3, 3, 10, 4, "#ffffff");
-  t.rect(3, 6, 10, 1, "#d9d6cc");
-  t.rect(2, 7, 12, 7, "#4f7fd0");
-  t.rect(2, 7, 12, 1, "#7aa3e8");
-  for (let x = 3; x < 14; x += 3) t.rect(x, 9, 1, 5, "#3f6bb8");
-  t.rect(2, 13, 12, 1, "#3f6bb8");
+  t.rect(3, 6, 11, 8, "#8aa7d8");
+  t.rect(3, 6, 11, 2, "#b5c9ec");
+  t.rect(3, 12, 11, 2, "#6b86b8");
+  t.rect(1, 7, 3, 6, "#dde6f6"); // the rolled end
+  t.rect(2, 8, 1, 4, "#aebfe0");
+  t.rect(5, 6, 1, 8, "#d8453d"); // straps
+  t.rect(10, 6, 1, 8, "#d8453d");
   t.outline(OUT);
-  s.rect(2, 14, 13, 2, "#00000030");
+  s.rect(1, 14, 14, 2, "#00000030");
   s.blit(t, 0, 0);
 }
 
@@ -697,7 +715,7 @@ PAINTERS.R = onFloor((s) => fridge(s));
 PAINTERS.x = onFloor(shopCounter);
 PAINTERS.i = onFloor(shopShelf);
 PAINTERS.v = onFloor((s) => tvUnit(s));
-PAINTERS.b = onFloor((s) => bed(s));
+PAINTERS.b = onFloor((s) => futon(s));
 
 /** Characters whose look changes with their neighbours (so the cache key must include them). */
 const NEIGHBOUR_AWARE = new Set(["r", "a", "e", "m", "n", "z", "~", "K", "Y", "X", "H", "J", "D", "u", "s", "t", "q", "x", "O", "C", "w", "#", "d"]);

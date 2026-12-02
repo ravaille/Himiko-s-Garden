@@ -55,7 +55,7 @@ export const TILES: Record<string, TileDef> = {
   f: { name: "parquet", walkable: true },
   k: { name: "carrelage", walkable: true },
   u: { name: "tapis", walkable: true },
-  b: { name: "lit", walkable: false },
+  b: { name: "futon", walkable: false },
   s: { name: "canapé", walkable: false },
   t: { name: "table", walkable: false },
   h: { name: "étagère", walkable: false },
@@ -105,6 +105,9 @@ export interface Warp {
   ty: number;
   /** Facing after the warp (defaults to the walking direction). */
   dir?: Dir;
+  /** The way is closed until this story flag is set; the player says `blocked` to themselves instead. */
+  needs?: string;
+  blocked?: string[];
 }
 
 export interface WorldMap {
@@ -164,6 +167,8 @@ export function isWalkable(m: WorldMap, x: number, y: number, flags?: Flags): bo
 export interface MoveResult {
   moved: boolean;
   warped: boolean;
+  /** The way is closed: what the player thinks about it. */
+  blocked?: string[];
 }
 
 /** Turns toward `dir` and walks one tile if it is free; walking onto a warp tile changes map. Mutates `state`. */
@@ -173,6 +178,8 @@ export function move(maps: Maps, state: WorldState, dir: Dir): MoveResult {
   const nx = state.x + DIRS[dir].dx;
   const ny = state.y + DIRS[dir].dy;
   if (!isWalkable(m, nx, ny, state.flags)) return { moved: false, warped: false };
+  const closed = m.warps.find((w) => w.x === nx && w.y === ny && w.needs && !state.flags?.[w.needs]);
+  if (closed) return { moved: false, warped: false, blocked: closed.blocked ?? ["Pas encore."] };
   state.x = nx;
   state.y = ny;
   const warp = m.warps.find((w) => w.x === nx && w.y === ny);

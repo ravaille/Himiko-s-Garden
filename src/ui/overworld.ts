@@ -249,10 +249,10 @@ function runEvent(ev: WorldEvent): void {
       hooks.openDeck();
       return;
     case "shop":
-      runEvent({ type: "dialog", lines: ["(La boutique n'est pas encore implémentée.)"] });
-      return;
+      return; // the shop is not open yet: the shopkeeper only talks
     case "vending":
-      runEvent({ type: "dialog", lines: ["(Le distributeur de boosters n'est pas encore implémenté.)"] });
+      // Not working yet (planned: 100 H# per booster, one per set, see docs/ROADMAP.md).
+      runEvent({ type: "dialog", lines: ["L'écran affiche : « Bientôt disponible : boosters Himiko's protector, Earth invader et Beast and creature. »"] });
       return;
   }
 }
@@ -379,6 +379,7 @@ export function sceneDuelResult(won: boolean): void {
 function step(dir: Dir, now: number): void {
   const before = { x: state.x, y: state.y };
   const r = move(MAPS, state, dir);
+  if (r.blocked) return runEvent({ type: "dialog", lines: r.blocked });
   if (!r.moved) return;
   if (r.warped) {
     fadeStart = now;

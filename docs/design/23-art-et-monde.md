@@ -25,6 +25,13 @@
 Dehors : `.` herbe · `,` trottoir · `r a e m n` route (a/e : voies avec pointillés au milieu ; m/n : voies verticales) · `z` passage piéton · `~` eau · `T` arbre · `B` buisson · `F` fleurs · `K` haie · `P` clôture · `U` lampadaire · `C O` voiture (moitié gauche, moitié droite) · `Y X` toits · `H` façade · `J` vitrine · `D` porte.
 Dedans : `#` mur · `w` fenêtre · `d` porte · `f` parquet · `k` carrelage · `u` tapis · `b` lit · `s` canapé · `t` table · `h` étagère · `p` plante · `q` plan de travail · `R` frigo · `x` comptoir · `i` rayon · `v` meuble télé · `g` chaise.
 
+## Retouches du 2026-12-02 (soir)
+- Maison : un seul salon cohérent (canapé, télé, PC, étagères, tapis, plante) ; le lit devient un **futon roulé** ; plus de frigo ni de cuisine (une maison à plusieurs pièces viendra peut-être).
+- Boutique : enseigne **SHOP** en lettres sur la façade, et **cartes à jouer** visibles dans les vitrines.
+- Tant que le joueur n'a pas aidé Olga, **il refuse de quitter le quartier** (« Si je n'aide pas le vieux crouton, ma mère va me buter… Je préfère la vie. »), via `needs`/`blocked` sur les sorties (`core/world.ts`).
+- Après un duel perdu contre Olga, le joueur **pense** : « Ce vieux crouton m'a donné les cartes qu'il ne voulait plus… Un jour, je lui montrerai. » ; la maman de la cinématique demande d'aider le voisin **demain matin**.
+- Le vendeur dit que la boutique ouvre bientôt et envoie le joueur à la **borne à boosters** (pas encore fonctionnelle : « bientôt disponible »).
+
 ## À faire ensuite (non fait)
 - **Les 5 premières minutes** : lisser le parcours (maison → quartier → Olga → premier duel), dialogues et rythme ; tout est encore du texte provisoire.
 - Portraits de dialogue, plus de mobilier et de décors (parc, magasins, école…), cycle jour/nuit, vrai art fait à la main.

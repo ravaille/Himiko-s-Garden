@@ -73,7 +73,7 @@ export const TUTORIAL_STEPS: TutoStep[] = [
   },
   {
     title: "À toi de jouer !",
-    text: "C'est la fin du tutoriel. Olga est redoutable : si tu perds, ce n'est pas grave, c'est comme ça qu'on apprend !",
+    text: "C'est la fin du tutoriel. Il est prévu que tu perdes ce premier duel : c'est comme ça qu'on apprend !",
     light: [],
   },
 ];
