@@ -131,3 +131,15 @@ Trois variantes du même deck Ronin (41 cartes), avec Musashi, Kojiro ou Himura 
 - ⚠ Contre les Squelettes : 32-43 % (un contre naturel : essaim contre peu d'unités). Kojiro tient le mieux.
 - ⚠ **Olga est à 86-89 % contre les Ronins**, juste sous l'objectif de 90 %. Piste : un clone rare de plus dans son deck.
 - Le résultat dépend de l'IA : elle n'utilise pas les magies de duel aussi bien qu'un joueur.
+
+## Simulation n°9 : le 5ᵉ archétype, les Bêtes (2026-12-02, 150 duels par sens)
+Deck de 41 cartes (Loup + 2 colonels + 2 lieutenants + 10 communes ×3 + 2 magies ×3). Trois passes de stats : base trop faible (9-23 %), puis +35 %, +12 %, −6 %. Romain a validé de laisser les decks de départ « full communes » avec de la marge pour les cartes plus rares, et d'accepter les contres (Ronins contre Squelettes, etc.).
+
+| Ligne contre colonne | Squelettes | Démons | Samouraïs | Ronins (3 variantes) | Olga |
+|---|---|---|---|---|---|
+| **Bêtes** | 45 % | 31 % | 55 % | 55 à 69 % | 11 % |
+
+- ✅ 45 % contre les Squelettes, 55 % contre les Samouraïs.
+- ⚠ **Démons : 31 %** (les Démons font 69 %) ; contre naturel, comme Ronins contre Squelettes.
+- Les Bêtes écrasent les Ronins (un seul gros duelliste isolé contre une meute) : contre accepté.
+- ⚠ Olga gagne **87 %** contre les Bêtes (objectif ≥ 90 %), comme contre les Ronins (86-89 %).

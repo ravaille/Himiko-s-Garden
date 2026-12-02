@@ -51,6 +51,7 @@ export type Trigger =
   | "kill" // when it kills a card (alive at that moment)
   | "allyKill" // when another card of its side kills a card in combat; `subject` narrows the killer
   | "allyPlay" // when another card of its side is placed; `subject` narrows the placed card
+  | "enemyPlayFacing" // when an enemy card is placed on the slot in front of it (even during the enemy's turn)
   | "attacked" // when an enemy attacks this card (before the blow lands; the attacker is the "source")
   | "allyDeath" // when another card of its side dies
   | "enemyDeath" // when a card of the other side dies
@@ -82,6 +83,7 @@ export type Selector =
   | "randomAlly" // a random other friendly card
   | "adjacentOne" // the weakest friendly card next to it
   | "killer" // the card that just killed (allyKill)
+  | "weakestAlly" // the friendly card (not itself) with the fewest attack + HP
   | "chosen2"; // the second target picked by the player (duel spells: the enemy card)
 
 /** Things that can be counted (docs/design/08-effects-format.md: conditions and scaling). */
@@ -183,11 +185,13 @@ export type Action =
   /** The carrying card cancels the next blow aimed at it (use with "attacked"). */
   | { kind: "evade" }
   /** The carrying card attacks once more, right now. */
-  | { kind: "extraAttack" }
+  | { kind: "extraAttack"; at?: "facing" }
+  /** Puts a copy of the carrying card on a free slot of its side. */
+  | { kind: "duplicate" }
   /** Fires the "death" effects of the targets as if they had just died (they stay on the board). */
   | { kind: "triggerDeath"; to: Selector }
   /** The carrying card absorbs the stats of its adjacent friendly cards and destroys them. */
-  | { kind: "devour" }
+  | { kind: "devour"; of?: Selector }
   /** Passive: effects of friendly cards matching `where` (and firing on `on`) happen twice. */
   | { kind: "echo"; on?: Trigger; where?: CardFilter }
   /** Passive from the deck: friendly cards matching `where` get this effect. */
@@ -229,6 +233,8 @@ export interface Effect {
   subject?: CardFilter;
   /** The effect replaces a default rule: "fatigue" = the king no longer loses 10 HP when drawing from an empty deck. */
   replaces?: "fatigue";
+  /** Only every N own turns spent on the board (N = 2: its 2nd, 4th... turn). */
+  every?: number;
   /** Fires at most once per turn (turn = state.turn). */
   oncePerTurn?: boolean;
   do: Action[];

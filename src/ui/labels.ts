@@ -10,6 +10,7 @@ const TRIGGER: Record<Trigger, string> = {
   allyKill: "Quand un allié tue une carte",
   allyPlay: "Quand un allié est posé",
   attacked: "Quand elle est attaquée",
+  enemyPlayFacing: "Quand un ennemi est posé en face (même pendant son tour)",
   allyDeath: "Quand un allié meurt",
   enemyDeath: "Quand un ennemi meurt",
   kingHit: "Quand ton Roi est touché",
@@ -41,6 +42,7 @@ const SELECTOR: Record<Selector, string> = {
   adjacentOne: "l'allié adjacent le plus faible",
   killer: "celui qui a tué",
   chosen2: "la seconde cible",
+  weakestAlly: "l'allié le plus faible",
 };
 
 const COUNTER: Record<Counter, string> = {
@@ -121,11 +123,13 @@ function actionText(a: Action): string {
     case "evade":
       return "esquive le coup";
     case "extraAttack":
-      return "attaque une seconde fois";
+      return a.at === "facing" ? "attaque l'ennemi en face" : "attaque une seconde fois";
+    case "duplicate":
+      return "se duplique";
     case "triggerDeath":
       return `déclenche l'effet de mort de ${SELECTOR[a.to]}`;
     case "devour":
-      return "dévore ses voisins alliés (ajoute leurs stats aux siennes)";
+      return a.of ? `dévore ${SELECTOR[a.of]} (gagne toutes ses stats)` : "dévore ses voisins alliés (ajoute leurs stats aux siennes)";
     case "echo":
       return `les effets${a.on ? ` « ${TRIGGER[a.on]} »` : ""} des cartes ${filterText(a.where) || "alliées"} s'activent 2 fois`;
     case "grantEffect":
@@ -158,7 +162,7 @@ export function effectLines(def: CardDef): string[] {
     const first = def.spell.target ? who[def.spell.target] : "Se joue n'importe où.";
     lines.push(`${first} ${def.spell.do.map(actionText).join(", ")}.`);
   }
-  return lines.concat((def.effects ?? []).map((e: Effect) => `${e.zone === "deck" ? "Depuis le deck · " : ""}${TRIGGER[e.on]}${e.subject ? ` (cartes ${filterText(e.subject)})` : ""}${e.replaces === "fatigue" ? " (au lieu de perdre 10 PV)" : ""}${e.oncePerTurn ? " (une fois par tour)" : ""}${e.if?.length ? ` (si ${e.if.map(conditionText).join(" et ")})` : ""} : ${e.do.map(actionText).join(", ")}.`));
+  return lines.concat((def.effects ?? []).map((e: Effect) => `${e.zone === "deck" ? "Depuis le deck · " : ""}${TRIGGER[e.on]}${e.subject ? ` (cartes ${filterText(e.subject)})` : ""}${e.replaces === "fatigue" ? " (au lieu de perdre 10 PV)" : ""}${e.every ? ` (tous les ${e.every} tours)` : ""}${e.oncePerTurn ? " (une fois par tour)" : ""}${e.if?.length ? ` (si ${e.if.map(conditionText).join(" et ")})` : ""} : ${e.do.map(actionText).join(", ")}.`));
 }
 
 /** Display text of the keywords a card has. */

@@ -75,6 +75,8 @@ function matches(state: GameState, e: Effect, c: Ctx, ev: GameEvent): boolean {
       return ev.type === "died" && ev.killerUid != null && ev.side !== c.side && !!state.players[c.side].board.some((u) => u?.uid === ev.killerUid);
     case "allyPlay":
       return ev.type === "played" && ev.side === c.side && ev.uid !== uid;
+    case "enemyPlayFacing":
+      return ev.type === "played" && ev.side !== c.side && !!c.unit && ev.slot === c.slot;
     case "attacked":
       return ev.type === "attack" && ev.side !== c.side && !!c.unit && !ev.building && ev.target === c.slot;
     case "allyDeath":
@@ -238,6 +240,10 @@ function resolve(state: GameState, c: Ctx, sel: Selector, ev: GameEvent | null, 
       const u = state.players[ch.side].board[ch.slot];
       return u ? [{ kind: "unit", side: ch.side, unit: u }] : [];
     }
+    case "weakestAlly": {
+      const weakest = units(state, c.side).filter((u) => u !== c.unit).sort((a, b) => a.attack + a.hp - (b.attack + b.hp))[0];
+      return weakest ? asRefs(c.side, [weakest]) : [];
+    }
     case "chosen2": {
       const ch = c.chosen2;
       const u = ch && ch.kind === "unit" ? state.players[ch.side].board[ch.slot] : null;
@@ -355,7 +361,7 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       return;
     case "devour": {
       if (!c.unit) return;
-      const prey = resolve(state, c, "adjacent", ev).flatMap((r) => (r.kind === "unit" ? [r.unit] : []));
+      const prey = resolve(state, c, action.of ?? "adjacent", ev).flatMap((r) => (r.kind === "unit" ? [r.unit] : []));
       for (const u of prey) {
         c.unit.attack += u.attack;
         c.unit.maxHp += u.maxHp;
@@ -387,7 +393,10 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       if (c.unit) c.unit.evade = true;
       return;
     case "extraAttack":
-      if (c.unit) attackAgain(state, c.side, c.unit);
+      if (c.unit) attackAgain(state, c.side, c.unit, action.at);
+      return;
+    case "duplicate":
+      if (c.unit) summonUnit(state, c.side, c.def);
       return;
     case "echo":
     case "grantEffect":
@@ -542,6 +551,7 @@ function runEffects(state: GameState, ev: GameEvent): void {
       const alive = c.deck || (c.unit ? p.board[c.slot] === c.unit : p.buildings[c.slot] === c.building);
       if (!alive && e.on !== "death") continue;
       if (!(matches(state, e, c, ev) && holds(state, c, e.if) && subjectOk(state, e, ev))) continue;
+      if (e.every && (!c.unit || (c.unit.age ?? 0) <= 0 || (c.unit.age ?? 0) % e.every !== 0)) continue;
       if (e.oncePerTurn && owner) {
         if (owner.fired?.[i] === state.turn) continue;
         (owner.fired ??= {})[i] = state.turn;

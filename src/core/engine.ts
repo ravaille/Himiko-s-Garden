@@ -613,10 +613,15 @@ export function duelToDeath(state: GameState, firstSide: 0 | 1, first: Unit, sec
 }
 
 /** The card attacks once more, right now (an effect granting an extra attack). */
-export function attackAgain(state: GameState, side: 0 | 1, unit: Unit): void {
+export function attackAgain(state: GameState, side: 0 | 1, unit: Unit, at?: "facing"): void {
   const slot = state.players[side].board.indexOf(unit);
   if (slot < 0 || state.winner !== null) return;
-  const chosen = nextTarget(state, side, slot, unit);
+  let chosen: Target;
+  if (at === "facing") {
+    const foe = state.players[side === 0 ? 1 : 0].board[slot];
+    if (!foe || !canTarget(unit, foe)) return;
+    chosen = { kind: "unit", slot, unit: foe };
+  } else chosen = nextTarget(state, side, slot, unit);
   attackWith(state, side, slot, unit, chosen, []);
 }
 

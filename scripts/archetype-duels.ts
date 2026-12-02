@@ -5,6 +5,7 @@ import { validateDeck } from "../src/core/deckrules";
 import { newGame } from "../src/core/engine";
 import type { CardDef } from "../src/core/types";
 import * as A from "../src/data/archetypes";
+import * as B from "../src/data/beasts";
 import * as R from "../src/data/ronins";
 import * as S from "../src/data/samurai";
 
@@ -47,6 +48,12 @@ const ronins = (general: CardDef): CardDef[] => [
   ...[R.RN_VAGABOND, R.RN_DUELIST, R.RN_SWORDSMAN, R.RN_BLADE, R.RN_SHADOW, R.RN_MASTER, R.RN_LEGEND, R.RO_DUEL, R.RO_BLADE_SWAP, R.RO_FOCUS, R.RO_RESOLVE, R.RO_TEMPLE].flatMap((c) => times(c, 3)),
 ];
 
+// Beasts: volume and pack effects.
+const beasts: CardDef[] = [
+  B.BIG_BAD_WOLF, B.FOOL_RABBIT, B.SHARKONADO, B.CYCLOPS, B.TRICLOPS,
+  ...[B.BUNNY, B.PUP, B.JACKAL, B.GREY_WOLF, B.DOE, B.SHE_WOLF, B.BEAR, B.PANTHER, B.PACK_LEADER, B.TIGER, B.HOWL, B.LITTER].flatMap((c) => times(c, 3)),
+];
+
 const all: Record<string, CardDef[]> = {
   Squelettes: skeletons,
   Démons: demons,
@@ -54,6 +61,7 @@ const all: Record<string, CardDef[]> = {
   "Ronins (Musashi)": ronins(R.MUSASHI),
   "Ronins (Kojiro)": ronins(R.KOJIRO),
   "Ronins (Himura)": ronins(R.HIMURA),
+  "Bêtes (Loup)": beasts,
   "Olga (Nobunaga)": olga,
 };
 // Optional filter: npx tsx scripts/archetype-duels.ts 150 Ronins   (only the decks whose name contains "Ronins" plus the others as opponents)
