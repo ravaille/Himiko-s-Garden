@@ -12,7 +12,7 @@
 2. **Économie** : borne à boosters (1 par set, 100 H#), boutique (12 cartes, reroll de 20 min non exploitable, prix d'achat/revente), récompenses de victoire (cartes, H#), échanges, champions régionaux et quêtes. Elle alimente l'inventaire, aujourd'hui limité au deck de départ.
 3. **Cartes à coder** : Invocation macabre (mot-clé temporaire), Sylfur ascendant (silence des morts adverses), Duel d'honneur (la mécanique de duel existe), puis les cartes que Romain écrira.
 4. **Équilibrage** : Ronins trop forts pour un humain qui joue bien (remarque de Romain, 2026-12-02) ; Démons contre Bêtes à 76 % ; Olga à 86-89 % contre les Ronins de Himura et les Bêtes ; refaire les simulations n°1 à 4 (à 150 PV) ; mesurer la valeur de Bushido et de Célérité ; anomalie Rancunier/Fidèle ; IA qui joue mal les sorts de sacrifice et de duel.
-5. **Tutoriel et confort** : rejouer le tutoriel depuis un menu ; aide sur les sorts à cible ; rappel « Bushido : frappe la carte en face, sinon le Roi » à la pose (proposé, non décidé) ; commandes tactiles.
+5. **Tutoriel et confort** (✅ combats lisibles faits le 2026-12-02 : [design/25](design/25-lisibilite-des-combats.md)) : : rejouer le tutoriel depuis un menu ; aide sur les sorts à cible ; rappel « Bushido : frappe la carte en face, sinon le Roi » à la pose (proposé, non décidé) ; commandes tactiles.
 6. **Technique** : animation des attaques du Cyclope hors de son tour ; scène scriptée perdue au rechargement en plein duel ; symbole H# dans les dialogues (texte brut aujourd'hui) ; vrai art fait main, portraits de dialogue, sons non provisoires, captures et images pour la page itch.io.
 7. **Documentation** : continuer à tout mettre à jour au fur et à mesure (consigne de Romain).
 

@@ -11,9 +11,11 @@ export interface Options {
   speed: 1 | 2;
   /** Admin mode: every card is available in the deck-building (testing), whatever the player owns. */
   admin: boolean;
+  /** Duels: show an arrow from each of the player's cards to the card it will hit. */
+  arrows: boolean;
 }
 
-const DEFAULTS: Options = { volume: 60, music: true, sfx: true, speed: 1, admin: false };
+const DEFAULTS: Options = { volume: 60, music: true, sfx: true, speed: 1, admin: false, arrows: true };
 
 function load(): Options {
   try {
@@ -46,6 +48,7 @@ export function optionsHtml(): string {
     <label><input type="checkbox" data-opt="music" ${options.music ? "checked" : ""}> Musique</label>
     <label><input type="checkbox" data-opt="sfx" ${options.sfx ? "checked" : ""}> Effets sonores</label>
     <label><input type="checkbox" data-opt="speed" ${options.speed === 2 ? "checked" : ""}> Duels rapides (animations ×2)</label>
+    <label><input type="checkbox" data-opt="arrows" ${options.arrows ? "checked" : ""}> Flèches des cibles en duel <small class="muted">(qui frappera qui)</small></label>
     <label title="Test : toutes les cartes du jeu sont disponibles pour construire un deck, même celles que tu ne possèdes pas."><input type="checkbox" data-opt="admin" ${options.admin ? "checked" : ""}> Mode admin <small class="muted">(toutes les cartes)</small></label>
     <div class="savebox"><b>Sauvegarde</b>
       <button data-act="save-export">⬇ Exporter</button>
@@ -65,6 +68,7 @@ export function optionsInput(el: HTMLInputElement): boolean {
   else if (k === "sfx") options.sfx = el.checked;
   else if (k === "speed") options.speed = el.checked ? 2 : 1;
   else if (k === "admin") options.admin = el.checked;
+  else if (k === "arrows") options.arrows = el.checked;
   else return false;
   saveOptions();
   for (const fn of listeners) fn();

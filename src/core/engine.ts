@@ -677,6 +677,19 @@ export function actionPhase(state: GameState): void {
 }
 
 /**
+ * Who a card on the board will hit when its owner's turn ends, for the UI's target arrows.
+ * `random`: it picks among several targets (Berserk), so there is no single one. `target` null: it will not attack.
+ */
+export function predictTarget(state: GameState, pi: 0 | 1, slot: number): { target: Target | null; random: boolean } {
+  const unit = state.players[pi].board[slot];
+  if (!unit || isDeploying(state.players[pi], unit) || unit.def.personality === "passive") return { target: null, random: false };
+  if (unit.def.personality === "berserk") return { target: null, random: true };
+  const chosen = chooseTarget(state, pi, slot, unit, []);
+  if (!chosen) return { target: null, random: false };
+  return { target: redirectToGuardian(state.players[pi === 0 ? 1 : 0], chosen, unit), random: false };
+}
+
+/**
  * Preview for the UI: who would a card of this definition hit if placed at `slot` for player `pi`?
  * Does not consume randomness (Berserk returns every possible enemy).
  */

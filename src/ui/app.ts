@@ -1,12 +1,14 @@
 import { poseAI } from "../core/ai";
-import { BOARD_SIZE, KING_START_HP, actionPhase, beginTurn, canOrder, endTurn, giveOrder, isDeploying, newGame, offer, orderTargets, playCard, playFree, previewTargets, spellSecondTargets, spellTargets } from "../core/engine";
-import type { CardDef, Choice, GameState } from "../core/types";
+import { BOARD_SIZE, KING_START_HP, actionPhase, beginTurn, canOrder, endTurn, giveOrder, isDeploying, newGame, offer, orderTargets, playCard, playFree, predictTarget, previewTargets, spellSecondTargets, spellTargets } from "../core/engine";
+import type { CardDef, Choice, GameEvent, GameState } from "../core/types";
 import { cardMatchesFilter } from "../core/effects";
 import { BOTTOM_COLORS, BOTTOM_NAMES, HAIR_COLORS, HAIR_COLOR_NAMES, HAIR_NAMES, HAIR_STYLES, SKINS, TOP_COLORS, defaultLook, type BottomStyle, type Look } from "../core/look";
 import { STARTERS } from "../data/starters";
 import { TUTORIAL_STEPS, type TutoWait } from "./tutorial";
 import { characterFrame } from "./art/chars";
 import { loadArtSheets } from "./art/sheets";
+import { applyEvent } from "../core/replay";
+import { arrow, clearArrows } from "./fx";
 import { grantCards } from "./inventorystore";
 import { MAPS, seededDeck, starterDeck } from "../data/world";
 import { cardHtml } from "./card";
@@ -35,6 +37,9 @@ let screen: "title" | "intro" | "name" | "world" | "deck" | "duel" = "title";
 let optionsOpen = false;
 /** The card-choice overlay of the starting scene (null when closed). */
 let chooser: { resume: () => void } | null = null;
+/** While the attacks of a turn are replayed: the board as it was before them, updated hit by hit (null = the real state). */
+let shown: GameState | null = null;
+const view = (): GameState => shown ?? game;
 /** The guided tutorial of the first duel: which step is shown (null = none). */
 let tuto: { i: number } | null = null;
 const INTRO_KEY = "himiko.intro.v1";
@@ -51,6 +56,9 @@ const ENEMY_DECK = seededDeck("default");
 const HUMAN = 0;
 
 export function startGame(el: HTMLElement): void {
+  // the target arrows are measured on the page: redraw them when it moves
+  window.addEventListener("resize", () => drawPreviewArrows());
+  window.addEventListener("scroll", () => drawPreviewArrows(), true);
   // PNG sheets in public/art/world/ (if any) replace the code-drawn art; the drawn art is used meanwhile.
   void loadArtSheets(import.meta.env.BASE_URL);
   root = el;
@@ -326,7 +334,7 @@ function pickChoice(t: HTMLElement, legal: Choice[]): Choice | undefined {
 }
 
 function boardHtml(side: 0 | 1): string {
-  const p = game.players[side];
+  const p = view().players[side];
   const valid = validTargets();
   const marks = side === 1 ? orderMarks() : null;
   let cells = "";
@@ -346,7 +354,7 @@ function boardHtml(side: 0 | 1): string {
 }
 
 function kingHtml(side: 0 | 1): string {
-  const p = game.players[side];
+  const p = view().players[side];
   const pct = Math.min(100, Math.max(0, Math.round((100 * p.kingHp) / KING_START_HP)));
   const who = side === HUMAN ? "👑 Toi" : "👹 Adversaire";
   const ok = validTargets().some((t) => t.kind === "king" && t.side === side) ? " valid" : "";
@@ -476,6 +484,7 @@ function render(): void {
     <div class="msg">${message}</div>
     <div class="actions">
       ${myTurn && me.freePlays.length ? `<button data-act="free" class="${freeMode ? "primary" : ""}">🎁 Pose gratuite ×${me.freePlays.length}${freeMode ? " (active)" : ""}</button>` : ""}
+      <button data-act="arrows" title="Montre ou cache les flèches « qui frappera qui » avant la fin du tour">🎯 Cibles : ${options.arrows ? "oui" : "non"}</button>
       <button data-act="offer" ${canOffer ? "" : "disabled"}>🔥 Sacrifier la carte (+1⚡)${me.offered ? " — déjà fait ce tour" : ""}</button>
       <button data-act="end" class="primary" ${myTurn ? "" : "disabled"}>Fin du tour ▶</button>
     </div>
@@ -491,6 +500,7 @@ function render(): void {
     ${over ? `<div class="overlay"><div><h2>${result}</h2>${currentTrainer ? `<p class="muted">${game.winner === HUMAN ? "Tu as battu ce dresseur." : "Tu peux le défier de nouveau."}</p>` : ""}<button data-act="menu-world" class="primary">🗺️ Retour au monde</button> ${currentTrainer ? "" : '<button data-act="again">Rejouer</button> '}<button data-act="menu-deck">🃏 Deck-building</button></div></div>` : ""}
     ${menuHtml()}`;
   applyTutoLight();
+  drawPreviewArrows();
 }
 
 function modalHtml(): string {
@@ -559,6 +569,11 @@ function onClick(e: MouseEvent): void {
   const act = t.closest<HTMLElement>("[data-act]")?.dataset.act;
   if (act === "menu-bg" && t.classList.contains("overlay")) {
     menuOpen = false;
+    return render();
+  }
+  if (act === "arrows") {
+    options.arrows = !options.arrows;
+    saveOptions();
     return render();
   }
   if (act === "tuto-next") return tutoNext();
@@ -734,26 +749,128 @@ function onClick(e: MouseEvent): void {
   }
 }
 
-async function animateAttacks(): Promise<void> {
-  const events = game.events;
-  for (const ev of events) {
-    const fromEl = root.querySelector(`.slot[data-side="${ev.side}"][data-slot="${ev.from}"]`);
-    const toEl =
-      ev.to === "king"
-        ? root.querySelector(`.king[data-side="${ev.side === 0 ? 1 : 0}"]`)
-        : root.querySelector(`.slot[data-side="${ev.side === 0 ? 1 : 0}"][data-slot="${ev.to}"]`);
-    fromEl?.classList.add("attacking");
-    toEl?.classList.add("hit");
-    if (toEl) {
-      const f = document.createElement("span");
-      f.className = "float";
-      f.textContent = `-${ev.damage}${ev.killed ? " ☠" : ""}`;
-      toEl.appendChild(f);
+const wait = (ms: number) => sleep(ms * (options.speed === 2 ? 0.62 : 1));
+const slotEl = (side: number, slot: number) => root.querySelector<HTMLElement>(`.slot[data-side="${side}"][data-slot="${slot}"]`);
+const kingEl = (side: number) => root.querySelector<HTMLElement>(`.king[data-side="${side}"]`);
+
+/** Floating number over an element (damage, healing, skull). */
+function floatText(el: Element | null, text: string, color = "#ff5a5a"): void {
+  if (!el) return;
+  const f = document.createElement("span");
+  f.className = "float";
+  f.style.color = color;
+  f.textContent = text;
+  el.appendChild(f);
+}
+
+/**
+ * Runs the attacks of the active player's turn, then shows them one by one on a copy of the board as it was before:
+ * every blow is announced (arrow from the attacker to its target, a line saying who hits whom), then lands, and only then
+ * do the HP, the king's gauge and the dead cards change. At the end the real state takes over.
+ */
+async function playActionPhase(): Promise<void> {
+  render();
+  const before = structuredClone(game);
+  const from = game.trace.length;
+  actionPhase(game);
+  const trace = game.trace.slice(from);
+  shown = before;
+  for (const ev of trace) {
+    if (!(await replayEvent(ev))) break;
+  }
+  shown = null;
+  clearArrows();
+}
+
+/** One event of the replay. Returns false when the replay should stop (the page changed). */
+async function replayEvent(ev: GameEvent): Promise<boolean> {
+  const b = shown!;
+  switch (ev.type) {
+    case "attack": {
+      const foe = ev.side === 0 ? 1 : 0;
+      const attacker = b.players[ev.side].board[ev.slot];
+      const targetUnit = ev.target === "king" ? null : ev.building ? null : b.players[foe].board[ev.target];
+      const targetName = ev.target === "king" ? "le Roi" : ev.building ? (b.players[foe].buildings[ev.target]?.def.name ?? "un bâtiment") : (targetUnit?.def.name ?? "une carte");
+      message = `⚔ <b>${attacker?.def.name ?? "?"}</b> attaque <b>${targetName}</b>`;
+      render();
+      const fromEl = slotEl(ev.side, ev.slot);
+      const toEl = ev.target === "king" ? kingEl(foe) : slotEl(foe, ev.target);
+      if (!fromEl || !toEl) return true;
+      fromEl.classList.add("fx-attacker");
+      toEl.classList.add("fx-target");
+      arrow(fromEl, toEl, { color: ev.side === HUMAN ? "#ffd24a" : "#ff5a5a", width: 4 });
+      await wait(480); // the player sees who is going to hit whom
+      const a = fromEl.getBoundingClientRect();
+      const t = toEl.getBoundingClientRect();
+      fromEl.style.setProperty("--lx", `${(t.left + t.width / 2 - a.left - a.width / 2) * 0.4}px`);
+      fromEl.style.setProperty("--ly", `${(t.top + t.height / 2 - a.top - a.height / 2) * 0.4}px`);
+      fromEl.classList.add("lunge");
+      await wait(220);
+      return true;
     }
-    await sleep(520 / options.speed);
-    fromEl?.classList.remove("attacking");
-    toEl?.classList.remove("hit");
-    toEl?.querySelector(".float")?.remove();
+    case "damaged": {
+      applyEvent(b, ev, game);
+      render();
+      clearArrows();
+      const el = slotEl(ev.side, ev.slot);
+      el?.classList.add("hit");
+      floatText(el, `-${ev.amount}`);
+      await wait(420);
+      return true;
+    }
+    case "kingHit": {
+      applyEvent(b, ev, game);
+      render();
+      clearArrows();
+      const el = kingEl(ev.side);
+      el?.classList.add("hit");
+      floatText(el, `-${ev.amount}`);
+      await wait(480);
+      return true;
+    }
+    case "healed": {
+      applyEvent(b, ev, game);
+      render();
+      floatText(slotEl(ev.side, ev.slot), `+${ev.amount}`, "#6fe39a");
+      await wait(300);
+      return true;
+    }
+    case "died": {
+      const el = slotEl(ev.side, ev.slot);
+      floatText(el, "☠", "#ffffff");
+      el?.classList.add("dying");
+      await wait(320);
+      applyEvent(b, ev, game);
+      render();
+      return true;
+    }
+    case "played": {
+      applyEvent(b, ev, game);
+      render();
+      await wait(260);
+      return true;
+    }
+    case "buildingDestroyed": {
+      applyEvent(b, ev, game);
+      render();
+      await wait(260);
+      return true;
+    }
+    default:
+      return true;
+  }
+}
+
+/** Before the end of the turn: an arrow from each of the player's cards to the card (or the king) it will hit. */
+function drawPreviewArrows(): void {
+  clearArrows();
+  if (shown || !options.arrows || busy || game.current !== HUMAN || game.winner !== null || screen !== "duel") return;
+  for (let slot = 0; slot < BOARD_SIZE; slot++) {
+    const { target } = predictTarget(game, HUMAN, slot);
+    if (!target) continue;
+    const from = slotEl(HUMAN, slot);
+    const to = target.kind === "king" ? kingEl(1) : slotEl(1, target.slot);
+    if (from && to) arrow(from, to, { color: "#5aa8d8", width: 2, dash: "7 5", opacity: 0.9 });
   }
 }
 
@@ -827,8 +944,7 @@ async function endPlayerTurn(): Promise<void> {
   freeMode = false;
   message = "Tes cartes passent à l'attaque…";
   render();
-  actionPhase(game);
-  await animateAttacks();
+  await playActionPhase();
   if (game.winner === null) endTurn(game);
   if (game.winner === null) {
     // Opponent turn
@@ -837,10 +953,8 @@ async function endPlayerTurn(): Promise<void> {
     message = "L'adversaire pose ses cartes…";
     render();
     await sleep(900 / options.speed);
-    actionPhase(game);
     message = "L'adversaire attaque !";
-    render();
-    await animateAttacks();
+    await playActionPhase();
     if (game.winner === null) endTurn(game);
   }
   if (game.winner === null) {
