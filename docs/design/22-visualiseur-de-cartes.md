@@ -14,6 +14,12 @@ Il est intégré à l'écran de deck-building existant (collection à gauche, de
 - **Rareté sur chaque carte** : pastille en haut à droite (D commune · C peu commune · B rare · A légendaire · S mythique), visible aussi en duel.
 - La courbe de coût et les compteurs de grades du **deck** étaient déjà dans le panneau de droite.
 
+## Inventaire et mode admin (2026-12-02)
+- Le joueur ne peut mettre dans un deck que les cartes qu'il **possède** (et pas plus d'exemplaires que ce qu'il possède), en plus des règles de deck. Toutes les cartes restent **visibles** dans le visualiseur : celles qu'il n'a pas sont **grisées avec un 🔒** ; un filtre « Que celles que j'ai / Celles qui me manquent » et le compteur « N possédées » complètent l'affichage. Un survol explique pourquoi on ne peut pas ajouter une carte.
+- Au départ, la **première collection est le deck de départ** choisi chez Olga (`inventorystore.ts`, logique pure dans `core/inventory.ts`). Les futures sources de cartes (boosters, boutique, récompenses, échanges) ajouteront des exemplaires. Une **ancienne sauvegarde**, où tout était débloqué, garde ce que ses decks utilisent.
+- **Mode admin** (Options) : toutes les cartes sont disponibles, sans limite de possession (et le bouton « Compléter » de test apparaît). Pour tester sans jouer. Il est dans les options, pas dans la sauvegarde de la partie.
+- Le deck-building n'a **plus de bouton « Lancer le duel »** (il n'y avait pas de sens à en lancer un depuis là). **Échap** y ramène au monde avec le menu Échap ouvert, qui propose **💾 Sauvegarder (exporter)**.
+
 ## La rareté (tier) — décisions de Romain
 - Le tier est **intrinsèque à la carte** : le joueur **ne peut pas le modifier**, seulement le **voir**.
 - Pour l'instant **toutes les cartes sont communes (D)** ou presque : les cartes des decks de départ sont **toutes communes**, sauf le **Général qui est rare ou légendaire** (les cinq Généraux de départ sont **rares, B**). Un gradé est au moins peu commun (C), un Général au moins rare (B) (règle du [doc 15](15-tiers-sets-acquisition.md)).

@@ -4,7 +4,10 @@ import { TIER_LABEL, TIER_ORDER, tierOf } from "../core/tiers";
 import { COLLECTION, cardById } from "../data/collection";
 import { ARCHETYPES, SETS, archetypeOf } from "../data/sets";
 import { KIND_LABEL, SORT_LABEL, compareBy, kindOf, matchesQuery, type Kind, type SortKey } from "./cardsearch";
+import { ownedCount, ownershipCheck } from "../core/inventory";
 import { cardHtml } from "./card";
+import { hasInventory, initFromDecks, inventory } from "./inventorystore";
+import { options } from "./options";
 import { RACE, RANK } from "./labels";
 
 /**
@@ -40,9 +43,11 @@ function loadStore(): Store {
 }
 
 let store: Store = loadStore();
+// Old saves had every card unlocked: they keep what their decks use.
+if (!hasInventory()) initFromDecks(store.ids);
 let deck: CardDef[] = loadDeck();
 /** The viewer's filters: the text search also reads the rules text of the cards (« vol de vie », « pioche »...). */
-const FILTER_DEFAULTS = { text: "", kind: "", rank: "", set: "", archetype: "", tier: "", race: "", cost: "", sort: "cost" };
+const FILTER_DEFAULTS = { text: "", kind: "", rank: "", set: "", archetype: "", tier: "", race: "", cost: "", own: "", sort: "cost" };
 const filters = { ...FILTER_DEFAULTS };
 let notice = "";
 
@@ -77,6 +82,18 @@ export function duelBlockers(): string[] {
 
 const sortCards = compareBy("cost");
 
+/** Does the player have this card? (admin mode: every card is available) */
+const has = (c: CardDef): boolean => options.admin || ownedCount(inventory(), c.id) > 0;
+
+/** How many copies may go in the deck: the rank's limit, and what is owned. */
+const cap = (c: CardDef): number => (options.admin ? maxCopies(c.rank) : Math.min(maxCopies(c.rank), ownedCount(inventory(), c.id)));
+
+/** Can one more copy of the card go in the deck? Deck rules first, then what is owned. */
+function addCheck(c: CardDef): { ok: true } | { ok: false; reason: string } {
+  const rules = canAdd(deck, c);
+  return rules.ok ? ownershipCheck(deck, c, inventory(), options.admin) : rules;
+}
+
 function matches(c: CardDef): boolean {
   if (!matchesQuery(c, filters.text)) return false;
   if (filters.kind && kindOf(c) !== filters.kind) return false;
@@ -85,6 +102,8 @@ function matches(c: CardDef): boolean {
   if (filters.set && (filters.set === "other" ? !!arch : arch?.set !== filters.set)) return false;
   if (filters.archetype && (filters.archetype === "other" ? !!arch : arch?.label !== filters.archetype)) return false;
   if (filters.tier && tierOf(c) !== filters.tier) return false;
+  if (filters.own === "owned" && !has(c)) return false;
+  if (filters.own === "missing" && has(c)) return false;
   if (filters.race && c.race !== filters.race) return false;
   if (filters.cost && (filters.cost === "6" ? c.cost < 6 : c.cost !== Number(filters.cost))) return false;
   return true;
@@ -95,9 +114,11 @@ function count(id: string): number {
 }
 
 function collectionCard(c: CardDef): string {
-  const check = canAdd(deck, c);
-  const title = check.ok ? "Ajouter au deck" : check.reason;
-  return `<div class="handcard dbcard${check.ok ? "" : " dim"}" data-add="${c.id}" title="${title}">${cardHtml(c)}<span class="copies">${count(c.id)}/${maxCopies(c.rank)}</span></div>`;
+  const check = addCheck(c);
+  const locked = !has(c);
+  const title = locked ? "Tu ne possèdes pas encore cette carte." : check.ok ? "Ajouter au deck" : check.reason;
+  const badge = locked ? "🔒" : `${count(c.id)}/${cap(c)}`;
+  return `<div class="handcard dbcard${check.ok ? "" : " dim"}${locked ? " locked" : ""}" data-add="${c.id}" title="${title}">${cardHtml(c)}<span class="copies">${badge}</span></div>`;
 }
 
 function section(title: string, cards: CardDef[]): string {
@@ -130,13 +151,14 @@ function collectionHtml(): string {
       ${select("rank", filters.rank, [pair("", "Tous grades"), pair("general", "Généraux"), pair("colonel", "Colonels"), pair("lieutenant", "Lieutenants"), pair("none", "Sans grade")])}
       ${select("set", filters.set, [pair("", "Tous les sets"), ...SETS.map((n) => pair(n, n)), pair("other", "Hors sets (test)")])}
       ${select("archetype", filters.archetype, [pair("", "Tous archétypes"), ...ARCHETYPES.map((a) => pair(a.label, a.label)), pair("other", "Autres (test)")])}
+      ${options.admin ? "" : select("own", filters.own, [pair("", "Toutes les cartes"), pair("owned", "Que celles que j'ai"), pair("missing", "Celles qui me manquent")])}
       ${select("tier", filters.tier, [pair("", "Toutes raretés"), ...TIER_ORDER.map((t) => pair(t, `${TIER_LABEL[t]} (${t})`))])}
       ${select("race", filters.race, [pair("", "Toutes races"), ...races.map((r) => pair(r, RACE[r]))])}
       ${select("cost", filters.cost, [pair("", "Tout coût"), ...[1, 2, 3, 4, 5].map((n) => pair(String(n), `Coût ${n}`)), pair("6", "Coût 6+")])}
       ${select("sort", filters.sort, (Object.keys(SORT_LABEL) as SortKey[]).map((k) => pair(k, `Trier : ${SORT_LABEL[k]}`)))}
       ${changed ? '<button data-act="filters-reset" title="Effacer la recherche et les filtres">✕ Réinitialiser</button>' : ""}
     </div>
-    <p class="summary"><b>${all.length}</b> carte${all.length > 1 ? "s" : ""} sur ${COLLECTION.length} · ${kinds} · ${tiers}</p>
+    <p class="summary"><b>${all.length}</b> carte${all.length > 1 ? "s" : ""} affichée${all.length > 1 ? "s" : ""} sur ${COLLECTION.length} · ${options.admin ? "🛠 mode admin : toutes disponibles" : `<b>${COLLECTION.filter(has).length}</b> possédée${COLLECTION.filter(has).length > 1 ? "s" : ""}`} · ${kinds} · ${tiers}</p>
     ${section("Généraux (1 par deck, contrainte possible)", generals)}
     ${section("Gradés : Colonels et Lieutenants", officers)}
     ${section("Unités", ofKind("unit"))}
@@ -176,8 +198,7 @@ function deckPanelHtml(): string {
     ${ok ? "" : `<ul class="issues">${issues.map((i) => `<li>${i.message}</li>`).join("")}</ul>`}
     ${notice ? `<p class="notice">${notice}</p>` : ""}
     <div class="actions">
-      <button class="primary" data-act="duel" ${ok ? "" : "disabled"}>⚔ Lancer le duel</button>
-      <button data-act="fill" title="Mode debug : complète avec des cartes légales au hasard">🎲 Compléter</button>
+      ${options.admin ? '<button data-act="fill" title="Mode admin : complète avec des cartes légales au hasard">🎲 Compléter</button>' : ""}
       <button data-act="clear">🗑 Vider</button>
     </div>`;
 }
@@ -192,7 +213,7 @@ export function deckbuilderClick(t: HTMLElement): "duel" | "render" | null {
   const add = t.closest<HTMLElement>("[data-add]")?.dataset.add;
   if (add) {
     const card = cardById(add)!;
-    const check = canAdd(deck, card);
+    const check = addCheck(card);
     notice = check.ok ? "" : check.reason;
     if (check.ok) deck.push(card);
     saveDeck();

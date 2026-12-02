@@ -267,3 +267,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .tuto .tutoactions { display: flex; gap: 10px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
 .tuto-hl { outline: 3px solid #ffd24a; outline-offset: 3px; border-radius: 10px; box-shadow: 0 0 16px #ffd24a99; animation: tutopulse 1.1s infinite alternate; position: relative; z-index: 2; }
 @keyframes tutopulse { from { box-shadow: 0 0 6px #ffd24a66; } to { box-shadow: 0 0 20px #ffd24aee; } }
+
+/* ---- inventory: cards the player does not own yet ---- */
+.dbcard.locked { filter: grayscale(.85) brightness(.7); opacity: .6; }
+.dbcard.locked .copies { background: #000d; }

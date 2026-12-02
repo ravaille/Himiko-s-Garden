@@ -7,6 +7,7 @@ import { STARTERS } from "../data/starters";
 import { TUTORIAL_STEPS, type TutoWait } from "./tutorial";
 import { characterFrame } from "./art/chars";
 import { loadArtSheets } from "./art/sheets";
+import { grantCards } from "./inventorystore";
 import { MAPS, seededDeck, starterDeck } from "../data/world";
 import { cardHtml } from "./card";
 import { currentDeck, deckbuilderClick, deckbuilderFilter, deckbuilderHtml, duelBlockers, setDeck } from "./deckbuilder";
@@ -65,7 +66,11 @@ export function startGame(el: HTMLElement): void {
       return render();
     }
     if (e.key === "Escape" && screen !== "intro" && screen !== "name" && screen !== "title" && !chooser) {
-      menuOpen = !menuOpen;
+      if (screen === "deck" && !menuOpen) {
+        // Back to the previous place: the world, with the Esc menu open (which offers to save)
+        screen = "world";
+        menuOpen = true;
+      } else menuOpen = !menuOpen;
       render();
     }
   });
@@ -79,7 +84,10 @@ export function startGame(el: HTMLElement): void {
     screen = "world";
     // Developer shortcut: skip the story, with the AI's random deck.
     if (!story.name) story.name = "Toi";
-    if (currentDeck().length === 0) setDeck(seededDeck("default"));
+    if (currentDeck().length === 0) {
+      grantCards(seededDeck("default"));
+      setDeck(seededDeck("default"));
+    }
   }
   render(); // opens on the intro the first time, then on the world
 }
@@ -191,6 +199,7 @@ function onFilter(e: Event): void {
   }
   if (el.dataset.opt) {
     optionsInput(el as HTMLInputElement);
+    if (el.dataset.opt === "admin") render(); // the deck-building shows other cards
     const b = el.parentElement?.querySelector("b");
     if (b && el instanceof HTMLInputElement && el.type === "range") b.textContent = el.value;
     return;
@@ -235,6 +244,7 @@ function baseMenuHtml(): string {
     <h2>Menu</h2>
     ${story.name ? `<p class="muted">${story.name} · <span class="money">${story.money}${H_EURO}</span>${story.objective ? `<br>🎯 ${story.objective}` : ""}</p>` : ""}
     <button data-act="menu-resume">Reprendre</button>
+    <button data-act="save-export" title="Télécharge ta sauvegarde (fichier à garder ou à importer plus tard)">💾 Sauvegarder (exporter)</button>
     ${screen === "world" ? "" : '<button data-act="menu-world">🗺️ Retour au monde</button>'}
     <button data-act="menu-deck">🃏 Deck-building</button>
     <button data-act="menu-duel" ${blockers.length ? "disabled" : ""} title="${blockers.join(" ")}">⚔ Duel d'essai</button>
@@ -558,7 +568,9 @@ function onClick(e: MouseEvent): void {
   if (lookEl && screen === "name") return editLook(lookEl);
   const pick = t.closest<HTMLElement>("[data-general]")?.dataset.general;
   if (pick && chooser) {
-    setDeck(starterDeck(pick));
+    const starter = starterDeck(pick);
+    grantCards(starter); // the starter deck is the player's first collection
+    setDeck(starter);
     saveStory();
     const resume = chooser.resume;
     chooser = null;
