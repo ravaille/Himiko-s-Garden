@@ -12,7 +12,8 @@
     "package:itch": "node scripts/package-itch.mjs",
     "sim": "tsx scripts/simulate.ts",
     "sim:stats": "tsx scripts/stat-value.ts",
-    "sim:perso": "tsx scripts/personality-value.ts"
+    "sim:perso": "tsx scripts/personality-value.ts",
+    "sim:archetypes": "tsx scripts/archetype-duels.ts"
   },
   "devDependencies": {
     "tsx": "^4.23.15",

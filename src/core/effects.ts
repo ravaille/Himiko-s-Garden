@@ -1,4 +1,4 @@
-import { BOARD_SIZE, SUMMON_ORDER, canTarget, drawCard, healUnit, hurtBuilding, hurtKing, hurtUnit, kw, playFree, playFromDeck, summonUnit } from "./engine";
+import { BOARD_SIZE, SUMMON_ORDER, canTarget, drawCard, healUnit, hurtBuilding, hurtKing, hurtUnit, kw, placeUnit, playFree, playFromDeck, summonUnit } from "./engine";
 import { onEvent, onSettled } from "./events";
 import { nextRandom } from "./rng";
 import type {
@@ -14,6 +14,7 @@ import type {
   GameState,
   Measure,
   Selector,
+  Trigger,
   Unit,
 } from "./types";
 
@@ -65,6 +66,8 @@ function matches(e: Effect, c: Ctx, ev: GameEvent): boolean {
       return ev.type === "damaged" && ev.uid === uid;
     case "death":
       return (ev.type === "died" || ev.type === "buildingDestroyed") && ev.uid === uid;
+    case "kill":
+      return ev.type === "died" && ev.killerUid === uid && ev.side !== c.side;
     case "allyDeath":
       return ev.type === "died" && ev.side === c.side && ev.uid !== uid;
     case "enemyDeath":
@@ -132,6 +135,14 @@ function measure(state: GameState, c: Ctx, m: Measure): number {
       return me.deck.filter((d) => cardMatches(d, m.filter)).length;
     case "selfEquipment":
       return c.unit?.equipped ?? 0;
+    case "adjacentUnits":
+      return c.slot < 0 ? 0 : [c.slot - 1, c.slot + 1].filter((s) => me.board[s]).length;
+    case "slotUnit": {
+      const u = c.slot >= 0 ? me.board[c.slot] : null;
+      return u && unitMatches(u, m.filter) ? 1 : 0;
+    }
+    case "slotFree":
+      return c.slot >= 0 && !me.board[c.slot] ? 1 : 0;
     case "ownKingHp":
       return me.kingHp;
     case "enemyKingHp":
@@ -225,8 +236,21 @@ function resolve(state: GameState, c: Ctx, sel: Selector, ev: GameEvent | null, 
       return [{ kind: "king", side: foe }];
     case "ownKing":
       return [{ kind: "king", side: c.side }];
+    case "randomEnemyAny": {
+      const list: Ref[] = [...asRefs(foe, targetable()), { kind: "king", side: foe }];
+      return [list[Math.floor(nextRandom(state) * list.length)]];
+    }
+    case "randomAlly": {
+      const list = units(state, c.side).filter((u) => u !== c.unit);
+      return list.length ? asRefs(c.side, [list[Math.floor(nextRandom(state) * list.length)]]) : [];
+    }
+    case "adjacentOne": {
+      const near = c.slot >= 0 ? [c.slot - 1, c.slot + 1].map((s) => mine.board[s]).filter((u): u is Unit => !!u) : [];
+      const weakest = near.sort((a, b) => a.hp + a.attack - (b.hp + b.attack))[0];
+      return weakest ? asRefs(c.side, [weakest]) : [];
+    }
     case "source": {
-      const uid = ev?.type === "damaged" ? ev.sourceUid : ev?.type === "attack" ? ev.uid : null;
+      const uid = ev?.type === "damaged" ? ev.sourceUid : ev?.type === "attack" ? ev.uid : ev?.type === "died" ? ev.killerUid : null;
       const r = uid === null || uid === undefined ? null : findByUid(state, uid);
       return r ? [r] : [];
     }
@@ -242,13 +266,13 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
         if (state.winner !== null) return;
         if (r.kind === "king") hurtKing(state, r.side, dmg);
         else if (r.kind === "building") hurtBuilding(state, r.side, r.building, dmg);
-        else hurtUnit(state, r.side, r.unit, dmg, c.unit);
+        else hurtUnit(state, r.side, r.unit, dmg, c.unit, c.side);
       }
       return;
     }
     case "destroy":
       for (const r of resolve(state, c, action.to, ev, action.to === "enemies")) {
-        if (r.kind === "unit") hurtUnit(state, r.side, r.unit, Math.max(1, r.unit.hp), c.unit);
+        if (r.kind === "unit") hurtUnit(state, r.side, r.unit, Math.max(1, r.unit.hp), c.unit, c.side);
         else if (r.kind === "building") hurtBuilding(state, r.side, r.building, Math.max(1, r.building.hp));
       }
       return;
@@ -283,8 +307,45 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       state.players[c.side].energy += n(action.amount);
       return;
     case "summon":
-      for (let i = 0, count = action.count === undefined ? 1 : n(action.count); i < count; i++) summonUnit(state, c.side, action.card);
+      for (let i = 0, count = action.count === undefined ? 1 : n(action.count); i < count; i++) {
+        let card = action.card;
+        if (action.cycle?.length && c.unit) {
+          card = action.cycle[(c.unit.cycle ?? 0) % action.cycle.length];
+          c.unit.cycle = (c.unit.cycle ?? 0) + 1;
+        }
+        summonUnit(state, c.side, card, action.onSlot ? c.slot : undefined);
+      }
       return;
+    case "triggerDeath":
+      for (const r of resolve(state, c, action.to, ev)) if (r.kind === "unit") fireDeath(state, r.side, r.unit);
+      return;
+    case "devour": {
+      if (!c.unit) return;
+      const prey = resolve(state, c, "adjacent", ev).flatMap((r) => (r.kind === "unit" ? [r.unit] : []));
+      for (const u of prey) {
+        c.unit.attack += u.attack;
+        c.unit.maxHp += u.maxHp;
+        c.unit.hp += u.maxHp;
+      }
+      for (const u of prey) hurtUnit(state, c.side, u, Math.max(1, u.hp), c.unit, c.side);
+      return;
+    }
+    case "createInHand":
+      state.players[c.side].hand.push(action.card);
+      return;
+    case "transform": {
+      const u = c.unit;
+      const p = state.players[c.side];
+      const slot = u ? p.board.indexOf(u) : -1;
+      if (!u || slot < 0 || (u.age ?? 0) < action.afterTurns) return;
+      p.board[slot] = null;
+      const back = placeUnit(state, c.side, action.card, slot);
+      back.hp = Math.max(1, Math.ceil((back.maxHp * action.hpPct) / 100));
+      return;
+    }
+    case "echo":
+    case "grantEffect":
+      return; // passive only
     case "win":
       if (state.winner === null) state.winner = c.side;
       return;
@@ -366,18 +427,70 @@ function carriersOf(state: GameState, ev: GameEvent | null): Ctx[] {
   return out;
 }
 
+type Echo = { side: 0 | 1; on?: Trigger; where?: CardFilter };
+
+/** Passive "echo" effects currently active: effects of the matching friendly cards happen twice. */
+function activeEchoes(state: GameState): Echo[] {
+  const out: Echo[] = [];
+  for (const c of carriersOf(state, null)) {
+    for (const e of c.def.effects ?? []) {
+      if (e.on !== "passive" || !zoneOk(c, e) || !holds(state, c, e.if)) continue;
+      for (const a of e.do) if (a.kind === "echo") out.push({ side: c.side, on: a.on, where: a.where });
+    }
+  }
+  return out;
+}
+
+/** Effects granted by passive "grantEffect" actions of cards in the deck list (e.g. a General). */
+function grantedFor(state: GameState, c: Ctx): Effect[] {
+  if (!c.unit) return [];
+  const out: Effect[] = [];
+  for (const def of state.players[c.side].decklist) {
+    for (const e of def.effects ?? []) {
+      if (e.on !== "passive" || e.zone !== "deck") continue;
+      const dctx: Ctx = { side: c.side, slot: -1, unit: null, building: null, spell: false, chosen: null, def, deck: true };
+      if (!holds(state, dctx, e.if)) continue;
+      for (const a of e.do) if (a.kind === "grantEffect" && unitMatches(c.unit, a.where)) out.push(a.effect);
+    }
+  }
+  return out;
+}
+
+const echoTimes = (echoes: Echo[], c: Ctx, e: Effect): number =>
+  echoes.some((x) => x.side === c.side && (!x.on || x.on === e.on) && matchesFilter(c.def, c.unit ? effectiveTypes(c.unit) : (c.def.types ?? []), x.where)) ? 2 : 1;
+
+/** Fires the "death" effects of a card still on the board, as if it had just died (Pita, Fournaise...). */
+function fireDeath(state: GameState, side: 0 | 1, unit: Unit): void {
+  const slot = state.players[side].board.indexOf(unit);
+  const c: Ctx = { side, slot, unit, building: null, spell: false, chosen: null, def: unit.def, deck: false };
+  const ev: GameEvent = { type: "died", side, slot, uid: unit.uid, card: unit.def, unit, killerUid: null };
+  const echoes = activeEchoes(state);
+  for (const e of [...(unit.def.effects ?? []), ...grantedFor(state, c)]) {
+    if (e.on !== "death" || !zoneOk(c, e) || !holds(state, c, e.if)) continue;
+    for (let k = echoTimes(echoes, c, e); k > 0; k--) for (const action of e.do) if (state.winner === null) apply(state, c, action, ev);
+  }
+}
+
 /** The event-bus handler: lets every card and building react to `ev`. */
 function runEffects(state: GameState, ev: GameEvent): void {
+  let echoes: Echo[] | null = null;
   for (const c of carriersOf(state, ev)) {
-    const effects = c.def.effects;
-    if (!effects) continue;
-    for (const e of effects) {
+    const effects = [...(c.def.effects ?? []), ...grantedFor(state, c)];
+    const owner = c.unit ?? c.building;
+    for (let i = 0; i < effects.length; i++) {
+      const e = effects[i];
       if (state.winner !== null) return;
       if (!zoneOk(c, e)) continue;
       const p = state.players[c.side];
       const alive = c.deck || (c.unit ? p.board[c.slot] === c.unit : p.buildings[c.slot] === c.building);
       if (!alive && e.on !== "death") continue;
-      if (matches(e, c, ev) && holds(state, c, e.if) && subjectOk(state, e, ev)) for (const action of e.do) apply(state, c, action, ev);
+      if (!(matches(e, c, ev) && holds(state, c, e.if) && subjectOk(state, e, ev))) continue;
+      if (e.oncePerTurn && owner) {
+        if (owner.fired?.[i] === state.turn) continue;
+        (owner.fired ??= {})[i] = state.turn;
+      }
+      echoes ??= activeEchoes(state);
+      for (let k = echoTimes(echoes, c, e); k > 0; k--) for (const action of e.do) if (state.winner === null) apply(state, c, action, ev);
     }
   }
 }

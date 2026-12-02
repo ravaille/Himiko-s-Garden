@@ -65,3 +65,20 @@ Points par énergie nécessaires pour égaler un deck 50/50 à 20 pts : 20 % ATK
 - **Limites** : cartes sans effets, face à un seul adversaire type (Neutre). Une personnalité vaut surtout par la synergie avec des mots-clés (Gardien + Régénération...), pas mesurée ici.
 
 > **Note 2026-12-02** : les PV du Roi passent de 150 à 250. Les simulations n°1 à 4 ci-dessus ont été faites à 150 PV : leurs chiffres (surtout Assassin, durée des duels, avantage du premier joueur) sont à refaire.
+
+## Simulation n°5 : premiers decks d'archétype (2026-12-02, `npm run sim:archetypes`, Roi 250 PV)
+Decks légaux de 40 cartes : **Squelettes** (Xol Tol Ok, Swot, Ximo, NOB, NAB, NIB + unités, bâtiments, sorts), **Démons** (Sylfur, Chat, Gardien du cimetière, Mika, Sita, Pita + unités, Autel, sorts), et le **deck générique** du Shogun (le deck de départ actuel). 200 duels par case, IA de base.
+
+| Ligne contre colonne | Squelettes | Démons | Générique |
+|---|---|---|---|
+| **Squelettes** | - | 42 % | 50 % |
+| **Démons** | **65 %** | - | **76 %** |
+| **Générique** | 49 % | 28 % | - |
+
+Durée : 10 à 12 tours en moyenne.
+
+**Lecture** :
+- Les **Squelettes sont équilibrés** (≈ 50 % contre le générique, 42 % contre les Démons).
+- Les **Démons sont trop forts** : 73-76 % contre le générique. En retirant des cartes une à une : **la Concoction instable de Sylfur explique tout** (sans elle : 55 %). Le Chat, le Gardien et Mika ne changent presque rien (±2 %). Les sorts de sacrifice, mal utilisés par l'IA de base, n'aident pas (sans eux le deck monte à 91 %).
+- Réduire de 15 % les stats des cartes non gradées donne 69 % / 54 % (contre générique / Squelettes) ; de 30 %, 54 % / 47 %. Piste : stats plus basses sur les petits Démons, ou une Concoction moins forte (3 dégâts aléatoires au lieu de 5).
+- **Limite** : l'IA de base ne sait pas jouer les sacrifices (elle juge un sort qui détruit sa propre carte comme une perte). Les decks de sacrifice sont donc *sous*-estimés par la simulation, pas surestimés.

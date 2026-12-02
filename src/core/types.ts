@@ -10,7 +10,11 @@ export type Personality =
   | "strategist"
   | "defensive"
   | "passive"
-  | "demolisher";
+  | "demolisher"
+  /** Strikes a card it can kill outright first, otherwise acts like a Brave. */
+  | "finisher"
+  /** Strikes a card it can kill outright first, otherwise goes for the enemy king. */
+  | "finisherKing";
 
 export type Rank = "general" | "colonel" | "lieutenant";
 
@@ -33,6 +37,8 @@ export interface Keywords {
   lifesteal?: boolean;
   /** Heals N HP at the start of its owner's turn. */
   regen?: number;
+  /** Comes back with full HP this many times when it dies in combat or through its own side's effects (not through enemy effects). */
+  revive?: number;
 }
 
 /** When an effect fires (docs/design/07-keywords-and-effects.md, "Déclencheurs"). */
@@ -42,6 +48,7 @@ export type Trigger =
   | "attack" // when it attacks
   | "damaged" // when it is hit
   | "death" // when it dies
+  | "kill" // when it kills a card (alive at that moment)
   | "allyDeath" // when another card of its side dies
   | "enemyDeath" // when a card of the other side dies
   | "kingHit" // when its owner's king is hit
@@ -67,7 +74,10 @@ export type Selector =
   | "ownKing"
   | "source" // the card that just damaged it
   | "chosen" // the target picked by the player when casting a spell
-  | "slotUnit"; // the friendly card on the same slot as this building
+  | "slotUnit" // the friendly card on the same slot as this building
+  | "randomEnemyAny" // a random enemy card or the enemy king
+  | "randomAlly" // a random other friendly card
+  | "adjacentOne"; // the weakest friendly card next to it
 
 /** Things that can be counted (docs/design/08-effects-format.md: conditions and scaling). */
 export type Counter =
@@ -85,7 +95,13 @@ export type Counter =
   | "ownKingPct"
   | "enemyKingPct"
   /** Equipment worn by the card carrying the effect. */
-  | "selfEquipment";
+  | "selfEquipment"
+  /** Friendly cards next to the card carrying the effect. */
+  | "adjacentUnits"
+  /** 1 if the friendly card on the same slot (buildings) matches the filter, else 0. */
+  | "slotUnit"
+  /** 1 if no friendly card stands on the same slot (buildings), else 0. */
+  | "slotFree";
 
 /** Restricts which cards are counted or affected. */
 export interface CardFilter {
@@ -128,7 +144,15 @@ export type Action =
   /** Kills cards outright (not kings). */
   | { kind: "destroy"; to: Selector }
   /** Puts copies of a card (a token) on free slots of the owner's side; fails silently when the side is full. */
-  | { kind: "summon"; card: CardDef; count?: Amount }
+  | {
+      kind: "summon";
+      card: CardDef;
+      count?: Amount;
+      /** Alternates between these cards each time the carrying card summons (first, second, first...). */
+      cycle?: CardDef[];
+      /** Summons on the slot of the carrying building instead of the first free slot. */
+      onSlot?: boolean;
+    }
   | { kind: "draw"; count: Amount }
   /** Temporary energy for this turn. */
   | { kind: "energy"; amount: Amount }
@@ -139,14 +163,28 @@ export type Action =
    * from the owner's deck at once (the deck shrinks). `from: "hand"` lets the player pick one in hand during the
    * placement phase (unused picks expire at the end of the turn), or a random one with `random`.
    */
+  /** Fires the "death" effects of the targets as if they had just died (they stay on the board). */
+  | { kind: "triggerDeath"; to: Selector }
+  /** The carrying card absorbs the stats of its adjacent friendly cards and destroys them. */
+  | { kind: "devour" }
+  /** Passive: effects of friendly cards matching `where` (and firing on `on`) happen twice. */
+  | { kind: "echo"; on?: Trigger; where?: CardFilter }
+  /** Passive from the deck: friendly cards matching `where` get this effect. */
+  | { kind: "grantEffect"; where: CardFilter; effect: Effect }
+  /** Puts a copy of a (generated) card into the owner's hand. */
+  | { kind: "createInHand"; card: CardDef }
+  /** Once the carrying card has been on the board `afterTurns` of its owner's turns, it is replaced by `card` with `hpPct` % HP. */
+  | { kind: "transform"; card: CardDef; afterTurns: number; hpPct: number }
   | { kind: "freePlay"; filter: CardFilter; random?: boolean; from?: "hand" | "deck" };
 
 /** What a spell asks the player to pick when it is cast (none = it can be dropped on any slot). */
 /** enemyAny = an enemy card, an enemy building or the enemy king (spells may hit buildings unless a card says otherwise). */
-export type SpellTarget = "enemyUnit" | "allyUnit" | "enemyBuilding" | "enemyAny";
+export type SpellTarget = "enemyUnit" | "allyUnit" | "enemyBuilding" | "enemyAny" | "anyUnit";
 
 export interface Spell {
   target?: SpellTarget;
+  /** Unit targets must match (types granted by auras count). */
+  filter?: CardFilter;
   do: Action[];
 }
 
@@ -169,6 +207,8 @@ export interface Effect {
   subject?: CardFilter;
   /** The effect replaces a default rule: "fatigue" = the king no longer loses 10 HP when drawing from an empty deck. */
   replaces?: "fatigue";
+  /** Fires at most once per turn (turn = state.turn). */
+  oncePerTurn?: boolean;
   do: Action[];
 }
 
@@ -206,6 +246,8 @@ export interface CardDef {
   effects?: Effect[];
   /** Deck-building constraint (see docs/design/10-deckbuilding.md). */
   deckRule?: DeckRule;
+  /** Unranked cards matching this filter that would be summoned with no free slot merge into this card instead (adding their stats). */
+  absorbs?: CardFilter;
   /** Energy gained when sacrificed. Defaults to 1. */
   offering?: number;
   /** Optional rules text shown on the card (effects come later). */
@@ -221,6 +263,8 @@ export interface Building {
   def: CardDef;
   hp: number;
   maxHp: number;
+  /** Effects already fired this turn (by effect index -> state.turn). */
+  fired?: Record<number, number>;
 }
 
 /** A card on the board. */
@@ -245,6 +289,13 @@ export interface Unit {
   equipped?: number;
   /** Strategist only: the target the player picked; kept until the target is gone or a new order is given. */
   order?: Order;
+  /** Own turns spent on the board. */
+  age?: number;
+  /** Summon alternation counter. */
+  cycle?: number;
+  /** Revivals left. */
+  revives?: number;
+  fired?: Record<number, number>;
   /** uids of the cards that damaged this one (-1 = something else), for Bushido. */
   touchedBy?: number[];
 }
@@ -292,7 +343,7 @@ export type GameEvent =
   | { type: "attack"; side: 0 | 1; slot: number; uid: number; target: number | "king" }
   /** A card of `side` took damage. */
   | { type: "damaged"; side: 0 | 1; slot: number; uid: number; amount: number; sourceUid: number | null }
-  | { type: "died"; side: 0 | 1; slot: number; uid: number; card: CardDef; unit: Unit }
+  | { type: "died"; side: 0 | 1; slot: number; uid: number; card: CardDef; unit: Unit; killerUid?: number | null }
   /** A card of `side` recovered HP. */
   | { type: "healed"; side: 0 | 1; slot: number; uid: number; amount: number }
   /** The king of `side` took damage. */

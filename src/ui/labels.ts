@@ -6,6 +6,7 @@ const TRIGGER: Record<Trigger, string> = {
   attack: "Quand elle attaque",
   damaged: "Quand elle est touchée",
   death: "À sa mort",
+  kill: "Quand elle tue une carte au combat",
   allyDeath: "Quand un allié meurt",
   enemyDeath: "Quand un ennemi meurt",
   kingHit: "Quand ton Roi est touché",
@@ -32,6 +33,9 @@ const SELECTOR: Record<Selector, string> = {
   source: "l'attaquant",
   chosen: "la cible",
   slotUnit: "la carte sur cette case",
+  randomEnemyAny: "un ennemi au hasard (Roi inclus)",
+  randomAlly: "un allié au hasard",
+  adjacentOne: "l'allié adjacent le plus faible",
 };
 
 const COUNTER: Record<Counter, string> = {
@@ -48,6 +52,9 @@ const COUNTER: Record<Counter, string> = {
   ownKingPct: "% de PV de ton Roi",
   enemyKingPct: "% de PV du Roi adverse",
   selfEquipment: "équipement porté",
+  adjacentUnits: "carte alliée adjacente",
+  slotUnit: "carte sur cette case",
+  slotFree: "case libre",
 };
 
 function filterText(f: CardFilter | undefined): string {
@@ -96,6 +103,18 @@ function actionText(a: Action): string {
       return `+${amountText(a.amount)}⚡ ce tour`;
     case "win":
       return "tu gagnes la partie";
+    case "triggerDeath":
+      return `déclenche l'effet de mort de ${SELECTOR[a.to]}`;
+    case "devour":
+      return "dévore ses voisins alliés (ajoute leurs stats aux siennes)";
+    case "echo":
+      return `les effets${a.on ? ` « ${TRIGGER[a.on]} »` : ""} des cartes ${filterText(a.where) || "alliées"} s'activent 2 fois`;
+    case "grantEffect":
+      return `les cartes ${filterText(a.where)} gagnent : ${TRIGGER[a.effect.on]} : ${a.effect.do.map(actionText).join(", ")}`;
+    case "createInHand":
+      return `ajoute ${a.card.name} à ta main`;
+    case "transform":
+      return `après ${a.afterTurns} tours, devient ${a.card.name} (${a.hpPct} % PV)`;
     case "freePlay":
       return (a.from ?? "deck") === "deck"
         ? `pose gratuitement au hasard une carte de ta pioche (${filterText(a.filter) || "toutes"})`
@@ -114,11 +133,12 @@ export function effectLines(def: CardDef): string[] {
       allyUnit: "Cible : un allié.",
       enemyBuilding: "Cible : un bâtiment ennemi.",
       enemyAny: "Cible : un ennemi, un bâtiment ou le Roi adverse.",
+      anyUnit: "Cible : n'importe quelle carte.",
     };
     const first = def.spell.target ? who[def.spell.target] : "Se joue n'importe où.";
     lines.push(`${first} ${def.spell.do.map(actionText).join(", ")}.`);
   }
-  return lines.concat((def.effects ?? []).map((e: Effect) => `${e.zone === "deck" ? "Depuis le deck · " : ""}${TRIGGER[e.on]}${e.subject ? ` (cartes ${filterText(e.subject)})` : ""}${e.replaces === "fatigue" ? " (au lieu de perdre 10 PV)" : ""}${e.if?.length ? ` (si ${e.if.map(conditionText).join(" et ")})` : ""} : ${e.do.map(actionText).join(", ")}.`));
+  return lines.concat((def.effects ?? []).map((e: Effect) => `${e.zone === "deck" ? "Depuis le deck · " : ""}${TRIGGER[e.on]}${e.subject ? ` (cartes ${filterText(e.subject)})` : ""}${e.replaces === "fatigue" ? " (au lieu de perdre 10 PV)" : ""}${e.oncePerTurn ? " (une fois par tour)" : ""}${e.if?.length ? ` (si ${e.if.map(conditionText).join(" et ")})` : ""} : ${e.do.map(actionText).join(", ")}.`));
 }
 
 /** Display text of the keywords a card has. */
@@ -132,6 +152,7 @@ export function keywordLabels(k: Keywords | undefined): string[] {
   if (k.piercing) out.push("Perforant");
   if (k.lifesteal) out.push("Vol de vie");
   if (k.regen) out.push(`Régén. (${k.regen})`);
+  if (k.revive) out.push(`Résurrection (${k.revive})`);
   return out;
 }
 
@@ -143,6 +164,7 @@ export const KEYWORD_HELP: Record<string, string> = {
   Multihit: "Frappe plusieurs fois (le nombre est indiqué). Si la cible meurt, les coups suivants vont à la cible suivante.",
   Perforant: "Les dégâts en trop passent à la carte suivante, puis au Roi.",
   "Vol de vie": "Se soigne de la moitié des dégâts infligés.",
+  "Résurrection": "Revient avec tous ses PV quand elle meurt au combat ou par ses propres effets (un effet ennemi la tue pour de bon).",
 };
 
 export const RACE: Record<Race, string> = {
@@ -170,5 +192,7 @@ export const PERSONALITY: Record<Personality, { icon: string; label: string; hel
   strategist: { icon: "🧠", label: "Stratège", help: "Clique dessus pendant ton tour pour lui désigner une cible (carte, bâtiment ou Roi). Sans ordre, il agit comme un Brave." },
   defensive: { icon: "🏯", label: "Défensif", help: "N'attaque que s'il est sûr de tuer sa cible." },
   passive: { icon: "🍃", label: "Passif", help: "N'attaque pas." },
+  finisher: { icon: "🎯", label: "Achèveur", help: "Vise en priorité l'ennemi qu'il peut tuer d'un coup, sinon agit comme un Brave." },
+  finisherKing: { icon: "🎯", label: "Achèveur-assassin", help: "Vise en priorité l'ennemi qu'il peut tuer d'un coup, sinon le Roi adverse." },
   demolisher: { icon: "🔨", label: "Démolisseur", help: "Détruit les bâtiments ennemis (sur case vide, sinon la carte dessus). Sans bâtiment : riposte seulement." },
 };

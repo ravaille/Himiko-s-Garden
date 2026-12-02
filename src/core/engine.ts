@@ -1,4 +1,4 @@
-import { castSpell, cardMatchesFilter, fatigueReplaced, refreshAuras } from "./effects";
+import { castSpell, cardMatchesFilter, effectiveTypes, fatigueReplaced, refreshAuras } from "./effects";
 import { emit } from "./events";
 import { nextRandom, shuffle } from "./rng";
 import type { Building, CardDef, Choice, Config, GameState, Keywords, Order, PlayerState, Target, Unit } from "./types";
@@ -71,6 +71,7 @@ export function beginTurn(state: GameState): void {
   // Second player's compensation: +1 temporary energy on their first turn.
   if (state.current === 1 && p.turnsPlayed === 1) p.energy += 1;
   p.offered = false;
+  for (const u of p.board) if (u) u.age = (u.age ?? 0) + 1;
   emit(state, { type: "turnStart", side: state.current });
   for (const u of p.board) if (u && kw(u).regen) healUnit(state, state.current, u, kw(u).regen!);
   if (state.turn > 0) drawCard(state, state.current);
@@ -99,7 +100,7 @@ export function offer(state: GameState, handIndex: number): void {
 /** Slots used for summoned cards, in order: centre first. */
 export const SUMMON_ORDER = [3, 2, 4, 1, 5, 0, 6] as const;
 
-function placeUnit(state: GameState, side: 0 | 1, card: CardDef, slot: number): Unit {
+export function placeUnit(state: GameState, side: 0 | 1, card: CardDef, slot: number): Unit {
   const p = state.players[side];
   const unit: Unit = {
     uid: state.nextUid++,
@@ -109,6 +110,8 @@ function placeUnit(state: GameState, side: 0 | 1, card: CardDef, slot: number): 
     hp: card.hp,
     deployedOn: p.turnsPlayed,
     lastAttackerUid: null,
+    age: 0,
+    ...(card.keywords?.revive ? { revives: card.keywords.revive } : {}),
   };
   p.board[slot] = unit;
   emit(state, { type: "played", side, slot, uid: unit.uid });
@@ -150,10 +153,25 @@ export function playFromDeck(state: GameState, side: 0 | 1, deckIndex: number, s
   placeUnit(state, side, card, slot);
 }
 
-/** Puts a card (token) on the first free slot of `side`; returns null when the side is full (nothing happens). */
-export function summonUnit(state: GameState, side: 0 | 1, card: CardDef): Unit | null {
-  const slot = SUMMON_ORDER.find((s) => !state.players[side].board[s]);
-  return slot === undefined ? null : placeUnit(state, side, card, slot);
+/**
+ * Puts a card (token) on `slot`, or on the first free slot. With no room, an unranked card may merge into a friendly
+ * card that `absorbs` it (its stats are added); otherwise nothing happens and null is returned.
+ */
+export function summonUnit(state: GameState, side: 0 | 1, card: CardDef, slot?: number): Unit | null {
+  const p = state.players[side];
+  if (slot !== undefined) return slot >= 0 && slot < BOARD_SIZE && !p.board[slot] ? placeUnit(state, side, card, slot) : null;
+  const free = SUMMON_ORDER.find((s) => !p.board[s]);
+  if (free !== undefined) return placeUnit(state, side, card, free);
+  if (!card.rank) {
+    const host = p.board.find((u) => u && u.def.absorbs && cardMatchesFilter(card, u.def.absorbs));
+    if (host) {
+      host.attack += card.attack;
+      host.maxHp += card.hp;
+      host.hp += card.hp;
+      return host;
+    }
+  }
+  return null;
 }
 
 /** Valid targets for a spell cast by `side` (spells may target ghostly cards). Empty list = no target needed or none available. */
@@ -161,12 +179,14 @@ export function spellTargets(state: GameState, side: 0 | 1, card: CardDef): Choi
   const kind = card.spell?.target;
   if (!kind) return [];
   const foe = side === 0 ? 1 : 0;
+  const f = card.spell?.filter;
   const unitsOf = (s: 0 | 1): Choice[] =>
-    state.players[s].board.flatMap((u, slot) => (u ? [{ kind: "unit" as const, side: s, slot }] : []));
+    state.players[s].board.flatMap((u, slot) => (u && cardMatchesFilter({ ...u.def, types: effectiveTypes(u) }, f) ? [{ kind: "unit" as const, side: s, slot }] : []));
   const buildingsOf = (s: 0 | 1): Choice[] =>
     state.players[s].buildings.flatMap((b, slot) => (b ? [{ kind: "building" as const, side: s, slot }] : []));
   if (kind === "allyUnit") return unitsOf(side);
   if (kind === "enemyUnit") return unitsOf(foe);
+  if (kind === "anyUnit") return [...unitsOf(side), ...unitsOf(foe)];
   if (kind === "enemyBuilding") return buildingsOf(foe);
   return [...unitsOf(foe), ...buildingsOf(foe), { kind: "king", side: foe }];
 }
@@ -387,6 +407,13 @@ function chooseTarget(
       }
       return null;
     }
+    case "finisher":
+    case "finisherKing": {
+      const killable = cards.filter((t) => t.unit.hp <= atk);
+      if (killable.length > 0) return beefiest(killable) ?? null;
+      if (attacker.def.personality === "finisherKing") return KING;
+      return cards.length > 0 ? (beefiest(cards) ?? KING) : KING;
+    }
     case "defensive":
       return defensive();
     case "vengeful":
@@ -434,6 +461,8 @@ export function hurtUnit(
   unit: Unit,
   amount: number,
   source: Unit | null,
+  /** Set when the damage comes from an effect or a spell: the side that caused it (combat = undefined). */
+  viaEffect?: 0 | 1,
 ): { before: number; killed: boolean } {
   const p = state.players[side];
   const slot = p.board.indexOf(unit);
@@ -446,8 +475,19 @@ export function hurtUnit(
   const killed = unit.hp <= 0;
   if (killed && p.board[slot] === unit) {
     p.board[slot] = null;
-    p.graveyard.push(unit.def);
-    emit(state, { type: "died", side, slot, uid: unit.uid, card: unit.def, unit });
+    // Revive: only combat or the owner's own effects (a sacrifice) count; the enemy must use effects to kill for good.
+    const revives = (unit.revives ?? 0) > 0 && (viaEffect === undefined || viaEffect === side);
+    if (!revives) p.graveyard.push(unit.def);
+    emit(state, { type: "died", side, slot, uid: unit.uid, card: unit.def, unit, killerUid: viaEffect === undefined ? (source?.uid ?? null) : null });
+    if (revives) {
+      if (p.board[slot] === null && state.winner === null) {
+        unit.revives!--;
+        unit.hp = unit.maxHp;
+        unit.touchedBy = [];
+        unit.lastAttackerUid = null;
+        p.board[slot] = unit;
+      } else p.graveyard.push(unit.def);
+    }
   }
   return { before, killed };
 }
