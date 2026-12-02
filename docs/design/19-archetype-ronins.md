@@ -1,5 +1,7 @@
 # Archétype Ronins (les duellistes) — brouillon
 
+> ⚠ **Mise à jour 2026-12-02** : seul Himura est Général de départ, le deck n'a plus de gradés, nouvelle commune Yojimbo : voir [21-decks-de-depart.md](21-decks-de-depart.md).
+
 > Source : idées de Romain (2026-12-02) + **propositions de Claude (🟡 à valider)**. Code : `src/data/ronins.ts`.
 > **Décisions de Romain** : les ronins veulent **personne à côté d'eux**, et les duels sont créés **uniquement par les magies** (et la riposte de Kojiro) : il n'y a **pas de statut « en duel »** sur le plateau. Les ronins ne sont **pas forcés d'être alignés**. Une magie de duel se joue en **deux clics** : ton ronin, puis l'ennemi. Musashi : pas de limite de coups, il perd en force quand le terrain se remplit. Kenshin : chaque ronin peut le faire **une fois par tour**. Kojiro : Multihit (2), Rancunier, riposte = duel à mort. Ittosai : très peu de PV. Himura (le Kenshin des ronins) est bien le vagabond du manga. Les deux colonels sont validés.
 

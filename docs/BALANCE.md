@@ -143,3 +143,20 @@ Deck de 41 cartes (Loup + 2 colonels + 2 lieutenants + 10 communes ×3 + 2 magie
 - ⚠ **Démons : 31 %** (les Démons font 69 %) ; contre naturel, comme Ronins contre Squelettes.
 - Les Bêtes écrasent les Ronins (un seul gros duelliste isolé contre une meute) : contre accepté.
 - ⚠ Olga gagne **87 %** contre les Bêtes (objectif ≥ 90 %), comme contre les Ronins (86-89 %).
+
+## Simulation n°10 : decks de départ sans gradés (2026-12-02, 200 duels par sens)
+Nouvelle règle de Romain : général + 39 communes, aucun colonel ni lieutenant ([design/21](design/21-decks-de-depart.md)). Squelettes : PV et ATK réduits (au plus −30 % par carte) ; Sylfur 7 ; Diablotin 11/6 ; les deux cartes trop fortes du deck des Squelettes (Linceul d'os, Moisson funèbre) deviennent plus rares et sont remplacées par des versions communes plus faibles (Brume d'os, Glanage). Ronins : seul Himura est un Général de départ.
+
+| Ligne contre colonne | Squelettes | Démons | Samouraïs | Ronins (Himura) | Bêtes | Olga |
+|---|---|---|---|---|---|---|
+| **Squelettes** | - | 56 % | 48 % | 54 % | 68 % | 1 % |
+| **Démons** | 45 % | - | 42 % | 36 % | 62 % | 1 % |
+| **Samouraïs** | 57 % | 66 % | - | 40 % | 43 % | 5 % |
+| **Ronins (Himura)** | 52 % | 63 % | 62 % | - | 42 % | 12 % |
+| **Bêtes** | 42 % | 45 % | 59 % | 63 % | - | 19 % |
+| **Olga** | 100 % | 99 % | 99 % | 89 % | 86 % | - |
+
+- ✅ Aucun duel de départ au-delà de 70 % (maximum : Squelettes contre Bêtes, 68 %).
+- Avant les versions communes, les Squelettes étaient à 65-77 % contre les Démons et les Bêtes : **les deux cartes rares dans le deck de départ en étaient la cause principale** (plus que leurs stats).
+- ⚠ Olga : 89 % contre Himura et 86 % contre les Bêtes ; hors barème pour Romain.
+- Points bas : Démons contre Ronins (36 %) et contre Samouraïs (42 %).

@@ -23,6 +23,7 @@
 | [design/18-archetype-samourais.md](design/18-archetype-samourais.md) | Archétype Samouraïs (Olga, Nobunaga, Tomoe), propositions | 🟡 brouillon |
 | [design/19-archetype-ronins.md](design/19-archetype-ronins.md) | Archétype Ronins (duels, isolement), propositions | 🟡 brouillon |
 | [design/20-archetype-betes.md](design/20-archetype-betes.md) | Archétype Bêtes (meute, reproduction), propositions | 🟡 brouillon |
+| [design/21-decks-de-depart.md](design/21-decks-de-depart.md) | Decks de départ des cinq Généraux (général + 39 communes) | 🟡 brouillon |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Structure du code, choix techniques | 🟢 initial |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Publier sur GitHub Pages et itch.io | 🟢 initial |
 | [ITCH-PAGE.md](ITCH-PAGE.md) | Texte et réglages de la page itch.io | 🟢 |

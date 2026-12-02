@@ -1,5 +1,7 @@
 # Archétype Bêtes (la meute) — brouillon
 
+> ⚠ **Mise à jour 2026-12-02** : stats des communes rééquilibrées (pouvoir déplacé vers les passifs de meute), nouvelle commune Hyène, deck de départ sans gradés : voir [21-decks-de-depart.md](21-decks-de-depart.md).
+
 > Source : idées de Romain (2026-12-02) + **propositions de Claude (🟡 à valider)**. Code : `src/data/beasts.ts`.
 > **Thème (Romain)** : jouer sur le **volume**, la **masse**, la **reproduction**. Les bêtes ont beaucoup d'effets « quand je suis posée, les autres bêtes gagnent +2 ATK / +2 PV… » qui récompensent la meute. Les decks de départ sont **100 % communes** : il faut laisser de la marge de puissance aux cartes plus rares.
 

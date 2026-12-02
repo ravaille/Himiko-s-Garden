@@ -4,6 +4,9 @@ import { DM_CAT, DM_DEVOURER, DM_IMP, DM_KEEPER, DM_MIKA, NOB, SK_ARMY, SK_GUARD
 import { actionPhase, beginTurn, hurtUnit, kw, newGame, playCard, summonUnit } from "./engine";
 import type { CardDef, Effect, GameState, Unit } from "./types";
 
+// Sylfur's Concoction: damage dealt to the killer and (separately) to a random enemy.
+const CONCOCTION_DAMAGE = 7;
+
 const filler: CardDef[] = Array.from({ length: 30 }, (_, i) => ({ id: `f${i}`, name: `f${i}`, cost: 1, attack: 1, hp: 1, personality: "none" as const }));
 const plain = (id: string, attack: number, hp: number, effects: Effect[] = []): CardDef => ({ id, name: id, cost: 1, attack, hp, personality: "brave", effects });
 
@@ -40,8 +43,8 @@ describe("Sylfur's unstable concoction", () => {
     const imp = summonUnit(s, 0, DM_IMP, 3)!;
     const foe = summonUnit(s, 1, plain("foe", 1, 20), 3)!;
     hurtUnit(s, 0, imp, 99, foe);
-    expect(foe.hp).toBeLessThanOrEqual(15); // lost 5 for killing it (and maybe 5 more as the random target)
-    expect(foe.hp + (250 - s.players[1].kingHp)).toBe(10); // the other 5 went to the foe or to its king
+    expect(foe.hp).toBeLessThanOrEqual(20 - CONCOCTION_DAMAGE); // lost it for killing the card (and maybe again as the random target)
+    expect(foe.hp + (250 - s.players[1].kingHp)).toBe(20 - 2 * CONCOCTION_DAMAGE); // with this seed the random hit also landed on the foe
   });
   it("does not apply to cards outside the Demon type", () => {
     const s = game([SYLFUR, ...filler]);
@@ -146,8 +149,8 @@ describe("skeleton archetype", () => {
     const g = summonUnit(s, 0, SK_GUARDIAN, 3)!;
     summonUnit(s, 0, { ...SK_GUARDIAN, id: "swot", rank: "colonel", effects: [{ on: "passive", do: [{ kind: "aura", to: "allies", where: { type: "skeleton" }, attack: 10, hp: 5 }] }] }, 2);
     actionPhase(s);
-    expect(g.attack).toBe(15);
-    expect(g.hp).toBe(20);
+    expect(g.attack).toBe(SK_GUARDIAN.attack + 10);
+    expect(g.hp).toBe(SK_GUARDIAN.hp + 5);
   });
   it("the Army absorbs a skeleton summoned when there is no room", () => {
     const s = game();
@@ -155,8 +158,8 @@ describe("skeleton archetype", () => {
     for (let slot = 1; slot < 7; slot++) summonUnit(s, 0, plain(`x${slot}`, 1, 1), slot);
     const r = summonUnit(s, 0, SK_WARRIOR);
     expect(r).toBe(army);
-    expect(army.attack).toBe(40);
-    expect(army.hp).toBe(55);
+    expect(army.attack).toBe(SK_ARMY.attack + SK_WARRIOR.attack);
+    expect(army.hp).toBe(SK_ARMY.hp + SK_WARRIOR.hp);
     expect(summonUnit(s, 0, { ...SK_WARRIOR, rank: "lieutenant" })).toBeNull(); // ranked cards are never absorbed
   });
   it("Ximo's Reliquary brings him back with half his HP after 2 of its owner's turns", () => {
@@ -180,12 +183,12 @@ describe("skeleton archetype", () => {
     beginTurn(s);
     const w = s.players[0].board[2]!;
     expect(w.def.id).toBe("sk-warrior");
-    expect(w.attack).toBe(10);
+    expect(w.attack).toBe(SK_WARRIOR.attack);
     expect(s.players[0].hand.some((c) => c.id === "sk-bone-fetch")).toBe(true);
     expect(s.players[0].hand.length).toBeGreaterThan(hand);
     beginTurn(s);
-    expect(w.attack).toBe(15);
-    expect(w.hp).toBe(25);
+    expect(w.attack).toBe(SK_WARRIOR.attack + 5);
+    expect(w.hp).toBe(SK_WARRIOR.hp + 10);
   });
   it("Sacrifice d'os needs a skeleton (either side) and draws 3", () => {
     const s = game();

@@ -1,5 +1,7 @@
 # Archétype Squelettes (Xol Tol Ok) — premier deck de départ
 
+> ⚠ **Mise à jour 2026-12-02** : le deck de départ n'a plus aucun gradé et certaines stats ont changé : voir [21-decks-de-depart.md](21-decks-de-depart.md).
+
 > Source : texte de Romain (2026-12-02), retours intégrés. Statut : 🟡 brouillon de design, **aucune carte codée**.
 > Les stats marquées ~ sont des propositions de Claude à valider par simulation. « Points » = (ATK + PV) / énergie.
 

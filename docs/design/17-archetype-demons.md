@@ -1,5 +1,7 @@
 # Archétype Démons / sacrifices (Sylfur) — deck de départ n°2
 
+> ⚠ **Mise à jour 2026-12-02** : le deck de départ n'a plus aucun gradé, Sylfur passe à 7 et le Diablotin à 11/6 : voir [21-decks-de-depart.md](21-decks-de-depart.md).
+
 > Source : texte de Romain (2026-12-02), « un peu en vrac ». Statut : 🟡 brouillon de design, **aucune carte codée**. Stats ~ = propositions à simuler.
 
 ## Identité

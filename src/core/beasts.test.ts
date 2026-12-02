@@ -32,8 +32,8 @@ describe("pack effects when placed", () => {
     const bunny = s.players[0].board[1]!;
     const stranger = summonUnit(s, 0, plain("stranger", 5, 5), 5)!;
     playCard(s, 0, 3); // Grey Wolf
-    expect(bunny.attack).toBe(BUNNY.attack + 2);
-    expect(bunny.hp).toBe(BUNNY.hp + 2);
+    expect(bunny.attack).toBe(BUNNY.attack + 3);
+    expect(bunny.hp).toBe(BUNNY.hp + 3);
     expect(stranger.attack).toBe(5);
   });
   it("Pack Leader's aura applies to the other beasts only while he stands", () => {
@@ -41,7 +41,7 @@ describe("pack effects when placed", () => {
     const b = summonUnit(s, 0, BUNNY, 1)!;
     const leader = summonUnit(s, 0, PACK_LEADER, 3)!;
     refreshAuras(s);
-    expect(b.attack).toBe(BUNNY.attack + 4);
+    expect(b.attack).toBe(BUNNY.attack + 5);
     hurtUnit(s, 0, leader, 999, null);
     refreshAuras(s);
     expect(b.attack).toBe(BUNNY.attack);
@@ -55,7 +55,7 @@ describe("pack effects when placed", () => {
     expect(mine(s)).toHaveLength(5);
     const before = mine(s).map((u) => u.attack);
     playCard(s, 0, 0); // Howl
-    expect(mine(s).map((u) => u.attack)).toEqual(before.map((a) => a + 5));
+    expect(mine(s).map((u) => u.attack)).toEqual(before.map((a) => a + 6));
   });
 });
 

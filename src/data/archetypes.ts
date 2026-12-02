@@ -22,14 +22,14 @@ const SK = ["skeleton"];
 
 export const BONE_FETCH: CardDef = spell("sk-bone-fetch", "Bone Fetch", 0, [], { do: [{ kind: "draw", count: 1 }] }, { token: true });
 
-export const SK_GUARDIAN = card("sk-guardian", "Squelette gardien", 1, 5, 15, "guardian", { types: SK });
-export const SK_MAGE = card("sk-mage", "Squelette mage", 1, 10, 5, "brave", {
+export const SK_GUARDIAN = card("sk-guardian", "Squelette gardien", 1, 4, 12, "guardian", { types: SK });
+export const SK_MAGE = card("sk-mage", "Squelette mage", 1, 8, 4, "brave", {
   types: [...SK, "mage"],
   effects: [{ on: "spell", do: [{ kind: "damage", to: "randomEnemyAny", amount: 10 }] }],
 });
-export const SK_WARRIOR = card("sk-warrior", "Squelette guerrier", 2, 10, 15, "brave", { types: SK });
-export const SK_ARCHER = card("sk-archer", "Archer squelette", 2, 25, 10, "coward", { types: SK });
-export const SK_ARMY = card("sk-army", "Armée squelettique", 4, 30, 40, "brave", { types: SK, absorbs: { type: "skeleton" } });
+export const SK_WARRIOR = card("sk-warrior", "Squelette guerrier", 2, 8, 12, "brave", { types: SK });
+export const SK_ARCHER = card("sk-archer", "Archer squelette", 2, 23, 7, "coward", { types: SK });
+export const SK_ARMY = card("sk-army", "Armée squelettique", 4, 28, 37, "brave", { types: SK, absorbs: { type: "skeleton" } });
 
 const RELIQUARY: CardDef = card("sk-reliquary", "Reliquaire", 1, 5, 5, "coward", { token: true, types: ["relic"] });
 
@@ -88,7 +88,10 @@ export const SKELETON_SPELLS: CardDef[] = [
   spell("sk-bolt", "Éclair nécrotique", 1, SK, { target: "enemyAny", do: [{ kind: "damage", to: "chosen", amount: { per: 5, of: { of: "allyUnits", filter: { type: "skeleton" } } } }] }),
   spell("sk-sacrifice", "Sacrifice d'os", 2, SK, { ...skeletonTarget, do: [{ kind: "destroy", to: "chosen" }, { kind: "draw", count: 3 }] }),
   spell("sk-ritual", "Rituel d'os", 1, SK, { ...skeletonTarget, do: [{ kind: "destroy", to: "chosen" }, { kind: "draw", count: 3 }] }),
-  // Stronger cards of the archetype, not part of the starter deck.
+  // Common versions (starter deck): weaker copies of the two uncommon cards below.
+  spell("sk-glean", "Glanage", 3, SK, { target: "enemyUnit", do: [{ kind: "damage", to: "chosen", amount: 25 }, { kind: "summon", card: SK_MAGE }] }),
+  spell("sk-mist", "Brume d'os", 4, SK, { do: [{ kind: "damage", to: "enemies", amount: 10 }] }),
+  // Uncommon: stronger, not part of the starter deck.
   spell("sk-reap", "Moisson funèbre", 3, SK, { target: "enemyUnit", do: [{ kind: "destroy", to: "chosen" }, { kind: "summon", card: SK_MAGE }] }),
   spell("sk-shroud", "Linceul d'os", 5, SK, { do: [{ kind: "damage", to: "enemies", amount: 20 }] }),
 ];
@@ -106,13 +109,13 @@ const DM = ["demon"];
 const demon = (id: string, name: string, cost: number, attack: number, hp: number, personality: Personality, extra: Partial<CardDef> = {}) =>
   card(id, name, cost, attack, hp, personality, { race: "demon", types: DM, ...extra });
 
-/** Unstable concoction: dies -> 5 damage to a random enemy (king included); killed by a card -> that card loses 5 HP. */
+/** Unstable concoction: dies -> 7 damage to a random enemy (king included); killed by a card -> that card loses 5 HP. */
 const CONCOCTION: Effect = {
   on: "death",
-  do: [{ kind: "damage", to: "randomEnemyAny", amount: 5 }, { kind: "damage", to: "source", amount: 5 }],
+  do: [{ kind: "damage", to: "randomEnemyAny", amount: 7 }, { kind: "damage", to: "source", amount: 7 }],
 };
 
-export const DM_IMP = demon("dm-imp", "Diablotin", 1, 9, 4, "brave");
+export const DM_IMP = demon("dm-imp", "Diablotin", 1, 11, 6, "brave");
 export const DM_DOG = demon("dm-dog", "Chien démon", 1, 8, 6, "brave", { keywords: { haste: true } });
 export const DM_SPAWN = demon("dm-spawn", "Rejeton démon", 1, 9, 9, "brave");
 export const DM_MINOR = demon("dm-minor", "Démon mineur", 2, 17, 17, "brave");

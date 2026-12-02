@@ -55,30 +55,34 @@ export const TRICLOPS = beast("be-triclops", "Triclope", 3, 9, 27, "brave", {
 });
 
 // ------------------------------------------------------------------ common beasts (the starter deck)
-export const BUNNY = beast("be-bunny", "Lapereau", 1, 7, 6, "none", { effects: [packBuff(0, 2)] });
-export const PUP = beast("be-pup", "Louveteau", 1, 8, 6, "brave", { effects: [packBuff(2, 0)] });
-export const JACKAL = beast("be-jackal", "Chacal", 2, 14, 10, "brave", {
-  effects: [{ on: "allyPlay", subject: pack, do: [{ kind: "buff", to: "self", attack: 1 }] }],
+export const BUNNY = beast("be-bunny", "Lapereau", 1, 6, 5, "none", { effects: [packBuff(0, 3)] });
+export const PUP = beast("be-pup", "Louveteau", 1, 7, 5, "brave", { effects: [packBuff(3, 0)] });
+export const JACKAL = beast("be-jackal", "Chacal", 2, 12, 9, "brave", {
+  effects: [{ on: "allyPlay", subject: pack, do: [{ kind: "buff", to: "self", attack: 2 }] }],
 });
-export const GREY_WOLF = beast("be-grey-wolf", "Loup gris", 2, 12, 10, "brave", { effects: [packBuff(2, 2)] });
-export const DOE = beast("be-doe", "Lapine mère", 2, 8, 9, "none", {
+export const GREY_WOLF = beast("be-grey-wolf", "Loup gris", 2, 10, 9, "brave", { effects: [packBuff(3, 3)] });
+export const DOE = beast("be-doe", "Lapine mère", 2, 7, 8, "none", {
   effects: [{ on: "turnStart", every: 2, do: [{ kind: "summon", card: BUNNY_TOKEN }] }],
 });
-export const SHE_WOLF = beast("be-she-wolf", "Mère louve", 3, 17, 19, "brave", {
+export const SHE_WOLF = beast("be-she-wolf", "Mère louve", 3, 14, 16, "brave", {
   effects: [{ on: "play", do: [{ kind: "summon", card: PUP_TOKEN, count: 2 }] }],
 });
-export const BEAR = beast("be-bear", "Ours brun", 3, 30, 29, "brave");
-export const PANTHER = beast("be-panther", "Panthère", 3, 34, 23, "brave");
-export const PACK_LEADER = beast("be-leader", "Chef de meute", 4, 24, 32, "guardian", {
-  effects: [{ on: "passive", do: [{ kind: "aura", to: "allies", where: pack, attack: 4 }] }],
+export const BEAR = beast("be-bear", "Ours brun", 3, 25, 25, "brave");
+export const PANTHER = beast("be-panther", "Panthère", 3, 29, 19, "brave");
+export const PACK_LEADER = beast("be-leader", "Chef de meute", 4, 20, 28, "guardian", {
+  effects: [{ on: "passive", do: [{ kind: "aura", to: "allies", where: pack, attack: 5 }] }],
 });
-export const TIGER = beast("be-tiger", "Tigre", 4, 42, 36, "brave", { effects: [packBuff(3, 0)] });
+export const TIGER = beast("be-tiger", "Tigre", 4, 36, 31, "brave", { effects: [packBuff(4, 0)] });
 
-export const HOWL = spell("be-howl", "Hurlement", 2, { do: [{ kind: "buff", to: "allies", where: pack, attack: 5 }] });
+export const HYENA = beast("be-hyena", "Hyène", 2, 11, 8, "brave", {
+  effects: [{ on: "allyDeath", do: [{ kind: "buff", to: "self", attack: 3, hp: 3 }] }],
+});
+
+export const HOWL = spell("be-howl", "Hurlement", 2, { do: [{ kind: "buff", to: "allies", where: pack, attack: 6 }] });
 export const LITTER = spell("be-litter", "Mise bas", 2, { do: [{ kind: "summon", card: PUP_TOKEN, count: 2 }] });
 
 export const BEAST_CARDS: CardDef[] = [
   BIG_BAD_WOLF, FOOL_RABBIT, SHARKONADO, CYCLOPS, TRICLOPS,
-  BUNNY, PUP, JACKAL, GREY_WOLF, DOE, SHE_WOLF, BEAR, PANTHER, PACK_LEADER, TIGER,
+  BUNNY, PUP, JACKAL, HYENA, GREY_WOLF, DOE, SHE_WOLF, BEAR, PANTHER, PACK_LEADER, TIGER,
   HOWL, LITTER,
 ];

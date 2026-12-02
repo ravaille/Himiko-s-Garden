@@ -72,6 +72,7 @@ export const ITTOSAI = ronin("ro-ittosai", "Ito Ittosai, l'implacable", 3, 24, 6
 export const RN_VAGABOND = ronin("ro-vagabond", "Ronin vagabond", 1, 8, 7, "brave", { effects: [isolated(8)] });
 export const RN_DUELIST = ronin("ro-duelist", "Duelliste", 2, 14, 11, "brave", { kw: { bushido: true }, effects: [isolated(11)] });
 export const RN_SWORDSMAN = ronin("ro-swordsman", "Spadassin errant", 2, 8, 10, "brave", { kw: { multihit: 2 }, effects: [isolated(5)] });
+export const RN_YOJIMBO = ronin("ro-yojimbo", "Yojimbo", 2, 10, 13, "guardian", { effects: [isolated(10)] });
 export const RN_BLADE = ronin("ro-blade", "Lame solitaire", 3, 22, 15, "brave", { kw: { bushido: true }, effects: [isolated(16)] });
 export const RN_SHADOW = ronin("ro-shadow", "Escrimeur de l'ombre", 3, 13, 13, "brave", { kw: { multihit: 2 }, effects: [isolated(9)] });
 export const RN_MASTER = ronin("ro-master", "Maître sans maître", 4, 33, 26, "brave", { kw: { bushido: true }, effects: [isolated(22)] });
@@ -103,6 +104,6 @@ export const RO_TEMPLE = spell("ro-temple", "Retraite au temple", 2, { do: [{ ki
 
 export const RONIN_CARDS: CardDef[] = [
   MUSASHI, KOJIRO, HIMURA, BOKUDEN, MUNENORI, OKITA, ITTOSAI,
-  RN_VAGABOND, RN_DUELIST, RN_SWORDSMAN, RN_BLADE, RN_SHADOW, RN_MASTER, RN_LEGEND,
+  RN_VAGABOND, RN_DUELIST, RN_SWORDSMAN, RN_YOJIMBO, RN_BLADE, RN_SHADOW, RN_MASTER, RN_LEGEND,
   RO_DUEL, RO_BLADE_SWAP, RO_FOCUS, RO_RESOLVE, RO_TEMPLE,
 ];

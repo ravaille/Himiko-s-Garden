@@ -13,27 +13,23 @@ const N = Number(process.argv[2] ?? 300);
 const times = (card: CardDef, n: number) => Array.from({ length: n }, () => card);
 const byId = (list: CardDef[], id: string) => list.find((c) => c.id === id)!;
 
+// Starter decks (Romain, 2026-12-02): the General and nothing but common cards (no colonel, no lieutenant), 3 copies each.
+const triple = (cards: CardDef[]) => cards.flatMap((c) => times(c, 3));
+const ids = (list: CardDef[], ...wanted: string[]) => wanted.map((id) => byId(list, id));
+
 const skeletons: CardDef[] = [
-  A.XOL_TOL_OK, A.SWOT, A.XIMO, A.NOB, A.NAB, A.NIB,
-  ...[A.SK_GUARDIAN, A.SK_MAGE, A.SK_WARRIOR, A.SK_ARCHER, A.SK_ARMY, A.BONE_TOWER_SK, A.BONE_TOWER].flatMap((c) => times(c, 3)),
-  ...["sk-scythe", "sk-sacrifice", "sk-bolt", "sk-ritual"].flatMap((id) => times(byId(A.SKELETON_SPELLS, id), 3)),
-  byId(A.SKELETON_SPELLS, "sk-reap"),
+  A.XOL_TOL_OK,
+  ...triple([A.SK_GUARDIAN, A.SK_MAGE, A.SK_WARRIOR, A.SK_ARCHER, A.SK_ARMY, A.BONE_TOWER_SK, A.BONE_TOWER, ...ids(A.SKELETON_SPELLS, "sk-scythe", "sk-sacrifice", "sk-bolt", "sk-ritual", "sk-glean", "sk-mist")]),
 ];
 
 const demons: CardDef[] = [
-  A.SYLFUR, A.DM_CAT, A.DM_KEEPER, A.DM_MIKA, A.DM_SITA, A.DM_PITA,
-  ...[A.DM_IMP, A.DM_DOG, A.DM_MINOR, A.DM_CULTIST, A.DM_BUTCHER, A.DM_BRUTE].flatMap((c) => times(c, 3)),
-  ...A.DEMON_BUILDINGS.slice(0, 1).flatMap((c) => times(c, 3)),
-  ...["dm-pact", "dm-condemn", "dm-furnace-spell"].flatMap((id) => times(byId(A.DEMON_SPELLS, id), 3)),
-  ...times(A.DM_SUMMONER, 2),
-  ...times(A.DM_SPAWN, 2),
+  A.SYLFUR,
+  ...triple([A.DM_IMP, A.DM_DOG, A.DM_SPAWN, A.DM_MINOR, A.DM_CULTIST, A.DM_BUTCHER, A.DM_BRUTE, A.DM_SUMMONER, byId(A.DEMON_BUILDINGS, "dm-altar"), ...ids(A.DEMON_SPELLS, "dm-pact", "dm-condemn", "dm-furnace-spell", "dm-offering")]),
 ];
 
 const samurai: CardDef[] = [
-  S.TOMOE, S.IEYASU, S.SHINGEN, S.TAKEKO, S.KOMATSUHIME, S.GINCHIYO,
-  ...[S.ASHIGARU, S.RONIN_ERRANT, S.CLAN_GUARD, S.HORSEMAN, S.SOHEI, S.STANDARD_BEARER, S.ELITE_HORSEMAN, S.ARMS_MASTER, S.ARQUEBUSIER, S.ASHIGARU_ARCHER, S.DOJO].flatMap((c) => times(c, 3)),
-  S.WAR_CRY,
-  ...times(S.RALLY, 2),
+  S.TOMOE,
+  ...triple([S.ASHIGARU, S.RONIN_ERRANT, S.CLAN_GUARD, S.HORSEMAN, S.SOHEI, S.STANDARD_BEARER, S.ELITE_HORSEMAN, S.ARMS_MASTER, S.ARQUEBUSIER, S.ASHIGARU_ARCHER, S.DOJO, S.WAR_CRY, S.RALLY]),
 ];
 
 // Olga: Nobunaga and brute force (tier A cards).
@@ -44,23 +40,21 @@ const olga: CardDef[] = [
 
 // Ronins: duelists who want to stand alone. The general varies (the player picks one); the rest is shared.
 const ronins = (general: CardDef): CardDef[] => [
-  general, R.BOKUDEN, R.MUNENORI, R.OKITA, R.ITTOSAI,
-  ...[R.RN_VAGABOND, R.RN_DUELIST, R.RN_SWORDSMAN, R.RN_BLADE, R.RN_SHADOW, R.RN_MASTER, R.RN_LEGEND, R.RO_DUEL, R.RO_BLADE_SWAP, R.RO_FOCUS, R.RO_RESOLVE, R.RO_TEMPLE].flatMap((c) => times(c, 3)),
+  general,
+  ...triple([R.RN_VAGABOND, R.RN_DUELIST, R.RN_SWORDSMAN, R.RN_YOJIMBO, R.RN_BLADE, R.RN_SHADOW, R.RN_MASTER, R.RN_LEGEND, R.RO_DUEL, R.RO_BLADE_SWAP, R.RO_FOCUS, R.RO_RESOLVE, R.RO_TEMPLE]),
 ];
 
-// Beasts: volume and pack effects.
+// Beasts: volume and pack effects (the Wolf is the last General Olga offers).
 const beasts: CardDef[] = [
-  B.BIG_BAD_WOLF, B.FOOL_RABBIT, B.SHARKONADO, B.CYCLOPS, B.TRICLOPS,
-  ...[B.BUNNY, B.PUP, B.JACKAL, B.GREY_WOLF, B.DOE, B.SHE_WOLF, B.BEAR, B.PANTHER, B.PACK_LEADER, B.TIGER, B.HOWL, B.LITTER].flatMap((c) => times(c, 3)),
+  B.BIG_BAD_WOLF,
+  ...triple([B.BUNNY, B.PUP, B.JACKAL, B.HYENA, B.GREY_WOLF, B.DOE, B.SHE_WOLF, B.BEAR, B.PANTHER, B.PACK_LEADER, B.TIGER, B.HOWL, B.LITTER]),
 ];
 
 const all: Record<string, CardDef[]> = {
   Squelettes: skeletons,
   Démons: demons,
   "Samouraïs (Tomoe)": samurai,
-  "Ronins (Musashi)": ronins(R.MUSASHI),
-  "Ronins (Kojiro)": ronins(R.KOJIRO),
-  "Ronins (Himura)": ronins(R.HIMURA),
+  "Ronins (Himura)": ronins(R.HIMURA), // only Himura is a starter general (Musashi and Kojiro are not starters)
   "Bêtes (Loup)": beasts,
   "Olga (Nobunaga)": olga,
 };

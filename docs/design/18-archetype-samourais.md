@@ -1,5 +1,7 @@
 # Archétype Samouraïs (deck d'Olga et deck du joueur) — brouillon
 
+> ⚠ **Mise à jour 2026-12-02** : le deck de départ de Tomoe n'a plus aucun gradé : voir [21-decks-de-depart.md](21-decks-de-depart.md).
+
 > Source : brouillon de Romain (2026-12-02) + **propositions de Claude (🟡 à valider)**. Aucune carte codée.
 > **Décisions de Romain (2026-12-02)** : Takeko = +5 ATK / +5 PV à chaque mort d'un allié ; Hideyoshi pioche **sans limite** quand un samouraï est posé ; **contrainte de deck : uniquement pour Nobunaga** (que des samouraïs) ; **Olga est la seule à avoir Nobunaga** (le joueur ne l'aura que bien plus tard) ; la Célérité ne coûte pas de stats en plus (la puissance d'Olga est délibérée) ; les Généraux proposés par Olga au joueur sont **Tomoe Gozen, Xol Tol Ok, Sylfur + 2 autres** (les autres personnages sont des colonels et lieutenants).
 > Bases : les samouraïs jouent sur **Bushido** et la **force brute**. Olga a des cartes rares à la force brute très élevée.
