@@ -87,7 +87,7 @@ Règle : **les bras droits, élèves et aspirants jouent le même archétype que
 | ShamelessR | **Démon / nécromancien, très dur !** | 2 |
 | Le panda | Synergie Bêtes | 1 |
 
-Le panda est **remplacé par le Rival**, qui joue lui aussi un deck de **Bêtes** (archétype à thème). Le panda devient alors le bras droit battu par le rival (voir Précisions).
+Le panda est **remplacé par le Rival, Xela** (une femme), qui joue lui aussi un deck de **Bêtes** (archétype à thème). Le panda devient alors le bras droit battu par le rival (voir Précisions).
 
 **Worlds** : **Lai Shi** (deck TBD, certainement un nouveau deck à créer, probablement basé sur des **Oni**). **Aglom** (= Olga) en boss caché.
 
@@ -96,5 +96,21 @@ Le panda est **remplacé par le Rival**, qui joue lui aussi un deck de **Bêtes*
 ## Ce que ça implique côté cartes (Claude, à faire quand Romain aura écrit)
 Archétypes absents du jeu : **Ninjas**, **Guerriers**, **Sorts**, **Bâtiments**, **Oni**. Les cinq premiers champions de département peuvent déjà se jouer avec les 4 archétypes codés (Samouraïs, Ronins, Bêtes, Démons), le Ninja restant à faire. Les decks de région et au-delà demandent du contenu neuf.
 
+## Échelle de puissance des decks (Romain, 2026-12-04)
+Les decks forment des **grades**. Chaque grade bat le précédent dans la proportion visée (cible, à calibrer par simulation) :
+| Grade | Face à | Victoires visées |
+|---|---|---|
+| **Département** (Général + quelques cartes hors deck de base) | le deck de base du **même archétype** | **60 à 70 %** (soit 10 à 20 % de plus) |
+| **Région** | les decks de département | **70 à 90 %** |
+| **Pays** | les decks de région | **~90 %** |
+| **Himiko / Ter Ming Yinator** | les decks de pays | **~90 %** |
+
+- **Olga (Aglom)**, même en étant gentil, doit être **au moins au niveau d'un régional**. Aujourd'hui son deck de départ fait 86 à 89 % contre Himura et les Bêtes ([BALANCE](../BALANCE.md)) : cohérent avec ce palier, mais il reste un deck de départ.
+- **Aglom** (boss caché) peut aller doucement : un deck de niveau région, voire plus.
+- Les bras droits, élèves et aspirants : même archétype, plus faibles que leur champion.
+- Il faut **créer les cartes nécessaires**, originales et avec de la **personnalité**. Les champions de département ont un Général et quelques cartes hors deck de base.
+- Les **organisations** ne s'intéressent pas aux départements (« pas assez haut niveau ») : les champions de département sont neutres.
+- Les **Ninjas** deviennent un **vrai archétype** (pour Henri tôtes).
+
 ## À préciser / à venir (Romain)
-Romain doit encore apporter : les **noms** des bras droits, élèves et aspirants, les **cartes** de faction (Général, gradés), les archétypes à créer ci-dessus, la **carte du monde**. Questions ouvertes : le **nom du rival**, les noms des généraux d'Himiko et des généraux démons, les conditions du combat contre Aglom.
+Romain doit encore apporter : les **noms** des bras droits, élèves et aspirants, les **cartes** de faction (Général, gradés), les archétypes à créer ci-dessus, la **carte du monde**. Questions ouvertes : les noms des généraux d'Himiko et des généraux démons, les conditions du combat contre Aglom.
