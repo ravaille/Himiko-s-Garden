@@ -178,8 +178,22 @@ Erreur de Claude corrigée : le deck de départ des Squelettes contenait des car
 - Les Squelettes sans leurs cartes exclues tombaient à 27-31 % contre les Démons (avant que les Démons soient aussi corrigés).
 - Leçon : l'Offrande (sort de sacrifice) était mal jouée par l'IA ; la remplacer par une unité a fait monter les Démons de 15-20 points.
 
-## Simulation n°12 : le champion Lucious Confu (Kōshi), 2026-12-04
-Cible de Romain : un champion de département bat le deck de base de son archétype **60 à 70 %** du temps. Outil : `npx tsx scripts/vs.ts 1000` (Confu contre Tomoe).
-- Première version (stats prudentes) : **32 %**. Le deck de soin à la mort est lent et Tomoe, plus agressive, le dépasse.
-- Stats relevées (Kōshi 30/75, Yan Hui 20/26, Zengzi 24/40, Mencius 26/48, Novice 12/16, Vieux maître 24/26, Moine apothicaire 22/36) : **66 %** sur 1000 duels (à ±5 % près selon qui joue en premier).
-- Contre les autres decks de départ (200 duels) : Squelettes 89 %, Démons 93 %, Ronins 61 %, Bêtes 88 %. Olga : 2 %. À surveiller : les Squelettes, Démons et Bêtes sont loin derrière ; ce n'est pas un problème tant que Confu est un champion de département.
+## Simulation n°12 : le département de Lucious Confu (2026-12-04)
+Cible de Romain : un champion de département bat le deck de base de son archétype **60 à 70 %** du temps ; son bras droit et son élève sont **plus faibles** (l'élève, sans Général, est le plus facile). Outil : `npx tsx scripts/vs.ts 600`.
+
+**Tous les essais, dans l'ordre** (chaque essai = un changement de stats par moi, pas une décision de Romain ; les effets, eux, sont ceux qu'il a validés). Les % sont des victoires contre le deck de base de Tomoe (±5 % de bruit selon qui joue en premier).
+
+| Essai | Ce que j'ai changé | Confu | Hippo gras | Lyn Cena |
+|---|---|---|---|---|
+| 1 | Confu : stats prudentes (Kōshi 25/70, Yan Hui 14/22, Zengzi 18/36, Mencius 20/45, Novice 8/12, Vieux maître 18/22, Apothicaire 16/30). Le deck de soin est lent, Tomoe plus agressive. | **32 %** (trop faible) | - | - |
+| 2 | Confu : stats relevées (30/75, 20/26, 24/40, 28/50, 12/16, 24/26, 22/36). | **70 %** (un peu haut) | - | - |
+| 3 | Confu : Mencius 26/48, Vieux maître 22/24. Deux petites touches. | **61 %** (trop sensible) | - | - |
+| 4 | Confu : Vieux maître remis à 24/26 (Mencius reste 26/48). **Valeurs finales de Confu.** | **66 %** | - | - |
+| 5 | Premiers decks d'Hippo (Ipokura 22/65, Herboriste 14/24, Infirmier 16/32, sorts 12 et 6) et de Lyn (John 38/52 aura +8, Élève 24/14, Bambou 20). | 65 % | **20 %** (trop faible) | **65 %** (trop fort : plus fort que Confu) |
+| 6 | Hippo relevé (28/75, 20/28, 22/38). Lyn affaibli (John 32/46 aura +6, Élève 20/14, Bambou 15). | 65 % | 45 % | 60 % |
+| 7 | Hippo (30/80, 22/30, 24/40). Lyn (John 28/42 aura +5, Élève 18/14). | 65 % | 48 % | 54 % (Lyn au-dessus d'Hippo) |
+| 8 | Hippo (32/85, 24/32). Lyn (John 26/40, Élève 16/14, Bambou 12). **Valeurs finales.** | **65 %** | **51 %** | **49 %** |
+
+**Résultat final** : Confu 65 % > Hippo gras 51 % ≈ Lyn Cena 49 % contre Tomoe. Entre eux : Confu bat Hippo 66 % et Lyn 64 % ; Hippo bat Lyn 52 %.
+Autres duels de Confu (200 duels) : Squelettes 89 %, Démons 93 %, Ronins 61 %, Bêtes 88 %, Olga 2 %. Pas inquiétant tant que ce sont des champions de département.
+**Pourquoi le deck de soin est faible au début** : il ne frappe pas plus fort, il gagne en durant. Il a donc besoin de stats un peu plus hautes que ses cartes « de base » pour tenir les premiers tours.

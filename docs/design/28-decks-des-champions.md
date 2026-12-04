@@ -26,7 +26,25 @@ Les valeurs de stats sont les miennes, ajustées par simulation pour viser la ci
 ### Moteur ajouté pour ces cartes
 Déclencheur `turnEnd` (fin de tour), `allyHealed` (un allié est soigné) ; sélecteurs `mostWoundedAlly`, `ownGeneral`, `healed` ; montant `{pct, of: "targetMaxHp"}`. Tests : `src/core/champions.test.ts`.
 
-### Son bras droit et son élève (à proposer)
-- **Hippo gras** (Hippocrate), bras droit : même archétype, plus faible. **Deck de sorts et de thé**, avec un Général adapté : *pour chaque sort joué, l'allié le plus faible gagne X PV*.
-- **Lyn Cena** (Ibn Sina + John Cena), élève : plus agressif, basé sur le colonel, **sans thé et sans Général**.
-- Tous deux plus faibles que Confu (l'élève sans Général sera facile, le bras droit moins).
+### Hippo gras (Hippocrate), bras droit de Confu ✅
+Deck de **sorts et de thé**, plus faible que Kōshi. Mesuré : **51 %** contre Tomoe (Confu : 65 %). Il reprend la Maison de thé, la Cérémonie du thé et les Entretiens de Confu.
+
+| Carte | Type | Coût | Stats | Effet | Ex. |
+|---|---|---|---|---|---|
+| **Maître Ipokura, le médecin du dojo** | Général | 5 | 32/85 | **Toujours actif** : à chaque sort que tu lances, ton allié le plus faible gagne +4 PV (max et soin). | 1 |
+| **Herboriste du dojo** | Unité | 2 | 24/32 | Quand tu lances un sort, elle se soigne de 4. | 3 |
+| **Infirmier de campagne** | Unité | 3 | 24/40 | À sa mort, soigne l'allié le plus blessé de 12. | 3 |
+| **Herbes médicinales** | Sort | 1 | — | Soigne un allié de 12 et pioche 1. | 3 |
+| **Serment du médecin** | Sort | 2 | — | Soigne tous tes alliés de 6. | 3 |
+
+### Lyn Cena (Ibn Sina + John Cena), élève de Confu ✅
+Deck **agressif** basé sur un colonel, **sans Général** (un Général n'est pas exigé : les Généraux sont réservés aux personnages importants moralement) et **sans thé**. Mesuré : **49 %** contre Tomoe, le plus facile des trois.
+
+| Carte | Type | Coût | Stats | Effet | Ex. |
+|---|---|---|---|---|---|
+| **John, le rouge** (clin d'œil à John Cena) | Colonel | 5 | 26/40 | Bushido. Les samouraïs adjacents gagnent +5 ATK (aura). | 2 |
+| **Élève turbulent** | Unité | 2 | 16/14 | Célérité. | 3 |
+| **Coup de bambou** | Sort | 2 | — | Inflige 12 dégâts à une unité ennemie. | 3 |
+
+Le reste vient de Tomoe : Ashigaru, Samouraï errant, Cavalier, Cavalier d'élite, Arquebusier, Archer ashigaru, Porte-étendard, Dojo, Cri de guerre (×3 chacun), Garde de clan ×3, Moine guerrier ×2.
+Toutes les valeurs de stats sont ajustées par simulation, voir [BALANCE n°12](../BALANCE.md) : les essais y sont tous listés.

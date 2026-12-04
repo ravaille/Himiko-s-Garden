@@ -1,18 +1,28 @@
-// Win rate of one deck against the base deck of the same archetype. Usage: npx tsx scripts/vs.ts <games>
+// Win rates of the league champions' decks. Usage: npx tsx scripts/vs.ts <games>
 import { playDuel } from "../src/core/ai";
+import { validateDeck } from "../src/core/deckrules";
 import { newGame } from "../src/core/engine";
 import type { CardDef } from "../src/core/types";
-import { CONFU_DECK } from "../src/data/champions";
+import { CONFU_DECK, HIPPO_DECK, LYN_DECK } from "../src/data/champions";
 import { starterDeckOf } from "../src/data/starters";
 
 const N = Number(process.argv[2] ?? 400);
-function rate(a: CardDef[], b: CardDef[]): number {
+function rate(a: CardDef[], b: CardDef[]): string {
   let w = 0;
   for (let i = 0; i < N; i++) {
     const first = i % 2 === 0;
     const r = playDuel(newGame(first ? [a, b] : [b, a], 9000 + i));
     if (r.winner === (first ? 0 : 1)) w++;
   }
-  return (100 * w) / N;
+  return `${((100 * w) / N).toFixed(0)}%`;
 }
-console.log(`Confu vs Tomoe: ${rate(CONFU_DECK, starterDeckOf("gen-tomoe")!).toFixed(0)}%`);
+const tomoe = starterDeckOf("gen-tomoe")!;
+const decks: [string, CardDef[]][] = [["Confu (Kōshi)", CONFU_DECK], ["Hippo gras", HIPPO_DECK], ["Lyn Cena", LYN_DECK]];
+for (const [name, d] of decks) {
+  const issues = validateDeck(d);
+  console.log(`${name}: ${d.length} cartes${issues.length ? ` — PROBLÈMES : ${issues.map((i) => i.message).join(" | ")}` : ""}`);
+}
+console.log(`\n${N} duels par ligne. Victoires contre le deck de Tomoe (cible 60-70 % pour Confu, moins pour ses élèves) :`);
+for (const [name, d] of decks) console.log(`  ${name.padEnd(16)} ${rate(d, tomoe)}`);
+console.log("Entre eux (la ligne bat la colonne) :");
+for (const [an, a] of decks) console.log(`  ${an.padEnd(16)} ${decks.map(([bn, b]) => (an === bn ? "-" : `${bn.split(" ")[0]} ${rate(a, b)}`)).join("   ")}`);

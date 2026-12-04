@@ -9,7 +9,7 @@ Légende : ⬜ à proposer · 🟡 proposé, en attente de Romain · ✅ validé
 ## Départements (neutres, 60-70 % contre le deck de base du même archétype)
 | | Champion | Archétype | Reste à faire |
 |---|---|---|---|
-| ✅ | ~~Lucious Confu~~ (voir [28](28-decks-des-champions.md)) | Samouraïs | **Reste** : son bras droit **Hippo gras** (sorts et thé, Général « pour chaque sort joué, l'allié le plus faible gagne X PV ») et son élève **Lyn Cena** (agressif, sans thé, sans Général) à proposer |
+| ✅ | ~~Lucious Confu~~, ~~Hippo gras~~, ~~Lyn Cena~~ (voir [28](28-decks-des-champions.md)) | Samouraïs | **fait** |
 | ⬜ | **Full Crate** (Socrate) | Ronins | idem |
 | ⬜ | **Pluto** (Platon) | Bêtes (grand méchant loup) | idem |
 | ⬜ | **Henri tôtes** (Aristote) | Ninjas | idem **+ l'archétype Ninjas lui-même** |

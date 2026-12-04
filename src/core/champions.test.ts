@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ANALECTS, APOTHECARY, CONFU_DECK, KOSHI, MENCIUS, NOVICE, TEAHOUSE, TEA_CEREMONY, YAN_HUI, ZENGZI } from "../data/champions";
+import { ANALECTS, APOTHECARY, CONFU_DECK, HERBALIST, HERBS, HIPPO_DECK, IPOKURA, KOSHI, LYN_DECK, MENCIUS, NOVICE, TEAHOUSE, TEA_CEREMONY, YAN_HUI, ZENGZI } from "../data/champions";
 import { starterDeckOf } from "../data/starters";
 import { validateDeck } from "./deckrules";
 import { beginTurn, endTurn, hurtUnit, newGame, playCard, summonUnit } from "./engine";
@@ -114,5 +114,51 @@ describe("a champion is stronger than the base deck of its archetype, not by too
     }
     expect(wins / n).toBeGreaterThan(0.55);
     expect(wins / n).toBeLessThan(0.75);
+  });
+});
+describe("Hippo gras and Lyn Cena", () => {
+  it("both decks are legal; Lyn has no General", () => {
+    expect(validateDeck(HIPPO_DECK)).toEqual([]);
+    expect(validateDeck(LYN_DECK)).toEqual([]);
+    expect(LYN_DECK.some((c) => c.rank === "general")).toBe(false);
+  });
+  it("Ipokura makes the weakest ally 4 HP bigger for each spell cast", () => {
+    const s = game();
+    summonUnit(s, 0, IPOKURA, 3);
+    const weak = summonUnit(s, 0, plain("weak", 2, 5), 1)!;
+    summonUnit(s, 0, plain("big", 20, 40), 5);
+    s.players[0].hand = [HERBS, HERBS];
+    playCard(s, 0, 0, { kind: "unit", side: 0, slot: 5 });
+    playCard(s, 0, 0, { kind: "unit", side: 0, slot: 5 });
+    expect(weak.maxHp).toBe(13);
+  });
+  it("the herbalist heals herself 4 when a spell is cast", () => {
+    const s = game();
+    const herb = summonUnit(s, 0, HERBALIST, 2)!;
+    const target = summonUnit(s, 0, plain("t", 1, 30), 4)!;
+    herb.hp -= 10;
+    s.players[0].hand = [HERBS];
+    playCard(s, 0, 0, { kind: "unit", side: 0, slot: 4 });
+    expect(herb.hp).toBe(herb.maxHp - 6);
+    expect(target.hp).toBe(30);
+  });
+  it("against Tomoe's base deck: Confu 55-75%, and each pupil below Confu", async () => {
+    const { playDuel } = await import("./ai");
+    const tomoe = starterDeckOf("gen-tomoe")!;
+    const rate = (deck: CardDef[]): number => {
+      let w = 0;
+      const n = 200;
+      for (let i = 0; i < n; i++) {
+        const first = i % 2 === 0;
+        const r = playDuel(newGame(first ? [deck, tomoe] : [tomoe, deck], 9000 + i));
+        if (r.winner === (first ? 0 : 1)) w++;
+      }
+      return w / n;
+    };
+    const [confu, hippo, lyn] = [rate(CONFU_DECK), rate(HIPPO_DECK), rate(LYN_DECK)];
+    expect(confu).toBeGreaterThan(hippo);
+    expect(confu).toBeGreaterThan(lyn);
+    expect(hippo).toBeGreaterThan(0.35);
+    expect(lyn).toBeLessThan(0.65);
   });
 });
