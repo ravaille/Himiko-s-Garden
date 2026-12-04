@@ -71,6 +71,8 @@ function matches(state: GameState, e: Effect, c: Ctx, ev: GameEvent): boolean {
       return ev.type === "attack" && ev.uid === uid;
     case "damaged":
       return ev.type === "damaged" && ev.uid === uid;
+    case "hit":
+      return ev.type === "damaged" && ev.sourceUid === uid && uid !== undefined;
     case "death":
       return (ev.type === "died" || ev.type === "buildingDestroyed") && ev.uid === uid;
     case "kill":
@@ -251,6 +253,10 @@ function resolve(state: GameState, c: Ctx, sel: Selector, ev: GameEvent | null, 
     case "mostWoundedAlly": {
       const hurt = units(state, c.side).filter((u) => u !== c.unit && u.hp < u.maxHp).sort((a, b) => b.maxHp - b.hp - (a.maxHp - a.hp))[0];
       return hurt ? asRefs(c.side, [hurt]) : [];
+    }
+    case "damaged": {
+      const r = ev?.type === "damaged" ? findByUid(state, ev.uid) : null;
+      return r ? [r] : [];
     }
     case "healed": {
       const r = ev?.type === "healed" ? findByUid(state, ev.uid) : null;

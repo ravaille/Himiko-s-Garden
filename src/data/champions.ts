@@ -1,4 +1,5 @@
 import type { CardDef, Effect, Keywords, Personality } from "../core/types";
+import * as R from "./ronins";
 import * as S from "./samurai";
 
 /**
@@ -73,10 +74,45 @@ export const JOHN_RED = unit("sa-john-red", "John, le rouge", 5, 26, 40, "brave"
 export const TURBULENT = unit("sa-turbulent", "Élève turbulent", 2, 16, 14, "brave", { kw: { haste: true } });
 export const BAMBOO = spell("sa-bamboo", "Coup de bambou", 2, { target: "enemyUnit", do: [{ kind: "damage", to: "chosen", amount: 12 }] });
 
+// ---------------------------------------------------------------- Full Crate (Socrates): Ronins that wear the enemy's attack down
+const RO = ["ronin"];
+const ronin = (id: string, name: string, cost: number, attack: number, hp: number, personality: Personality, extra: Partial<CardDef> & { kw?: Keywords } = {}): CardDef => {
+  const { kw, ...rest } = extra;
+  return { id, name, cost, attack, hp, personality, race: "human", types: RO, ...(kw ? { keywords: kw } : {}), ...rest };
+};
+const isolated = (atk: number): Effect => ({ on: "passive", if: [{ of: { of: "adjacentUnits" }, op: "==", value: 0 }], do: [{ kind: "aura", to: "self", attack: atk }] });
+const roSpell = (id: string, name: string, cost: number, spec: CardDef["spell"]): CardDef => ({ id, name, cost, attack: 0, hp: 0, personality: "none", kind: "spell", types: RO, spell: spec });
+
+/** Sakura, the General (the gadfly): whenever one of her ronins is hurt, whoever hit it loses 4 attack for good. */
+export const SAKURA = ronin("gen-sakura", "Sakura, sage illustre", 5, 34, 95, "defensive", {
+  rank: "general",
+  effects: [{ on: "allyDamaged", subject: { type: "ronin" }, do: [{ kind: "buff", to: "source", attack: -4 }] }],
+});
+/** Xianthon (colonel): while he is in play, whoever hurts any of his allies takes 10 damage ("cold water"). */
+export const XIANTHON = ronin("ro-xianthon", "Xianthon, l'époux impitoyable", 4, 36, 66, "vengeful", {
+  rank: "colonel",
+  effects: [{ on: "allyDamaged", do: [{ kind: "damage", to: "source", amount: 10 }] }],
+});
+/** The sophist steals 2 attack from every card he hurts (twice per attack). */
+export const SOPHIST = ronin("ro-sophist", "Sophiste rusé", 3, 28, 34, "brave", {
+  kw: { multihit: 2 },
+  effects: [isolated(6), { on: "hit", do: [{ kind: "buff", to: "damaged", attack: -2 }, { kind: "buff", to: "self", attack: 2 }] }],
+});
+export const QUESTIONER = ronin("ro-questioner", "Le questionneur", 2, 22, 26, "defensive", {
+  effects: [isolated(6), { on: "attacked", do: [{ kind: "buff", to: "source", attack: -4 }] }],
+});
+export const REFUTATION = roSpell("ro-refutation", "Réfutation", 2, { do: [{ kind: "buff", to: "enemies", attack: -5 }] });
+export const SERENE_CONDEMNED = roSpell("ro-condemned", "Le condamné serein", 2, { do: [{ kind: "buff", to: "allies", where: { type: "ronin" }, attack: 5 }] });
+export const AGORA: CardDef = {
+  id: "ro-agora", name: "L'Agora", cost: 2, attack: 0, hp: 15, personality: "none", kind: "building", types: RO,
+  effects: [{ on: "turnStart", do: [{ kind: "buff", to: "strongestEnemy", attack: -3 }] }],
+};
+
 export const CHAMPION_CARDS: CardDef[] = [
   KOSHI, YAN_HUI, ZENGZI, MENCIUS, NOVICE, OLD_MASTER, APOTHECARY, TEAHOUSE, ANALECTS, TEA_CEREMONY,
   IPOKURA, HERBALIST, FIELD_NURSE, HERBS, OATH,
   JOHN_RED, TURBULENT, BAMBOO,
+  SAKURA, XIANTHON, SOPHIST, QUESTIONER, REFUTATION, SERENE_CONDEMNED, AGORA,
 ];
 
 const copies = (n: number, ...cards: CardDef[]): CardDef[] => cards.flatMap((c) => Array<CardDef>(n).fill(c));
@@ -106,4 +142,12 @@ export const LYN_DECK: CardDef[] = [
   ...copies(3, TURBULENT, BAMBOO, S.ASHIGARU, S.RONIN_ERRANT, S.HORSEMAN, S.ELITE_HORSEMAN, S.ARQUEBUSIER, S.WAR_CRY, S.DOJO, S.ASHIGARU_ARCHER, S.STANDARD_BEARER),
   ...copies(3, S.CLAN_GUARD),
   ...copies(2, S.SOHEI),
+];
+
+/** Full Crate: Ronins that erode the enemy's attack. The base cards come from Himura's starter deck. */
+export const CRATE_DECK: CardDef[] = [
+  SAKURA,
+  ...copies(2, XIANTHON),
+  ...copies(3, SOPHIST, QUESTIONER, REFUTATION, AGORA, R.RN_VAGABOND, R.RN_DUELIST, R.RN_SWORDSMAN, R.RN_YOJIMBO, R.RN_BLADE, R.RN_SHADOW, R.RO_FOCUS),
+  ...copies(2, SERENE_CONDEMNED, R.RN_MASTER),
 ];

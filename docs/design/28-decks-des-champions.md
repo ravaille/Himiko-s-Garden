@@ -49,6 +49,23 @@ Deck **agressif** basé sur un colonel, **sans Général** (un Général n'est p
 Le reste vient de Tomoe : Ashigaru, Samouraï errant, Cavalier, Cavalier d'élite, Arquebusier, Archer ashigaru, Porte-étendard, Dojo, Cri de guerre (×3 chacun), Garde de clan ×3, Moine guerrier ×2.
 Toutes les valeurs de stats sont ajustées par simulation, voir [BALANCE n°12](../BALANCE.md) : les essais y sont tous listés.
 
+## Full Crate (Socrate) — Ronins, département ✅
+Personnalité : **le taon de la cité**. Des ronins patients qui **usent l'attaque ennemie** (la réfutation, l'interrogatoire) : un contre direct de Musashi (multi-coups). Le Général est **Sakura** (femme, un nom plus naturel que « Sokuratesu »). Kojiro revient à une organisation et Musashi à Lai Shi : Full Crate a donc son propre Général. Mesuré : **61 %** contre le deck d'Himura ([BALANCE n°13](../BALANCE.md)).
+
+| Carte | Type | Coût | Stats | Effet | Tier | Ex. |
+|---|---|---|---|---|---|---|
+| **Sakura, sage illustre** | Général | 5 | 34/95 | **Toujours actif** : chaque fois qu'un de tes ronins est blessé, la carte qui l'a frappé perd 4 ATK pour de bon. | B | 1 |
+| **Xianthon, l'époux impitoyable** | Colonel | 4 | 36/66 | Tant qu'il est en jeu : quiconque blesse **un de tes alliés** subit 10 dégâts (« l'eau froide »). | B | 2 |
+| **Sophiste rusé** | Ronin | 3 | 28/34 | Multihit (2). Isolé : +6 ATK. Quand il blesse une carte, il lui **vole 2 ATK** (à chaque coup). | C | 3 |
+| **Le questionneur** | Ronin | 2 | 22/26 | Isolé : +6 ATK. Quand il est attaqué, l'attaquant perd 4 ATK. | C | 3 |
+| **Réfutation** (l'élenchos) | Sort | 2 | — | **Tous** les ennemis perdent 5 ATK pour de bon. | D | 3 |
+| **Le condamné serein** | Sort | 2 | — | **Tous** tes ronins en jeu gagnent +5 ATK pour de bon. | D | 2 |
+| **L'Agora** | Bâtiment | 2 | 15 PV | Au début de ton tour, l'ennemi le plus fort perd 3 ATK. | D | 3 |
+
+Le reste vient d'Himura : Ronin vagabond, Duelliste, Spadassin errant, Yojimbo, Lame solitaire, Escrimeur de l'ombre, Concentration (×3), Maître sans maître ×2. Total 40, 1 Général, 1 type de colonel (×2), légal.
+**Moteur ajouté** : déclencheur `hit` (la carte blesse une autre carte, chaque coup d'un Multihit compte) et sélecteur `damaged` (la carte qui vient d'être blessée).
+**Les deux disciples** : **Xéno Alphonse** (Xénophon, bras droit) et **Alpha Bee** (Alcibiade, l'élève) : à proposer.
+
 ## Rareté et budget de puissance (vérifié le 2026-12-04)
 Charte ([15](15-tiers-sets-acquisition.md)) : points = (ATK + PV) / énergie ; D 15-20 · C 20-25 (ou 20 + passif) · B 25-30 · A ~30 · S 35+. Un gradé est au moins C, un Général au moins B. Outil : `npx tsx scripts/tier-check.ts` ; test : `champions.test.ts`.
 Je n'avais **pas** vérifié ça en réglant les stats (j'avais visé le taux de victoire seulement). Résultat de la vérification : quatre unités dépassaient les 20 points d'une commune ; **je ne les ai pas affaiblies** (le réglage de [BALANCE n°12](../BALANCE.md) ne bouge pas), je leur ai donné le **tier que leurs points imposent** (`src/data/tiers.ts`).

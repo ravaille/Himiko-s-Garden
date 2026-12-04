@@ -3,7 +3,7 @@ import { playDuel } from "../src/core/ai";
 import { validateDeck } from "../src/core/deckrules";
 import { newGame } from "../src/core/engine";
 import type { CardDef } from "../src/core/types";
-import { CONFU_DECK, HIPPO_DECK, LYN_DECK } from "../src/data/champions";
+import { CONFU_DECK, CRATE_DECK, HIPPO_DECK, LYN_DECK } from "../src/data/champions";
 import { starterDeckOf } from "../src/data/starters";
 
 const N = Number(process.argv[2] ?? 400);
@@ -17,6 +17,10 @@ function rate(a: CardDef[], b: CardDef[]): string {
   return `${((100 * w) / N).toFixed(0)}%`;
 }
 const tomoe = starterDeckOf("gen-tomoe")!;
+const himura = starterDeckOf("gen-himura")!;
+console.log(`Full Crate: ${CRATE_DECK.length} cartes ${validateDeck(CRATE_DECK).map((i) => i.message).join(" | ")}`);
+console.log(`Full Crate contre le deck d'Himura (cible 60-70 %) : ${rate(CRATE_DECK, himura)}
+`);
 const decks: [string, CardDef[]][] = [["Confu (Kōshi)", CONFU_DECK], ["Hippo gras", HIPPO_DECK], ["Lyn Cena", LYN_DECK]];
 for (const [name, d] of decks) {
   const issues = validateDeck(d);

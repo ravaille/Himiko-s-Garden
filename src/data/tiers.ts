@@ -43,4 +43,7 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "sa-herbalist": "B", // 28
   "sa-old-master": "C", // 25
   "sa-field-nurse": "C", // 21.3
+  "ro-xianthon": "B", // colonel, 25.5 and a strong passive
+  "ro-sophist": "C", // 20.7
+  "ro-questioner": "C", // 24
 };

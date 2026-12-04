@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { ANALECTS, APOTHECARY, CHAMPION_CARDS, CONFU_DECK, HERBALIST, HERBS, HIPPO_DECK, IPOKURA, KOSHI, LYN_DECK, MENCIUS, NOVICE, TEAHOUSE, TEA_CEREMONY, YAN_HUI, ZENGZI } from "../data/champions";
+import { AGORA, ANALECTS, APOTHECARY, CHAMPION_CARDS, CONFU_DECK, CRATE_DECK, QUESTIONER, REFUTATION, SAKURA, SERENE_CONDEMNED, SOPHIST, XIANTHON, HERBALIST, HERBS, HIPPO_DECK, IPOKURA, KOSHI, LYN_DECK, MENCIUS, NOVICE, TEAHOUSE, TEA_CEREMONY, YAN_HUI, ZENGZI } from "../data/champions";
 import { COLLECTION } from "../data/collection";
 import { starterDeckOf } from "../data/starters";
 import { tierOf } from "./tiers";
 import { validateDeck } from "./deckrules";
-import { beginTurn, endTurn, hurtUnit, newGame, playCard, summonUnit } from "./engine";
+import { actionPhase, beginTurn, endTurn, hurtUnit, newGame, playCard, summonUnit } from "./engine";
+import { RN_VAGABOND } from "../data/ronins";
 import type { CardDef, GameState } from "./types";
 
 const filler: CardDef[] = Array.from({ length: 40 }, (_, i) => ({ id: `f${i}`, name: `f${i}`, cost: 1, attack: 1, hp: 1, personality: "none" as const }));
@@ -174,5 +175,90 @@ describe("the champions' cards respect the rarity chart (stat points per energy,
       const points = (card.attack + card.hp) / card.cost;
       expect(points, `${card.name}: ${points.toFixed(1)} pts/energy, tier ${tierOf(card)}`).toBeLessThanOrEqual(MAX[tierOf(card)]);
     }
+  });
+});
+
+describe("Full Crate (Sakura): ronins that wear the enemy down", () => {
+  const ronin = (id: string, attack: number, hp: number): CardDef => ({ id, name: id, cost: 1, attack, hp, personality: "none", types: ["ronin"] });
+  it("the deck is legal, with Sakura as General", () => {
+    expect(validateDeck(CRATE_DECK)).toEqual([]);
+    expect(CRATE_DECK.filter((c) => c.rank === "general")).toEqual([SAKURA]);
+  });
+  it("Sakura: whoever hurts one of her ronins loses 4 attack for good, even on a killing blow", () => {
+    const s = game();
+    summonUnit(s, 0, SAKURA, 3);
+    const mine = summonUnit(s, 0, ronin("r", 5, 10), 1)!;
+    const foe = summonUnit(s, 1, plain("foe", 20, 20), 1)!;
+    hurtUnit(s, 0, mine, 5, foe, undefined);
+    expect(foe.attack).toBe(16);
+    hurtUnit(s, 0, mine, 50, foe, undefined);
+    expect(foe.attack).toBe(12);
+  });
+  it("Sakura does not react when a card that is not a ronin is hurt", () => {
+    const s = game();
+    summonUnit(s, 0, SAKURA, 3);
+    const other = summonUnit(s, 0, plain("o", 5, 10), 1)!;
+    const foe = summonUnit(s, 1, plain("foe", 20, 20), 1)!;
+    hurtUnit(s, 0, other, 5, foe, undefined);
+    expect(foe.attack).toBe(20);
+  });
+  it("Xianthon: whoever hurts any ally of his takes 10 damage", () => {
+    const s = game();
+    summonUnit(s, 0, XIANTHON, 3);
+    const ally = summonUnit(s, 0, plain("a", 5, 30), 1)!;
+    const foe = summonUnit(s, 1, plain("foe", 20, 30), 1)!;
+    hurtUnit(s, 0, ally, 5, foe, undefined);
+    expect(foe.hp).toBe(20);
+  });
+  it("the sophist steals 2 attack from each card he hurts, once per strike (multihit 2)", () => {
+    const s = game();
+    const sophist = summonUnit(s, 0, SOPHIST, 1)!;
+    const foe = summonUnit(s, 1, plain("foe", 20, 99), 1)!;
+    const before = sophist.attack;
+    hurtUnit(s, 1, foe, 1, sophist, undefined);
+    expect(foe.attack).toBe(18);
+    expect(sophist.attack).toBe(before + 2);
+  });
+  it("the questioner makes the attacker lose 4 attack when attacked", () => {
+    const s = game();
+    summonUnit(s, 0, QUESTIONER, 1);
+    const foe = summonUnit(s, 1, plain("foe", 20, 99), 1)!;
+    endTurn(s);
+    beginTurn(s);
+    actionPhase(s);
+    expect(foe.attack).toBe(16);
+  });
+  it("Refutation: -5 attack to every enemy; The serene condemned: +5 attack to every ronin of yours; the Agora wears the strongest enemy down", () => {
+    const s = game();
+    const e1 = summonUnit(s, 1, plain("e1", 20, 10), 1)!;
+    const e2 = summonUnit(s, 1, plain("e2", 3, 10), 2)!;
+    const r1 = summonUnit(s, 0, RN_VAGABOND, 1)!;
+    const r1Before = r1.attack;
+    const other = summonUnit(s, 0, plain("o", 5, 5), 4)!;
+    s.players[0].hand = [REFUTATION, SERENE_CONDEMNED, AGORA];
+    playCard(s, 0, 0);
+    expect([e1.attack, e2.attack]).toEqual([15, 0]);
+    playCard(s, 0, 0);
+    expect(r1.attack).toBe(r1Before + 5);
+    expect(other.attack).toBe(5);
+    playCard(s, 0, 0);
+    endTurn(s);
+    beginTurn(s);
+    endTurn(s);
+    beginTurn(s);
+    expect(e1.attack).toBe(12);
+  });
+  it("Full Crate wins between 52% and 72% against Himura's base deck", async () => {
+    const { playDuel } = await import("./ai");
+    const himura = starterDeckOf("gen-himura")!;
+    let wins = 0;
+    const n = 200;
+    for (let i = 0; i < n; i++) {
+      const first = i % 2 === 0;
+      const r = playDuel(newGame(first ? [CRATE_DECK, himura] : [himura, CRATE_DECK], 9000 + i));
+      if (r.winner === (first ? 0 : 1)) wins++;
+    }
+    expect(wins / n).toBeGreaterThan(0.52);
+    expect(wins / n).toBeLessThan(0.72);
   });
 });

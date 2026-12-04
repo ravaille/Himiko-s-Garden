@@ -201,3 +201,20 @@ Les valeurs finales (Confu, essai 4 ; Hippo et Lyn, essai 8) sont dans le [doc 2
 **Résultat final** : Confu 65 % > Hippo gras 51 % ≈ Lyn Cena 49 % contre Tomoe. Entre eux : Confu bat Hippo 66 % et Lyn 64 % ; Hippo bat Lyn 52 %.
 Autres duels de Confu (200 duels) : Squelettes 89 %, Démons 93 %, Ronins 61 %, Bêtes 88 %, Olga 2 %. Pas inquiétant tant que ce sont des champions de département.
 **Pourquoi le deck de soin est faible au début** : il ne frappe pas plus fort, il gagne en durant. Il a donc besoin de stats un peu plus hautes que ses cartes « de base » pour tenir les premiers tours.
+
+## Simulation n°13 : le département de Full Crate (Socrate), 2026-12-04
+Cible : Full Crate bat le deck d'Himura (Ronins) **60 à 70 %** du temps. Outil : `npx tsx scripts/vs.ts`. Seuls les nombres ont bougé, jamais les effets validés (Sakura, Xianthon, sophiste, questionneur, Réfutation −5, Condamné serein, Agora). Stats en ATK/PV.
+
+**Départ** : Sakura 20/75, Xianthon 20/45, Sophiste rusé 12/18, Le questionneur 12/16 ; Réfutation, Condamné serein et Agora à 2 énergie ; Agora 15 PV.
+
+| Essai | Changements (avant → après) | Résultat |
+|---|---|---|
+| 1 | Aucun : mesure du départ. | **28 %** (trop faible) |
+| 2 | Sakura 20/75 → 25/85 · Xianthon 20/45 → 28/55 · Sophiste 12/18 → 18/24 · Questionneur 12/16 → 16/20 | **49 %** |
+| 3 | Sakura 25/85 → 30/90 · Xianthon 28/55 → 32/60 · Sophiste 18/24 → 22/28 · Questionneur 16/20 → 20/24 | **54 %** |
+| 4 | Xianthon 32/60 → 36/66 · Sophiste 22/28 → 26/32 · Questionneur 20/24 → 22/26 | **60 %** |
+| 5 | Sakura 30/90 → 34/95 | **60 %** (1000 duels : aucun effet mesurable) |
+| 6 | Sophiste 26/32 → 28/34. **Valeurs finales.** | **61 %** (1000 duels) |
+
+**Valeurs finales** : Sakura 34/95, Xianthon 36/66, Sophiste rusé 28/34, Le questionneur 22/26. Rien d'autre n'a changé.
+**Tiers** (stats mesurées d'abord, puis tier selon les points ; voir [28](design/28-decks-des-champions.md)) : Sakura B (25,8), Xianthon **B** (25,5, colonel avec un passif fort), Sophiste **C** (20,7), Questionneur **C** (24).

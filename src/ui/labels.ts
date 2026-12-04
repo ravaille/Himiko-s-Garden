@@ -5,6 +5,7 @@ const TRIGGER: Record<Trigger, string> = {
   turnStart: "Début de tour",
   turnEnd: "Fin de tour",
   allyHealed: "Quand un allié est soigné",
+  hit: "Quand elle blesse une carte",
   attack: "Quand elle attaque",
   damaged: "Quand elle est touchée",
   death: "À sa mort",
@@ -48,6 +49,7 @@ const SELECTOR: Record<Selector, string> = {
   mostWoundedAlly: "l'allié le plus blessé",
   ownGeneral: "ton Général",
   healed: "la carte soignée",
+  damaged: "la carte blessée",
 };
 
 const COUNTER: Record<Counter, string> = {

@@ -51,6 +51,7 @@ export type Trigger =
   | "turnEnd" // end of its owner's turn (after the attacks)
   | "attack" // when it attacks
   | "damaged" // when it is hit
+  | "hit" // when it damages a card (each strike of a multihit counts)
   | "death" // when it dies
   | "kill" // when it kills a card (alive at that moment)
   | "allyKill" // when another card of its side kills a card in combat; `subject` narrows the killer
@@ -91,6 +92,7 @@ export type Selector =
   | "weakestAlly" // the friendly card (not itself) with the fewest attack + HP
   | "mostWoundedAlly" // the friendly card (not itself) missing the most HP; nobody if none is wounded
   | "healed" // the card that was just healed (allyHealed)
+  | "damaged" // the card that was just damaged (hit, allyDamaged)
   | "ownGeneral" // the friendly General on the board, if any
   | "chosen2"; // the second target picked by the player (duel spells: the enemy card)
 
