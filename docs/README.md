@@ -32,6 +32,7 @@
 | [design/27-todo-personnages-et-decks.md](design/27-todo-personnages-et-decks.md) | TODO des personnages, decks et cartes à valider un par un | 🟡 en cours |
 | [design/28-decks-des-champions.md](design/28-decks-des-champions.md) | Decks des champions validés (Lucius Confu : Kōshi) | ✅ premier champion codé |
 | [design/29-acte-1-experience-de-jeu.md](design/29-acte-1-experience-de-jeu.md) | Acte 1 : maps, quêtes secondaires, transports, pêche (préceptes de Romain) | 📝 idées en vrac, à trier |
+| [design/30-acte-1-plan-de-la-carte.md](design/30-acte-1-plan-de-la-carte.md) | Acte 1 : schéma de la carte, écrans, trams, déroulement | 🟡 proposition de Claude |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Structure du code, choix techniques | 🟢 initial |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Publier sur GitHub Pages et itch.io | 🟢 initial |
 | [ITCH-PAGE.md](ITCH-PAGE.md) | Texte et réglages de la page itch.io | 🟢 |

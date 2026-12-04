@@ -73,9 +73,9 @@
 | **Gall Ill laid** (Galilée) | Début du duel | « Mesure-toi à moi, voyons si tu es à ma mesure. » (idée gardée sans citer Galilée ; une meilleure formule est bienvenue) |
 | | Sa défaite | « Et pourtant elle tourne. » |
 | **Henri tôtes** (Aristote) | Au défi | « Dans ce jeu, le tout est plus que la somme de ses parties. » |
-| | Sa défaite | Une phrase honorable de **bon perdant** (🟡 à écrire) |
+| | Sa défaite | « Bien joué. Je croyais connaître ton jeu, mais tu viens de me prouver que tu valais plus que tes cartes. » (✅ proposée par Claude, acceptée) |
 | **Pluto** (Platon) | Début du duel | « Le commencement est la moitié du tout. » (il vient **juste après la moitié** des champions) |
-| | Sa défaite | 🟡 à trouver (proposition : « Même la caverne finit par laisser entrer la lumière. ») |
+| | Sa défaite | « Même la caverne finit par laisser entrer la lumière. » (✅ proposée par Claude, acceptée) |
 | **Élèves et bras droits** | | Romain : « pourquoi pas » ; propositions du tableau précédent (Hippo gras, Xéno Alphonse, Alex mandre) |
 
 ## Questions encore ouvertes
@@ -93,3 +93,9 @@ Voir la dernière réponse de la conversation.
 6. **Retour chez Olga puis chez la maman** : la quête demande un **rapport à sa mère** ; le joueur est récompensé d'avoir vu le vieux (**50 Heuros**). Le **meilleur ami (Réo)** entre en scène, discute du plan pour la suite avec ce qu'on trouve sur le net. La maman, voyant qu'ils songent sérieusement à leur avenir, leur dit qu'ils peuvent faire ce qu'ils veulent : elle les laisse libres.
 
 **Temps** : les tournois et les autres délais utilisent l'**heure réelle**. **Booster gratuit : normalement 20 minutes ; réinitialisé après une défaite**, comme une sorte de « **pity** » pour le joueur qui perd, surtout s'il n'a plus d'argent ni de moyen d'en gagner.
+
+## Quatrième série de réponses de Romain (2026-12-04)
+- **Le duel d'Olga** : le joueur perd en principe (98 % sur le papier), mais **les deux cas sont prévus** (2 % de victoires, plus si le joueur joue bien ; l'ajustement est léger). **Dans les deux cas, le mot d'Olga est celui d'un papi sympa qui agit avec un clin d'œil complice, par esprit de compétition bon enfant.**
+- **Duels dehors avant d'être rappelé** : contre de petits duellistes, **environ 75 à 120 Heuros chacun**. Après avoir acheté des cartes avec l'argent de la première quête, le **héros veut les tester** et propose d'aller voir la **map d'à côté** : « les jeunes se font des duels dans la rue de nos jours ».
+- **Tous les champions sont visibles sur le net** comme les autres ; les recommandations d'Olga ne viennent qu'avant l'enquête du joueur et de son ami.
+- **Le mot d'Olga et Gall Ill laid** : si le joueur **perd** contre Olga, Gall vient **après Lucius Confu** ; s'il **gagne**, **avant**.
