@@ -63,15 +63,33 @@
 | **Henri tôtes** | Ninjas, lancer | libre ; **pêche** après sa défaite | Bord de mer : port, fête foraine, jeux de fléchettes |
 | **Pluto** | Bêtes | **premier des 2 derniers** ; en repos (a pris Xela comme élève) ; ville dure d'accès (quête) | Campagne, ferme, grotte |
 
-### Phrases célèbres proposées (🟡 Romain met son veto)
-| Personnage | Phrases |
-|---|---|
-| **Full Crate** (Socrate) | « Je sais que je ne sais rien. » · « Connais-toi toi-même. » · « Une vie sans examen ne vaut pas d'être vécue. » |
-| **Lucius Confu** (Confucius) | « Celui qui déplace une montagne commence par déplacer de petites pierres. » · « Notre plus grande gloire n'est pas de ne jamais tomber, mais de nous relever chaque fois. » |
-| **Gall Ill laid** (Galilée) | « Et pourtant elle tourne. » · « Mesure ce qui est mesurable, et rends mesurable ce qui ne l'est pas. » |
-| **Henri tôtes** (Aristote) | « Le tout est plus que la somme de ses parties. » · « Nous sommes ce que nous faisons de façon répétée. » · « La nature a horreur du vide. » |
-| **Pluto** (Platon) | « Ce ne sont que des ombres sur le mur de la caverne. » · « Le commencement est la moitié de tout. » |
-| **Élèves et bras droits** | Hippo gras (Hippocrate) : « Que ton aliment soit ta médecine. » · Xéno Alphonse (Xénophon) : « Thalassa ! Thalassa ! » (« La mer ! La mer ! ») · Alex mandre (Alexandre) : « Il n'y a rien d'impossible à celui qui essaie. » |
+### Phrases des champions (✅ validées par Romain, sauf mention 🟡)
+| Personnage | Moment | Phrase |
+|---|---|---|
+| **Full Crate** (Socrate) | Il **rembarre** le joueur | « Connais-toi toi-même. » suivi de « Tu n'es pas au niveau » et d'un petit discours |
+| | Il **accepte enfin** le duel (le duel se lance) | « Sache qu'une vie sans examen ne vaut pas d'être vécue. » |
+| **Lucius Confu** | Début du duel | « Celui qui déplace une montagne commence par déplacer de petites pierres. » ; **s'il est le premier champion vu par le joueur** : + « J'accepte d'être la première de tes pierres. » |
+| | Sa défaite | « Notre plus grande gloire n'est pas de ne jamais tomber, mais de nous relever chaque fois. » |
+| **Gall Ill laid** (Galilée) | Début du duel | « Mesure-toi à moi, voyons si tu es à ma mesure. » (idée gardée sans citer Galilée ; une meilleure formule est bienvenue) |
+| | Sa défaite | « Et pourtant elle tourne. » |
+| **Henri tôtes** (Aristote) | Au défi | « Dans ce jeu, le tout est plus que la somme de ses parties. » |
+| | Sa défaite | Une phrase honorable de **bon perdant** (🟡 à écrire) |
+| **Pluto** (Platon) | Début du duel | « Le commencement est la moitié du tout. » (il vient **juste après la moitié** des champions) |
+| | Sa défaite | 🟡 à trouver (proposition : « Même la caverne finit par laisser entrer la lumière. ») |
+| **Élèves et bras droits** | | Romain : « pourquoi pas » ; propositions du tableau précédent (Hippo gras, Xéno Alphonse, Alex mandre) |
 
 ## Questions encore ouvertes
 Voir la dernière réponse de la conversation.
+
+## Troisième série de réponses de Romain : l'ami, le scénario du début, les temps (2026-12-04)
+**L'ami d'enfance : Réo, un homme.** Enthousiaste et admiratif du héros, la tête sur les épaules. **Il s'avérera être ShamelessR** (champion national, deck démon/nécromancien, très dur, orga 2) « éventuellement ». *(Spoiler à garder : le joueur ne doit pas le deviner dans l'acte 1.)*
+
+**Le scénario du début (après le duel d'Olga) :**
+1. Le joueur qui tente de sortir est **renvoyé vers sa maison** : il doit se changer après tant d'efforts chez Olga. Sa maman lui donne de l'argent et lui dit de ne pas trop tarder. **Après 2-3 duels** (dehors), le joueur est **invité à rentrer chez lui**.
+2. La maman demande au joueur d'**aller voir Olga** pour vérifier qu'il va bien, en promettant que c'est la dernière fois qu'elle l'embête.
+3. **Si Olga a gagné** : il est toujours là et essaie d'**envoyer le joueur vers Lucius Confu** (« si tu ne me crois pas, va sur le net »). Sur le net, on trouve **Full Crate, plus proche**. Après avoir rencontré Full Crate (le rejet, voir plus haut), on s'aperçoit qu'**Olga voulait notre bien**. **Si on ne va pas voir Full Crate : pas d'altercation, pas de rencontre avec la rivale pour l'instant.**
+4. **Olga disparaît quand Lucius Confu est battu.** Son petit mot **envoie le joueur vers Gall Ill laid s'il n'est pas encore battu** ; sinon il dit seulement « parti m'entraîner pour ne pas perdre contre toi la prochaine fois » (**cette partie y est quoi qu'il arrive**).
+5. **Si Olga perd** : il laisse un mot qui oriente **tout de suite vers Gall Ill laid**, et dit aussi être **parti s'entraîner pour ne plus perdre contre le joueur** (« un mot de différence mais fort de sens »).
+6. **Retour chez Olga puis chez la maman** : la quête demande un **rapport à sa mère** ; le joueur est récompensé d'avoir vu le vieux (**50 Heuros**). Le **meilleur ami (Réo)** entre en scène, discute du plan pour la suite avec ce qu'on trouve sur le net. La maman, voyant qu'ils songent sérieusement à leur avenir, leur dit qu'ils peuvent faire ce qu'ils veulent : elle les laisse libres.
+
+**Temps** : les tournois et les autres délais utilisent l'**heure réelle**. **Booster gratuit : normalement 20 minutes ; réinitialisé après une défaite**, comme une sorte de « **pity** » pour le joueur qui perd, surtout s'il n'a plus d'argent ni de moyen d'en gagner.
