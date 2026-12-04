@@ -18,7 +18,7 @@ function unit(id: string, name: string, cost: number, attack: number, hp: number
 const spell = (id: string, name: string, cost: number, spec: CardDef["spell"]): CardDef => ({ id, name, cost, attack: 0, hp: 0, personality: "none", kind: "spell", types: SA, spell: spec });
 const building = (id: string, name: string, cost: number, hp: number, effects: Effect[]): CardDef => ({ id, name, cost, attack: 0, hp, personality: "none", kind: "building", types: SA, effects });
 
-// ---------------------------------------------------------------- Lucious Confu (Confucius): healing samurai
+// ---------------------------------------------------------------- Lucius Confu (Confucius): healing samurai
 /** Koshi, the General: the weakest ally grows a little every turn, always (not only while he is in play). */
 export const KOSHI = unit("gen-koshi", "Kōshi, le maître des rites", 5, 34, 90, "none", {
   rank: "general",
@@ -330,7 +330,7 @@ export const CHAMPION_CARDS: CardDef[] = [
 const ofId = (list: CardDef[], ...ids: string[]): CardDef[] => ids.map((id) => list.find((c) => c.id === id)!);
 const copies = (n: number, ...cards: CardDef[]): CardDef[] => cards.flatMap((c) => Array<CardDef>(n).fill(c));
 
-/** Lucious Confu: Koshi, the healing samurai. The base cards come from Tomoe's starter deck. */
+/** Lucius Confu: Koshi, the healing samurai. The base cards come from Tomoe's starter deck. */
 export const CONFU_DECK: CardDef[] = [
   KOSHI,
   ...copies(2, YAN_HUI, ZENGZI, MENCIUS),

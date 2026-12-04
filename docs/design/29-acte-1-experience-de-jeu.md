@@ -43,15 +43,35 @@
 - **Léger et drôle.** Les champions et leurs disciples disent des **phrases connues** des personnages qui les ont inspirés, liées à leur stratégie quand c'est possible.
 - Le but de départ : **se venger d'Olga ou le retrouver**. Si Olga perd, il **disparaît avec une note** (« parti m'entraîner à jouer mieux pour ne plus perdre contre une demi-portion »). Le joueur découvre un **plus grand objectif plus tard**. Relation de **confiance et de revanche** : Olga est un papi sympa mais un peu trop moqueur, on veut lui rendre la monnaie de sa pièce, **sans violence ni animosité, par le jeu**.
 
-## Première proposition de Claude (🟡 à corriger)
+## Deuxième série de réponses de Romain (2026-12-04)
+- Nom : **Lucius Confu** (orthographe confirmée). Le deck Ronin de base est le plus fort « de loin » selon Romain ; **Full Crate à 61 % reste tel quel**.
+- **Le téléphone** (idée de Claude, Romain « SUPER fan ») : l'**application « Ligue »** montre les 5 champions et leur statut (disponible, en repos, ne reçoit que des joueurs reconnus). **Le menu Échap devient le téléphone** : il donne accès à **tout**, y compris les **lignes de tram/bus**. Des **messages reçus** font vivre le jeu.
+- **La ville de départ est celle de Full Crate.** Le joueur va le voir ; Full Crate est **très hautain** car le joueur est débutant, et le **renvoie** (« comme du poisson pourri »). Cela donne envie de revenir le battre plus tard.
+- **Revanche des champions** : acceptée ; **pas d'argent**, le motif est l'**envie d'apprendre**.
+- **Début de l'histoire** : si le joueur **perd contre Olga**, il se renseigne sur le moyen de devenir meilleur, trouve Full Crate et les autres sur le net. Full Crate vit pas loin : le joueur y va et se fait jeter. **Le rival se moque** (« il fallait mieux se renseigner ») et part voir **un autre champion de département** (elle est imbue d'elle-même et s'aime beaucoup). Le joueur **rentre chez lui, se renseigne, part à l'aventure**. **Un ami d'enfance l'attend chez lui et se propose comme manager** : il est le **tutoriel caché** et celui qui **envoie les messages** pour guider le joueur si besoin.
+- **Phrases célèbres** des champions : Claude **suggère**, Romain **met son veto** jusqu'à ce que ce soit juste.
+- **Tournois** : **4 participants** dans une petite ville, **8** dans une grosse ville ; ils rapportent de l'**argent**, **répétables toutes les heures**.
+- **Tram** : débloqué soit par un **champion battu** (« un champion d'arène n'a pas à payer »), soit par un PNJ qui préfère encore **payer en cartes** plutôt que la compagnie de train, trop chère.
+- **Pêche** : dans la **ville du ninja** ; quand **Henri tôtes** est battu, il propose la pêche car c'est son **hobby** ; mini-jeu : **cliquer au bon moment**.
+
+## Proposition de Claude (🟡 à corriger)
 | Champion | Archétype | Accès | Ambiance de la ville (proposée) |
 |---|---|---|---|
-| **Confu** | Samouraïs, soins | libre | Ville thermale : bains, maison de thé, vieux quartier calme |
-| **Gall Ill laid** | Démons, alchimiste | libre, **avec la quête** (ex. : retrouver ses lunettes de télescope sur une montagne) | Casino et arrière-cours sombres |
-| **Henri tôtes** | Ninjas, lancer | libre | Ville de bord de mer : port, fête foraine, jeux de fléchettes |
-| **Pluto** | Bêtes | **le premier des 2 derniers** : ville dure d'accès (quête) ; champion **en repos** après avoir pris Xela | Campagne, ferme, grotte |
-| **Full Crate** | Ronins | **le dernier** : lui-même dur d'accès, n'accepte que des joueurs reconnus | Centre-ville : tour de bureaux à parcourir |
-Ville de départ du joueur : à choisir. **Point d'équilibre à décider** : Full Crate est « le plus fort », mais ses 61 % contre le deck de Himura sont les plus bas des champions (Gronus 70 %, Henri 67 %, Confu 66 %).
+| **Full Crate** | Ronins | **Ville de départ.** Le joueur y est renvoyé au début ; il peut le défier une fois reconnu (**un des 2 derniers**) | Centre-ville : tour de bureaux à parcourir |
+| **Lucius Confu** | Samouraïs, soins | libre | Ville thermale : bains, maison de thé, vieux quartier calme |
+| **Gall Ill laid** | Démons, alchimiste | libre, **avec la quête** (retrouver les lentilles de son télescope sur une montagne) | Casino et arrière-cours sombres |
+| **Henri tôtes** | Ninjas, lancer | libre ; **pêche** après sa défaite | Bord de mer : port, fête foraine, jeux de fléchettes |
+| **Pluto** | Bêtes | **premier des 2 derniers** ; en repos (a pris Xela comme élève) ; ville dure d'accès (quête) | Campagne, ferme, grotte |
+
+### Phrases célèbres proposées (🟡 Romain met son veto)
+| Personnage | Phrases |
+|---|---|
+| **Full Crate** (Socrate) | « Je sais que je ne sais rien. » · « Connais-toi toi-même. » · « Une vie sans examen ne vaut pas d'être vécue. » |
+| **Lucius Confu** (Confucius) | « Celui qui déplace une montagne commence par déplacer de petites pierres. » · « Notre plus grande gloire n'est pas de ne jamais tomber, mais de nous relever chaque fois. » |
+| **Gall Ill laid** (Galilée) | « Et pourtant elle tourne. » · « Mesure ce qui est mesurable, et rends mesurable ce qui ne l'est pas. » |
+| **Henri tôtes** (Aristote) | « Le tout est plus que la somme de ses parties. » · « Nous sommes ce que nous faisons de façon répétée. » · « La nature a horreur du vide. » |
+| **Pluto** (Platon) | « Ce ne sont que des ombres sur le mur de la caverne. » · « Le commencement est la moitié de tout. » |
+| **Élèves et bras droits** | Hippo gras (Hippocrate) : « Que ton aliment soit ta médecine. » · Xéno Alphonse (Xénophon) : « Thalassa ! Thalassa ! » (« La mer ! La mer ! ») · Alex mandre (Alexandre) : « Il n'y a rien d'impossible à celui qui essaie. » |
 
 ## Questions encore ouvertes
-Voir la réponse suivante de la conversation (ville de départ, revanches des champions, site de la ligue, tournois, etc.).
+Voir la dernière réponse de la conversation.

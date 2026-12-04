@@ -3,7 +3,7 @@
 > Source : validations de Romain, 2026-12-04. Les entrées encore à valider sont dans [27-todo-personnages-et-decks.md](27-todo-personnages-et-decks.md). Cartes dans `src/data/champions.ts`.
 > Règle ([26](26-storyboard-ligue-et-organisations.md)) : un champion de département bat le deck de base de son archétype **60 à 70 %** du temps. Les noms des champions sont ceux du **Roi** (le personnage) ; le Général a un nom de carte à part.
 
-## Lucious Confu (Confucius) — Samouraïs, département ✅
+## Lucius Confu (Confucius) — Samouraïs, département ✅
 Personnalité : un professeur de dojo. **Des unités qui soignent à leur mort**, un bâtiment qui soigne chaque tour, des alliés faibles qui montent. Mesuré : **66 %** contre le deck de Tomoe ([BALANCE n°12](../BALANCE.md)).
 
 | Carte | Type | Coût | Stats | Effet | Ex. |

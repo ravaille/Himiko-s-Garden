@@ -68,7 +68,7 @@ Règle : **les bras droits, élèves et aspirants jouent le même archétype que
 **Département** (decks proches des decks de base, **plus faibles qu'Olga**)
 | Champion | Clin d'œil | Deck |
 |---|---|---|
-| Lucious Confu | Confucius | Samouraïs |
+| Lucius Confu | Confucius | Samouraïs |
 | Full Crate | Socrate | Ronins |
 | Pluto | Platon | Bêtes (grand méchant loup) |
 | Henri tôtes | Aristote | **Ninjas** (archétype pas encore codé) |

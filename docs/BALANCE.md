@@ -178,7 +178,7 @@ Erreur de Claude corrigée : le deck de départ des Squelettes contenait des car
 - Les Squelettes sans leurs cartes exclues tombaient à 27-31 % contre les Démons (avant que les Démons soient aussi corrigés).
 - Leçon : l'Offrande (sort de sacrifice) était mal jouée par l'IA ; la remplacer par une unité a fait monter les Démons de 15-20 points.
 
-## Simulation n°12 : le département de Lucious Confu (2026-12-04)
+## Simulation n°12 : le département de Lucius Confu (2026-12-04)
 Cible de Romain : un champion de département bat le deck de base de son archétype **60 à 70 %** du temps ; son bras droit et son élève sont **plus faibles** (l'élève, sans Général, est le plus facile). Outil : `npx tsx scripts/vs.ts 600`.
 
 **Tous les essais, dans l'ordre.** Chaque ligne donne ce qui a **changé** (avant → après, stats en ATK/PV). Seuls les nombres ont bougé : les effets validés par Romain sont restés tels quels. Les % sont des victoires contre le deck de base de Tomoe (±5 % de bruit).

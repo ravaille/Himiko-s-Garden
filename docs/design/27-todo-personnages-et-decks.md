@@ -9,7 +9,7 @@ Légende : ⬜ à proposer · 🟡 proposé, en attente de Romain · ✅ validé
 ## Départements (neutres, 60-70 % contre le deck de base du même archétype)
 | | Champion | Archétype | Reste à faire |
 |---|---|---|---|
-| ✅ | ~~Lucious Confu~~, ~~Hippo gras~~, ~~Lyn Cena~~ (voir [28](28-decks-des-champions.md)) | Samouraïs | **fait** |
+| ✅ | ~~Lucius Confu~~, ~~Hippo gras~~, ~~Lyn Cena~~ (voir [28](28-decks-des-champions.md)) | Samouraïs | **fait** |
 | ✅ | ~~Full Crate~~, ~~Xéno Alphonse~~, ~~Alpha Bee~~ (voir [28](28-decks-des-champions.md)) | Ronins | **fait** |
 | ✅ | ~~Pluto (Gronus), Mike (Sauriso), Xela (Lupa)~~ (voir [28](28-decks-des-champions.md)) | Bêtes | **fait** |
 | ✅ | ~~Henri tôtes (Stagirite), Théo raste, Alex mandre~~ (voir [28](28-decks-des-champions.md)) | Ninjas | **fait** ; à enrichir : plus d'assassins (voir 28) |

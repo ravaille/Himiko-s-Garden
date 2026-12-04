@@ -20,7 +20,7 @@ function game(): GameState {
   return s;
 }
 
-describe("Lucious Confu's deck (Koshi)", () => {
+describe("Lucius Confu's deck (Koshi)", () => {
   it("is a legal deck, one General", () => {
     expect(validateDeck(CONFU_DECK)).toEqual([]);
     expect(CONFU_DECK.filter((c) => c.rank === "general")).toEqual([KOSHI]);
