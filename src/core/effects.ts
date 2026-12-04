@@ -1,5 +1,5 @@
 import { BOARD_SIZE, SUMMON_ORDER, attackAgain, canTarget, duelToDeath, drawCard, healUnit, hurtBuilding, hurtKing, hurtUnit, kw, placeUnit, playFree, playFromDeck, summonUnit } from "./engine";
-import { onEvent, onSettled } from "./events";
+import { emit, onEvent, onSettled } from "./events";
 import { nextRandom } from "./rng";
 import type {
   Action,
@@ -383,6 +383,17 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
     case "draw":
       for (let i = 0, count = n(action.count); i < count && state.winner === null; i++) drawCard(state, c.side);
       return;
+    case "fetch": {
+      const p = state.players[c.side];
+      for (let i = 0, count = action.count === undefined ? 1 : n(action.count); i < count; i++) {
+        const options = p.deck.flatMap((d, j) => (cardMatches(d, action.filter) ? [j] : []));
+        if (!options.length) break;
+        const [card] = p.deck.splice(options[Math.floor(nextRandom(state) * options.length)], 1);
+        p.hand.push(card);
+        emit(state, { type: "draw", side: c.side, failed: false });
+      }
+      return;
+    }
     case "energy":
       state.players[c.side].energy += n(action.amount);
       return;

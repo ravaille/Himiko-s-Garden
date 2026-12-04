@@ -148,10 +148,7 @@ const perMouse = (n: number, others = false): Amount => ({ per: n, of: { of: "al
 
 export const GRONUS = beastUnit("gen-gronus", "Gronus, l'alpha de la caverne", 5, 44, 120, "brave", WO, {
   rank: "general",
-  effects: [
-    { on: "passive", do: [{ kind: "aura", to: "allies", where: wolfPack, attack: perWolf(3) }] },
-    { on: "turnStart", do: [{ kind: "summon", card: B.PUP_TOKEN }] },
-  ],
+  effects: [{ on: "passive", do: [{ kind: "aura", to: "allies", where: wolfPack, attack: perWolf(3) }] }],
 });
 export const WOLF_SHADOW = beastUnit("be-wolf-shadow", "Ombre de loup", 1, 9, 9, "brave", WO, {
   effects: [{ on: "passive", do: [{ kind: "aura", to: "self", attack: perWolf(5, true) }] }],
@@ -166,6 +163,16 @@ export const CAVE_HOWLER = beastUnit("be-cave-howler", "Hurleur des cavernes", 3
 const spellOf = (id: string, name: string, cost: number, types: string[], spec: CardDef["spell"]): CardDef => ({ id, name, cost, attack: 0, hp: 0, personality: "none", kind: "spell", types, spell: spec });
 export const CAVE_WOLF = beastUnit("be-cave-wolf", "Loup des cavernes", 2, 10, 8, "brave", WO, {
   effects: [{ on: "play", do: [{ kind: "summon", card: B.PUP_TOKEN }] }],
+});
+// Draw engine for a deck of cheap beasts: each wolf calls a bigger one into the hand.
+export const SCOUT_PUP = beastUnit("be-scout-pup", "Louveteau éclaireur", 1, 5, 4, "brave", WO, {
+  effects: [{ on: "play", do: [{ kind: "fetch", filter: { type: "wolf", minCost: 2, maxCost: 2 } }] }],
+});
+export const TRACKER_WOLF = beastUnit("be-tracker-wolf", "Loup traqueur", 2, 7, 6, "brave", WO, {
+  effects: [{ on: "play", do: [{ kind: "fetch", filter: { type: "wolf", minCost: 3, maxCost: 3 } }] }],
+});
+export const MAMA_WOLF = beastUnit("be-mama-wolf", "Mama louve", 3, 10, 12, "brave", WO, {
+  effects: [{ on: "allyPlay", subject: { type: "wolf", maxCost: 1 }, do: [{ kind: "draw", count: 1 }] }],
 });
 export const OLD_CAVE_WOLF = beastUnit("be-old-cave-wolf", "Vieux loup des cavernes", 4, 20, 30, "brave", WO, {
   rank: "colonel",
@@ -209,7 +216,7 @@ export const CHAMPION_CARDS: CardDef[] = [
   JOHN_RED, TURBULENT, BAMBOO,
   SAKURA, XIANTHON, SOPHIST, QUESTIONER, REFUTATION, SERENE_CONDEMNED, AGORA,
   KUSENOFON, MERCENARY, HOPLITE, MARCH, ALCIBIADES, FIERY_DISCIPLE, SPEECH,
-  GRONUS, WOLF_SHADOW, CAVE_HOWLER, CAVE_ALLEGORY, CAVE_WOLF, OLD_CAVE_WOLF, PACK_CALL,
+  GRONUS, WOLF_SHADOW, CAVE_HOWLER, CAVE_ALLEGORY, CAVE_WOLF, OLD_CAVE_WOLF, PACK_CALL, SCOUT_PUP, TRACKER_WOLF, MAMA_WOLF,
   SAURISO, LAB_MOUSE, SEWER_MOUSE, PLAGUE_RAT, MOUSELING, SEWER_QUEEN, INFESTATION,
   LUPA, YOUNG_FANG, RED_PUP, RAGING_PUP, RUSH,
 ];
@@ -271,8 +278,8 @@ export const ALPHA_DECK: CardDef[] = [
 export const PLUTO_DECK: CardDef[] = [
   GRONUS,
   ...copies(2, CAVE_HOWLER, CAVE_ALLEGORY, OLD_CAVE_WOLF),
-  ...copies(3, WOLF_SHADOW, CAVE_WOLF, PACK_CALL, B.PUP, B.GREY_WOLF, B.SHE_WOLF, B.PACK_LEADER, B.HOWL, B.LITTER, B.TIGER),
-  ...copies(3, B.HYENA),
+  ...copies(3, WOLF_SHADOW, CAVE_WOLF, B.PUP, B.GREY_WOLF, B.SHE_WOLF, B.HOWL, B.LITTER, B.TIGER, B.HYENA),
+  ...copies(2, SCOUT_PUP, TRACKER_WOLF, MAMA_WOLF),
 ];
 
 /** Mike, Pluto's right hand: Sauriso and the poisonous mice, weaker than his master. */

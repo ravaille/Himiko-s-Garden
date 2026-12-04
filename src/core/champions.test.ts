@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CAVE_ALLEGORY, CAVE_HOWLER, GRONUS, LAB_MOUSE, LUPA, MIKE_DECK, PLAGUE_RAT, PLUTO_DECK, SAURISO, WOLF_SHADOW, XELA_DECK, YOUNG_FANG, ALPHA_DECK, ALCIBIADES, AGORA, ANALECTS, APOTHECARY, CHAMPION_CARDS, CONFU_DECK, CRATE_DECK, KUSENOFON, MARCH, QUESTIONER, REFUTATION, SAKURA, SERENE_CONDEMNED, SOPHIST, XENO_DECK, XIANTHON, HERBALIST, HERBS, HIPPO_DECK, IPOKURA, KOSHI, LYN_DECK, MENCIUS, NOVICE, TEAHOUSE, TEA_CEREMONY, YAN_HUI, ZENGZI } from "../data/champions";
+import { MAMA_WOLF, SCOUT_PUP, TRACKER_WOLF, CAVE_ALLEGORY, CAVE_HOWLER, GRONUS, LAB_MOUSE, LUPA, MIKE_DECK, PLAGUE_RAT, PLUTO_DECK, SAURISO, WOLF_SHADOW, XELA_DECK, YOUNG_FANG, ALPHA_DECK, ALCIBIADES, AGORA, ANALECTS, APOTHECARY, CHAMPION_CARDS, CONFU_DECK, CRATE_DECK, KUSENOFON, MARCH, QUESTIONER, REFUTATION, SAKURA, SERENE_CONDEMNED, SOPHIST, XENO_DECK, XIANTHON, HERBALIST, HERBS, HIPPO_DECK, IPOKURA, KOSHI, LYN_DECK, MENCIUS, NOVICE, TEAHOUSE, TEA_CEREMONY, YAN_HUI, ZENGZI } from "../data/champions";
 import { COLLECTION } from "../data/collection";
 import { starterDeckOf } from "../data/starters";
 import { tierOf } from "./tiers";
@@ -365,6 +365,26 @@ describe("Pluto's wolf pack, Mike's mice and Xela", () => {
     const before = pup.attack;
     playCard(s, s.players[0].hand.push(PUP) - 1, 3);
     expect(pup.attack).toBe(before + 5);
+  });
+  it("a Scout pup calls a cost-2 wolf from the deck into the hand; the Tracker calls a cost-3 wolf", () => {
+    const s = game();
+    const two: CardDef = { ...PUP, id: "t-two", cost: 2 };
+    const three: CardDef = { ...PUP, id: "t-three", cost: 3 };
+    s.players[0].deck = [plain("x", 1, 1), two, three];
+    const hand = s.players[0].hand.length;
+    summonUnit(s, 0, SCOUT_PUP, 1);
+    expect(s.players[0].hand.map((c) => c.id)).toContain("t-two");
+    expect(s.players[0].hand.length).toBe(hand + 1);
+    expect(s.players[0].deck.map((c) => c.id)).toEqual(["x", "t-three"]);
+    summonUnit(s, 0, TRACKER_WOLF, 2);
+    expect(s.players[0].hand.map((c) => c.id)).toContain("t-three");
+  });
+  it("Mama wolf draws a card each time a cost-1 wolf is placed", () => {
+    const s = game();
+    summonUnit(s, 0, MAMA_WOLF, 1);
+    const hand = s.players[0].hand.length;
+    playCard(s, s.players[0].hand.push(PUP) - 1, 2);
+    expect(s.players[0].hand.length).toBe(hand + 1);
   });
   it("Poison: a wounded card loses HP at the start of each of its owner's turns, 3 times", () => {
     const s = game();

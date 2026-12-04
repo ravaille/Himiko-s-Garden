@@ -117,6 +117,8 @@ function actionText(a: Action): string {
       return `invoque ${a.count !== undefined && a.count !== 1 ? `${amountText(a.count)} ` : ""}${a.card.name}`;
     case "draw":
       return `pioche ${amountText(a.count)}`;
+    case "fetch":
+      return `prend une carte ${filterText(a.filter)} de ton deck dans ta main`;
     case "energy":
       return `+${amountText(a.amount)}⚡ ce tour`;
     case "win":

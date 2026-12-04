@@ -272,3 +272,13 @@ Romain doutait que le passif de Gronus serve. Mesure sur 400 parties du deck de 
 | 7 | Hurleur 24/30 → 20/26 · Vieux loup 24/34 → 20/30 | 71 % | 54 % | 53 % |
 | 8 | Allégorie +8 → +6 par loup · Louveteau enragé 10/5 → 8/5 · Ruée +6 → +4 | **71 %** | **54 %** | **52 %** |
 Après : 3,0 loups en moyenne sur le terrain, +17,6 ATK sur les loups quand Gronus est là. Valeurs finales = essai 8. Pluto bat Mike 65 % et Xela 68 %. Pluto un peu au-dessus de 70 % ; Xela 52 % (cible 45-50 %) : pas touchée sans accord de Romain. Gronus reste « rarement tiré » : c'est le lot d'un Général à un exemplaire.
+
+### Suite n°16 bis : pioche pour la meute (2026-12-04)
+Demande de Romain : retirer l'invocation de Gronus (mesure : 70 % sans, contre 71 % avec, même nombre de loups), puis des loups faibles qui aident à piocher. Nouvelle action « prendre une carte du deck dans la main ».
+| # | Changement (avant → après) | Pluto |
+|---|---|---|
+| 8 | départ (Gronus invoquait) | 71 % |
+| 9 | Gronus sans invocation ; Éclaireur 5/4, Traqueur 7/6, Mama 10/12 ×3 chacun, à la place de Chef de meute et Hyène | 76 % puis 80 % (Tigre retiré pour revenir à 40 cartes) |
+| 10 | Stats des 3 cartes affaiblies : 7/5 → 5/4 · 10/8 → 7/6 · 14/18 → 10/12 | 82 % (les stats pèsent peu : la pioche fait tout) |
+| 11 | Appel de la meute ×3 retiré · Éclaireur/Traqueur/Mama 3 → 2 exemplaires · + Tigre ×3 + Hyène ×3 | **70 %** (Mike 66 %, Xela 66 % contre lui) |
+Valeurs finales = essai 11. Mike 54 %, Xela 52 % inchangés.

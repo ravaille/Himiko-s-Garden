@@ -177,6 +177,8 @@ export type Action =
       onSlot?: boolean;
     }
   | { kind: "draw"; count: Amount }
+  /** Takes a random card matching `filter` from the owner's deck into the hand (nothing if there is none). */
+  | { kind: "fetch"; filter: CardFilter; count?: Amount }
   /** Temporary energy for this turn. */
   | { kind: "energy"; amount: Amount }
   /** The effect's owner wins the duel on the spot. */
