@@ -121,7 +121,7 @@ function matchesFilter(def: CardDef, types: string[], f?: CardFilter): boolean {
   return true;
 }
 
-const unitMatches = (u: Unit, f?: CardFilter) => matchesFilter(u.def, effectiveTypes(u), f);
+const unitMatches = (u: Unit, f?: CardFilter) => matchesFilter(u.def, effectiveTypes(u), f) && (!f?.fullHp || u.hp >= u.maxHp);
 const cardMatches = (d: CardDef, f?: CardFilter) => matchesFilter(d, d.types ?? [], f);
 
 /** Does a card in hand / deck / graveyard match a filter? (printed types only) */
@@ -220,7 +220,7 @@ function findByUid(state: GameState, uid: number): Ref | null {
 }
 
 /** `withBuildings`: "all enemies" selectors also reach buildings when damaging or destroying (area spells hit them). */
-function resolve(state: GameState, c: Ctx, sel: Selector, ev: GameEvent | null, withBuildings = false): Ref[] {
+function resolve(state: GameState, c: Ctx, sel: Selector, ev: GameEvent | null, withBuildings = false, where?: CardFilter): Ref[] {
   const foe = c.side === 0 ? 1 : 0;
   const mine = state.players[c.side];
   // Ghostly enemies are out of reach of card and building effects, but not of spells.
@@ -249,6 +249,10 @@ function resolve(state: GameState, c: Ctx, sel: Selector, ev: GameEvent | null, 
     case "weakestAlly": {
       const weakest = units(state, c.side).filter((u) => u !== c.unit).sort((a, b) => a.attack + a.hp - (b.attack + b.hp))[0];
       return weakest ? asRefs(c.side, [weakest]) : [];
+    }
+    case "fullHpAlly": {
+      const full = units(state, c.side).filter((u) => u !== c.unit && u.hp >= u.maxHp && unitMatches(u, where)).sort((a, b) => a.attack + a.hp - (b.attack + b.hp))[0];
+      return full ? asRefs(c.side, [full]) : [];
     }
     case "mostWoundedAlly": {
       const hurt = units(state, c.side).filter((u) => u !== c.unit && u.hp < u.maxHp).sort((a, b) => b.maxHp - b.hp - (a.maxHp - a.hp))[0];
@@ -367,7 +371,7 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
     case "buff": {
       const atk = n(action.attack);
       const hp = n(action.hp);
-      for (const r of resolve(state, c, action.to, ev)) {
+      for (const r of resolve(state, c, action.to, ev, false, action.where)) {
         if (r.kind === "unit" && !unitMatches(r.unit, action.where)) continue;
         if (r.kind === "unit") {
           r.unit.attack = Math.max(0, r.unit.attack + atk);
@@ -511,7 +515,7 @@ function subjectOk(state: GameState, e: Effect, ev: GameEvent): boolean {
     const played = findByUid(state, ev.uid);
     return !!played && played.kind === "unit" && unitMatches(played.unit, e.subject);
   }
-  const u = ev.type === "damaged" ? findByUid(state, ev.uid) : ev.type === "died" ? { kind: "unit" as const, unit: ev.unit } : null;
+  const u = ev.type === "damaged" || ev.type === "healed" ? findByUid(state, ev.uid) : ev.type === "died" ? { kind: "unit" as const, unit: ev.unit } : null;
   return !!u && u.kind === "unit" && unitMatches(u.unit, e.subject);
 }
 

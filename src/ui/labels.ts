@@ -47,6 +47,7 @@ const SELECTOR: Record<Selector, string> = {
   chosen2: "la seconde cible",
   weakestAlly: "l'allié le plus faible",
   mostWoundedAlly: "l'allié le plus blessé",
+  fullHpAlly: "un allié à PV pleins",
   ownGeneral: "ton Général",
   healed: "la carte soignée",
   damaged: "la carte blessée",
@@ -75,7 +76,7 @@ const COUNTER: Record<Counter, string> = {
 
 function filterText(f: CardFilter | undefined): string {
   if (!f) return "";
-  const parts = [f.type ? `[${f.type}]` : "", f.race ? RACE[f.race] : "", f.rank ? RANK[f.rank] : "", f.maxCost !== undefined ? `coût ≤ ${f.maxCost}` : "", f.minCost !== undefined ? `coût ≥ ${f.minCost}` : ""];
+  const parts = [f.type ? `[${f.type}]` : "", f.race ? RACE[f.race] : "", f.rank ? RANK[f.rank] : "", f.maxCost !== undefined ? `coût ≤ ${f.maxCost}` : "", f.minCost !== undefined ? `coût ≥ ${f.minCost}` : "", f.fullHp ? "à PV pleins" : ""];
   return parts.filter(Boolean).join(" ");
 }
 

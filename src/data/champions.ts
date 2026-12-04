@@ -1,5 +1,6 @@
 import type { Amount, CardDef, Effect, Keywords, Personality } from "../core/types";
 import * as R from "./ronins";
+import * as A from "./archetypes";
 import * as B from "./beasts";
 import * as S from "./samurai";
 
@@ -210,6 +211,58 @@ export const RED_PUP = beastUnit("be-red-pup", "Louvette rouge", 3, 18, 14, "bra
   effects: [{ on: "kill", do: [{ kind: "buff", to: "self", attack: 5 }] }],
 });
 
+
+// ------------------------------------------------------------------ Gall Ill laid: the alchemist astronomer (Demons)
+const DMN = ["demon"];
+const demonPack = { type: "demon" };
+const fullDemon = { type: "demon", fullHp: true };
+const demonUnit = (id: string, name: string, cost: number, attack: number, hp: number, personality: Personality, extra: Partial<CardDef> & { kw?: Keywords } = {}): CardDef =>
+  unit(id, name, cost, attack, hp, personality, { race: "demon", types: DMN, ...extra });
+const demonSpell = (id: string, name: string, cost: number, spec: CardDef["spell"]): CardDef => ({ id, name, cost, attack: 0, hp: 0, personality: "none", kind: "spell", types: DMN, spell: spec });
+const fullHeal: Amount = { pct: 100, of: "targetMaxHp" };
+
+export const HELIODOR = demonUnit("gen-heliodor", "Héliodor, l'astronome alchimiste", 5, 38, 105, "brave", {
+  rank: "general",
+  effects: [{ on: "passive", do: [
+    { kind: "aura", to: "allies", where: fullDemon, attack: 10 },
+    { kind: "aura", to: "allies", where: demonPack, hp: 5 },
+  ] }],
+});
+export const APPRENTICE_ALCHEMIST = demonUnit("dm-apprentice", "Apprenti alchimiste", 1, 8, 9, "brave", { effects: [{ on: "death", do: [{ kind: "draw", count: 1 }] }] });
+export const HOMUNCULUS = demonUnit("dm-homunculus", "Homoncule", 2, 10, 10, "brave", { effects: [{ on: "death", do: [{ kind: "summon", card: A.DM_IMP, count: 2 }] }] });
+export const LAST_BREATH = demonUnit("dm-last-breath", "Alchimiste du dernier souffle", 3, 16, 22, "brave", {
+  rank: "lieutenant",
+  effects: [{ on: "death", do: [{ kind: "heal", to: "ownGeneral", amount: fullHeal }, { kind: "heal", to: "allies", amount: 10 }] }],
+});
+export const GREAT_WORK = demonUnit("dm-great-work", "Le Grand Œuvre", 4, 28, 40, "brave", {
+  rank: "colonel",
+  effects: [{ on: "turnStart", do: [{ kind: "buff", to: "fullHpAlly", where: demonPack, attack: 6, hp: 6 }] }],
+});
+export const ATHANOR = {
+  id: "dm-athanor", name: "Four d'athanor", cost: 1, attack: 0, hp: 12, personality: "none", kind: "building", types: DMN,
+  effects: [{ on: "turnStart", do: [{ kind: "buff", to: "fullHpAlly", where: demonPack, attack: 5 }] }],
+} as CardDef;
+export const MERCURY_STONE = demonSpell("dm-mercury", "Pierre de mercure", 2, {
+  target: "allyUnit",
+  do: [{ kind: "buff", to: "chosen", hp: 20 }, { kind: "heal", to: "chosen", amount: fullHeal }, { kind: "draw", count: 1 }],
+});
+export const SULPHUR_BATH = demonSpell("dm-sulphur-bath", "Bain de soufre", 2, { do: [{ kind: "heal", to: "allies", amount: 15 }] });
+
+// Levia, Gall's right hand: whenever a demon is healed, a little imp shows up.
+export const ABYSSIA = demonUnit("gen-abyssia", "Abyssia, la marée d'ombre", 5, 22, 60, "brave", {
+  rank: "general",
+  effects: [{ on: "allyHealed", subject: demonPack, oncePerTurn: true, do: [{ kind: "summon", card: A.DM_IMP }] }],
+});
+
+// Lili, the weakest student: healing and death effects, nothing sharp.
+export const LILI_NURSE = demonUnit("dm-lili-nurse", "Infirmière des ombres", 4, 12, 24, "brave", {
+  rank: "colonel",
+  effects: [{ on: "turnStart", do: [{ kind: "heal", to: "mostWoundedAlly", amount: 5 }] }],
+});
+export const VOLATILE_VIAL = demonUnit("dm-vial", "Fiole instable", 1, 8, 8, "brave", {
+  effects: [{ on: "death", do: [{ kind: "damage", to: "randomEnemyAny", amount: 8 }, { kind: "heal", to: "ownKing", amount: 6 }] }],
+});
+
 export const CHAMPION_CARDS: CardDef[] = [
   KOSHI, YAN_HUI, ZENGZI, MENCIUS, NOVICE, OLD_MASTER, APOTHECARY, TEAHOUSE, ANALECTS, TEA_CEREMONY,
   IPOKURA, HERBALIST, FIELD_NURSE, HERBS, OATH,
@@ -219,8 +272,10 @@ export const CHAMPION_CARDS: CardDef[] = [
   GRONUS, WOLF_SHADOW, CAVE_HOWLER, CAVE_ALLEGORY, CAVE_WOLF, OLD_CAVE_WOLF, PACK_CALL, SCOUT_PUP, TRACKER_WOLF, MAMA_WOLF,
   SAURISO, LAB_MOUSE, SEWER_MOUSE, PLAGUE_RAT, MOUSELING, SEWER_QUEEN, INFESTATION,
   LUPA, YOUNG_FANG, RED_PUP, RAGING_PUP, RUSH,
+  HELIODOR, APPRENTICE_ALCHEMIST, HOMUNCULUS, LAST_BREATH, GREAT_WORK, ATHANOR, MERCURY_STONE, SULPHUR_BATH, ABYSSIA, LILI_NURSE, VOLATILE_VIAL,
 ];
 
+const ofId = (list: CardDef[], ...ids: string[]): CardDef[] => ids.map((id) => list.find((c) => c.id === id)!);
 const copies = (n: number, ...cards: CardDef[]): CardDef[] => cards.flatMap((c) => Array<CardDef>(n).fill(c));
 
 /** Lucious Confu: Koshi, the healing samurai. The base cards come from Tomoe's starter deck. */
@@ -298,4 +353,28 @@ export const XELA_DECK: CardDef[] = [
   ...copies(3, YOUNG_FANG, B.PUP, B.JACKAL, B.HYENA, B.GREY_WOLF, B.PANTHER, B.TIGER, B.BEAR, B.HOWL, B.LITTER),
   ...copies(3, RUSH, RAGING_PUP),
   ...copies(1, B.SHE_WOLF),
+];
+
+/** Gall Ill laid: Heliodor and the demons that like full HP. The base cards come from Sylfur's starter deck. */
+export const GALL_DECK: CardDef[] = [
+  HELIODOR,
+  ...copies(2, GREAT_WORK, LAST_BREATH, MERCURY_STONE),
+  ...copies(3, APPRENTICE_ALCHEMIST, HOMUNCULUS, ATHANOR, SULPHUR_BATH, A.DM_MINOR, A.DM_SPAWN, A.DM_CULTIST, A.DM_BRUTE, A.DM_SUMMONER, ...ofId(A.DEMON_BUILDINGS, "dm-altar"), ...ofId(A.DEMON_SPELLS, "dm-condemn")),
+];
+
+/** Levia, Gall's right hand: Abyssia, fewer healing cards, weaker. */
+export const LEVIA_DECK: CardDef[] = [
+  ABYSSIA,
+  ...copies(1, LAST_BREATH),
+  ...copies(3, APPRENTICE_ALCHEMIST, HOMUNCULUS, SULPHUR_BATH, A.DM_MINOR, A.DM_SPAWN, A.DM_CULTIST, A.DM_BRUTE, A.DM_SUMMONER, A.DM_SPLIT, A.DM_BUTCHER),
+  ...copies(3, ...ofId(A.DEMON_BUILDINGS, "dm-altar"), ...ofId(A.DEMON_SPELLS, "dm-condemn")),
+  ...copies(2, MERCURY_STONE),
+];
+
+/** Lili, Gall's student: healing and death effects, no General, deliberately one of the weakest students. */
+export const LILI_DECK: CardDef[] = [
+  ...copies(2, LILI_NURSE),
+  ...copies(3, VOLATILE_VIAL, APPRENTICE_ALCHEMIST, SULPHUR_BATH, A.DM_MINOR, A.DM_SPAWN, A.DM_CULTIST, A.DM_BUTCHER, A.DM_SUMMONER, A.DM_SPLIT, ...ofId(A.DEMON_BUILDINGS, "dm-altar"), ...ofId(A.DEMON_SPELLS, "dm-pact")),
+  ...copies(3, HOMUNCULUS),
+  ...copies(2, A.DM_BRUTE),
 ];

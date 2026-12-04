@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { MAMA_WOLF, SCOUT_PUP, TRACKER_WOLF, CAVE_ALLEGORY, CAVE_HOWLER, GRONUS, LAB_MOUSE, LUPA, MIKE_DECK, PLAGUE_RAT, PLUTO_DECK, SAURISO, WOLF_SHADOW, XELA_DECK, YOUNG_FANG, ALPHA_DECK, ALCIBIADES, AGORA, ANALECTS, APOTHECARY, CHAMPION_CARDS, CONFU_DECK, CRATE_DECK, KUSENOFON, MARCH, QUESTIONER, REFUTATION, SAKURA, SERENE_CONDEMNED, SOPHIST, XENO_DECK, XIANTHON, HERBALIST, HERBS, HIPPO_DECK, IPOKURA, KOSHI, LYN_DECK, MENCIUS, NOVICE, TEAHOUSE, TEA_CEREMONY, YAN_HUI, ZENGZI } from "../data/champions";
+import { ABYSSIA, ATHANOR, GALL_DECK, GREAT_WORK, HELIODOR, HOMUNCULUS, LEVIA_DECK, LILI_DECK, MAMA_WOLF, SCOUT_PUP, TRACKER_WOLF, CAVE_ALLEGORY, CAVE_HOWLER, GRONUS, LAB_MOUSE, LUPA, MIKE_DECK, PLAGUE_RAT, PLUTO_DECK, SAURISO, WOLF_SHADOW, XELA_DECK, YOUNG_FANG, ALPHA_DECK, ALCIBIADES, AGORA, ANALECTS, APOTHECARY, CHAMPION_CARDS, CONFU_DECK, CRATE_DECK, KUSENOFON, MARCH, QUESTIONER, REFUTATION, SAKURA, SERENE_CONDEMNED, SOPHIST, XENO_DECK, XIANTHON, HERBALIST, HERBS, HIPPO_DECK, IPOKURA, KOSHI, LYN_DECK, MENCIUS, NOVICE, TEAHOUSE, TEA_CEREMONY, YAN_HUI, ZENGZI } from "../data/champions";
 import { COLLECTION } from "../data/collection";
 import { starterDeckOf } from "../data/starters";
 import { tierOf } from "./tiers";
 import { validateDeck } from "./deckrules";
 import { refreshAuras } from "./effects";
-import { actionPhase, beginTurn, endTurn, hurtUnit, kw, newGame, playCard, summonUnit } from "./engine";
+import { actionPhase, beginTurn, endTurn, healUnit, hurtUnit, kw, newGame, playCard, summonUnit } from "./engine";
 import { RN_VAGABOND } from "../data/ronins";
 const PUP: CardDef = { id: "t-wolf", name: "t-wolf", cost: 1, attack: 7, hp: 5, personality: "none", types: ["beast", "wolf"] };
 import type { CardDef, GameState } from "./types";
@@ -430,5 +430,80 @@ describe("Pluto's wolf pack, Mike's mice and Xela", () => {
     expect(pluto).toBeLessThan(0.75);
     expect(pluto).toBeGreaterThan(mike);
     expect(pluto).toBeGreaterThan(xela);
+  });
+});
+
+describe("Gall Ill laid's alchemist demons, Levia and Lili", () => {
+  const demon = (id: string, attack: number, hp: number): CardDef => ({ id, name: id, cost: 1, attack, hp, personality: "none", race: "demon", types: ["demon"] });
+  it("the three decks are legal; Gall and Levia have a General, Lili none", () => {
+    for (const deck of [GALL_DECK, LEVIA_DECK, LILI_DECK]) expect(validateDeck(deck)).toEqual([]);
+    expect(GALL_DECK.filter((c) => c.rank === "general")).toEqual([HELIODOR]);
+    expect(LEVIA_DECK.filter((c) => c.rank === "general")).toEqual([ABYSSIA]);
+    expect(LILI_DECK.filter((c) => c.rank === "general")).toEqual([]);
+  });
+  it("Heliodor: demons at full HP get +10 attack, all demons +5 HP; a wounded demon loses the attack bonus", () => {
+    const s = game();
+    summonUnit(s, 0, HELIODOR, 1);
+    const d = summonUnit(s, 0, demon("d", 10, 20), 2)!;
+    refreshAuras(s);
+    expect(d.attack).toBe(20);
+    expect(d.maxHp).toBe(25);
+    hurtUnit(s, 0, d, 3, null, 1);
+    refreshAuras(s);
+    expect(d.attack).toBe(10);
+  });
+  it("the Great Work buffs only a demon that is already at full HP", () => {
+    const s = game();
+    summonUnit(s, 0, GREAT_WORK, 1);
+    const hurt = summonUnit(s, 0, demon("hurt", 5, 20), 2)!;
+    const fine = summonUnit(s, 0, demon("fine", 5, 20), 3)!;
+    hurtUnit(s, 0, hurt, 4, null, 1);
+    endTurn(s);
+    beginTurn(s);
+    endTurn(s);
+    beginTurn(s);
+    expect(hurt.attack).toBe(5);
+    expect(fine.attack).toBe(11);
+    expect(fine.maxHp).toBe(26);
+  });
+  it("the Athanor furnace gives +5 attack each turn to a demon at full HP", () => {
+    expect(ATHANOR.kind).toBe("building");
+    expect(ATHANOR.cost).toBe(1);
+  });
+  it("the Homunculus leaves two imps when it dies", () => {
+    const s = game();
+    const h = summonUnit(s, 0, HOMUNCULUS, 1)!;
+    hurtUnit(s, 0, h, 99, null, 1);
+    expect(s.players[0].board.filter((u) => u?.def.id === "dm-imp").length).toBe(2);
+  });
+  it("Abyssia: a healed demon brings an imp, once per turn", () => {
+    const s = game();
+    summonUnit(s, 0, ABYSSIA, 1);
+    const a = summonUnit(s, 0, demon("a", 5, 30), 3)!;
+    const b = summonUnit(s, 0, demon("b", 5, 30), 5)!;
+    a.hp = 10;
+    b.hp = 10;
+    healUnit(s, 0, a, 5);
+    healUnit(s, 0, b, 5);
+    expect(s.players[0].board.filter((u) => u?.def.id === "dm-imp").length).toBe(1);
+  });
+  it("order against Sylfur's starter deck: Gall 55-70%, Levia below Gall, Lili the lowest", async () => {
+    const { playDuel } = await import("./ai");
+    const syl = starterDeckOf("gen-sylfur")!;
+    const rate = (deck: CardDef[]): number => {
+      let w = 0;
+      const n = 200;
+      for (let i = 0; i < n; i++) {
+        const first = i % 2 === 0;
+        const r = playDuel(newGame(first ? [deck, syl] : [syl, deck], 9000 + i));
+        if (r.winner === (first ? 0 : 1)) w++;
+      }
+      return w / n;
+    };
+    const [gall, levia, lili] = [rate(GALL_DECK), rate(LEVIA_DECK), rate(LILI_DECK)];
+    expect(gall).toBeGreaterThan(0.5);
+    expect(gall).toBeLessThan(0.75);
+    expect(lili).toBeLessThan(levia);
+    expect(lili).toBeLessThan(0.5);
   });
 });

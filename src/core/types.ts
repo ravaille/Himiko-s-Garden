@@ -92,6 +92,7 @@ export type Selector =
   | "adjacentOne" // the weakest friendly card next to it
   | "killer" // the card that just killed (allyKill)
   | "weakestAlly" // the friendly card (not itself) with the fewest attack + HP
+  | "fullHpAlly" // the weakest friendly card (not itself) at full HP, among those matching the action's `where`
   | "mostWoundedAlly" // the friendly card (not itself) missing the most HP; nobody if none is wounded
   | "healed" // the card that was just healed (allyHealed)
   | "damaged" // the card that was just damaged (hit, allyDamaged)
@@ -134,6 +135,8 @@ export interface CardFilter {
   rank?: Rank;
   minCost?: number;
   maxCost?: number;
+  /** Units only: the card is at full HP. */
+  fullHp?: boolean;
 }
 
 /** "How many ...": a counter, optionally filtered; `others` leaves the card carrying the effect out. */
