@@ -186,6 +186,7 @@ export function keywordLabels(k: Keywords | undefined): string[] {
   if (k.multihit) out.push(`Multihit (${k.multihit})`);
   if (k.piercing) out.push("Perforant");
   if (k.lifesteal) out.push("Vol de vie");
+  if (k.poison) out.push(`Poison (${k.poison})`);
   if (k.regen) out.push(`Régén. (${k.regen})`);
   if (k.revive) out.push(`Résurrection (${k.revive})`);
   return out;
@@ -199,6 +200,7 @@ export const KEYWORD_HELP: Record<string, string> = {
   Multihit: "Frappe plusieurs fois (le nombre est indiqué). Si la cible meurt, les coups suivants vont à la cible suivante.",
   Perforant: "Les dégâts en trop passent à la carte suivante, puis au Roi.",
   "Vol de vie": "Se soigne de la moitié des dégâts infligés.",
+  Poison: "Une carte blessée (et pas tuée) perd ce nombre de PV au début de chacun de ses 3 prochains tours.",
   "Résurrection": "Revient avec tous ses PV quand elle meurt au combat ou par ses propres effets (un effet ennemi la tue pour de bon).",
 };
 

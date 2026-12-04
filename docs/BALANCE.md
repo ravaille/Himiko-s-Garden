@@ -250,3 +250,15 @@ Demande de Romain : les Généraux doivent ressembler à des unités plus **robu
 | Kusenofon | 24/80 | 30/95 |
 
 Résultats (600 duels) : Confu 65 → **66 %**, Hippo 51 → **52 %**, Lyn 49 % (inchangé, sans Général), Full Crate 61 % (inchangé), Xéno 55 → **57 %** (contre Full Crate 44 → 45 %), Alpha 53 %. Aucun écart hors bruit (±5 %). Tiers : Sakura 29 pts, Ipokura 26, Kusenofon 25 → tous B. Valeurs finales.
+
+## Simulation n°16 : Pluto, Mike, Xela (2026-12-04, 600 duels contre le deck de départ du Grand méchant loup)
+Cible : Pluto 60-70 %, Mike 50-55 %, Xela 45-50 %.
+| # | Changement (avant → après) | Pluto | Mike | Xela |
+|---|---|---|---|---|
+| 0 | Valeurs de départ (Gronus 36/95, Ombre 5/6, Hurleur 16/20, Allégorie +4/loup) | 44 % | 49 % | 51 % |
+| 1 | Gronus 36/95 → 40/110 · Ombre 5/6 → 8/8 · Hurleur 16/20 → 20/26 | 47 % | 49 % | 51 % |
+| 2 | Gronus 40/110 → 44/120 · Allégorie +4 → +8 par loup | 48 % | 49 % | 51 % |
+| diag | Gronus à +6/loup : 48 % (rien). Sans Gronus : 48 %. Ombre ×3 stats : 67 %. Hurleur ×2 : 60 % | | | |
+| 3 | Ombre 8/8 → 12/12 · Hurleur 20/26 → 24/30 · Gronus aura +6 → +3 par loup (valeur voulue) | **63 %** | **49 %** | **51 %** |
+| 4 | Louvette 20/16 → 18/14 | 63 % | 49 % | 51 % (aucun effet mesurable) |
+Diagnostic : Gronus (1 exemplaire, 5 énergie) pèse presque rien dans la simulation ; la force du deck vient de l'Ombre et du Hurleur. Contre Pluto : Mike 39 %, Xela 36 %. Valeurs finales = essai 4. Xela est à 51 % (cible 45-50 %), Mike 49 % (cible 50-55 %) : à ajuster si Romain le veut.

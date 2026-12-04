@@ -74,6 +74,12 @@ export function beginTurn(state: GameState): void {
   for (const u of p.board) if (u) u.age = (u.age ?? 0) + 1;
   emit(state, { type: "turnStart", side: state.current });
   for (const u of p.board) if (u && kw(u).regen) healUnit(state, state.current, u, kw(u).regen!);
+  for (const u of [...p.board]) {
+    if (!u?.poisoned) continue;
+    const { dmg } = u.poisoned;
+    if (--u.poisoned.turns <= 0) u.poisoned = undefined;
+    if (state.winner === null) hurtUnit(state, state.current, u, dmg, null, state.current === 0 ? 1 : 0);
+  }
   if (state.turn > 0) drawCard(state, state.current);
 }
 
@@ -591,6 +597,7 @@ function deal(state: GameState, pi: 0 | 1, from: number, attacker: Unit, t: Targ
   const { before, killed } = hurtUnit(state, foe, victim, amount, attacker);
   state.events.push({ side: pi, from, to: t.slot, damage: amount, killed });
   if (kw(attacker).lifesteal) healUnit(state, pi, attacker, Math.floor(Math.min(amount, before) / 2));
+  if (!killed && kw(attacker).poison) victim.poisoned = { dmg: Math.max(kw(attacker).poison!, victim.poisoned?.dmg ?? 0), turns: 3 };
   // Bushido: a clean kill (nobody else touched the target) heals the attacker fully.
   if (killed && kw(attacker).bushido && victim.touchedBy!.every((id) => id === attacker.uid)) {
     healUnit(state, pi, attacker, attacker.maxHp);

@@ -11,7 +11,7 @@ Légende : ⬜ à proposer · 🟡 proposé, en attente de Romain · ✅ validé
 |---|---|---|---|
 | ✅ | ~~Lucious Confu~~, ~~Hippo gras~~, ~~Lyn Cena~~ (voir [28](28-decks-des-champions.md)) | Samouraïs | **fait** |
 | ✅ | ~~Full Crate~~, ~~Xéno Alphonse~~, ~~Alpha Bee~~ (voir [28](28-decks-des-champions.md)) | Ronins | **fait** |
-| ⬜ | **Pluto** (Platon) | Bêtes (grand méchant loup) | idem |
+| 🟡 | **Pluto** (Gronus), **Mike** (Sauriso), **Xela** (Lupa, 1ʳᵉ rencontre du rival) | Bêtes, meute de loups | **codé le 2026-12-04, en attente de validation** (fiche dans [28](28-decks-des-champions.md)) |
 | ⬜ | **Henri tôtes** (Aristote) | Ninjas | idem **+ l'archétype Ninjas lui-même** |
 | ⬜ | **Gall Ill laid** (Galilée) | Démons (alchimiste) | idem |
 

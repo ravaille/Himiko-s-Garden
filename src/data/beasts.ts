@@ -7,6 +7,7 @@ import type { CardDef, Effect, Keywords, Personality } from "../core/types";
  */
 
 const BE = ["beast"];
+const WO = ["beast", "wolf"];
 const pack = { type: "beast" };
 
 function beast(id: string, name: string, cost: number, attack: number, hp: number, personality: Personality, extra: Partial<CardDef> & { kw?: Keywords } = {}): CardDef {
@@ -22,11 +23,12 @@ const spell = (id: string, name: string, cost: number, spec: CardDef["spell"]): 
 });
 
 // ------------------------------------------------------------------ tokens
-export const PUP_TOKEN = beast("be-pup-token", "Louveteau", 0, 7, 4, "brave", { token: true });
+export const PUP_TOKEN = beast("be-pup-token", "Louveteau", 0, 7, 4, "brave", { token: true, types: WO });
 export const BUNNY_TOKEN = beast("be-bunny-token", "Lapereau", 0, 4, 4, "none", { token: true });
 
 // ------------------------------------------------------------------ general
 export const BIG_BAD_WOLF = beast("gen-wolf", "Le Grand méchant loup", 5, 32, 85, "brave", {
+  types: WO,
   rank: "general",
   effects: [
     // Once per turn (at the start of his owner's turn): eats the weakest ally and keeps all its stats.
@@ -56,15 +58,16 @@ export const TRICLOPS = beast("be-triclops", "Triclope", 3, 9, 27, "brave", {
 
 // ------------------------------------------------------------------ common beasts (the starter deck)
 export const BUNNY = beast("be-bunny", "Lapereau", 1, 6, 5, "none", { effects: [packBuff(0, 3)] });
-export const PUP = beast("be-pup", "Louveteau", 1, 7, 5, "brave", { effects: [packBuff(3, 0)] });
+export const PUP = beast("be-pup", "Louveteau", 1, 7, 5, "brave", { types: WO, effects: [packBuff(3, 0)] });
 export const JACKAL = beast("be-jackal", "Chacal", 2, 12, 9, "brave", {
   effects: [{ on: "allyPlay", subject: pack, do: [{ kind: "buff", to: "self", attack: 2 }] }],
 });
-export const GREY_WOLF = beast("be-grey-wolf", "Loup gris", 2, 10, 9, "brave", { effects: [packBuff(3, 3)] });
+export const GREY_WOLF = beast("be-grey-wolf", "Loup gris", 2, 10, 9, "brave", { types: WO, effects: [packBuff(3, 3)] });
 export const DOE = beast("be-doe", "Lapine mère", 2, 7, 8, "none", {
   effects: [{ on: "turnStart", every: 2, do: [{ kind: "summon", card: BUNNY_TOKEN }] }],
 });
 export const SHE_WOLF = beast("be-she-wolf", "Mère louve", 3, 14, 16, "brave", {
+  types: WO,
   effects: [{ on: "play", do: [{ kind: "summon", card: PUP_TOKEN, count: 2 }] }],
 });
 export const BEAR = beast("be-bear", "Ours brun", 3, 25, 25, "brave");

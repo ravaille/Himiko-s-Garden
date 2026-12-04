@@ -46,4 +46,6 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "ro-xianthon": "B", // colonel, 25.5 and a strong passive
   "ro-sophist": "C", // 20.7
   "ro-questioner": "C", // 24
+  "gen-gronus": "A", // 32.8 pts/energy: the chart says A (to be validated by Romain)
+  "be-wolf-shadow": "C", // 24 pts/energy
 };

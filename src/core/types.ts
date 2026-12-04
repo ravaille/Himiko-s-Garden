@@ -38,6 +38,8 @@ export interface Keywords {
   piercing?: boolean;
   /** Heals itself for half the damage it deals. */
   lifesteal?: boolean;
+  /** Poison N: a card it wounds (and does not kill) loses N HP at the start of each of its owner's next 3 turns. */
+  poison?: number;
   /** Heals N HP at the start of its owner's turn. */
   regen?: number;
   /** Comes back with full HP this many times when it dies in combat or through its own side's effects (not through enemy effects). */
@@ -333,6 +335,8 @@ export interface Unit {
   auraOrders?: boolean;
   /** Passive effects make this card finish off any reachable card it can kill (see "grantFinisher"). */
   auraFinisher?: boolean;
+  /** Poison currently on the unit (see Keywords.poison). */
+  poisoned?: { dmg: number; turns: number };
   /** The next blow aimed at it is cancelled. */
   evade?: boolean;
   /** Equipment spells resolved on this card. */

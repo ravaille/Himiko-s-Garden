@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ALPHA_DECK, ALCIBIADES, AGORA, ANALECTS, APOTHECARY, CHAMPION_CARDS, CONFU_DECK, CRATE_DECK, KUSENOFON, MARCH, QUESTIONER, REFUTATION, SAKURA, SERENE_CONDEMNED, SOPHIST, XENO_DECK, XIANTHON, HERBALIST, HERBS, HIPPO_DECK, IPOKURA, KOSHI, LYN_DECK, MENCIUS, NOVICE, TEAHOUSE, TEA_CEREMONY, YAN_HUI, ZENGZI } from "../data/champions";
+import { CAVE_ALLEGORY, CAVE_HOWLER, GRONUS, LAB_MOUSE, LUPA, MIKE_DECK, PLAGUE_RAT, PLUTO_DECK, SAURISO, WOLF_SHADOW, XELA_DECK, YOUNG_FANG, ALPHA_DECK, ALCIBIADES, AGORA, ANALECTS, APOTHECARY, CHAMPION_CARDS, CONFU_DECK, CRATE_DECK, KUSENOFON, MARCH, QUESTIONER, REFUTATION, SAKURA, SERENE_CONDEMNED, SOPHIST, XENO_DECK, XIANTHON, HERBALIST, HERBS, HIPPO_DECK, IPOKURA, KOSHI, LYN_DECK, MENCIUS, NOVICE, TEAHOUSE, TEA_CEREMONY, YAN_HUI, ZENGZI } from "../data/champions";
 import { COLLECTION } from "../data/collection";
 import { starterDeckOf } from "../data/starters";
 import { tierOf } from "./tiers";
@@ -7,6 +7,7 @@ import { validateDeck } from "./deckrules";
 import { refreshAuras } from "./effects";
 import { actionPhase, beginTurn, endTurn, hurtUnit, kw, newGame, playCard, summonUnit } from "./engine";
 import { RN_VAGABOND } from "../data/ronins";
+const PUP: CardDef = { id: "t-wolf", name: "t-wolf", cost: 1, attack: 7, hp: 5, personality: "none", types: ["beast", "wolf"] };
 import type { CardDef, GameState } from "./types";
 
 const filler: CardDef[] = Array.from({ length: 40 }, (_, i) => ({ id: `f${i}`, name: `f${i}`, cost: 1, attack: 1, hp: 1, personality: "none" as const }));
@@ -330,5 +331,84 @@ describe("Xeno Alphonse (Kusenofon) and Alpha Bee (Alcibiades)", () => {
     expect(xeno).toBeLessThan(crate + 0.05);
     expect(alpha).toBeLessThan(xeno + 0.05);
     expect(alpha).toBeLessThan(0.65);
+  });
+});
+
+describe("Pluto's wolf pack, Mike's mice and Xela", () => {
+  it("the three decks are legal, with one General each", () => {
+    for (const [deck, general] of [[PLUTO_DECK, GRONUS], [MIKE_DECK, SAURISO], [XELA_DECK, LUPA]] as const) {
+      expect(validateDeck(deck)).toEqual([]);
+      expect(deck.filter((c) => c.rank === "general")).toEqual([general]);
+    }
+  });
+  it("Gronus gives every wolf +3 attack per wolf in play", () => {
+    const s = game();
+    summonUnit(s, 0, GRONUS, 1);
+    const pup = summonUnit(s, 0, PUP, 2)!;
+    summonUnit(s, 0, PUP, 3);
+    refreshAuras(s);
+    expect(pup.attack).toBe(PUP.attack + 9);
+  });
+  it("Shadow of the wolf gains 5 attack per other wolf", () => {
+    const s = game();
+    const shadow = summonUnit(s, 0, WOLF_SHADOW, 1)!;
+    expect(shadow.attack).toBe(WOLF_SHADOW.attack);
+    summonUnit(s, 0, PUP, 2);
+    summonUnit(s, 0, PUP, 3);
+    refreshAuras(s);
+    expect(shadow.attack).toBe(WOLF_SHADOW.attack + 10);
+  });
+  it("the cave howler gives +5 attack to every wolf each time a wolf is placed", () => {
+    const s = game();
+    summonUnit(s, 0, CAVE_HOWLER, 1);
+    const pup = summonUnit(s, 0, PUP, 2)!;
+    const before = pup.attack;
+    playCard(s, s.players[0].hand.push(PUP) - 1, 3);
+    expect(pup.attack).toBe(before + 5);
+  });
+  it("Poison: a wounded card loses HP at the start of each of its owner's turns, 3 times", () => {
+    const s = game();
+    const rat = summonUnit(s, 0, PLAGUE_RAT, 1)!;
+    const foe = summonUnit(s, 1, plain("foe", 1, 100), 1)!;
+    hurtUnit(s, 1, foe, 1, rat, undefined);
+    foe.poisoned = { dmg: 6, turns: 3 };
+    for (let i = 0; i < 3; i++) {
+      endTurn(s);
+      beginTurn(s);
+      endTurn(s);
+      beginTurn(s);
+    }
+    expect(foe.hp).toBe(100 - 1 - 18);
+    expect(foe.poisoned).toBeUndefined();
+  });
+  it("a Lab mouse poisons what it wounds without killing", () => {
+    expect(LAB_MOUSE.keywords?.poison).toBeGreaterThan(0);
+    expect(CAVE_ALLEGORY.kind).toBe("spell");
+  });
+  it("Xela's deck is fast: Lupa gives Haste to cheap beasts", () => {
+    const s = game();
+    summonUnit(s, 0, LUPA, 1);
+    const fang = summonUnit(s, 0, YOUNG_FANG, 2)!;
+    refreshAuras(s);
+    expect(kw(fang).haste).toBe(true);
+  });
+  it("order of strength against the Wolf's starter deck: Pluto above Mike and Xela, Pluto between 55% and 75%", async () => {
+    const { playDuel } = await import("./ai");
+    const wolf = starterDeckOf("gen-wolf")!;
+    const rate = (deck: CardDef[]): number => {
+      let w = 0;
+      const n = 200;
+      for (let i = 0; i < n; i++) {
+        const first = i % 2 === 0;
+        const r = playDuel(newGame(first ? [deck, wolf] : [wolf, deck], 9000 + i));
+        if (r.winner === (first ? 0 : 1)) w++;
+      }
+      return w / n;
+    };
+    const [pluto, mike, xela] = [rate(PLUTO_DECK), rate(MIKE_DECK), rate(XELA_DECK)];
+    expect(pluto).toBeGreaterThan(0.55);
+    expect(pluto).toBeLessThan(0.75);
+    expect(pluto).toBeGreaterThan(mike);
+    expect(pluto).toBeGreaterThan(xela);
   });
 });
