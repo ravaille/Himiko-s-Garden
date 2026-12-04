@@ -66,7 +66,7 @@ describe("tiers, archetypes and sets", () => {
         }
         expect(["D", "C"], `${s.archetype}: ${c.name}`).toContain(tierOf(c));
         if (tierOf(c) === "C") uncommon.add(c.id);
-        if (!c.kind || c.kind === "unit") expect((c.attack + c.hp) / c.cost, `${s.archetype}: ${c.name}`).toBeLessThanOrEqual(23);
+        if (!c.kind || c.kind === "creature") expect((c.attack + c.hp) / c.cost, `${s.archetype}: ${c.name}`).toBeLessThanOrEqual(23);
       }
       expect(uncommon.size, s.archetype).toBeLessThanOrEqual(2);
     }
