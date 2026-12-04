@@ -61,5 +61,40 @@ Le certificat d'un département est un **objet d'inventaire** (le plus simple). 
 ## Boss caché : Aglom
 Si le joueur a battu **Lai Shi** et lui dit qu'il est venu là parce qu'**un vieux l'a humilié quand il a commencé**, en donnant le nom du vieux (**« Olga »**), Lai Shi le reconnaît et révèle qui il est vraiment : **Aglom** (*Aglom = Olga à l'envers, avec un M en plus*). Aglom est un **boss caché**. Les conditions de déclenchement exactes (dialogue à choix, lieu, deck) sont à préciser avec Romain.
 
+## Les champions (liste de Romain, 2026-12-04)
+Les noms sont des clins d'œil à des figures historiques. **[orga N]** = l'organisation qui soutient le champion.
+Règle : **les bras droits, élèves et aspirants jouent le même archétype que leur champion, en plus faible.**
+
+**Département** (decks proches des decks de base, **plus faibles qu'Olga**)
+| Champion | Clin d'œil | Deck |
+|---|---|---|
+| Lucious Confu | Confucius | Samouraïs |
+| Full Crate | Socrate | Ronins |
+| Pluto | Platon | Bêtes (grand méchant loup) |
+| Henri tôtes | Aristote | **Ninjas** (archétype pas encore codé) |
+| Gall Ill laid | Galilée | Démons (alchimiste) |
+
+**Région** (3 champions, chacun avec un bras droit et un aspirant)
+| Champion | Clin d'œil | Deck | Orga |
+|---|---|---|---|
+| Spartatouille | Spartacus | **Guerriers** (archétype à créer) | 3 |
+| Hayasi Mo | Simo Häyhä (sniper) | Basé sur les **sorts** (TODO) | 1 |
+| Shi khan | Gengis Khan | Basé sur les **bâtiments** (TODO) | 2 |
+
+**Pays** (2 champions)
+| Champion | Deck | Orga |
+|---|---|---|
+| ShamelessR | **Démon / nécromancien, très dur !** | 2 |
+| Le panda | Synergie Bêtes | 1 |
+
+Le panda est **remplacé par le Rival**, qui joue lui aussi un deck de **Bêtes** (archétype à thème). Le panda devient alors le bras droit battu par le rival (voir Précisions).
+
+**Worlds** : **Lai Shi** (deck TBD, certainement un nouveau deck à créer, probablement basé sur des **Oni**). **Aglom** (= Olga) en boss caché.
+
+**Le démon primordial s'appelle Ter Ming Yinator.**
+
+## Ce que ça implique côté cartes (Claude, à faire quand Romain aura écrit)
+Archétypes absents du jeu : **Ninjas**, **Guerriers**, **Sorts**, **Bâtiments**, **Oni**. Les cinq premiers champions de département peuvent déjà se jouer avec les 4 archétypes codés (Samouraïs, Ronins, Bêtes, Démons), le Ninja restant à faire. Les decks de région et au-delà demandent du contenu neuf.
+
 ## À préciser / à venir (Romain)
-Romain doit encore apporter : **les noms**, **les decks joués** par les champions, bras droits, élèves et aspirants, les cartes de faction (Général, gradés), la carte du monde, pour que l'**écosystème soit complet**. Questions ouvertes : le nom du démon primordial, les noms des généraux d'Himiko et des généraux démons, et les conditions du combat contre Aglom.
+Romain doit encore apporter : les **noms** des bras droits, élèves et aspirants, les **cartes** de faction (Général, gradés), les archétypes à créer ci-dessus, la **carte du monde**. Questions ouvertes : le **nom du rival**, les noms des généraux d'Himiko et des généraux démons, les conditions du combat contre Aglom.
