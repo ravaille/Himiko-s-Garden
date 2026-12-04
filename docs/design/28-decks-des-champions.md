@@ -8,7 +8,7 @@ Personnalité : un professeur de dojo. **Des unités qui soignent à leur mort**
 
 | Carte | Type | Coût | Stats | Effet | Ex. |
 |---|---|---|---|---|---|
-| **Kōshi, le maître des rites** | Général | 5 | 30/75 | **Toujours actif** : à la fin de ton tour, ton allié le plus faible gagne +5 PV (max et soin), pas d'attaque. | 1 |
+| **Kōshi, le maître des rites** | Général | 5 | 34/90 | **Toujours actif** : à la fin de ton tour, ton allié le plus faible gagne +5 PV (max et soin), pas d'attaque. | 1 |
 | **Yan Hui, le disciple modèle** | Commandant (lieutenant) | 2 | 20/26 | Bushido. À sa mort, ton Général gagne +10 PV (max et soin) et est soigné de 50 % de ses PV. | 2 |
 | **Zengzi, gardien des rites** | Lieutenant | 3 | 24/40 | Les alliés adjacents gagnent +5 PV (aura). | 2 |
 | **Mencius, le bon naturel** | Colonel | 4 | 26/48 | Quand un allié est soigné, il gagne +5 ATK. | 2 |
@@ -31,7 +31,7 @@ Deck de **sorts et de thé**, plus faible que Kōshi. Mesuré : **51 %** contre 
 
 | Carte | Type | Coût | Stats | Effet | Ex. |
 |---|---|---|---|---|---|
-| **Maître Ipokura, le médecin du dojo** | Général | 5 | 32/85 | **Toujours actif** : à chaque sort que tu lances, ton allié le plus faible gagne +4 PV (max et soin). | 1 |
+| **Maître Ipokura, le médecin du dojo** | Général | 5 | 36/95 | **Toujours actif** : à chaque sort que tu lances, ton allié le plus faible gagne +4 PV (max et soin). | 1 |
 | **Herboriste du dojo** | Unité | 2 | 24/32 | Quand tu lances un sort, elle se soigne de 4. | 3 |
 | **Infirmier de campagne** | Unité | 3 | 24/40 | À sa mort, soigne l'allié le plus blessé de 12. | 3 |
 | **Herbes médicinales** | Sort | 1 | — | Soigne un allié de 12 et pioche 1. | 3 |
@@ -54,7 +54,7 @@ Personnalité : **le taon de la cité**. Des ronins patients qui **usent l'attaq
 
 | Carte | Type | Coût | Stats | Effet | Tier | Ex. |
 |---|---|---|---|---|---|---|
-| **Sakura, sage illustre** | Général | 5 | 34/95 | **Toujours actif** : chaque fois qu'un de tes ronins est blessé, la carte qui l'a frappé perd 4 ATK pour de bon. | B | 1 |
+| **Sakura, sage illustre** | Général | 5 | 40/105 | **Toujours actif** : chaque fois qu'un de tes ronins est blessé, la carte qui l'a frappé perd 4 ATK pour de bon. | B | 1 |
 | **Xianthon, l'époux impitoyable** | Colonel | 4 | 36/66 | Tant qu'il est en jeu : quiconque blesse **un de tes alliés** subit 10 dégâts (« l'eau froide »). | B | 2 |
 | **Sophiste rusé** | Ronin | 3 | 28/34 | Multihit (2). Isolé : +6 ATK. Quand il blesse une carte, il lui **vole 2 ATK** (à chaque coup). | C | 3 |
 | **Le questionneur** | Ronin | 2 | 22/26 | Isolé : +6 ATK. Quand il est attaqué, l'attaquant perd 4 ATK. | C | 3 |
@@ -71,7 +71,7 @@ Des ronins qui **achèvent** : retraite des Dix-Mille et sens tactique. Mesuré 
 
 | Carte | Type | Coût | Stats | Effet | Tier | Ex. |
 |---|---|---|---|---|---|---|
-| **Kusenofon, le stratège des Dix-Mille** | Général | 5 | 24/80 | **Toujours actif** : tes ronins **achèvent toute cible qu'ils peuvent tuer** avec leurs dégâts (le plus fort des ennemis atteignables qu'ils peuvent achever), sinon ils visent comme d'habitude ; et ils ont **Percée** (les dégâts en trop passent à la cible suivante). | B | 1 |
+| **Kusenofon, le stratège des Dix-Mille** | Général | 5 | 30/95 | **Toujours actif** : tes ronins **achèvent toute cible qu'ils peuvent tuer** avec leurs dégâts (le plus fort des ennemis atteignables qu'ils peuvent achever), sinon ils visent comme d'habitude ; et ils ont **Percée** (les dégâts en trop passent à la cible suivante). | B | 1 |
 | **Mercenaire des Dix-Mille** | Ronin | 3 | 26/22 | Bushido. Isolé : +8 ATK. | D | 3 |
 | **Hoplite de l'Anabase** | Ronin | 2 | 18/20 | Isolé : +8 ATK. Quand il tue, +3 PV (max et soin). | D | 3 |
 | **Marche vers la mer** | Sort | 2 | — | Un ronin gagne +8 ATK et attaque **tout de suite une fois de plus** (puis normalement à son tour). | D | 3 |

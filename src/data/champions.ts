@@ -18,7 +18,7 @@ const building = (id: string, name: string, cost: number, hp: number, effects: E
 
 // ---------------------------------------------------------------- Lucious Confu (Confucius): healing samurai
 /** Koshi, the General: the weakest ally grows a little every turn, always (not only while he is in play). */
-export const KOSHI = unit("gen-koshi", "Kōshi, le maître des rites", 5, 30, 75, "none", {
+export const KOSHI = unit("gen-koshi", "Kōshi, le maître des rites", 5, 34, 90, "none", {
   rank: "general",
   effects: [{ on: "turnEnd", do: [{ kind: "buff", to: "weakestAlly", hp: 5 }] }],
 });
@@ -52,7 +52,7 @@ export const TEA_CEREMONY = spell("sa-tea-ceremony", "Cérémonie du thé", 1, {
 
 // ---------------------------------------------------------------- Hippo gras (Hippocrate): Confu's right hand, spells and tea
 /** Ipokura, the General: every spell cast makes the weakest ally 4 HP bigger. */
-export const IPOKURA = unit("gen-ipokura", "Maître Ipokura, le médecin du dojo", 5, 32, 85, "none", {
+export const IPOKURA = unit("gen-ipokura", "Maître Ipokura, le médecin du dojo", 5, 36, 95, "none", {
   rank: "general",
   effects: [{ on: "spell", do: [{ kind: "buff", to: "weakestAlly", hp: 4 }] }],
 });
@@ -84,7 +84,7 @@ const isolated = (atk: number): Effect => ({ on: "passive", if: [{ of: { of: "ad
 const roSpell = (id: string, name: string, cost: number, spec: CardDef["spell"]): CardDef => ({ id, name, cost, attack: 0, hp: 0, personality: "none", kind: "spell", types: RO, spell: spec });
 
 /** Sakura, the General (the gadfly): whenever one of her ronins is hurt, whoever hit it loses 4 attack for good. */
-export const SAKURA = ronin("gen-sakura", "Sakura, sage illustre", 5, 34, 95, "defensive", {
+export const SAKURA = ronin("gen-sakura", "Sakura, sage illustre", 5, 40, 105, "defensive", {
   rank: "general",
   effects: [{ on: "allyDamaged", subject: { type: "ronin" }, do: [{ kind: "buff", to: "source", attack: -4 }] }],
 });
@@ -110,7 +110,7 @@ export const AGORA: CardDef = {
 
 // ---------------------------------------------------------------- Xeno Alphonse (Xenophon): Full Crate's right hand, ronins that finish off
 /** Kusenofon, the General: his ronins finish off any card they can kill; otherwise they target as usual. */
-export const KUSENOFON = ronin("gen-kusenofon", "Kusenofon, le stratège des Dix-Mille", 5, 24, 80, "none", {
+export const KUSENOFON = ronin("gen-kusenofon", "Kusenofon, le stratège des Dix-Mille", 5, 30, 95, "none", {
   rank: "general",
   effects: [{ on: "passive", do: [{ kind: "grantFinisher", to: "allies", where: { type: "ronin" } }, { kind: "grantKeyword", to: "allies", where: { type: "ronin" }, keyword: "piercing" }] }],
 });

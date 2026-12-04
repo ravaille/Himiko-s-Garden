@@ -238,3 +238,15 @@ Cibles : Xéno Alphonse (bras droit) autour de **50 %** et Alpha Bee (élève) a
 **Diagnostic fait à l'essai 5** (une carte remplacée par un Duelliste à la fois) : sans Alcibiade 64 % ; **sans le Disciple fougueux 55 %** ; sans le Discours 78 % (le Discours est donc la carte la plus faible) ; le deck d'Himura sans Général fait 51 % contre lui-même. **Le coupable était le Disciple fougueux** : une unité à Célérité pour 2 énergie est très forte face au deck d'Himura, d'où les 17 points gagnés par ce seul changement.
 **Résultat** : 53 % contre Himura et 35 % contre Full Crate. Je me suis arrêté à 53 % plutôt qu'à 45 % : Alcibiade n'est déjà plus qu'à 10 points par énergie (le minimum d'un colonel est C), et affaiblir davantage videra la carte.
 **Tiers** : tout est D, sauf Kusenofon (Général, B, 20,8) et Alcibiade (colonel, C, 10,4). Aucun A ni S.
+
+## Simulation n°15 : Généraux de champions plus robustes (2026-12-04)
+Demande de Romain : les Généraux doivent ressembler à des unités plus **robustes**, maîtresses du deck, pour que la carte soit intéressante à jouer. Un seul essai, avant → après :
+
+| Carte | Avant | Après |
+|---|---|---|
+| Kōshi | 30/75 | 34/90 |
+| Ipokura | 32/85 | 36/95 |
+| Sakura | 34/95 | 40/105 |
+| Kusenofon | 24/80 | 30/95 |
+
+Résultats (600 duels) : Confu 65 → **66 %**, Hippo 51 → **52 %**, Lyn 49 % (inchangé, sans Général), Full Crate 61 % (inchangé), Xéno 55 → **57 %** (contre Full Crate 44 → 45 %), Alpha 53 %. Aucun écart hors bruit (±5 %). Tiers : Sakura 29 pts, Ipokura 26, Kusenofon 25 → tous B. Valeurs finales.
