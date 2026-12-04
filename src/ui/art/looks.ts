@@ -9,6 +9,12 @@ export const NPC_LOOKS: Record<string, Look> = {
   hiker: { sex: "m", hair: 0, hairColor: 2, skin: 2, top: 4, bottom: 2, bottomStyle: 1, extras: ["cap", "backpack"] },
   student: { sex: "f", hair: 3, hairColor: 0, skin: 0, top: 5, bottom: 0, bottomStyle: 2 },
   guard: { sex: "m", hair: 0, hairColor: 1, skin: 1, top: 7, bottom: 0, bottomStyle: 0, extras: ["cap:#2a3a6a"] },
+  // the league champions (placeholders until the real art: docs/design/29)
+  fullcrate: { sex: "m", hair: 0, hairColor: 4, skin: 0, top: 7, bottom: 1, bottomStyle: 0, extras: ["coat", "beard"] },
+  confu: { sex: "m", hair: 0, hairColor: 4, skin: 1, top: 6, bottom: 5, bottomStyle: 0, extras: ["mustache"] },
+  gall: { sex: "m", hair: 7, hairColor: 5, skin: 0, top: 7, bottom: 7, bottomStyle: 0, extras: ["glasses", "coat"] },
+  henri: { sex: "m", hair: 6, hairColor: 1, skin: 2, top: 4, bottom: 3, bottomStyle: 0, extras: ["cap"] },
+  pluto: { sex: "m", hair: 1, hairColor: 2, skin: 2, top: 2, bottom: 2, bottomStyle: 0, extras: ["beard", "backpack"] },
 };
 
 /** Things that are not people: drawn as objects. */

@@ -2,8 +2,10 @@ import { OLGA_DECK, STARTER_GENERAL_IDS, starterDeckOf } from "./starters";
 import { autoFill } from "../core/deckrules";
 import { nextRandom } from "../core/rng";
 import type { CardDef } from "../core/types";
-import type { Dir, Maps, Npc, Warp, WorldMap, WorldState } from "../core/world";
+import type { Dir, Maps, Warp, WorldMap, WorldState } from "../core/world";
 import { COLLECTION, cardById } from "./collection";
+import { ACTE1_MAPS } from "./acte1";
+import { CHAMPION_DECKS } from "./league";
 
 /**
  * PLACEHOLDER WORLD: a hamlet, a house, a shop and a route, only to test walking, talking, warps and trainer duels.
@@ -11,42 +13,7 @@ import { COLLECTION, cardById } from "./collection";
  * (docs/design/12-world-and-campaign.md).
  */
 
-type Grid = string[][];
-const grid = (w: number, h: number, fill: string): Grid => Array.from({ length: h }, () => Array<string>(w).fill(fill));
-const rect = (g: Grid, x: number, y: number, w: number, h: number, ch: string) => {
-  for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) g[j][i] = ch;
-};
-const put = (g: Grid, x: number, y: number, ch: string) => {
-  g[y][x] = ch;
-};
-const border = (g: Grid, ch: string) => {
-  const h = g.length;
-  const w = g[0].length;
-  rect(g, 0, 0, w, 1, ch);
-  rect(g, 0, h - 1, w, 1, ch);
-  rect(g, 0, 0, 1, h, ch);
-  rect(g, w - 1, 0, 1, h, ch);
-};
-const rows = (g: Grid): string[] => g.map((r) => r.join(""));
-
-const npc = (id: string, name: string, x: number, y: number, dir: Dir, kind: Npc["kind"], look: string, lines: string[], extra: Partial<Npc> = {}): Npc => ({
-  id, name, x, y, dir, kind, look, lines, ...extra,
-});
-
-/** A street running east-west: sidewalk, two lanes, sidewalk (rows y to y + 3). */
-const street = (g: Grid, y: number, x0 = 0, x1 = g[0].length - 1) => {
-  rect(g, x0, y, x1 - x0 + 1, 1, ",");
-  rect(g, x0, y + 1, x1 - x0 + 1, 1, "a");
-  rect(g, x0, y + 2, x1 - x0 + 1, 1, "e");
-  rect(g, x0, y + 3, x1 - x0 + 1, 1, ",");
-};
-
-/** A house: two rows of roof and a facade (with its door at `door`). */
-const house = (g: Grid, x: number, y: number, w: number, door: number | null, roof = "Y", front = "H") => {
-  rect(g, x, y, w, 2, roof);
-  rect(g, x, y + 2, w, 1, front);
-  if (door !== null) put(g, door, y + 2, "D");
-};
+import { border, grid, house, npc, put, rect, rows, street } from "./mapkit";
 
 // What the player thinks when trying to leave the neighbourhood before helping Olga (DRAFT, to be rewritten by Romain).
 const BLOCKED = ["Si je n'aide pas le vieux crouton, ma mère va me buter…", "Je préfère la vie. Direction la maison au bout du chemin."];
@@ -123,7 +90,11 @@ function olga(): WorldMap {
     rows: ["##w####w##", "#hhhffvfp#", "#ffffffff#", "#ffuuuuff#", "#ffuuuuff#", "#ssfffftt#", "#ffffffff#", "####d#####"],
     warps: [{ x: 4, y: 7, to: "hamlet", tx: 19, ty: 12, dir: "down" }],
     npcs: [
-      npc("olga-in", "Olga", 4, 3, "down", "script", "olga", [], { script: "olgaInside", when: "olgaMet" }),
+      npc("olga-in", "Olga", 4, 3, "down", "script", "olga", [], { script: "olgaInside", when: "olgaMet", unless: "olgaGone" }),
+      // the note he leaves on the table when he goes training (three versions, see data/league.ts deriveFlags)
+      npc("note-won", "Mot d'Olga", 4, 3, "down", "sign", "sign", ["« Quelle humiliation délicieuse ! Je pars m'entraîner : la prochaine fois, ça ne se passera pas comme ça. En attendant, un astronome du côté des néons adore les défis : Gall Ill laid. Va l'embêter de ma part. Ne dis rien à ta mère. — Olga »"], { when: "noteWon" }),
+      npc("note-gall", "Mot d'Olga", 4, 3, "down", "sign", "sign", ["« Alors comme ça tu as battu Lucius ? Pas mal pour une demi-portion ! Je suis parti m'entraîner pour ne pas perdre contre toi la prochaine fois. Si tu cherches un défi, Gall Ill laid, du côté des néons, a des mystères à te montrer. — Olga »"], { when: "noteLostGall" }),
+      npc("note-plain", "Mot d'Olga", 4, 3, "down", "sign", "sign", ["« Parti m'entraîner pour ne pas perdre contre toi la prochaine fois. Ne te repose pas trop, demi-portion ! — Olga »"], { when: "noteLostPlain" }),
       // the mess of the move: the boxes disappear once the player has helped (scene olgaOutside sets olgaTidy)
       ...[[2, 2], [3, 2], [7, 2], [6, 3], [7, 4], [2, 4], [5, 5], [3, 6], [7, 6]].map(([x, y], k) =>
         npc(`mess${k}`, "Carton", x, y, "down", "sign", "box", [k % 2 ? "Des livres, pêle-mêle." : "Un carton plein à craquer."], { unless: "olgaTidy" }),
@@ -149,22 +120,24 @@ function route1(): WorldMap {
   for (const x of [12, 16, 22]) put(g, x, 8, "U");
   put(g, 12, 6, "C");
   put(g, 13, 6, "O");
-  for (const y of [5, 6, 7, 8]) put(g, 27, y, "T"); // and on the east side (the rest of the city comes later)
   return {
     id: "route1",
     name: "Avenue (provisoire)",
     rows: rows(g),
-    warps: [0, 1, 2, 3].map((k) => ({ x: 0, y: 5 + k, to: "hamlet", tx: 22, ty: 5 + k, dir: "left" as Dir })),
+    warps: [
+      ...[0, 1, 2, 3].map((k) => ({ x: 0, y: 5 + k, to: "hamlet", tx: 22, ty: 5 + k, dir: "left" as Dir })),
+      ...[0, 1, 2, 3].map((k) => ({ x: 27, y: 5 + k, to: "downtown", tx: 1, ty: 5 + k, dir: "right" as Dir })),
+    ],
     npcs: [
-      npc("sign-route1", "Panneau", 25, 5, "down", "sign", "sign", ["Avenue.", "La suite de la ville arrive bientôt."]),
-      npc("hiker", "Joggeur", 7, 8, "right", "trainer", "hiker", ["Hé, toi ! On se bat ?"], { sight: 4, defeatedLines: ["Belle partie ! Je m'entraîne encore."] }),
-      npc("student", "Étudiante", 18, 5, "left", "trainer", "student", ["Je t'ai vu ! En garde !"], { sight: 5, defeatedLines: ["J'ai encore beaucoup à apprendre..."] }),
-      npc("guard", "Agent", 23, 8, "left", "trainer", "guard", ["Halte ! Prouve ta valeur."], { sight: 2, defeatedLines: ["Tu peux passer."] }),
+      npc("sign-route1", "Panneau", 25, 5, "down", "sign", "sign", ["Avenue.", "Centre-ville →"]),
+      npc("hiker", "Joggeur", 7, 8, "right", "trainer", "hiker", ["Hé, toi ! On se bat ?"], { sight: 4, reward: 90, defeatedLines: ["Belle partie ! Je m'entraîne encore."] }),
+      npc("student", "Étudiante", 18, 5, "left", "trainer", "student", ["Je t'ai vu ! En garde !"], { sight: 5, reward: 105, defeatedLines: ["J'ai encore beaucoup à apprendre..."] }),
+      npc("guard", "Agent", 23, 8, "left", "trainer", "guard", ["Halte ! Prouve ta valeur."], { sight: 2, reward: 120, defeatedLines: ["Tu peux passer."] }),
     ],
   };
 }
 
-export const MAPS: Maps = Object.fromEntries([hamlet(), home(), shop(), olga(), route1()].map((m) => [m.id, m]));
+export const MAPS: Maps = Object.fromEntries([hamlet(), home(), shop(), olga(), route1(), ...ACTE1_MAPS].map((m) => [m.id, m]));
 
 export const START: WorldState = { map: "hamlet", x: 10, y: 5, dir: "down", defeated: [] };
 
@@ -182,9 +155,19 @@ export function starterDeck(generalId: string): CardDef[] {
   return autoFill([general], COLLECTION.filter((c) => !c.rank), () => nextRandom(holder));
 }
 
+/** One of the five starter decks, picked by the id of the duelist (always the same one for the same id). */
+function starterOfKey(key: string): CardDef[] {
+  let h = 2166136261;
+  for (const ch of key) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  const id = STARTER_GENERAL_IDS[(h >>> 0) % STARTER_GENERAL_IDS.length];
+  return starterDeckOf(id)!.slice();
+}
+
 /** A deck drawn once from the collection with a fixed seed: the same key always gives the same 40 cards (no officers). */
 export function seededDeck(key: string): CardDef[] {
   if (key === "olga") return OLGA_DECK.slice(); // the real deck of Olga (Nobunaga)
+  if (CHAMPION_DECKS[key]) return CHAMPION_DECKS[key].slice(); // a league champion's real deck (data/league.ts)
+  if (key.startsWith("t-")) return starterOfKey(key); // the duelists of the roads and cities play one of the five starter decks
   let h = 2166136261;
   for (const ch of key) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   const holder = { rngState: h >>> 0 };

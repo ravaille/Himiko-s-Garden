@@ -87,6 +87,8 @@ export interface Npc {
   lines: string[];
   /** Trainers: how many tiles ahead they see the player (they challenge on sight). */
   sight?: number;
+  /** Trainers: the H-euros they hand over the first time they are beaten. */
+  reward?: number;
   /** Trainers: what they say once beaten. */
   defeatedLines?: string[];
   /** kind "script": id of the scene (src/data/scenes.ts) played when the player talks to them. */

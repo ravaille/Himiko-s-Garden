@@ -281,3 +281,15 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .orb { position: fixed; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; pointer-events: none; z-index: 45; }
 .orb-damage { background: radial-gradient(circle, #ffffff 0%, #c9a0ff 35%, #7a3cff 70%, transparent 100%); box-shadow: 0 0 16px 7px #8a4aff99; }
 .orb-heal { background: radial-gradient(circle, #ffffff 0%, #b5ffd2 35%, #3cd88a 70%, transparent 100%); box-shadow: 0 0 16px 7px #3cd88a88; }
+
+/* The phone (Esc menu) */
+.menu.phone { min-width: 320px; max-width: 420px; max-height: 88vh; overflow-y: auto; border: 2px solid #3a3350; }
+.menu.phone h3 { margin: 4px 0; font-size: 1.1rem; }
+.phone-apps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 4px; }
+.phone-apps button { padding: 14px 8px; font-size: 1rem; }
+.phone-list { display: flex; flex-direction: column; gap: 8px; }
+.phone-item { background: #1c1a28; border-radius: 8px; padding: 8px 10px; line-height: 1.35; }
+.phone-item.defeated { opacity: 0.7; border-left: 3px solid #4fae5a; }
+.phone-item.available { border-left: 3px solid #3d8fd8; }
+.phone-item.quest, .phone-item.rest, .phone-item.recognised { border-left: 3px solid #e8913a; }
+.phone .badge { background: #d8453d; color: #fff; border-radius: 10px; padding: 0 7px; font-size: 0.8rem; }

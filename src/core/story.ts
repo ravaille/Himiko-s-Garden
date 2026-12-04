@@ -25,6 +25,8 @@ export type Step =
   | { t: "add"; flag: string; by: number }
   | { t: "gold"; amount: number }
   | { t: "objective"; text: string | null }
+  /** A defeat: the player loses 15 % of their money (docs/design/29: 10 to 20 %). */
+  | { t: "penalty" }
   /** A cut: black screen (with optional text), e.g. an ellipsis in time. */
   | { t: "cut"; text?: string }
   /** Hands control to the UI (name entry, card choice, duel, teleport to a map); the scene resumes after. */
@@ -74,6 +76,9 @@ export function advance(r: Runner, s: StoryState): Output | null {
         break;
       case "objective":
         s.objective = st.text;
+        break;
+      case "penalty":
+        s.money = Math.max(0, s.money - Math.ceil(s.money * 0.15));
         break;
       case "if": {
         const branch = holds(s, st) ? st.then : st.else;

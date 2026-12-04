@@ -8,6 +8,20 @@ import type { Step } from "../core/story";
 const olga = (text: string): Step => ({ t: "say", who: "Olga", text });
 const mom = (text: string): Step => ({ t: "say", who: "Maman", text });
 
+/** DRAFT (docs/design/29): Reo, the childhood friend, comes in; they look the league up on the net; the phone gets its "Ligue" app. */
+const reo = (text: string): Step => ({ t: "say", who: "Réo", text });
+const reoArrives: Step[] = [
+  { t: "cut", text: "Un peu plus tard…" },
+  reo("Hé, {name} ! Ça fait une heure que je t'attends dans ton salon. Ta maman m'a laissé entrer."),
+  reo("Alors, il paraît que le vieux t'a laissé des cartes ? Montre ! …Pas mal, pas mal du tout."),
+  reo("Écoute, j'ai fouillé sur le net : il y a une ligue de cartes, avec des champions de département. Cinq noms, leurs villes, leurs disponibilités. Tout est dans l'appli « Ligue » de ton téléphone."),
+  reo("Je serai ton manager ! (Ne dis pas non, je suis déjà en train de te faire un planning.) Je t'enverrai des messages pour te guider."),
+  mom("Eh bien ! Vous avez l'air de songer sérieusement à votre avenir. Faites ce que vous voulez, je vous laisse libres."),
+  { t: "set", flag: "reoMet" },
+  { t: "set", flag: "leagueKnown" },
+  { t: "objective", text: "Aller voir Full Crate, au centre-ville (avenue vers l'est)." },
+];
+
 /** Olga's reaction after a duel, and his goodbye. */
 const afterDuel: Step[] = [
   {
@@ -19,13 +33,20 @@ const afterDuel: Step[] = [
       olga("Tu m'as battu ? Moi ?"),
       olga("Hm. Voilà qui me rend... un peu triste, à vrai dire. Je pensais encore avoir de beaux jours devant moi."),
       olga("Mais je suis impressionné, vraiment. Tu as un vrai talent."),
-      olga("Écoute-moi : le monde est bien plus grand que ce village. Va y chercher des joueurs plus forts que moi."),
+      // DRAFT (docs/design/29): the old man leaves to train, with a knowing wink; his note is on the table
+      olga("Hehehe… Une défaite, ça me donne envie de m'entraîner comme au premier jour. Ne me cherche pas : je file !"),
+      { t: "set", flag: "olgaBeaten" },
+      { t: "set", flag: "olgaGone" },
+      { t: "cut", text: "…" },
+      { t: "say", text: "Le vieil homme a disparu avec une énergie surprenante pour son âge. Il a laissé un mot sur la table." },
     ],
     else: [
       olga("Tu as encore beaucoup à apprendre ! Hehehe, ce vieil homme en a encore sous le coude !"),
       olga("Mais ne fais pas cette tête. Tout le monde commence quelque part."),
       olga("Ce qui compte, ce n'est pas de gagner son premier duel. C'est d'avoir envie de livrer le suivant."),
       olga("Si tu veux progresser il te faudra voir du monde, voir le monde et rencontrer plus de joueurs !"),
+      // DRAFT (docs/design/29): he points the way to Lucius Confu, and to the internet
+      olga("Un conseil de vieux crouton : va voir Lucius Confu, dans la ville thermale. Il enseigne bien mieux que moi. Si tu ne me crois pas, cherche-le sur le net !"),
       // DRAFT (Romain's idea): what the player thinks after losing
       { t: "say", text: "(Ce vieux crouton m'a donné les cartes qu'il ne voulait plus… son deck n'est évidemment pas du même niveau. Un jour, je lui montrerai.)" },
     ],
@@ -61,7 +82,200 @@ const duelOffer = (first: boolean): Step[] => [
   },
 ];
 
+// ------------------------------------------------------------------ the champions (docs/design/29: Romain's lines, the rest is DRAFT)
+const say = (who: string, text: string): Step => ({ t: "say", who, text });
+
+/** A defeat costs a part of the money and sends the player home (docs/design/29). */
+const lost: Step[] = [
+  { t: "penalty" },
+  { t: "say", text: "Tu perds un peu d'argent dans la défaite, et tu rentres chez toi, la tête basse." },
+  { t: "prompt", kind: "teleport", arg: "hamlet:4:5:down" },
+];
+
+interface ChampScript {
+  id: string;
+  name: string;
+  /** The lines of the challenge (validated by Romain where given). */
+  accept: Step[];
+  /** What the champion says when the player wins (the first line is the one Romain wrote). */
+  defeat: Step[];
+  /** Flag the player needs to be received; `closed` plays instead while it is missing. */
+  gate?: { flag: string; closed: Step[] };
+  reward: number;
+  after?: Step[];
+}
+
+function champScript(c: ChampScript): Step[] {
+  const fight: Step[] = [
+    ...c.accept,
+    { t: "prompt", kind: "duel", arg: c.id },
+    {
+      t: "if",
+      flag: "lastDuelWon",
+      then: [
+        ...c.defeat,
+        { t: "set", flag: `beat_${c.id}` },
+        { t: "set", flag: `cert_${c.id}` },
+        { t: "gold", amount: c.reward },
+        { t: "say", text: `Tu reçois ${c.reward} H€ et le certificat de ${c.name} !` },
+        ...(c.after ?? []),
+      ],
+      else: [say(c.name, "Tu as encore du chemin. Reviens quand tu veux : une revanche est toujours possible, pour apprendre."), ...lost],
+    },
+  ];
+  const rematch: Step[] = [
+    say(c.name, "Une revanche ? Pas d'argent en jeu, juste l'envie d'apprendre. Avec plaisir !"),
+    { t: "choice", options: [{ label: "Oui", then: [{ t: "prompt", kind: "duel", arg: c.id }, { t: "if", flag: "lastDuelWon", then: [say(c.name, "Bien joué. Tu progresses.")], else: lost }] }, { label: "Non", then: [say(c.name, "À bientôt, alors.")] }] },
+  ];
+  const open: Step[] = c.gate ? [{ t: "if", flag: c.gate.flag, then: fight, else: c.gate.closed }] : fight;
+  return [{ t: "if", flag: `beat_${c.id}`, then: rematch, else: open }];
+}
+
+const CHAMPION_SCENES: Record<string, Step[]> = {
+  champ_confu: champScript({
+    id: "confu",
+    name: "Lucius Confu",
+    accept: [
+      say("Lucius Confu", "Celui qui déplace une montagne commence par déplacer de petites pierres."),
+      { t: "if", flag: "beatAny", then: [], else: [say("Lucius Confu", "J'accepte d'être la première de tes pierres.")] },
+    ],
+    defeat: [say("Lucius Confu", "Notre plus grande gloire n'est pas de ne jamais tomber, mais de nous relever chaque fois.")],
+    reward: 350,
+  }),
+  champ_gall: champScript({
+    id: "gall",
+    name: "Gall Ill laid",
+    gate: {
+      flag: "lenses",
+      closed: [
+        say("Gall Ill laid", "Hm ? Je ne vois presque rien… J'ai perdu les lentilles de mon télescope sur le mont, à l'est de la ville."),
+        say("Gall Ill laid", "Rapporte-les-moi, et je veux bien me mesurer à toi."),
+        { t: "set", flag: "gallQuest" },
+        { t: "objective", text: "Retrouver les lentilles de Gall Ill laid sur le mont de l'Observatoire (à l'est du casino)." },
+      ],
+    },
+    accept: [
+      say("Gall Ill laid", "Mes lentilles ! Les étoiles te remercient. Mesure-toi à moi, voyons si tu es à ma mesure."),
+    ],
+    defeat: [say("Gall Ill laid", "Et pourtant elle tourne.")],
+    reward: 350,
+  }),
+  champ_henri: champScript({
+    id: "henri",
+    name: "Henri tôtes",
+    accept: [say("Henri tôtes", "Dans ce jeu, le tout est plus que la somme de ses parties.")],
+    defeat: [
+      say("Henri tôtes", "Bien joué. Je croyais connaître ton jeu, mais tu viens de me prouver que tu valais plus que tes cartes."),
+      say("Henri tôtes", "Viens pêcher avec moi un de ces jours : c'est mon passe-temps. (La pêche arrive bientôt.)"),
+      { t: "set", flag: "henriFishing" },
+    ],
+    reward: 350,
+  }),
+  champ_pluto: champScript({
+    id: "pluto",
+    name: "Pluto",
+    gate: {
+      flag: "threeBeaten",
+      closed: [
+        say("Pluto", "Chut… Je suis en repos. J'ai pris une élève toute neuve, qui parle fort, et j'ai besoin de calme."),
+        say("Pluto", "Reviens quand tu auras fait tes preuves auprès des trois autres champions."),
+      ],
+    },
+    accept: [say("Pluto", "Le commencement est la moitié du tout. Voyons si tu commences bien.")],
+    defeat: [say("Pluto", "Même la caverne finit par laisser entrer la lumière.")],
+    reward: 450,
+  }),
+  champ_fullcrate: [
+    {
+      t: "if",
+      flag: "beat_fullcrate",
+      then: [
+        say("Full Crate", "Une revanche ? Une vie sans examen ne vaut pas d'être vécue. Reviens quand tu veux."),
+        { t: "choice", options: [{ label: "Oui", then: [{ t: "prompt", kind: "duel", arg: "fullcrate" }, { t: "if", flag: "lastDuelWon", then: [say("Full Crate", "Bien. Tu continues de t'examiner.")], else: lost }] }, { label: "Non", then: [say("Full Crate", "Comme tu veux.")] }] },
+      ],
+      else: [
+        {
+          t: "if",
+          flag: "beat_pluto",
+          then: [
+            say("Full Crate", "Te voilà. J'ai suivi tes duels. Tu n'es plus le débutant d'hier."),
+            say("Full Crate", "Sache qu'une vie sans examen ne vaut pas d'être vécue."),
+            { t: "prompt", kind: "duel", arg: "fullcrate" },
+            {
+              t: "if",
+              flag: "lastDuelWon",
+              then: [
+                say("Full Crate", "Je sais que je ne sais rien. Et tu viens de me l'apprendre."),
+                { t: "set", flag: "beat_fullcrate" },
+                { t: "set", flag: "cert_fullcrate" },
+                { t: "gold", amount: 500 },
+                { t: "say", text: "Tu reçois 500 H€ et le certificat de Full Crate !" },
+                { t: "set", flag: "act1Done" },
+                { t: "say", text: "Les cinq certificats ouvrent l'accès permanent à la ligue régionale. Fin de l'acte 1… à suivre !" },
+                { t: "objective", text: "Fin de l'acte 1. (La suite arrive.)" },
+              ],
+              else: [say("Full Crate", "Pas encore. Réexamine-toi, puis reviens."), ...lost],
+            },
+          ],
+          else: [
+            {
+              t: "if",
+              flag: "metFullCrate",
+              then: [say("Full Crate", "Encore toi ? Tu n'es toujours pas au niveau. Fais tes preuves, et reviens quand on parlera de toi.")],
+              else: [
+                say("Full Crate", "Un nouveau visage ? Connais-toi toi-même."),
+                say("Full Crate", "Tu n'es pas au niveau. Un débutant avec trois cartes d'un vieil homme ? Je ne reçois que des joueurs reconnus."),
+                say("Full Crate", "Les duels trop faciles ne m'intéressent pas : je me concentre sur ma progression. Va, et reviens quand on parlera de toi."),
+                { t: "set", flag: "metFullCrate" },
+                say("Xela", "Ha ! Il t'a jeté comme un poisson pourri ! Il fallait mieux te renseigner avant de venir, tu sais."),
+                say("Xela", "Moi, j'ai déjà mon plan : je vais voir un autre champion, un vrai, et je lui montrerai de quoi je suis capable. Bonne chance, débutant !"),
+                { t: "set", flag: "rivalMet" },
+                { t: "objective", text: "Faire tes preuves auprès des autres champions (voir l'appli « Ligue » du téléphone, touche Échap)." },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+  // quests (docs/design/29: money and a duel as rewards)
+  findLenses: [
+    { t: "say", text: "Sous un buisson, quelque chose brille : les lentilles du télescope de Gall Ill laid !" },
+    { t: "set", flag: "lenses" },
+    { t: "objective", text: "Rapporter les lentilles à Gall Ill laid (casino)." },
+  ],
+  findDog: [
+    { t: "say", text: "Un carton qui remue… Un chien s'y est installé. Il porte un collier : « Ferme du bout de la route ». Il te suit en remuant la queue." },
+    { t: "set", flag: "dogFound" },
+  ],
+  farmer: [
+    {
+      t: "if",
+      flag: "farmOpen",
+      then: [say("Fermier", "Le portail est ouvert, passe ! Et dis bonjour à Pluto.")],
+      else: [
+        {
+          t: "if",
+          flag: "dogFound",
+          then: [
+            say("Fermier", "Mon chien ! Tu l'as retrouvé ! Merci mille fois."),
+            say("Fermier", "Le portail est à toi. Passe, jeune joueur."),
+            { t: "set", flag: "farmOpen" },
+            { t: "gold", amount: 100 },
+            { t: "say", text: "Tu reçois 100 H€ !" },
+          ],
+          else: [
+            say("Fermier", "Ce portail est fermé, je le garde. Mon chien s'est sauvé hier du côté de la ville thermale… Si tu le retrouves, je t'ouvre."),
+            { t: "set", flag: "farmerAsked" },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 export const SCENES: Record<string, Step[]> = {
+  ...CHAMPION_SCENES,
   /** The first thing the player sees in the world: the night of the cinematic is over. */
   wake: [
     { t: "cut", text: "Le lendemain matin…" },
@@ -87,7 +301,7 @@ export const SCENES: Record<string, Step[]> = {
             { t: "set", flag: "momGift" },
             { t: "say", text: "Tu reçois 200 H€ !" },
             mom("Va te faire plaisir à la boutique. Et reviens me raconter."),
-            { t: "objective", text: "Explorer, rencontrer des joueurs, progresser." },
+            ...reoArrives,
           ],
         },
       ],

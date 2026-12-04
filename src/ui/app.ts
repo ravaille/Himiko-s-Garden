@@ -14,7 +14,8 @@ import { MAPS, seededDeck, starterDeck } from "../data/world";
 import { cardHtml } from "./card";
 import { currentDeck, deckbuilderClick, deckbuilderFilter, deckbuilderHtml, duelBlockers, setDeck } from "./deckbuilder";
 import { playCinematic } from "./cinematic";
-import { markDefeated, mountWorld, placeAt, sceneDuelResult, unmountWorld } from "./overworld";
+import { markDefeated, mountWorld, placeAt, sceneDuelResult, teleportTo, unmountWorld, worldState } from "./overworld";
+import { CHAMPIONS, CHAMPION_DECKS, STATUS_TEXT, TICKET_PRICE, championStatus, cityOfMap, deriveFlags, inbox, stations, unreadCount } from "../data/league";
 import { H_EURO } from "./currency";
 import { playMusic, sfx, type Track } from "./audio";
 import { options, optionsHtml, optionsInput, saveOptions } from "./options";
@@ -35,6 +36,10 @@ let message = "";
 let modal: { title: string; cards: CardDef[] } | null = null;
 let screen: "title" | "intro" | "name" | "world" | "deck" | "duel" = "title";
 let optionsOpen = false;
+/** The phone (Esc menu): which app is open. */
+let phoneApp: "home" | "league" | "messages" | "transport" = "home";
+/** Shown on the result screen after a defeat against a duelist of the world. */
+let defeatNote = "";
 /** The card-choice overlay of the starting scene (null when closed). */
 let chooser: { resume: () => void } | null = null;
 /** While the attacks of a turn are replayed: the board as it was before them, updated hit by hit (null = the real state). */
@@ -79,6 +84,7 @@ export function startGame(el: HTMLElement): void {
         screen = "world";
         menuOpen = true;
       } else menuOpen = !menuOpen;
+      if (menuOpen) phoneApp = "home";
       render();
     }
   });
@@ -96,6 +102,19 @@ export function startGame(el: HTMLElement): void {
       grantCards(seededDeck("default"));
       setDeck(seededDeck("default"));
     }
+  }
+  else if (location.hash === "#act1") {
+    // Developer shortcut: the start of act 1 (after Olga, the mother and Reo), a starter deck, some money.
+    screen = "world";
+    story.name ||= "Toi";
+    Object.assign(story.flags, { adventure: true, wakeSeen: true, tutorialDone: true, olgaMet: true, olgaTidy: true, olgaDone: true, momGift: true, reoMet: true, leagueKnown: true });
+    story.money = Math.max(story.money, 800);
+    if (currentDeck().length === 0) {
+      grantCards(starterDeck("gen-tomoe"));
+      setDeck(starterDeck("gen-tomoe"));
+    }
+    placeAt("downtown", 14, 6, "down");
+    saveStory();
   }
   render(); // opens on the intro the first time, then on the world
 }
@@ -247,19 +266,47 @@ function titleHtml(): string {
 
 function baseMenuHtml(): string {
   if (!menuOpen) return "";
+  deriveFlags(story.flags);
   const blockers = duelBlockers();
-  return `<div class="overlay" data-act="menu-bg"><div class="menu">
-    <h2>Menu</h2>
-    ${story.name ? `<p class="muted">${story.name} · <span class="money">${story.money}${H_EURO}</span>${story.objective ? `<br>🎯 ${story.objective}` : ""}</p>` : ""}
+  const unread = unreadCount(story.flags);
+  const head = `<h2>📱 Téléphone</h2>${story.name ? `<p class="muted">${story.name} · <span class="money">${story.money}${H_EURO}</span>${story.objective ? `<br>🎯 ${story.objective}` : ""}</p>` : ""}`;
+  const back = '<button data-act="phone-home">◀ Retour</button>';
+  let body: string;
+  if (phoneApp === "league") {
+    const known = !!story.flags.leagueKnown;
+    body = known
+      ? `<h3>🏆 Ligue de départements</h3><div class="phone-list">${CHAMPIONS.map((c) => {
+          const st = championStatus(c.id, story.flags);
+          const city = cityOfMap(worldState().map)?.id === c.city ? " (ici)" : "";
+          return `<div class="phone-item ${st}"><b>${c.name}</b> · ${c.archetype}<br><span class="muted">${STATUS_TEXT[st]}${city}</span></div>`;
+        }).join("")}</div>`
+      : '<h3>🏆 Ligue</h3><p class="muted">Pas encore de connexion à la ligue. Parle d\'abord de la suite avec ton ami.</p>';
+    body += back;
+  } else if (phoneApp === "messages") {
+    const list = inbox(story.flags).slice().reverse();
+    body = `<h3>✉ Messages</h3><div class="phone-list">${list.length ? list.map((m) => `<div class="phone-item"><b>${m.from}</b><br>${m.text(story.flags)}</div>`).join("") : '<p class="muted">Aucun message pour le moment.</p>'}</div>${back}`;
+  } else if (phoneApp === "transport") {
+    const here = worldState().map;
+    const list = screen === "world" ? stations(story.flags, here) : [];
+    body = `<h3>🚆 Transport</h3>${screen !== "world" ? '<p class="muted">Le tram ne se prend que dans le monde.</p>' : ""}<div class="phone-list">${list.length
+      ? list.map((st) => `<button data-act="tram" data-city="${st.city.id}" ${!st.free && story.money < TICKET_PRICE ? "disabled" : ""}>${st.city.name} · ${st.free ? "gratuit" : `${TICKET_PRICE}${H_EURO}`}</button>`).join("")
+      : '<p class="muted">Aucune autre station découverte pour le moment : découvre les villes à pied !</p>'}</div>${back}`;
+  } else {
+    body = `<div class="phone-apps">
+      <button data-act="phone-league">🏆 Ligue</button>
+      <button data-act="phone-messages">✉ Messages${unread ? ` <span class="badge">${unread}</span>` : ""}</button>
+      <button data-act="phone-transport">🚆 Transport</button>
+      <button data-act="menu-deck">🃏 Cartes</button>
+    </div>
     <button data-act="menu-resume">Reprendre</button>
     <button data-act="save-export" title="Télécharge ta sauvegarde (fichier à garder ou à importer plus tard)">💾 Sauvegarder (exporter)</button>
     ${screen === "world" ? "" : '<button data-act="menu-world">🗺️ Retour au monde</button>'}
-    <button data-act="menu-deck">🃏 Deck-building</button>
     <button data-act="menu-duel" ${blockers.length ? "disabled" : ""} title="${blockers.join(" ")}">⚔ Duel d'essai</button>
     <button data-act="options-open">⚙ Options</button>
     <button data-act="menu-title">🏠 Écran titre</button>
-    <button data-act="menu-reset" class="danger" title="Efface la sauvegarde (monde, deck, intro) et recommence depuis le début">🔄 Réinitialiser le jeu</button>
-  </div></div>`;
+    <button data-act="menu-reset" class="danger" title="Efface la sauvegarde (monde, deck, intro) et recommence depuis le début">🔄 Réinitialiser le jeu</button>`;
+  }
+  return `<div class="overlay" data-act="menu-bg"><div class="menu phone">${head}${body}</div></div>`;
 }
 
 /** Starts a duel with the player's deck against `enemyDeck`; `trainer` is the character fought (null = practice). */
@@ -397,7 +444,7 @@ function renderWorld(): void {
         if (kind === "duel") {
           const blockers = duelBlockers();
           if (blockers.length) return blockers[0];
-          message = "⚔ Duel contre Olga !";
+          message = `⚔ Duel contre ${arg === "olga" || !arg ? "Olga" : (CHAMPIONS.find((c) => c.id === arg)?.name ?? "l'adversaire")} !`;
           newDuel(seededDeck(arg ?? "olga"), arg ?? "olga");
           return null;
         }
@@ -467,8 +514,16 @@ function render(): void {
       saveStory();
     }
     sfx(game.winner === HUMAN ? "win" : "lose");
-    if (currentTrainer === "olga") sceneDuelResult(game.winner === HUMAN);
-    else if (game.winner === HUMAN && currentTrainer) markDefeated(currentTrainer);
+    defeatNote = "";
+    if (currentTrainer && (currentTrainer === "olga" || CHAMPION_DECKS[currentTrainer])) sceneDuelResult(game.winner === HUMAN); // scripted duel: the scene goes on (and handles the defeat)
+    else if (game.winner === HUMAN && currentTrainer) defeatNote = markDefeated(currentTrainer) ?? "";
+    else if (game.winner !== HUMAN && currentTrainer) {
+      const lostMoney = Math.ceil(story.money * 0.15);
+      story.money -= lostMoney;
+      saveStory();
+      placeAt("hamlet", 4, 5, "down");
+      defeatNote = `Tu perds ${lostMoney}${H_EURO} et tu rentres chez toi.`;
+    }
   }
   const result = game.winner === HUMAN ? "🏆 Victoire !" : game.winner === "draw" ? "🤝 Égalité" : "💀 Défaite";
 
@@ -497,7 +552,7 @@ function render(): void {
         <div class="pilecard back">📚</div><span>Pioche · ${me.deck.length}</span></div>
     </div>
     ${modal ? modalHtml() : ""}
-    ${over ? `<div class="overlay"><div><h2>${result}</h2>${currentTrainer ? `<p class="muted">${game.winner === HUMAN ? "Tu as battu ce dresseur." : "Tu peux le défier de nouveau."}</p>` : ""}<button data-act="menu-world" class="primary">🗺️ Retour au monde</button> ${currentTrainer ? "" : '<button data-act="again">Rejouer</button> '}<button data-act="menu-deck">🃏 Deck-building</button></div></div>` : ""}
+    ${over ? `<div class="overlay"><div><h2>${result}</h2>${currentTrainer ? `<p class="muted">${game.winner === HUMAN ? "Tu as battu ce dresseur." : "Tu peux le défier de nouveau."}${defeatNote ? `<br>${defeatNote}` : ""}</p>` : ""}<button data-act="menu-world" class="primary">🗺️ Retour au monde</button> ${currentTrainer ? "" : '<button data-act="again">Rejouer</button> '}<button data-act="menu-deck">🃏 Deck-building</button></div></div>` : ""}
     ${menuHtml()}`;
   applyTutoLight();
   drawPreviewArrows();
@@ -592,6 +647,27 @@ function onClick(e: MouseEvent): void {
     render();
     resume();
     return;
+  }
+  if (act === "phone-home") {
+    phoneApp = "home";
+    return render();
+  }
+  if (act === "phone-league" || act === "phone-messages" || act === "phone-transport") {
+    phoneApp = act.slice(6) as typeof phoneApp;
+    if (phoneApp === "messages") {
+      for (const m of inbox(story.flags)) story.flags[`read_${m.id}`] = true;
+      saveStory();
+    }
+    return render();
+  }
+  if (act === "tram") {
+    const city = stations(story.flags, worldState().map).find((x) => x.city.id === t.closest<HTMLElement>("[data-act]")?.dataset.city);
+    if (!city || (!city.free && story.money < TICKET_PRICE)) return;
+    if (!city.free) story.money -= TICKET_PRICE;
+    const at = city.city.station;
+    teleportTo(at.map, at.x, at.y, at.dir);
+    menuOpen = false;
+    return render();
   }
   if (act === "menu-resume") {
     menuOpen = false;

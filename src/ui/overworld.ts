@@ -1,6 +1,7 @@
 import { advance, choose, fill, start as startScene, type Output, type PromptKind, type Runner } from "../core/story";
 import { DIRS, TILES, challenge, height, interact, move, spotter, visibleNpcs, width, type Dir, type Npc, type WorldEvent, type WorldState } from "../core/world";
 import { SCENES } from "../data/scenes";
+import { deriveFlags, discover } from "../data/league";
 import { MAPS, START } from "../data/world";
 import { Surface } from "./art/surface";
 import { TILE } from "./art/tiles";
@@ -62,9 +63,29 @@ function save(): void {
 }
 
 /** The player beat this trainer: they will not challenge again. */
-export function markDefeated(npcId: string): void {
-  if (!state.defeated.includes(npcId)) state.defeated.push(npcId);
+export function markDefeated(npcId: string): string | null {
+  let gift: string | null = null;
+  if (!state.defeated.includes(npcId)) {
+    state.defeated.push(npcId);
+    const reward = Object.values(MAPS).flatMap((m) => m.npcs).find((n) => n.id === npcId)?.reward;
+    if (reward) {
+      story.money += reward;
+      saveStory();
+      gift = `Tu reçois ${reward}${H_EURO} !`;
+    }
+  }
   save();
+  return gift;
+}
+
+/** Moves the player to a station of the tram (from the phone). */
+export function teleportTo(map: string, x: number, y: number, dir: Dir): void {
+  placeAt(map, x, y, dir);
+  discover(story.flags, map);
+  deriveFlags(story.flags);
+  saveStory();
+  fadeStart = performance.now();
+  titleUntil = fadeStart + 2200;
 }
 
 export const worldState = (): WorldState => state;
@@ -201,6 +222,8 @@ export function mountWorld(stage: HTMLElement, h: WorldHooks): void {
   });
 
   mounted = true;
+  discover(story.flags, state.map);
+  deriveFlags(story.flags);
   if (script?.waitingDuel) {
     script.waitingDuel = false; // back from the duel: the scene goes on
     stepScript();
@@ -309,7 +332,9 @@ function endScene(): void {
 function stepScript(): void {
   if (!script) return;
   const before = story.money;
+  deriveFlags(story.flags);
   const out = advance(script.runner, story);
+  deriveFlags(story.flags);
   if (story.money > before) sfx("coin");
   saveStory();
   if (!out) return endScene();
@@ -392,6 +417,9 @@ function step(dir: Dir, now: number): void {
 }
 
 function onArrive(now: number): void {
+  discover(story.flags, state.map);
+  deriveFlags(story.flags);
+  saveStory();
   save();
   const npc = spotter(MAPS, state);
   if (npc) alert = { npc, until: now + 700 };
