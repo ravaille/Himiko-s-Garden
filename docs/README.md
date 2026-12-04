@@ -29,6 +29,7 @@
 | [design/24-tutoriel-premier-duel.md](design/24-tutoriel-premier-duel.md) | Tutoriel guidé du premier duel | ✅ premier jet |
 | [design/25-lisibilite-des-combats.md](design/25-lisibilite-des-combats.md) | Combats lisibles : rejeu synchronisé, flèches « qui frappe qui » | ✅ premier jet |
 | [design/26-storyboard-ligue-et-organisations.md](design/26-storyboard-ligue-et-organisations.md) | Storyboard : 3 organisations, ligue département → monde, chronologie | 📝 décidé, pas codé |
+| [design/27-todo-personnages-et-decks.md](design/27-todo-personnages-et-decks.md) | TODO des personnages, decks et cartes à valider un par un | 🟡 en cours |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Structure du code, choix techniques | 🟢 initial |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Publier sur GitHub Pages et itch.io | 🟢 initial |
 | [ITCH-PAGE.md](ITCH-PAGE.md) | Texte et réglages de la page itch.io | 🟢 |
