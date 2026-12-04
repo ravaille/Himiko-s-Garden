@@ -139,3 +139,24 @@ Deck : Gronus, Hurleur ×2, Vieux loup ×2, Allégorie ×2, Éclaireur ×2, Traq
 **Mécanique ajoutée : « prendre une carte du deck dans la main »** (loups appelés en chaîne : éclaireur → coût 2 → traqueur → coût 3).
 **Mécanique ajoutée : Poison N** (mot-clé) : une carte blessée (et pas tuée) par une carte à Poison N perd N PV au début de chacun de ses 3 prochains tours (relancé à chaque blessure). Validé par Romain.
 **Idée de Romain, pour Gall Ill laid** : des cartes dont la force dépend de leurs PV pleins (il faudra une condition « PV au maximum »).
+
+## Gall Ill laid (Galilée), Levia et Lili : les démons qui aiment les PV pleins (🟡 codé, à valider)
+Département Démons, deck de base : Sylfur. Noms des Généraux : différents des champions. Mécaniques ajoutées : filtre **« à PV pleins »** et sélecteur **« un allié à PV pleins »** (le plus faible).
+
+**Gall Ill laid**
+| Carte | Grade | Coût | Stats | Effet | Tier |
+|---|---|---|---|---|---|
+| **Héliodor, l'astronome alchimiste** | Général | 5 | 38/105 | Tes démons **à PV pleins gagnent +10 ATK** ; **tous** tes démons gagnent **+5 PV**. | B (28,6 pts) |
+| **Apprenti alchimiste** | - | 1 | 8/9 | À sa mort, pioche 1. | D |
+| **Homoncule** | - | 2 | 10/10 | À sa mort, invoque 2 Diablotins. | D |
+| **Alchimiste du dernier souffle** | Lieutenant | 3 | 16/22 | À sa mort, soigne ton Général à fond et tes alliés de 10. | C |
+| **Le Grand Œuvre** | Colonel | 4 | 28/40 | Chaque début de tour, **un démon déjà à PV pleins** (le plus faible) gagne +6/+6. | C |
+| **Four d'athanor** (bâtiment) | - | 1 | 12 PV | Chaque début de tour, un démon à PV pleins gagne +5 ATK. | D |
+| **Pierre de mercure** (sort) | - | 2 | - | Un démon choisi gagne +20 PV max, est soigné à fond, tu pioches 1. (Le nom « Pierre philosophale » est réservé à une carte de rang S.) | D |
+| **Bain de soufre** (sort) | - | 2 | - | Soigne tous tes alliés de 15. | D |
+Le +5 PV d'Héliodor est **inconditionnel** (pas « à PV pleins ») : une aura de PV conditionnelle à PV pleins se retirerait dès le moindre coup. À confirmer par Romain.
+Deck : Héliodor, Grand Œuvre ×2, Dernier souffle ×2, Pierre ×2, Apprenti ×3, Homoncule ×3, Four ×3, Bain ×3, plus 18 cartes de base de Sylfur (Démon mineur, Rejeton, Cultiste, Brute fendue, Démon invocateur, Autel de sang, Condamnation).
+
+**Levia** (bras droit) : **Abyssia, la marée d'ombre** (Général, 5, 22/60) : quand un de tes démons est soigné, **un Diablotin arrive** (une fois par tour). Deck : Abyssia, Dernier souffle ×1, Pierre ×2, soin et pioche (Apprenti, Homoncule, Bain) et le reste du deck de base.
+
+**Lili** (élève, **volontairement l'une des pires**) : pas de Général, des soins et des démons à effet de mort. **Infirmière des ombres** (colonel, 4, 12/24 : chaque début de tour soigne l'allié le plus blessé de 5) ; **Fiole instable** (1, 8/8 : à sa mort, 8 dégâts à un ennemi au hasard et ton Roi gagne 6 PV).

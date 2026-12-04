@@ -282,3 +282,15 @@ Demande de Romain : retirer l'invocation de Gronus (mesure : 70 % sans, contre 7
 | 10 | Stats des 3 cartes affaiblies : 7/5 → 5/4 · 10/8 → 7/6 · 14/18 → 10/12 | 82 % (les stats pèsent peu : la pioche fait tout) |
 | 11 | Appel de la meute ×3 retiré · Éclaireur/Traqueur/Mama 3 → 2 exemplaires · + Tigre ×3 + Hyène ×3 | **70 %** (Mike 66 %, Xela 66 % contre lui) |
 Valeurs finales = essai 11. Mike 54 %, Xela 52 % inchangés.
+
+## Simulation n°17 : Gall Ill laid, Levia, Lili (2026-12-04, 600 duels contre le deck de départ de Sylfur)
+Cibles : Gall 60-70 %, Levia 50-55 %, Lili 35-45 %.
+| # | Changement (avant → après) | Gall | Levia | Lili |
+|---|---|---|---|---|
+| 0 | Valeurs de départ (aura PV +10 ; Grand Œuvre +10/+10 ; Abyssia 30/85 ; Infirmière 16/30, soin 8) | 78 % | 73 % | 59 % |
+| 1 | Aura PV +10 → +5 · Grand Œuvre +10/+10 → +6/+6 · Abyssia 30/85 → 26/70 · Infirmière 16/30 → 12/24, soin 8 → 5 | 77 % | 72 % | 56 % |
+| diag | Retirer l'aura d'Héliodor : 76 %. Remplacer Four ou Bain par un Démon mineur : 81 %, 83 %. Le deck de Sylfur contre lui-même : 50 %. | | | |
+| 2 | Decks refaits comme celui de Sylfur : Gall Rejeton/Chien démon → Autel de sang + Condamnation ; Levia et Lili : Chien démon/Diablotin → Autel de sang, Condamnation (Levia) ou Pacte (Lili) | **61 %** | 55 % | **40 %** |
+| 3 | Levia : Abyssia 26/70 → 22/60 ; Dernier souffle 2 → 1 ; Pierre 1 → 2 | 61 % | 57 % | 40 % |
+| 4 | Correction d'un bug : l'effet « quand un allié est soigné » ignorait son filtre de type (Abyssia ne se déclenchait jamais) | 61 % | **58 %** | **40 %** |
+Diagnostic : la force vient de la **composition** (beaucoup d'unités simples à 1-2 énergie), pas des cartes à effet, comme pour Gronus : retirer l'aura d'Héliodor ne change presque rien (76 %). Valeurs finales = essai 4. Levia bat Gall 47 % et perd contre lui à 58 % ; Lili est la plus faible de la famille (28 % contre Gall). Levia à 58 % (cible 50-55 %) : pas retouchée sans accord.
