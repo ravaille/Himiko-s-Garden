@@ -160,3 +160,28 @@ Deck : Héliodor, Grand Œuvre ×2, Dernier souffle ×2, Pierre ×2, Apprenti ×
 **Levia** (bras droit) : **Abyssia, la marée d'ombre** (Général, 5, 22/60) : quand un de tes démons est soigné, **un Diablotin arrive** (une fois par tour). Deck : Abyssia, Dernier souffle ×1, Pierre ×2, soin et pioche (Apprenti, Homoncule, Bain) et le reste du deck de base.
 
 **Lili** (élève, **volontairement l'une des pires**) : pas de Général, des soins et des démons à effet de mort. **Infirmière des ombres** (colonel, 4, 12/24 : chaque début de tour soigne l'allié le plus blessé de 5) ; **Fiole instable** (1, 8/8 : à sa mort, 8 dégâts à un ennemi au hasard et ton Roi gagne 6 PV).
+
+## Henri tôtes (Aristote), Théo raste et Alex mandre : les ninjas lanceurs (🟡 codé, à valider)
+Archétype Ninja : **dégâts au Roi** et **armes de lancer** (sorts à 0-3 énergie, cible au choix : carte, bâtiment ou Roi), que des ninjas **créent dans la main du joueur**. Comparaison : le **deck de départ des Samouraïs** (Tomoe), pas de deck de base ninja (décision de Romain). Constat : la personnalité **Assassin** rend les ninjas très faibles (53 % → 78 % en la remplaçant par Brave). La croissance (« de la puissance à l'acte ») est réservée aux **gradés** (assassin qui attend dans l'ombre).
+
+| Carte | Grade | Coût | Stats | Effet | Tier |
+|---|---|---|---|---|---|
+| **Shuriken** (sort) | - | 0 | - | 7 dégâts à une cible au choix (carte, bâtiment, Roi). | D |
+| **Kunaï** (sort) | - | 1 | - | 15 dégâts à une cible au choix. | D |
+| **Volée de shurikens** (sort) | - | 2 | - | 10 dégâts à **tous** les ennemis. | D |
+| **Pluie de kunaïs** (sort) | - | 3 | - | 40 dégâts à une cible au choix. | D |
+| **Stagirite, le maître du lancé** | Général | 5 | 38/100 | Au début de ton tour, **tous tes ninjas gagnent +2 ATK** pour de bon ; chaque sort lancé inflige **3 dégâts au Roi adverse**. | B |
+| **Ninja apprenti** | - | 1 | 8/6 | Célérité ; à sa pose, **crée un Shuriken dans ta main**. | D |
+| **Genin fébrile** | - | 1 | 9/6 | Célérité. | D |
+| **Lanceur de l'ombre** | - | 2 | 13/14 | À sa pose, **crée un Kunaï dans ta main**. | D |
+| **Infiltré** | - | 2 | 14/12 | Célérité ; à sa pose, **5 dégâts au Roi adverse**. | D |
+| **Kunoichi empoisonneuse** | - | 2 | 14/14 | **Poison 2**. | D |
+| **Artificier de fumée** | - | 3 | 16/20 | À sa pose, 20 dégâts à l'ennemi en face. | D |
+| **Maître du kunaï** | Lieutenant | 3 | 18/22 | **Tous les 2 tours**, crée un Kunaï dans ta main. | C |
+| **Assassin tapi dans l'ombre** | Colonel | 4 | 14/30 | Gagne **+3 ATK à chaque début de tour** ; une fois par tour, **esquive** le premier coup reçu. | C |
+Les ninjas existants (Éclaireur, Kunoichi, Ninja d'ombre, Artificier) sont gardés tels quels. Tous les ninjas sont **Brave** sauf l'Éclaireur, la Kunoichi et le Ninja d'ombre existants (Assassin).
+Deck de Henri : Stagirite, Assassin ×2, Maître du kunaï ×2, Pluie ×1, Volée ×1, Apprenti, Lanceur, Infiltré, Genin, Kunoichi, Artificier, Shuriken, Kunaï ×3 chacun, plus Ashigaru, Garde de clan, Sôhei ×3.
+
+**Théo raste** (bras droit) : **Shinobu, le lanceur discret** (Général, 5, 32/90) : chaque sort lancé inflige **5 dégâts au Roi adverse** (pas de croissance). Moins de cartes de lancer que Henri.
+**Alex mandre** (élève, pas de Général) : des ninjas apprentis et **Cadet impatient** (colonel, 3, 16/12, Célérité, crée **2 Shurikens** dans la main à sa pose).
+Idée de Romain gardée pour la suite : cartes de rang S « Pierre philosophale » ; cartes qui grandissent pour des gradés.

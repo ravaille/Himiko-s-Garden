@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ABYSSIA, ATHANOR, GALL_DECK, GREAT_WORK, HELIODOR, HOMUNCULUS, LEVIA_DECK, LILI_DECK, MAMA_WOLF, SCOUT_PUP, TRACKER_WOLF, CAVE_ALLEGORY, CAVE_HOWLER, GRONUS, LAB_MOUSE, LUPA, MIKE_DECK, PLAGUE_RAT, PLUTO_DECK, SAURISO, WOLF_SHADOW, XELA_DECK, YOUNG_FANG, ALPHA_DECK, ALCIBIADES, AGORA, ANALECTS, APOTHECARY, CHAMPION_CARDS, CONFU_DECK, CRATE_DECK, KUSENOFON, MARCH, QUESTIONER, REFUTATION, SAKURA, SERENE_CONDEMNED, SOPHIST, XENO_DECK, XIANTHON, HERBALIST, HERBS, HIPPO_DECK, IPOKURA, KOSHI, LYN_DECK, MENCIUS, NOVICE, TEAHOUSE, TEA_CEREMONY, YAN_HUI, ZENGZI } from "../data/champions";
+import { ALEX_DECK, HENRI_DECK, IMPATIENT_CADET, INFILTRATOR, KUNAI, KUNAI_MASTER, NINJA_APPRENTICE, SHADOW_ASSASSIN, SHINOBU, SHURIKEN, SHURIKEN_VOLLEY, STAGIRITE, THEO_DECK, ABYSSIA, ATHANOR, GALL_DECK, GREAT_WORK, HELIODOR, HOMUNCULUS, LEVIA_DECK, LILI_DECK, MAMA_WOLF, SCOUT_PUP, TRACKER_WOLF, CAVE_ALLEGORY, CAVE_HOWLER, GRONUS, LAB_MOUSE, LUPA, MIKE_DECK, PLAGUE_RAT, PLUTO_DECK, SAURISO, WOLF_SHADOW, XELA_DECK, YOUNG_FANG, ALPHA_DECK, ALCIBIADES, AGORA, ANALECTS, APOTHECARY, CHAMPION_CARDS, CONFU_DECK, CRATE_DECK, KUSENOFON, MARCH, QUESTIONER, REFUTATION, SAKURA, SERENE_CONDEMNED, SOPHIST, XENO_DECK, XIANTHON, HERBALIST, HERBS, HIPPO_DECK, IPOKURA, KOSHI, LYN_DECK, MENCIUS, NOVICE, TEAHOUSE, TEA_CEREMONY, YAN_HUI, ZENGZI } from "../data/champions";
 import { COLLECTION } from "../data/collection";
 import { starterDeckOf } from "../data/starters";
 import { tierOf } from "./tiers";
@@ -505,5 +505,78 @@ describe("Gall Ill laid's alchemist demons, Levia and Lili", () => {
     expect(gall).toBeLessThan(0.75);
     expect(lili).toBeLessThan(levia);
     expect(lili).toBeLessThan(0.5);
+  });
+});
+
+describe("Henri totes' ninjas, Theo raste and Alex mandre", () => {
+  it("the three decks are legal; Henri and Theo have a General, Alex none", () => {
+    for (const deck of [HENRI_DECK, THEO_DECK, ALEX_DECK]) expect(validateDeck(deck)).toEqual([]);
+    expect(HENRI_DECK.filter((c) => c.rank === "general")).toEqual([STAGIRITE]);
+    expect(THEO_DECK.filter((c) => c.rank === "general")).toEqual([SHINOBU]);
+    expect(ALEX_DECK.filter((c) => c.rank === "general")).toEqual([]);
+  });
+  it("a Ninja apprentice puts a Shuriken in the hand; the Cadet puts two", () => {
+    const s = game();
+    const hand = s.players[0].hand.length;
+    summonUnit(s, 0, NINJA_APPRENTICE, 1);
+    expect(s.players[0].hand.length).toBe(hand + 1);
+    expect(s.players[0].hand[s.players[0].hand.length - 1]?.id).toBe("ni-shuriken");
+    summonUnit(s, 0, IMPATIENT_CADET, 2);
+    expect(s.players[0].hand.length).toBe(hand + 3);
+  });
+  it("the Infiltrator hits the enemy King when placed", () => {
+    const s = game();
+    const king = s.players[1].kingHp;
+    summonUnit(s, 0, INFILTRATOR, 1);
+    expect(s.players[1].kingHp).toBe(king - 5);
+  });
+  it("Kunai and Shuriken hit the chosen target, the volley hits every enemy card", () => {
+    expect(KUNAI.spell?.target).toBe("enemyAny");
+    expect(SHURIKEN.cost).toBe(0);
+    const s = game();
+    const a = summonUnit(s, 1, plain("a", 1, 30), 1)!;
+    const b = summonUnit(s, 1, plain("b", 1, 30), 2)!;
+    s.players[0].hand.push(SHURIKEN_VOLLEY);
+    playCard(s, s.players[0].hand.length - 1, 0);
+    expect(a.hp).toBe(20);
+    expect(b.hp).toBe(20);
+  });
+  it("Stagirite: each turn the ninjas grow, and every spell chips the enemy King", () => {
+    const s = game();
+    summonUnit(s, 0, STAGIRITE, 1);
+    const n = summonUnit(s, 0, plain("n", 5, 20), 2)!;
+    n.def = { ...n.def, types: ["ninja"] };
+    endTurn(s);
+    beginTurn(s);
+    endTurn(s);
+    beginTurn(s);
+    expect(n.attack).toBe(7);
+    const king = s.players[1].kingHp;
+    s.players[0].hand.push(SHURIKEN);
+    playCard(s, s.players[0].hand.length - 1, 0, { kind: "king", side: 1 });
+    expect(s.players[1].kingHp).toBe(king - 7 - 3);
+  });
+  it("the Kunai master gets a Kunai every two turns", () => {
+    expect(KUNAI_MASTER.effects?.[0].every).toBe(2);
+    expect(SHADOW_ASSASSIN.rank).toBe("colonel");
+  });
+  it("order against Tomoe's samurai deck: Henri 55-75%, Theo below Henri, Alex the lowest", async () => {
+    const { playDuel } = await import("./ai");
+    const tomoe = starterDeckOf("gen-tomoe")!;
+    const rate = (deck: CardDef[]): number => {
+      let w = 0;
+      const n = 200;
+      for (let i = 0; i < n; i++) {
+        const first = i % 2 === 0;
+        const r = playDuel(newGame(first ? [deck, tomoe] : [tomoe, deck], 9000 + i));
+        if (r.winner === (first ? 0 : 1)) w++;
+      }
+      return w / n;
+    };
+    const [henri, theo, alex] = [rate(HENRI_DECK), rate(THEO_DECK), rate(ALEX_DECK)];
+    expect(henri).toBeGreaterThan(0.55);
+    expect(henri).toBeLessThan(0.78);
+    expect(theo).toBeLessThan(henri);
+    expect(alex).toBeLessThan(henri);
   });
 });

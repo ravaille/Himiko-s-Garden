@@ -294,3 +294,19 @@ Cibles : Gall 60-70 %, Levia 50-55 %, Lili 35-45 %.
 | 3 | Levia : Abyssia 26/70 → 22/60 ; Dernier souffle 2 → 1 ; Pierre 1 → 2 | 61 % | 57 % | 40 % |
 | 4 | Correction d'un bug : l'effet « quand un allié est soigné » ignorait son filtre de type (Abyssia ne se déclenchait jamais) | 61 % | **58 %** | **40 %** |
 Diagnostic : la force vient de la **composition** (beaucoup d'unités simples à 1-2 énergie), pas des cartes à effet, comme pour Gronus : retirer l'aura d'Héliodor ne change presque rien (76 %). Valeurs finales = essai 4. Levia bat Gall 47 % et perd contre lui à 58 % ; Lili est la plus faible de la famille (28 % contre Gall). Levia à 58 % (cible 50-55 %) : pas retouchée sans accord.
+
+## Simulation n°18 : Henri tôtes, Théo raste, Alex mandre (2026-12-04, 600 duels contre le deck de départ de Tomoe)
+Cibles : Henri 60-70 %, Théo 50-55 %, Alex ~45 %.
+| # | Changement (avant → après) | Henri | Théo | Alex |
+|---|---|---|---|---|
+| 0 | Valeurs de départ (tous les ninjas Assassin) | 53 % | 38 % | 30 % |
+| 1 | Personnalité Assassin → **Brave** | 78 % | 58 % | 56 % |
+| 2 | Stagirite +4 → +3 ATK, 4 → 3 au Roi · Assassin +8 → +6 · Cadet 20/16 → 16/12 · Shinobu 30/80 → 26/70 | 77 % | 57 % | 51 % |
+| 3 | Deck : Pluie ×2 → ×1, Volée ×3 → ×2, + Sôhei | 79 % | 57 % | 51 % |
+| 4 | Genin 11/6 → 9/6 · Apprenti 9/7 → 8/6 · Artificier 20/24 → 16/20 · Kunoichi Poison 3 → 2 · Infiltré 8 → 5 au Roi | 77 % | 49 % | 46 % |
+| 5 | Stagirite +3 → +2 · Assassin +6 → +4 | 75 % | 49 % | 46 % |
+| 6 | Maître du kunaï : chaque tour → tous les 2 tours | 74 % | 47 % | 46 % |
+| diag | Henri sans l'Assassin tapi : 60 % (le reste : 69-77 %). Sans les effets de Stagirite : 73 %. | | | |
+| 7 | **Assassin tapi 18/40, +4 → 14/30, +3** | **67 %** | 47 % | 46 % |
+| 8 | Shinobu 26/70 → 32/90 | **67 %** | **50 %** | **46 %** |
+Valeurs finales = essai 8. Le colonel qui grandit était la carte qui tirait le deck (comme prévu par Romain, la croissance va aux gradés). Henri bat Théo 60 %, Alex 66 %.

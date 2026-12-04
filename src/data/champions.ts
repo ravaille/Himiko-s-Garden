@@ -263,6 +263,57 @@ export const VOLATILE_VIAL = demonUnit("dm-vial", "Fiole instable", 1, 8, 8, "br
   effects: [{ on: "death", do: [{ kind: "damage", to: "randomEnemyAny", amount: 8 }, { kind: "heal", to: "ownKing", amount: 6 }] }],
 });
 
+
+// ------------------------------------------------------------------ Henri tôtes: the thrower (Ninjas)
+const NI = ["ninja"];
+const ninja = (id: string, name: string, cost: number, attack: number, hp: number, personality: Personality, extra: Partial<CardDef> & { kw?: Keywords } = {}): CardDef =>
+  unit(id, name, cost, attack, hp, personality, { types: NI, ...extra });
+const throwCard = (id: string, name: string, cost: number, spec: CardDef["spell"]): CardDef => ({ id, name, cost, attack: 0, hp: 0, personality: "none", kind: "spell", types: NI, spell: spec });
+
+// Thrown weapons: cheap spells aimed at a target of the player's choice (enemy card, building or the King).
+export const SHURIKEN = throwCard("ni-shuriken", "Shuriken", 0, { target: "enemyAny", do: [{ kind: "damage", to: "chosen", amount: 7 }] });
+export const KUNAI = throwCard("ni-kunai", "Kunai", 1, { target: "enemyAny", do: [{ kind: "damage", to: "chosen", amount: 15 }] });
+export const SHURIKEN_VOLLEY = throwCard("ni-shuriken-volley", "Volée de shurikens", 2, { do: [{ kind: "damage", to: "enemies", amount: 10 }] });
+export const KUNAI_RAIN = throwCard("ni-kunai-rain", "Pluie de kunaïs", 3, { target: "enemyAny", do: [{ kind: "damage", to: "chosen", amount: 40 }] });
+
+export const STAGIRITE = ninja("gen-stagirite", "Stagirite, le maître du lancé", 5, 38, 100, "none", {
+  rank: "general",
+  effects: [
+    // From potential to act: every ninja grows each turn while it lives.
+    { on: "turnStart", do: [{ kind: "buff", to: "allies", where: { type: "ninja" }, attack: 2 }] },
+    // Master of throwing: every spell thrown chips the enemy King.
+    { on: "spell", do: [{ kind: "damage", to: "enemyKing", amount: 3 }] },
+  ],
+});
+export const NINJA_APPRENTICE = ninja("ni-apprentice", "Ninja apprenti", 1, 8, 6, "brave", { kw: { haste: true }, effects: [{ on: "play", do: [{ kind: "createInHand", card: SHURIKEN }] }] });
+export const SHADOW_THROWER = ninja("ni-thrower", "Lanceur de l'ombre", 2, 13, 14, "none", { effects: [{ on: "play", do: [{ kind: "createInHand", card: KUNAI }] }] });
+export const INFILTRATOR = ninja("ni-infiltrator", "Infiltré", 2, 14, 12, "brave", { kw: { haste: true }, effects: [{ on: "play", do: [{ kind: "damage", to: "enemyKing", amount: 5 }] }] });
+export const GENIN = ninja("ni-genin", "Genin fébrile", 1, 9, 6, "brave", { kw: { haste: true } });
+export const VENOM_KUNOICHI = ninja("ni-venom-kunoichi", "Kunoichi empoisonneuse", 2, 14, 14, "brave", { kw: { poison: 2 } });
+export const SMOKE_BOMBER = ninja("ni-smoke-bomber", "Artificier de fumée", 3, 16, 20, "none", { effects: [{ on: "play", do: [{ kind: "damage", to: "facing", amount: 20 }] }] });
+export const KUNAI_MASTER = ninja("ni-kunai-master", "Maître du kunaï", 3, 18, 22, "none", {
+  rank: "lieutenant",
+  effects: [{ on: "turnStart", every: 2, do: [{ kind: "createInHand", card: KUNAI }] }],
+});
+export const SHADOW_ASSASSIN = ninja("ni-shadow-assassin", "Assassin tapi dans l'ombre", 4, 14, 30, "brave", {
+  rank: "colonel",
+  effects: [
+    { on: "turnStart", do: [{ kind: "buff", to: "self", attack: 3 }] },
+    { on: "attacked", oncePerTurn: true, do: [{ kind: "evade" }] },
+  ],
+});
+
+// Theo raste, Henri's right hand: the same throws, one chip on the King per spell.
+export const SHINOBU = ninja("gen-shinobu", "Shinobu, le lanceur discret", 5, 32, 90, "none", {
+  rank: "general",
+  effects: [{ on: "spell", do: [{ kind: "damage", to: "enemyKing", amount: 5 }] }],
+});
+// Alex mandre, the student: apprentices and a hasty cadet.
+export const IMPATIENT_CADET = ninja("ni-cadet", "Cadet impatient", 3, 16, 12, "brave", {
+  rank: "colonel", kw: { haste: true },
+  effects: [{ on: "play", do: [{ kind: "createInHand", card: SHURIKEN }, { kind: "createInHand", card: SHURIKEN }] }],
+});
+
 export const CHAMPION_CARDS: CardDef[] = [
   KOSHI, YAN_HUI, ZENGZI, MENCIUS, NOVICE, OLD_MASTER, APOTHECARY, TEAHOUSE, ANALECTS, TEA_CEREMONY,
   IPOKURA, HERBALIST, FIELD_NURSE, HERBS, OATH,
@@ -273,6 +324,7 @@ export const CHAMPION_CARDS: CardDef[] = [
   SAURISO, LAB_MOUSE, SEWER_MOUSE, PLAGUE_RAT, MOUSELING, SEWER_QUEEN, INFESTATION,
   LUPA, YOUNG_FANG, RED_PUP, RAGING_PUP, RUSH,
   HELIODOR, APPRENTICE_ALCHEMIST, HOMUNCULUS, LAST_BREATH, GREAT_WORK, ATHANOR, MERCURY_STONE, SULPHUR_BATH, ABYSSIA, LILI_NURSE, VOLATILE_VIAL,
+  SHURIKEN, KUNAI, SHURIKEN_VOLLEY, KUNAI_RAIN, STAGIRITE, NINJA_APPRENTICE, SHADOW_THROWER, INFILTRATOR, GENIN, VENOM_KUNOICHI, SMOKE_BOMBER, KUNAI_MASTER, SHADOW_ASSASSIN, SHINOBU, IMPATIENT_CADET,
 ];
 
 const ofId = (list: CardDef[], ...ids: string[]): CardDef[] => ids.map((id) => list.find((c) => c.id === id)!);
@@ -377,4 +429,28 @@ export const LILI_DECK: CardDef[] = [
   ...copies(3, VOLATILE_VIAL, APPRENTICE_ALCHEMIST, SULPHUR_BATH, A.DM_MINOR, A.DM_SPAWN, A.DM_CULTIST, A.DM_BUTCHER, A.DM_SUMMONER, A.DM_SPLIT, ...ofId(A.DEMON_BUILDINGS, "dm-altar"), ...ofId(A.DEMON_SPELLS, "dm-pact")),
   ...copies(3, HOMUNCULUS),
   ...copies(2, A.DM_BRUTE),
+];
+
+/** Henri totes: Stagirite and the thrown weapons, compared with Tomoe's samurai deck. */
+export const HENRI_DECK: CardDef[] = [
+  STAGIRITE,
+  ...copies(2, SHADOW_ASSASSIN, KUNAI_MASTER),
+  ...copies(1, KUNAI_RAIN),
+  ...copies(3, NINJA_APPRENTICE, SHADOW_THROWER, INFILTRATOR, GENIN, VENOM_KUNOICHI, SMOKE_BOMBER, SHURIKEN, KUNAI, S.ASHIGARU, S.CLAN_GUARD, S.SOHEI),
+  ...copies(1, SHURIKEN_VOLLEY),
+];
+
+/** Theo raste, Henri's right hand: Shinobu, weaker. */
+export const THEO_DECK: CardDef[] = [
+  SHINOBU,
+  ...copies(1, KUNAI_MASTER),
+  ...copies(3, NINJA_APPRENTICE, SHADOW_THROWER, INFILTRATOR, GENIN, VENOM_KUNOICHI, SMOKE_BOMBER, SHURIKEN, KUNAI, S.ASHIGARU, S.CLAN_GUARD, S.SOHEI, S.HORSEMAN),
+  ...copies(2, S.RONIN_ERRANT),
+];
+
+/** Alex mandre, Henri's student: apprentices and the Impatient cadet, no General. */
+export const ALEX_DECK: CardDef[] = [
+  ...copies(2, IMPATIENT_CADET),
+  ...copies(3, NINJA_APPRENTICE, SHADOW_THROWER, INFILTRATOR, GENIN, VENOM_KUNOICHI, SHURIKEN, KUNAI, S.ASHIGARU, S.CLAN_GUARD, S.SOHEI, S.HORSEMAN, S.RONIN_ERRANT),
+  ...copies(2, S.STANDARD_BEARER),
 ];

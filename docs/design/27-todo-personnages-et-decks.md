@@ -12,7 +12,7 @@ Légende : ⬜ à proposer · 🟡 proposé, en attente de Romain · ✅ validé
 | ✅ | ~~Lucious Confu~~, ~~Hippo gras~~, ~~Lyn Cena~~ (voir [28](28-decks-des-champions.md)) | Samouraïs | **fait** |
 | ✅ | ~~Full Crate~~, ~~Xéno Alphonse~~, ~~Alpha Bee~~ (voir [28](28-decks-des-champions.md)) | Ronins | **fait** |
 | 🟡 | **Pluto** (Gronus), **Mike** (Sauriso), **Xela** (Lupa, 1ʳᵉ rencontre du rival) | Bêtes, meute de loups | **codé le 2026-12-04, en attente de validation** (fiche dans [28](28-decks-des-champions.md)) |
-| ⬜ | **Henri tôtes** (Aristote) | Ninjas | idem **+ l'archétype Ninjas lui-même** |
+| 🟡 | **Henri tôtes** (Stagirite), **Théo raste** (Shinobu), **Alex mandre** | Ninjas (archétype créé, comparé à Tomoe) | **codé le 2026-12-04, en attente de validation** (fiche dans [28](28-decks-des-champions.md)) |
 | 🟡 | **Gall Ill laid** (Héliodor), **Levia** (Abyssia), **Lili** | Démons (alchimiste) | **codé le 2026-12-04, en attente de validation** (fiche dans [28](28-decks-des-champions.md)) |
 
 ## Régions (70-90 % contre les départements ; chacun a un bras droit et un aspirant)
@@ -38,7 +38,7 @@ Légende : ⬜ à proposer · 🟡 proposé, en attente de Romain · ✅ validé
 | ⬜ | **Ter Ming Yinator** (démon primordial ; ses généraux démons) | idem |
 
 ## Archétypes à créer
-⬜ Ninjas · ⬜ Guerriers · ⬜ Sorts · ⬜ Bâtiments · ⬜ Oni
+🟡 Ninjas (codé avec Henri) · ⬜ Guerriers · ⬜ Sorts · ⬜ Bâtiments · ⬜ Oni
 
 ## Cartes de faction (Général + gradés, par quêtes)
 ⬜ Béhémoth (Démons, Himiko incluse) · ⬜ Gardener's game (humains) · ⬜ Élus du bon sens (un peu de tout, notamment Bêtes). Tiers A et S.

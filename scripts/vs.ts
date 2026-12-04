@@ -3,7 +3,7 @@ import { playDuel } from "../src/core/ai";
 import { validateDeck } from "../src/core/deckrules";
 import { newGame } from "../src/core/engine";
 import type { CardDef } from "../src/core/types";
-import { ALPHA_DECK, CONFU_DECK, CRATE_DECK, XENO_DECK, HIPPO_DECK, LYN_DECK, MIKE_DECK, PLUTO_DECK, XELA_DECK, GALL_DECK, LEVIA_DECK, LILI_DECK } from "../src/data/champions";
+import { ALPHA_DECK, CONFU_DECK, CRATE_DECK, XENO_DECK, HIPPO_DECK, LYN_DECK, MIKE_DECK, PLUTO_DECK, XELA_DECK, GALL_DECK, LEVIA_DECK, LILI_DECK, HENRI_DECK, THEO_DECK, ALEX_DECK } from "../src/data/champions";
 import { starterDeckOf } from "../src/data/starters";
 
 const N = Number(process.argv[2] ?? 400);
@@ -25,6 +25,7 @@ const wolf = starterDeckOf("gen-wolf")!;
 for (const [n, d] of [["Pluto (Gronus)", PLUTO_DECK], ["Mike (Sauriso)", MIKE_DECK], ["Xela (Lupa)", XELA_DECK]] as const) console.log(`${n} : ${d.length} cartes ${validateDeck(d).map((i) => i.message).join(" | ")} ; contre le Loup ${rate(d, wolf)} ; contre Pluto ${rate(d, PLUTO_DECK)} ; contre Mike ${rate(d, MIKE_DECK)}`);
 const sylfur = starterDeckOf("gen-sylfur")!;
 for (const [n, d] of [["Gall Ill laid (Héliodor)", GALL_DECK], ["Levia (Abyssia)", LEVIA_DECK], ["Lili", LILI_DECK]] as const) console.log(`${n} : ${d.length} cartes ${validateDeck(d).map((i) => i.message).join(" | ")} ; contre Sylfur ${rate(d, sylfur)} ; contre Gall ${rate(d, GALL_DECK)} ; contre Levia ${rate(d, LEVIA_DECK)}`);
+for (const [n, d] of [["Henri tôtes (Stagirite)", HENRI_DECK], ["Théo raste (Shinobu)", THEO_DECK], ["Alex mandre", ALEX_DECK]] as const) console.log(`${n} : ${d.length} cartes ${validateDeck(d).map((i) => i.message).join(" | ")} ; contre Tomoe ${rate(d, tomoe)} ; contre Henri ${rate(d, HENRI_DECK)}`);
 console.log("");
 const decks: [string, CardDef[]][] = [["Confu (Kōshi)", CONFU_DECK], ["Hippo gras", HIPPO_DECK], ["Lyn Cena", LYN_DECK]];
 for (const [name, d] of decks) {
