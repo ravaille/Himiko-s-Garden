@@ -10,7 +10,7 @@ Légende : ⬜ à proposer · 🟡 proposé, en attente de Romain · ✅ validé
 | | Champion | Archétype | Reste à faire |
 |---|---|---|---|
 | ✅ | ~~Lucious Confu~~, ~~Hippo gras~~, ~~Lyn Cena~~ (voir [28](28-decks-des-champions.md)) | Samouraïs | **fait** |
-| ✅ | ~~Full Crate~~ (voir [28](28-decks-des-champions.md)) | Ronins | **Reste** : bras droit **Xéno Alphonse** et élève **Alpha Bee** (à proposer) |
+| ✅ | ~~Full Crate~~, ~~Xéno Alphonse~~, ~~Alpha Bee~~ (voir [28](28-decks-des-champions.md)) | Ronins | **fait** |
 | ⬜ | **Pluto** (Platon) | Bêtes (grand méchant loup) | idem |
 | ⬜ | **Henri tôtes** (Aristote) | Ninjas | idem **+ l'archétype Ninjas lui-même** |
 | ⬜ | **Gall Ill laid** (Galilée) | Démons (alchimiste) | idem |

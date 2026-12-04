@@ -64,7 +64,31 @@ Personnalité : **le taon de la cité**. Des ronins patients qui **usent l'attaq
 
 Le reste vient d'Himura : Ronin vagabond, Duelliste, Spadassin errant, Yojimbo, Lame solitaire, Escrimeur de l'ombre, Concentration (×3), Maître sans maître ×2. Total 40, 1 Général, 1 type de colonel (×2), légal.
 **Moteur ajouté** : déclencheur `hit` (la carte blesse une autre carte, chaque coup d'un Multihit compte) et sélecteur `damaged` (la carte qui vient d'être blessée).
-**Les deux disciples** : **Xéno Alphonse** (Xénophon, bras droit) et **Alpha Bee** (Alcibiade, l'élève) : à proposer.
+**Les deux disciples** : Xéno Alphonse (bras droit) et Alpha Bee (élève), ci-dessous.
+
+### Xéno Alphonse (Xénophon), bras droit de Full Crate ✅
+Des ronins qui **achèvent** : retraite des Dix-Mille et sens tactique. Mesuré : **55 %** contre Himura (Full Crate : 61 %).
+
+| Carte | Type | Coût | Stats | Effet | Tier | Ex. |
+|---|---|---|---|---|---|---|
+| **Kusenofon, le stratège des Dix-Mille** | Général | 5 | 24/80 | **Toujours actif** : tes ronins **achèvent toute cible qu'ils peuvent tuer** avec leurs dégâts (le plus fort des ennemis atteignables qu'ils peuvent achever), sinon ils visent comme d'habitude ; et ils ont **Percée** (les dégâts en trop passent à la cible suivante). | B | 1 |
+| **Mercenaire des Dix-Mille** | Ronin | 3 | 26/22 | Bushido. Isolé : +8 ATK. | D | 3 |
+| **Hoplite de l'Anabase** | Ronin | 2 | 18/20 | Isolé : +8 ATK. Quand il tue, +3 PV (max et soin). | D | 3 |
+| **Marche vers la mer** | Sort | 2 | — | Un ronin gagne +8 ATK et attaque **tout de suite une fois de plus** (puis normalement à son tour). | D | 3 |
+
+Le reste vient d'Himura (Ronin vagabond, Duelliste, Spadassin errant, Yojimbo, Lame solitaire, Escrimeur de l'ombre, Concentration, Duel à mort ×3 chacun ; Maître sans maître et Ronin légendaire ×2 ; Résolution ×2). L'idée de l'achèvement et de Percée est celle de Romain (elle remplace « tu choisis les cibles », qui ressemblait trop à Munenori).
+**Moteur ajouté** : action `grantFinisher` (passif : achever toute cible tuable), Percée accordable par `grantKeyword`, `extraAttack` utilisable depuis un sort.
+
+### Alpha Bee (Alcibiade), élève de Full Crate ✅
+Deck **agressif**, **sans Général**, bâti sur son colonel, **sans les cartes d'usure** de Full Crate. Mesuré : **53 %** contre Himura (35 % contre Full Crate).
+
+| Carte | Type | Coût | Stats | Effet | Tier | Ex. |
+|---|---|---|---|---|---|---|
+| **Alcibiade, le transfuge** | Colonel | 5 | 24/28 | Célérité. Quand il tue une carte, il gagne +5 ATK pour de bon. | C | 2 |
+| **Disciple fougueux** | Ronin | 2 | 10/8 | Célérité. Isolé : +6 ATK. | D | 3 |
+| **Discours enflammé** | Sort | 2 | — | Tous tes ronins gagnent +2 ATK pour de bon. | D | 3 |
+
+Le reste vient d'Himura : Ronin vagabond, Duelliste, Spadassin errant, Yojimbo, Lame solitaire, Escrimeur de l'ombre, Concentration, Duel à mort, Résolution, Retraite au temple (×3 chacun), Maître sans maître ×2. Pas de changement de camp pour Alcibiade (Romain : pas besoin). Valeurs de stats et essais : [BALANCE n°14](../BALANCE.md).
 
 ## Rareté et budget de puissance (vérifié le 2026-12-04)
 Charte ([15](15-tiers-sets-acquisition.md)) : points = (ATK + PV) / énergie ; D 15-20 · C 20-25 (ou 20 + passif) · B 25-30 · A ~30 · S 35+. Un gradé est au moins C, un Général au moins B. Outil : `npx tsx scripts/tier-check.ts` ; test : `champions.test.ts`.

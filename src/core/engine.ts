@@ -394,6 +394,11 @@ function chooseTarget(
     const ordered = followOrder(enemy, attacker);
     if (ordered) return ordered;
   }
+  // Finishers (a "grantFinisher" passive): any reachable card this attack can kill is hit first; else the usual pick.
+  if (attacker.auraFinisher && attacker.def.personality !== "passive") {
+    const killable = cards.filter((t) => t.unit.hp <= atk);
+    if (killable.length > 0) return beefiest(killable) ?? null;
+  }
   switch (attacker.def.personality) {
     case "passive":
       return null;

@@ -218,3 +218,23 @@ Cible : Full Crate bat le deck d'Himura (Ronins) **60 à 70 %** du temps. Outil 
 
 **Valeurs finales** : Sakura 34/95, Xianthon 36/66, Sophiste rusé 28/34, Le questionneur 22/26. Rien d'autre n'a changé.
 **Tiers** (stats mesurées d'abord, puis tier selon les points ; voir [28](design/28-decks-des-champions.md)) : Sakura B (25,8), Xianthon **B** (25,5, colonel avec un passif fort), Sophiste **C** (20,7), Questionneur **C** (24).
+
+## Simulation n°14 : les deux disciples de Full Crate (2026-12-04)
+Cibles : Xéno Alphonse (bras droit) autour de **50 %** et Alpha Bee (élève) autour de **45 %** contre le deck d'Himura, tous deux sous Full Crate (61 %). Stats en ATK/PV ; seuls les nombres ont bougé, jamais les effets.
+
+**Xéno Alphonse** : une seule mesure (valeurs de départ gardées : Kusenofon 24/80, Mercenaire 26/22, Hoplite 18/20) : **55 %** contre Himura, 44 % contre Full Crate. Ordre respecté, un peu au-dessus de la cible : je n'ai pas touché aux cartes.
+
+**Alpha Bee** : départ Alcibiade 38/42, Disciple fougueux 20/12, Discours +4 ATK.
+| Essai | Changements (avant → après) | Contre Himura |
+|---|---|---|
+| 1 | Aucun (deck à 37 cartes, donc illégal : mesure indicative) | 79 % |
+| 2 | +3 Ronin légendaire pour arriver à 40 | 75 % |
+| 3 | Ronin légendaire ×3 → Retraite au temple ×3 (cartes du deck de base d'Himura) | 79 % |
+| 4 | Alcibiade 38/42 → 30/34 · Disciple 20/12 → 16/10 | 74 % |
+| 5 | Discours enflammé +4 → +2 ATK | 72 % |
+| 6 | Disciple fougueux 16/10 → 10/8 | 57 % |
+| 7 | Alcibiade 30/34 → 24/28. **Valeurs finales.** | **53 %** |
+
+**Diagnostic fait à l'essai 5** (une carte remplacée par un Duelliste à la fois) : sans Alcibiade 64 % ; **sans le Disciple fougueux 55 %** ; sans le Discours 78 % (le Discours est donc la carte la plus faible) ; le deck d'Himura sans Général fait 51 % contre lui-même. **Le coupable était le Disciple fougueux** : une unité à Célérité pour 2 énergie est très forte face au deck d'Himura, d'où les 17 points gagnés par ce seul changement.
+**Résultat** : 53 % contre Himura et 35 % contre Full Crate. Je me suis arrêté à 53 % plutôt qu'à 45 % : Alcibiade n'est déjà plus qu'à 10 points par énergie (le minimum d'un colonel est C), et affaiblir davantage videra la carte.
+**Tiers** : tout est D, sauf Kusenofon (Général, B, 20,8) et Alcibiade (colonel, C, 10,4). Aucun A ni S.

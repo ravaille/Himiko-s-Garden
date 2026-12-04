@@ -84,6 +84,8 @@ function measureText(m: Measure): string {
   return `${COUNTER[m.of]}${f ? ` ${f}` : ""}${m.others ? " (autres)" : ""}`;
 }
 
+const KW_NAME = { haste: "Célérité", bushido: "Bushido", piercing: "Percée" } as const;
+
 function amountText(a: Amount): string {
   if (typeof a === "number") return String(a);
   if ("pct" in a) return a.of === "chosenAttack" ? `${a.pct} % de l'attaque de ta carte choisie` : a.of === "targetMaxHp" ? `${a.pct} % de ses PV max` : `${a.pct} % des dégâts reçus`;
@@ -120,11 +122,13 @@ function actionText(a: Action): string {
     case "win":
       return "tu gagnes la partie";
     case "grantKeyword":
-      return `${SELECTOR[a.to]}${a.where ? ` ${filterText(a.where)}` : ""} gagnent ${a.keyword === "haste" ? "Célérité" : "Bushido"}${a.ifHas ? ` (s'ils ont ${a.ifHas === "haste" ? "Célérité" : "Bushido"})` : ""}`;
+      return `${SELECTOR[a.to]}${a.where ? ` ${filterText(a.where)}` : ""} gagnent ${KW_NAME[a.keyword]}${a.ifHas ? ` (s'ils ont ${KW_NAME[a.ifHas]})` : ""}`;
     case "grantMultihit":
       return `${SELECTOR[a.to]}${a.where ? ` ${filterText(a.where)}` : ""} frappent ${amountText(a.strikes)} fois de plus`;
     case "grantOrders":
       return `tu choisis la cible de ${SELECTOR[a.to]}${a.where ? ` ${filterText(a.where)}` : ""}`;
+    case "grantFinisher":
+      return `${SELECTOR[a.to]}${a.where ? ` ${filterText(a.where)}` : ""} achèvent toute cible qu'ils peuvent tuer ; sinon ils visent comme d'habitude`;
     case "duel":
       return `duel à mort : ${SELECTOR[a.fighter]} frappe en premier contre ${SELECTOR[a.foe]}, jusqu'à la mort de l'un des deux`;
     case "evade":

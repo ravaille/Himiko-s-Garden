@@ -185,11 +185,13 @@ export type Action =
    * placement phase (unused picks expire at the end of the turn), or a random one with `random`.
    */
   /** Passive: the affected cards have this keyword (only those already having `ifHas`, if given). */
-  | { kind: "grantKeyword"; to: Selector; where?: CardFilter; keyword: "haste" | "bushido"; ifHas?: "haste" | "bushido" }
+  | { kind: "grantKeyword"; to: Selector; where?: CardFilter; keyword: "haste" | "bushido" | "piercing"; ifHas?: "haste" | "bushido" | "piercing" }
   /** Passive: the affected cards strike `strikes` more times per attack (added to their own Multihit). */
   | { kind: "grantMultihit"; to: Selector; where?: CardFilter; strikes: Amount }
   /** Passive: the player may give the affected cards attack orders, like a Strategist's. */
   | { kind: "grantOrders"; to: Selector; where?: CardFilter }
+  /** Passive only: the affected cards finish off any reachable card their attack can kill; otherwise they target as usual. */
+  | { kind: "grantFinisher"; to: Selector; where?: CardFilter }
   /** The two cards fight to the death: `fighter` strikes first, then they trade blows until one dies. */
   | { kind: "duel"; fighter: Selector; foe: Selector }
   /** The carrying card cancels the next blow aimed at it (use with "attacked"). */
@@ -329,6 +331,8 @@ export interface Unit {
   auraKw?: Keywords;
   /** Passive effects let the player order this card like a Strategist. */
   auraOrders?: boolean;
+  /** Passive effects make this card finish off any reachable card it can kill (see "grantFinisher"). */
+  auraFinisher?: boolean;
   /** The next blow aimed at it is cancelled. */
   evade?: boolean;
   /** Equipment spells resolved on this card. */

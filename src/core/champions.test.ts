@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { AGORA, ANALECTS, APOTHECARY, CHAMPION_CARDS, CONFU_DECK, CRATE_DECK, QUESTIONER, REFUTATION, SAKURA, SERENE_CONDEMNED, SOPHIST, XIANTHON, HERBALIST, HERBS, HIPPO_DECK, IPOKURA, KOSHI, LYN_DECK, MENCIUS, NOVICE, TEAHOUSE, TEA_CEREMONY, YAN_HUI, ZENGZI } from "../data/champions";
+import { ALPHA_DECK, ALCIBIADES, AGORA, ANALECTS, APOTHECARY, CHAMPION_CARDS, CONFU_DECK, CRATE_DECK, KUSENOFON, MARCH, QUESTIONER, REFUTATION, SAKURA, SERENE_CONDEMNED, SOPHIST, XENO_DECK, XIANTHON, HERBALIST, HERBS, HIPPO_DECK, IPOKURA, KOSHI, LYN_DECK, MENCIUS, NOVICE, TEAHOUSE, TEA_CEREMONY, YAN_HUI, ZENGZI } from "../data/champions";
 import { COLLECTION } from "../data/collection";
 import { starterDeckOf } from "../data/starters";
 import { tierOf } from "./tiers";
 import { validateDeck } from "./deckrules";
-import { actionPhase, beginTurn, endTurn, hurtUnit, newGame, playCard, summonUnit } from "./engine";
+import { refreshAuras } from "./effects";
+import { actionPhase, beginTurn, endTurn, hurtUnit, kw, newGame, playCard, summonUnit } from "./engine";
 import { RN_VAGABOND } from "../data/ronins";
 import type { CardDef, GameState } from "./types";
 
@@ -260,5 +261,74 @@ describe("Full Crate (Sakura): ronins that wear the enemy down", () => {
     }
     expect(wins / n).toBeGreaterThan(0.52);
     expect(wins / n).toBeLessThan(0.72);
+  });
+});
+
+describe("Xeno Alphonse (Kusenofon) and Alpha Bee (Alcibiades)", () => {
+  const ronin = (id: string, attack: number, hp: number): CardDef => ({ id, name: id, cost: 1, attack, hp, personality: "brave", types: ["ronin"] });
+  it("both decks are legal; Alpha has no General", () => {
+    expect(validateDeck(XENO_DECK)).toEqual([]);
+    expect(validateDeck(ALPHA_DECK)).toEqual([]);
+    expect(ALPHA_DECK.some((c) => c.rank === "general")).toBe(false);
+    expect(ALPHA_DECK.filter((c) => c.id === ALCIBIADES.id)).toHaveLength(2);
+  });
+  it("Kusenofon gives his ronins Piercing", () => {
+    const s = game();
+    summonUnit(s, 0, KUSENOFON, 3);
+    const r = summonUnit(s, 0, ronin("r", 10, 10), 1)!;
+    const other = summonUnit(s, 0, plain("o", 10, 10), 5)!;
+    refreshAuras(s);
+    expect(kw(r).piercing).toBe(true);
+    expect(kw(other).piercing).toBeFalsy();
+  });
+  it("his ronins finish off a card they can kill (the strongest killable one), instead of the usual target", () => {
+    const s = game();
+    summonUnit(s, 1, KUSENOFON, 6);
+    const attacker = summonUnit(s, 1, ronin("r", 10, 40), 1)!;
+    const big = summonUnit(s, 0, plain("big", 5, 90), 1)!;
+    const small = summonUnit(s, 0, plain("small", 5, 8), 3)!;
+    const medium = summonUnit(s, 0, plain("medium", 5, 10), 4)!;
+    endTurn(s);
+    beginTurn(s);
+    actionPhase(s);
+    expect(big.hp).toBe(90); // the usual pick (the beefiest) was skipped
+    expect(medium.hp).toBeLessThanOrEqual(0); // the strongest of the cards it could kill
+    expect(attacker.hp).toBeGreaterThan(0);
+    void small;
+  });
+  it("March: +8 attack and an immediate extra attack for the chosen ronin", () => {
+    const s = game();
+    const r = summonUnit(s, 0, ronin("r", 10, 20), 1)!;
+    const foe = summonUnit(s, 1, plain("foe", 1, 100), 1)!;
+    s.players[0].hand = [MARCH];
+    playCard(s, 0, 0, { kind: "unit", side: 0, slot: 1 });
+    expect(r.attack).toBe(18);
+    expect(foe.hp).toBe(82);
+  });
+  it("Alcibiades gains +5 attack when he kills", () => {
+    const s = game();
+    const a = summonUnit(s, 0, ALCIBIADES, 1)!;
+    const foe = summonUnit(s, 1, plain("foe", 1, 5), 1)!;
+    const before = a.attack;
+    hurtUnit(s, 1, foe, 99, a, undefined);
+    expect(a.attack).toBe(before + 5);
+  });
+  it("Xeno is below Full Crate and Alpha below Xeno (against Himura's base deck)", async () => {
+    const { playDuel } = await import("./ai");
+    const himura = starterDeckOf("gen-himura")!;
+    const rate = (deck: CardDef[]): number => {
+      let w = 0;
+      const n = 200;
+      for (let i = 0; i < n; i++) {
+        const first = i % 2 === 0;
+        const r = playDuel(newGame(first ? [deck, himura] : [himura, deck], 9000 + i));
+        if (r.winner === (first ? 0 : 1)) w++;
+      }
+      return w / n;
+    };
+    const [crate, xeno, alpha] = [rate(CRATE_DECK), rate(XENO_DECK), rate(ALPHA_DECK)];
+    expect(xeno).toBeLessThan(crate + 0.05);
+    expect(alpha).toBeLessThan(xeno + 0.05);
+    expect(alpha).toBeLessThan(0.65);
   });
 });

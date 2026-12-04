@@ -432,9 +432,13 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
     case "evade":
       if (c.unit) c.unit.evade = true;
       return;
-    case "extraAttack":
-      if (c.unit) attackAgain(state, c.side, c.unit, action.at);
+    case "extraAttack": {
+      // A card's own effect, or a spell: the card the player picked attacks one more time right now.
+      const ch = c.chosen;
+      const unit = c.unit ?? (ch && ch.kind === "unit" ? state.players[ch.side].board[ch.slot] : null);
+      if (unit) attackAgain(state, c.side, unit, action.at);
       return;
+    }
     case "duplicate":
       if (c.unit) summonUnit(state, c.side, c.def);
       return;
@@ -443,6 +447,7 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
     case "grantKeyword":
     case "grantMultihit":
     case "grantOrders":
+    case "grantFinisher":
       return; // passive only
     case "win":
       if (state.winner === null) state.winner = c.side;
@@ -629,7 +634,7 @@ export function refreshAuras(state: GameState): void {
 
   // Granted keywords: unconditional grants first, then the ones that need a keyword the card already has.
   const granted = new Map<Unit, Keywords>();
-  const hasKw = (u: Unit, k: "haste" | "bushido") => !!(u.keywords ?? u.def.keywords)?.[k] || !!granted.get(u)?.[k];
+  const hasKw = (u: Unit, k: "haste" | "bushido" | "piercing") => !!(u.keywords ?? u.def.keywords)?.[k] || !!granted.get(u)?.[k];
   for (const pass of [false, true]) {
     for (const c of carriers) {
       for (const e of passives(c)) {
@@ -645,13 +650,15 @@ export function refreshAuras(state: GameState): void {
   }
   // Extra strikes (Multihit) and order rights.
   const orders = new Set<Unit>();
+  const finishers = new Set<Unit>();
   for (const c of carriers) {
     for (const e of passives(c)) {
       for (const a of e.do) {
-        if (a.kind !== "grantMultihit" && a.kind !== "grantOrders") continue;
+        if (a.kind !== "grantMultihit" && a.kind !== "grantOrders" && a.kind !== "grantFinisher") continue;
         for (const r of resolve(state, c, a.to, null)) {
           if (r.kind !== "unit" || !unitMatches(r.unit, a.where)) continue;
           if (a.kind === "grantOrders") orders.add(r.unit);
+          else if (a.kind === "grantFinisher") finishers.add(r.unit);
           else {
             const g = granted.get(r.unit) ?? {};
             const base = g.multihit ?? (r.unit.keywords ?? r.unit.def.keywords)?.multihit ?? 1;
@@ -665,6 +672,7 @@ export function refreshAuras(state: GameState): void {
   for (const u of all) {
     const g = granted.get(u);
     if (JSON.stringify(g ?? null) !== JSON.stringify(u.auraKw ?? null)) u.auraKw = g;
+    if (!!u.auraFinisher !== finishers.has(u)) u.auraFinisher = finishers.has(u);
     if (!!u.auraOrders !== orders.has(u)) {
       u.auraOrders = orders.has(u);
       if (!u.auraOrders) u.order = undefined;
