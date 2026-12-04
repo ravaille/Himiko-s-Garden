@@ -4,6 +4,7 @@ import { playDuel } from "../src/core/ai";
 import { validateDeck } from "../src/core/deckrules";
 import { newGame } from "../src/core/engine";
 import type { CardDef } from "../src/core/types";
+import { CONFU_DECK } from "../src/data/champions";
 import { OLGA_DECK, starterDeckOf } from "../src/data/starters";
 
 const N = Number(process.argv[2] ?? 300);
@@ -18,6 +19,7 @@ const all: Record<string, CardDef[]> = {
   "Ronins (Himura)": deckOf("gen-himura"),
   "Bêtes (Loup)": deckOf("gen-wolf"),
   "Olga (Nobunaga)": OLGA_DECK,
+  "Confu (Kōshi)": CONFU_DECK,
 };
 // Optional filter: npx tsx scripts/archetype-duels.ts 150 Ronins   (only the rows whose name contains "Ronins"; the others stay as opponents)
 const only = process.argv[3];

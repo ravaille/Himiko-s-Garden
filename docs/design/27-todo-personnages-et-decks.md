@@ -4,12 +4,12 @@
 > **Méthode (Romain)** : Claude propose **un personnage à la fois** (nom de carte, coût, stats, effet, personnalité, deck). Romain valide ou corrige. **Une fois validé, on retire l'entrée de cette liste** et la fiche va dans le doc des decks de champions ([28](28-decks-des-champions.md), créé à la première validation). Cette liste montre donc **ce qui reste à faire**.
 > Règle de puissance : [26 § échelle de puissance](26-storyboard-ligue-et-organisations.md). Cartes originales avec de la **personnalité**. Les bras droits, élèves et aspirants jouent le même archétype que leur champion, en plus faible.
 
-Légende : ⬜ à proposer · 🟡 proposé, en attente de Romain
+Légende : ⬜ à proposer · 🟡 proposé, en attente de Romain · ✅ validé (fiche dans le doc 28)
 
 ## Départements (neutres, 60-70 % contre le deck de base du même archétype)
 | | Champion | Archétype | Reste à faire |
 |---|---|---|---|
-| 🟡 | **Lucious Confu** (Confucius) | Samouraïs | Général + cartes hors deck de base ; bras droit ; élève |
+| ✅ | ~~Lucious Confu~~ (voir [28](28-decks-des-champions.md)) | Samouraïs | **Reste** : son bras droit **Hippo gras** (sorts et thé, Général « pour chaque sort joué, l'allié le plus faible gagne X PV ») et son élève **Lyn Cena** (agressif, sans thé, sans Général) à proposer |
 | ⬜ | **Full Crate** (Socrate) | Ronins | idem |
 | ⬜ | **Pluto** (Platon) | Bêtes (grand méchant loup) | idem |
 | ⬜ | **Henri tôtes** (Aristote) | Ninjas | idem **+ l'archétype Ninjas lui-même** |

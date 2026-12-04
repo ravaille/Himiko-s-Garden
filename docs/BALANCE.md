@@ -177,3 +177,9 @@ Erreur de Claude corrigée : le deck de départ des Squelettes contenait des car
 - ⚠ **Démons contre Bêtes : 76 %** (au-delà de 70 %).
 - Les Squelettes sans leurs cartes exclues tombaient à 27-31 % contre les Démons (avant que les Démons soient aussi corrigés).
 - Leçon : l'Offrande (sort de sacrifice) était mal jouée par l'IA ; la remplacer par une unité a fait monter les Démons de 15-20 points.
+
+## Simulation n°12 : le champion Lucious Confu (Kōshi), 2026-12-04
+Cible de Romain : un champion de département bat le deck de base de son archétype **60 à 70 %** du temps. Outil : `npx tsx scripts/vs.ts 1000` (Confu contre Tomoe).
+- Première version (stats prudentes) : **32 %**. Le deck de soin à la mort est lent et Tomoe, plus agressive, le dépasse.
+- Stats relevées (Kōshi 30/75, Yan Hui 20/26, Zengzi 24/40, Mencius 26/48, Novice 12/16, Vieux maître 24/26, Moine apothicaire 22/36) : **66 %** sur 1000 duels (à ±5 % près selon qui joue en premier).
+- Contre les autres decks de départ (200 duels) : Squelettes 89 %, Démons 93 %, Ronins 61 %, Bêtes 88 %. Olga : 2 %. À surveiller : les Squelettes, Démons et Bêtes sont loin derrière ; ce n'est pas un problème tant que Confu est un champion de département.

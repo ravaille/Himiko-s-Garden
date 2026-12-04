@@ -48,6 +48,7 @@ export interface Keywords {
 export type Trigger =
   | "play" // when placed
   | "turnStart" // start of its owner's turn
+  | "turnEnd" // end of its owner's turn (after the attacks)
   | "attack" // when it attacks
   | "damaged" // when it is hit
   | "death" // when it dies
@@ -65,6 +66,7 @@ export type Trigger =
   | "anySpell" // when anyone casts a spell
   | "slotAttacked" // when an enemy attacks this slot (buildings)
   | "allyDamaged" // when one of its owner's cards (itself included) is hit; narrow it with `subject`
+  | "allyHealed" // when one of its owner's cards (itself included) is healed; narrow it with `subject`
   | "drawFailed" // when its owner has to draw from an empty deck
   | "passive"; // always on: recomputed continuously (auras), never "fires"
 
@@ -87,6 +89,9 @@ export type Selector =
   | "adjacentOne" // the weakest friendly card next to it
   | "killer" // the card that just killed (allyKill)
   | "weakestAlly" // the friendly card (not itself) with the fewest attack + HP
+  | "mostWoundedAlly" // the friendly card (not itself) missing the most HP; nobody if none is wounded
+  | "healed" // the card that was just healed (allyHealed)
+  | "ownGeneral" // the friendly General on the board, if any
   | "chosen2"; // the second target picked by the player (duel spells: the enemy card)
 
 /** Things that can be counted (docs/design/08-effects-format.md: conditions and scaling). */
@@ -135,7 +140,7 @@ export interface Measure {
 }
 
 /** A number, or one that depends on the game: base + per x (count), or a % of the damage that triggered the effect. */
-export type Amount = number | { base?: number; per: number; of: Measure } | { pct: number; of: "eventDamage" | "chosenAttack" };
+export type Amount = number | { base?: number; per: number; of: Measure } | { pct: number; of: "eventDamage" | "chosenAttack" | "targetMaxHp" };
 
 export type Comparison = "<" | "<=" | ">" | ">=" | "==";
 
@@ -372,6 +377,7 @@ export interface AttackEvent {
 /** Things that happen in a duel; effects trigger on them (see core/events.ts). */
 export type GameEvent =
   | { type: "turnStart"; side: 0 | 1 }
+  | { type: "turnEnd"; side: 0 | 1 }
   | { type: "draw"; side: 0 | 1; failed: boolean }
   | { type: "played"; side: 0 | 1; slot: number; uid: number }
   | { type: "sacrificed"; side: 0 | 1; card: CardDef }

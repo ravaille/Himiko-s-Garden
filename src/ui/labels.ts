@@ -3,6 +3,8 @@ import type { Action, Amount, CardDef, CardFilter, Condition, Counter, Effect, K
 const TRIGGER: Record<Trigger, string> = {
   play: "À la pose",
   turnStart: "Début de tour",
+  turnEnd: "Fin de tour",
+  allyHealed: "Quand un allié est soigné",
   attack: "Quand elle attaque",
   damaged: "Quand elle est touchée",
   death: "À sa mort",
@@ -43,6 +45,9 @@ const SELECTOR: Record<Selector, string> = {
   killer: "celui qui a tué",
   chosen2: "la seconde cible",
   weakestAlly: "l'allié le plus faible",
+  mostWoundedAlly: "l'allié le plus blessé",
+  ownGeneral: "ton Général",
+  healed: "la carte soignée",
 };
 
 const COUNTER: Record<Counter, string> = {
@@ -79,7 +84,7 @@ function measureText(m: Measure): string {
 
 function amountText(a: Amount): string {
   if (typeof a === "number") return String(a);
-  if ("pct" in a) return a.of === "chosenAttack" ? `${a.pct} % de l'attaque de ta carte choisie` : `${a.pct} % des dégâts reçus`;
+  if ("pct" in a) return a.of === "chosenAttack" ? `${a.pct} % de l'attaque de ta carte choisie` : a.of === "targetMaxHp" ? `${a.pct} % de ses PV max` : `${a.pct} % des dégâts reçus`;
   return `${a.base ? `${a.base} + ` : ""}${a.per} par ${measureText(a.of)}`;
 }
 

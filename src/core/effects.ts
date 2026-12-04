@@ -55,6 +55,8 @@ function matches(state: GameState, e: Effect, c: Ctx, ev: GameEvent): boolean {
   switch (e.on) {
     case "passive":
       return false;
+    case "allyHealed":
+      return ev.type === "healed" && ev.side === c.side;
     case "drawFailed":
       return ev.type === "draw" && ev.failed && ev.side === c.side;
     case "allyDamaged":
@@ -63,6 +65,8 @@ function matches(state: GameState, e: Effect, c: Ctx, ev: GameEvent): boolean {
       return (ev.type === "played" || ev.type === "buildingPlaced") && ev.uid === uid;
     case "turnStart":
       return ev.type === "turnStart" && ev.side === c.side;
+    case "turnEnd":
+      return ev.type === "turnEnd" && ev.side === c.side;
     case "attack":
       return ev.type === "attack" && ev.uid === uid;
     case "damaged":
@@ -244,6 +248,18 @@ function resolve(state: GameState, c: Ctx, sel: Selector, ev: GameEvent | null, 
       const weakest = units(state, c.side).filter((u) => u !== c.unit).sort((a, b) => a.attack + a.hp - (b.attack + b.hp))[0];
       return weakest ? asRefs(c.side, [weakest]) : [];
     }
+    case "mostWoundedAlly": {
+      const hurt = units(state, c.side).filter((u) => u !== c.unit && u.hp < u.maxHp).sort((a, b) => b.maxHp - b.hp - (a.maxHp - a.hp))[0];
+      return hurt ? asRefs(c.side, [hurt]) : [];
+    }
+    case "healed": {
+      const r = ev?.type === "healed" ? findByUid(state, ev.uid) : null;
+      return r ? [r] : [];
+    }
+    case "ownGeneral": {
+      const g = units(state, c.side).find((u) => u.def.rank === "general");
+      return g ? asRefs(c.side, [g]) : [];
+    }
     case "chosen2": {
       const ch = c.chosen2;
       const u = ch && ch.kind === "unit" ? state.players[ch.side].board[ch.slot] : null;
@@ -330,9 +346,11 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       return;
     }
     case "heal": {
-      const amt = n(action.amount);
       const targets = resolve(state, c, action.to, ev);
       for (const r of targets) {
+        const a = action.amount;
+        const maxHp = r.kind === "unit" ? r.unit.maxHp : r.kind === "building" ? r.building.maxHp : 0;
+        const amt = typeof a === "object" && "pct" in a && a.of === "targetMaxHp" ? Math.floor((maxHp * a.pct) / 100) : n(a);
         projectile(state, c, r, "heal", targets.length > 1);
         if (r.kind === "king") state.players[r.side].kingHp += amt;
         else if (r.kind === "building") r.building.hp = Math.min(r.building.maxHp, r.building.hp + amt);

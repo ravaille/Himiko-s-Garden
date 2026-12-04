@@ -78,6 +78,7 @@ export function beginTurn(state: GameState): void {
 }
 
 export function endTurn(state: GameState, cfg: Config = DEFAULT_CONFIG): void {
+  if (state.winner === null) emit(state, { type: "turnEnd", side: state.current });
   state.turn++;
   if (state.winner === null && state.turn >= cfg.maxRounds * 2) state.winner = "draw";
   state.current = state.current === 0 ? 1 : 0;
