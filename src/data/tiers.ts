@@ -35,6 +35,9 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "sa-cuirassier": "B",
   "sa-shogun-rider": "B",
   "sa-shogun-master": "B",
+  // Starter-deck cards a little above 20 points per energy: peu commune (at most two per starter deck, Romain 2026-12-04).
+  "sa-master": "C", // Maître d'armes, 21.5
+  "sa-arquebus": "C", // Arquebusier, 22.3
   // League champions (docs/design/28): the tier follows the stat points per energy (docs/design/15), the stats stay as tuned.
   "sa-novice": "B", // 28 pts/energy
   "sa-herbalist": "B", // 28

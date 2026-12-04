@@ -22,7 +22,7 @@ Il est intégré à l'écran de deck-building existant (collection à gauche, de
 
 ## La rareté (tier) — décisions de Romain
 - Le tier est **intrinsèque à la carte** : le joueur **ne peut pas le modifier**, seulement le **voir**.
-- Pour l'instant **toutes les cartes sont communes (D)** ou presque : les cartes des decks de départ sont **toutes communes**, sauf le **Général qui est rare ou légendaire** (les cinq Généraux de départ sont **rares, B**). Un gradé est au moins peu commun (C), un Général au moins rare (B) (règle du [doc 15](15-tiers-sets-acquisition.md)).
+- Pour l'instant **toutes les cartes sont communes (D)** ou presque : les cartes des decks de départ sont **communes**, sauf le **Général qui est rare ou légendaire** (et une ou deux peu communes tolérées par deck, voir [21](21-decks-de-depart.md)) (les cinq Généraux de départ sont **rares, B**). Un gradé est au moins peu commun (C), un Général au moins rare (B) (règle du [doc 15](15-tiers-sets-acquisition.md)).
 - Valeur par défaut : le plus bas tier que le grade permet (`src/core/tiers.ts`).
 - **Table des exceptions : `src/data/tiers.ts`** (une ligne par carte, un seul endroit à modifier). 🟡 Elle contient mes propositions tirées des docs pour les cartes **hors deck de départ** (par exemple Éclair nécrotique B, Linceul d'os B, Offrande C, Nobunaga A, Hachiman S). Romain dira plus tard quelle carte est de quel tier.
 

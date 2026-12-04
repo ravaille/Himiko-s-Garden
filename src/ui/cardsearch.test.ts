@@ -56,12 +56,19 @@ describe("tiers, archetypes and sets", () => {
   it("every card is at least as rare as its rank allows", () => {
     for (const c of COLLECTION) expect(TIER_ORDER.indexOf(tierOf(c)), c.id).toBeGreaterThanOrEqual(TIER_ORDER.indexOf(minTier(c.rank)));
   });
-  it("starter decks are all common, except the General (rare or better)", () => {
+  it("starter decks: a rare-or-better General, commons, and at most two uncommon (C) cards, never above 23 points per energy", () => {
     for (const s of STARTERS) {
+      const uncommon = new Set<string>();
       for (const c of s.deck) {
-        if (c.rank === "general") expect(["B", "A", "S"]).toContain(tierOf(c));
-        else expect(tierOf(c), `${s.archetype}: ${c.name}`).toBe("D");
+        if (c.rank === "general") {
+          expect(["B", "A", "S"]).toContain(tierOf(c));
+          continue;
+        }
+        expect(["D", "C"], `${s.archetype}: ${c.name}`).toContain(tierOf(c));
+        if (tierOf(c) === "C") uncommon.add(c.id);
+        if (!c.kind || c.kind === "unit") expect((c.attack + c.hp) / c.cost, `${s.archetype}: ${c.name}`).toBeLessThanOrEqual(23);
       }
+      expect(uncommon.size, s.archetype).toBeLessThanOrEqual(2);
     }
   });
   it("the five starter archetypes belong to the three sets", () => {

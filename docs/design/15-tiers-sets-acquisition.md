@@ -22,6 +22,7 @@ Un ensemble de cartes prévues pour fonctionner ensemble autour d'un concept. Li
 - La revente vaut **le quart du prix ou moins**.
 - **Tier S** : seulement en **récompense de quête** ou vendues par des **boss** (très, très rarement dans un shop).
 - **Tiers et grades sont différents mais liés** : un gradé ne peut pas être commun ; un **Général ne peut être ni commun ni peu commun** (donc B ou plus).
+- **Méthode (Romain, 2026-12-04)** : à la création d'une carte, on **teste d'abord les stats**, puis on regarde **le tier que ses points imposent** (`npx tsx scripts/tier-check.ts`) ; on n'affaiblit pas une carte pour la faire entrer dans un tier. On **peuple volontairement les tiers hauts**. Seul danger : **trop de A et de S**. Se tromper entre D et C n'est pas grave ; B et A sont plus spécifiques ; **S doit être validé minutieusement par Romain**.
 - Exemple : le deck d'Olga (~30 pts/énergie) est un deck de tier A.
 
 ## 2. Sets

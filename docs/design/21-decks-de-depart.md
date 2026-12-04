@@ -8,7 +8,7 @@ Le deck de départ des Squelettes avait été joué avec des cartes que Romain a
 > **Source unique dans le code : `src/data/starters.ts`** (le jeu et la simulation `npm run sim:archetypes` lisent le même fichier ; il contient aussi le deck d'Olga). Si cette liste et le code divergent, le code fait foi : corriger la liste.
 
 ## Règles (Romain)
-- Un deck de départ = **le Général + 39 cartes communes** (3 exemplaires de 13 cartes). **Aucun colonel ni lieutenant** : ils sont des cartes plus rares.
+- Un deck de départ = **le Général + 39 cartes communes** (3 exemplaires de 13 cartes) ; **tolérance (Romain, 2026-12-04)** : une ou deux cartes **peu communes (C)** par deck sont acceptables si elles dépassent un peu 20 points/énergie (jamais près de 25). Aujourd'hui : Maître d'armes (21,5) et Arquebusier (22,3) sont C dans le deck de Tomoe. **Aucun colonel ni lieutenant** : ils sont des cartes plus rares.
 - Les Généraux offerts par Olga : **Tomoe Gozen** (Samouraïs), **Xol Tol Ok** (Squelettes), **Sylfur** (Démons), **Himura Kenshin** (Ronins), **Le Grand méchant loup** (Bêtes). Musashi et Kojiro existent mais ne sont pas des Généraux de départ.
 - Équilibre visé : entre decks de départ, **jamais au-delà de 70 %** (ni sous 30 %) ; idéalement 40-60 %. Olga est hors barème (elle doit gagner ≥ 90 %).
 - **Si une carte du deck de départ est trop forte** : elle devient une carte plus rare (non incluse) et on crée une **version commune plus faible**. (La rareté n'est pas encore une donnée du code : voir doc 15.)
