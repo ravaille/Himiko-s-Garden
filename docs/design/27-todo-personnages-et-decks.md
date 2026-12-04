@@ -11,9 +11,9 @@ Légende : ⬜ à proposer · 🟡 proposé, en attente de Romain · ✅ validé
 |---|---|---|---|
 | ✅ | ~~Lucious Confu~~, ~~Hippo gras~~, ~~Lyn Cena~~ (voir [28](28-decks-des-champions.md)) | Samouraïs | **fait** |
 | ✅ | ~~Full Crate~~, ~~Xéno Alphonse~~, ~~Alpha Bee~~ (voir [28](28-decks-des-champions.md)) | Ronins | **fait** |
-| 🟡 | **Pluto** (Gronus), **Mike** (Sauriso), **Xela** (Lupa, 1ʳᵉ rencontre du rival) | Bêtes, meute de loups | **codé le 2026-12-04, en attente de validation** (fiche dans [28](28-decks-des-champions.md)) |
-| 🟡 | **Henri tôtes** (Stagirite), **Théo raste** (Shinobu), **Alex mandre** | Ninjas (archétype créé, comparé à Tomoe) | **codé le 2026-12-04, en attente de validation** (fiche dans [28](28-decks-des-champions.md)) |
-| 🟡 | **Gall Ill laid** (Héliodor), **Levia** (Abyssia), **Lili** | Démons (alchimiste) | **codé le 2026-12-04, en attente de validation** (fiche dans [28](28-decks-des-champions.md)) |
+| ✅ | ~~Pluto (Gronus), Mike (Sauriso), Xela (Lupa)~~ (voir [28](28-decks-des-champions.md)) | Bêtes | **fait** |
+| ✅ | ~~Henri tôtes (Stagirite), Théo raste, Alex mandre~~ (voir [28](28-decks-des-champions.md)) | Ninjas | **fait** ; à enrichir : plus d'assassins (voir 28) |
+| ✅ | ~~Gall Ill laid (Héliodor), Levia, Lili~~ (voir [28](28-decks-des-champions.md)) | Démons | **fait** |
 
 ## Régions (70-90 % contre les départements ; chacun a un bras droit et un aspirant)
 | | Champion | Archétype | Orga |
@@ -38,7 +38,7 @@ Légende : ⬜ à proposer · 🟡 proposé, en attente de Romain · ✅ validé
 | ⬜ | **Ter Ming Yinator** (démon primordial ; ses généraux démons) | idem |
 
 ## Archétypes à créer
-🟡 Ninjas (codé avec Henri) · ⬜ Guerriers · ⬜ Sorts · ⬜ Bâtiments · ⬜ Oni
+✅ Ninjas (créé avec Henri ; à enrichir) · ⬜ Guerriers · ⬜ Sorts · ⬜ Bâtiments · ⬜ Oni
 
 ## Cartes de faction (Général + gradés, par quêtes)
 ⬜ Béhémoth (Démons, Himiko incluse) · ⬜ Gardener's game (humains) · ⬜ Élus du bon sens (un peu de tout, notamment Bêtes). Tiers A et S.

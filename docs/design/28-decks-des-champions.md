@@ -114,7 +114,7 @@ Je n'avais **pas** vérifié ça en réglant les stats (j'avais visé le taux de
 - Les **sorts et bâtiments** n'ont pas de budget chiffré dans la charte : leur tier reste D par défaut, **à décider par Romain** (les Entretiens, qui donnent +8/+10 et 2 cartes pour 2 énergie, sont probablement au-dessus d'une commune).
 - Deux cartes de départ existantes dépassent aussi 20 points (Maître d'armes 21,5 et Arquebusier 22,3), avant ce travail ; non touchées.
 
-## Pluto (Platon), Mike (Mickey) et Xela : la meute de loups (🟡 codé, à valider)
+## Pluto (Platon), Mike (Mickey) et Xela : la meute de loups (✅ validé)
 Département Bêtes, deck de base : « Le Grand méchant loup ». Le type **loup** a été ajouté aux loups existants (Louveteau, Loup gris, Mère louve, Grand méchant loup, jeton Louveteau), sans changer leurs stats. Les noms des Généraux sont **différents** des noms des champions (règle de Romain).
 
 **Pluto** : cartes « efficaces si on les laisse se poser ».
@@ -140,7 +140,7 @@ Deck : Gronus, Hurleur ×2, Vieux loup ×2, Allégorie ×2, Éclaireur ×2, Traq
 **Mécanique ajoutée : Poison N** (mot-clé) : une carte blessée (et pas tuée) par une carte à Poison N perd N PV au début de chacun de ses 3 prochains tours (relancé à chaque blessure). Validé par Romain.
 **Idée de Romain, pour Gall Ill laid** : des cartes dont la force dépend de leurs PV pleins (il faudra une condition « PV au maximum »).
 
-## Gall Ill laid (Galilée), Levia et Lili : les démons qui aiment les PV pleins (🟡 codé, à valider)
+## Gall Ill laid (Galilée), Levia et Lili : les démons qui aiment les PV pleins (✅ validé)
 Département Démons, deck de base : Sylfur. Noms des Généraux : différents des champions. Mécaniques ajoutées : filtre **« à PV pleins »** et sélecteur **« un allié à PV pleins »** (le plus faible).
 
 **Gall Ill laid**
@@ -161,7 +161,7 @@ Deck : Héliodor, Grand Œuvre ×2, Dernier souffle ×2, Pierre ×2, Apprenti ×
 
 **Lili** (élève, **volontairement l'une des pires**) : pas de Général, des soins et des démons à effet de mort. **Infirmière des ombres** (colonel, 4, 12/24 : chaque début de tour soigne l'allié le plus blessé de 5) ; **Fiole instable** (1, 8/8 : à sa mort, 8 dégâts à un ennemi au hasard et ton Roi gagne 6 PV).
 
-## Henri tôtes (Aristote), Théo raste et Alex mandre : les ninjas lanceurs (🟡 codé, à valider)
+## Henri tôtes (Aristote), Théo raste et Alex mandre : les ninjas lanceurs (✅ validé)
 Archétype Ninja : **dégâts au Roi** et **armes de lancer** (sorts à 0-3 énergie, cible au choix : carte, bâtiment ou Roi), que des ninjas **créent dans la main du joueur**. Comparaison : le **deck de départ des Samouraïs** (Tomoe), pas de deck de base ninja (décision de Romain). Constat : la personnalité **Assassin** rend les ninjas très faibles (53 % → 78 % en la remplaçant par Brave). La croissance (« de la puissance à l'acte ») est réservée aux **gradés** (assassin qui attend dans l'ombre).
 
 | Carte | Grade | Coût | Stats | Effet | Tier |
@@ -184,4 +184,8 @@ Deck de Henri : Stagirite, Assassin ×2, Maître du kunaï ×2, Pluie ×1, Volé
 
 **Théo raste** (bras droit) : **Shinobu, le lanceur discret** (Général, 5, 32/90) : chaque sort lancé inflige **5 dégâts au Roi adverse** (pas de croissance). Moins de cartes de lancer que Henri.
 **Alex mandre** (élève, pas de Général) : des ninjas apprentis et **Cadet impatient** (colonel, 3, 16/12, Célérité, crée **2 Shurikens** dans la main à sa pose).
-Idée de Romain gardée pour la suite : cartes de rang S « Pierre philosophale » ; cartes qui grandissent pour des gradés.
+Idées de Romain gardées pour la suite : cartes de rang S « Pierre philosophale » ; **davantage d'assassins et de gameplay autour de l'assassinat** (quitte à avoir des stats de niveau B ou A, pour l'originalité, avec les armes de lancer pour contrôler le terrain) ; cartes qui grandissent réservées aux gradés.
+
+
+## Cartes créées pour ces duellistes mais retirées des decks
+Toutes les cartes préparées sont **conservées dans la collection** (`CHAMPION_CARDS`) et iront dans les sets, même si aucun duelliste ne les joue (décision de Romain, 2026-12-04) : par exemple Appel de la meute, Chef de meute et Tigre côté Pluto, Souris, Rat pestiféré côté Mike, Four d'athanor et Bain de soufre côté Gall.

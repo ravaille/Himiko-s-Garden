@@ -2,6 +2,9 @@
 
 > Mise à jour : 2026-12-02. **Règle de Romain : cette page et les docs doivent être mises à jour au fur et à mesure**, dans le même commit que le travail.
 
+## Acte 1 : le démonstrateur (décidé par Romain, 2026-12-04)
+Battre les **champions de département** (acte 1 de l'histoire) est conçu comme une **expérience complète à part entière**, finie avant de faire le reste. Les 5 champions (15 duels avec bras droits et élèves) sont codés ; voir [design/27](design/27-todo-personnages-et-decks.md) et [28](design/28-decks-des-champions.md). Ce qui manque pour en faire une expérience complète : voir la dernière analyse dans la conversation (carte du monde, adversaires branchés, récompenses, boutique/boosters, progression, certificats, rival, fin d'acte).
+
 ## État des lieux (2026-12-02, fin de journée)
 **Fait** : 5 archétypes de départ conçus, codés et équilibrés (decks de 40 cartes) ; moteur de jeu ; visualiseur de cartes avec recherche dans le texte, rareté, sets ; inventaire (cartes possédées, cachées sinon) et mode admin ; monde moderne en pixel art (quartier, intérieurs meublés, personnages animés, créateur de personnage) ; parcours des 5 premières minutes (intro, lendemain matin, chez Olga, choix du Général, premier duel avec tutoriel) ; remplacement des graphismes par PNG.
 
