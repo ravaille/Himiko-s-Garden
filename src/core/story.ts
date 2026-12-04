@@ -27,6 +27,8 @@ export type Step =
   | { t: "objective"; text: string | null }
   /** A defeat: the player loses 15 % of their money (docs/design/29: 10 to 20 %). */
   | { t: "penalty" }
+  /** Writes the current time (ms) into a flag: cooldowns of tournaments (the interpreter reads the clock only here). */
+  | { t: "stamp"; flag: string }
   /** A cut: black screen (with optional text), e.g. an ellipsis in time. */
   | { t: "cut"; text?: string }
   /** Hands control to the UI (name entry, card choice, duel, teleport to a map); the scene resumes after. */
@@ -76,6 +78,9 @@ export function advance(r: Runner, s: StoryState): Output | null {
         break;
       case "objective":
         s.objective = st.text;
+        break;
+      case "stamp":
+        s.flags[st.flag] = Date.now();
         break;
       case "penalty":
         s.money = Math.max(0, s.money - Math.ceil(s.money * 0.15));

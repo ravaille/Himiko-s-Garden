@@ -126,7 +126,7 @@ function route1(): WorldMap {
     rows: rows(g),
     warps: [
       ...[0, 1, 2, 3].map((k) => ({ x: 0, y: 5 + k, to: "hamlet", tx: 22, ty: 5 + k, dir: "left" as Dir })),
-      ...[0, 1, 2, 3].map((k) => ({ x: 27, y: 5 + k, to: "downtown", tx: 1, ty: 5 + k, dir: "right" as Dir })),
+      ...[0, 1, 2, 3].map((k) => ({ x: 27, y: 5 + k, to: "downtown", tx: 1, ty: 5 + k, dir: "right" as Dir, needs: "reoMet", blocked: ["Maman voulait me parler : je ferais mieux de rentrer d'abord.", "Le centre-ville attendra un peu."] })),
     ],
     npcs: [
       npc("sign-route1", "Panneau", 25, 5, "down", "sign", "sign", ["Avenue.", "Centre-ville →"]),
@@ -163,10 +163,27 @@ function starterOfKey(key: string): CardDef[] {
   return starterDeckOf(id)!.slice();
 }
 
+/**
+ * A tournament opponent: "tourn:<city>:<round>:<b|c>". "b": one of the five starter decks; "c" (once the department champions are
+ * beaten): the deck of a champion or of one of their disciples. The draw changes every real hour.
+ */
+function tournamentDeck(key: string): CardDef[] {
+  const [, city, round, kind] = key.split(":");
+  const hour = Math.floor(Date.now() / 3_600_000);
+  let h = 2166136261;
+  for (const ch of `${city}:${round}:${hour}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  if (kind === "c") {
+    const pool = Object.values(CHAMPION_DECKS);
+    return pool[(h >>> 0) % pool.length].slice();
+  }
+  return starterDeckOf(STARTER_GENERAL_IDS[(h >>> 0) % STARTER_GENERAL_IDS.length])!.slice();
+}
+
 /** A deck drawn once from the collection with a fixed seed: the same key always gives the same 40 cards (no officers). */
 export function seededDeck(key: string): CardDef[] {
   if (key === "olga") return OLGA_DECK.slice(); // the real deck of Olga (Nobunaga)
   if (CHAMPION_DECKS[key]) return CHAMPION_DECKS[key].slice(); // a league champion's real deck (data/league.ts)
+  if (key.startsWith("tourn:")) return tournamentDeck(key); // a tournament participant (docs/design/29)
   if (key.startsWith("t-")) return starterOfKey(key); // the duelists of the roads and cities play one of the five starter decks
   let h = 2166136261;
   for (const ch of key) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);

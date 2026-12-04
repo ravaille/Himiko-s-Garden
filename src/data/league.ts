@@ -1,6 +1,6 @@
 import type { CardDef } from "../core/types";
 import type { Dir, Flags } from "../core/world";
-import { ALEX_DECK, CONFU_DECK, CRATE_DECK, GALL_DECK, HENRI_DECK, PLUTO_DECK } from "./champions";
+import { ALEX_DECK, ALPHA_DECK, CONFU_DECK, CRATE_DECK, GALL_DECK, HENRI_DECK, HIPPO_DECK, LEVIA_DECK, LILI_DECK, LYN_DECK, MIKE_DECK, PLUTO_DECK, THEO_DECK, XELA_DECK, XENO_DECK } from "./champions";
 
 /**
  * The department league of Act 1 (docs/design/26, 29, 30): five champions, their cities, the tram stations and the messages
@@ -30,6 +30,9 @@ export const CITIES: City[] = [
 
 export const cityOfMap = (map: string): City | undefined => CITIES.find((c) => c.maps.includes(map));
 
+/** A tournament can be entered again after one real hour (docs/design/29). */
+export const TOURNAMENT_COOLDOWN_MS = 60 * 60 * 1000;
+
 /** Price of a tram ticket to a station whose line is not free yet. */
 export const TICKET_PRICE = 40;
 
@@ -56,11 +59,39 @@ export const CHAMPIONS: Champion[] = [
 
 export const championById = (id: string): Champion | undefined => CHAMPIONS.find((c) => c.id === id);
 
-/** The decks a script can ask for by name ("champ" ids and the apprentices still to be wired). */
+/** A champion's right hand and student: fought before the champion (docs/design/26: "à vaincre avant le test ultime"). */
+export interface Disciple {
+  id: string;
+  name: string;
+  champion: Champion["id"];
+  role: "right" | "pupil";
+  deck: CardDef[];
+  reward: number;
+}
+
+export const DISCIPLES: Disciple[] = [
+  { id: "hippo", name: "Hippo gras", champion: "confu", role: "right", deck: HIPPO_DECK, reward: 200 },
+  { id: "lyn", name: "Lyn Cena", champion: "confu", role: "pupil", deck: LYN_DECK, reward: 150 },
+  { id: "xeno", name: "Xéno Alphonse", champion: "fullcrate", role: "right", deck: XENO_DECK, reward: 200 },
+  { id: "alpha", name: "Alpha Bee", champion: "fullcrate", role: "pupil", deck: ALPHA_DECK, reward: 150 },
+  { id: "mike", name: "Mike", champion: "pluto", role: "right", deck: MIKE_DECK, reward: 200 },
+  { id: "xela", name: "Xela", champion: "pluto", role: "pupil", deck: XELA_DECK, reward: 150 },
+  { id: "levia", name: "Levia", champion: "gall", role: "right", deck: LEVIA_DECK, reward: 200 },
+  { id: "lili", name: "Lili", champion: "gall", role: "pupil", deck: LILI_DECK, reward: 150 },
+  { id: "theo", name: "Théo raste", champion: "henri", role: "right", deck: THEO_DECK, reward: 200 },
+  { id: "alex", name: "Alex mandre", champion: "henri", role: "pupil", deck: ALEX_DECK, reward: 150 },
+];
+
+export const disciplesOf = (champion: Champion["id"]): Disciple[] => DISCIPLES.filter((d) => d.champion === champion);
+
+/** The decks a script can ask for by name: champions and their disciples. */
 export const CHAMPION_DECKS: Record<string, CardDef[]> = {
   ...Object.fromEntries(CHAMPIONS.map((c) => [c.id, c.deck])),
-  xela: ALEX_DECK,
+  ...Object.fromEntries(DISCIPLES.map((d) => [d.id, d.deck])),
 };
+
+/** Name of a duelist of the league (champion or disciple) from its deck id. */
+export const duelistName = (id: string): string | undefined => CHAMPIONS.find((c) => c.id === id)?.name ?? DISCIPLES.find((d) => d.id === id)?.name;
 
 const FREE_THREE = ["confu", "gall", "henri"] as const;
 
@@ -85,7 +116,7 @@ export function championStatus(id: Champion["id"], f: Flags): LeagueStatus {
 export const STATUS_TEXT: Record<LeagueStatus, string> = {
   defeated: "Battu ✅",
   available: "Disponible",
-  quest: "Occupé : il a perdu quelque chose",
+  quest: "Occupé : la quête du Gall (il a perdu quelque chose)",
   rest: "En repos : il vient de prendre une élève",
   recognised: "Ne reçoit que des joueurs reconnus",
 };
@@ -96,9 +127,10 @@ export const STATUS_TEXT: Record<LeagueStatus, string> = {
  *  threeBeaten: the three free champions are beaten (Pluto leaves his rest). beatAny: at least one champion is beaten.
  *  olgaGone: Olga has left: at once if he lost to the player, else when Lucius Confu is beaten.
  *  noteWon / noteLostGall / noteLostPlain: which of Olga's notes lies on his table.
+ *  disciples_<champion>: both disciples beaten (the champion receives the player then). tournReady_<city>: the tournament may be entered.
  *  tram_<city>: the line is free (the champion of the city is beaten); the start city is always free.
  */
-export function deriveFlags(f: Flags): void {
+export function deriveFlags(f: Flags, now: number = Date.now()): void {
   f.threeBeaten = threeBeaten(f);
   f.beatAny = CHAMPIONS.some((c) => !!f[`beat_${c.id}`]);
   if (f.olgaDone && (f.olgaBeaten || f.beat_confu)) f.olgaGone = true;
@@ -106,6 +138,8 @@ export function deriveFlags(f: Flags): void {
   f.noteLostGall = !!f.olgaGone && !f.olgaBeaten && !f.beat_gall;
   f.noteLostPlain = !!f.olgaGone && !f.olgaBeaten && !!f.beat_gall;
   f.tram_start = true;
+  for (const c of CHAMPIONS) f[`disciples_${c.id}`] = disciplesOf(c.id).every((d) => !!f[`beat_${d.id}`]);
+  for (const city of CITIES) f[`tournReady_${city.id}`] = !f[`tourn_${city.id}`] || now - (f[`tourn_${city.id}`] as number) >= TOURNAMENT_COOLDOWN_MS;
   for (const c of CHAMPIONS) if (c.city !== "start") f[`tram_${c.city}`] = !!f[`beat_${c.id}`];
 }
 
@@ -172,7 +206,7 @@ export const MESSAGES: PhoneMessage[] = [
     id: "reo-gall",
     from: "Réo",
     when: (f) => !!f.gallQuest,
-    text: (f) => (f.lenses ? "Tu as retrouvé ses lentilles ! Gall devrait te recevoir maintenant." : "Gall Ill laid a perdu les lentilles de son télescope, quelque part sur le mont à l'est de sa ville. Rapporte-les-lui, il acceptera sûrement un duel."),
+    text: (f) => (f.lenses ? "La quête du Gall est accomplie : tu as retrouvé ses lentilles ! Gall devrait te recevoir maintenant." : "C'est la quête du Gall ! Gall Ill laid a perdu les lentilles de son télescope, quelque part sur le mont à l'est de sa ville. Rapporte-les-lui, il acceptera sûrement un duel."),
   },
   {
     id: "reo-tram",

@@ -57,6 +57,7 @@ function downtown(): WorldMap {
     npcs: [
       npc("st-start", "Station", 7, 5, "down", "sign", "sign", ["Station de tram : Centre-ville."]),
       npc("sign-tower", "Panneau", 12, 5, "down", "sign", "sign", ["Tour Crate & Associés. Visites : sur rendez-vous (ou presque)."]),
+      npc("tourn-start", "Organisateur de tournoi", 24, 5, "down", "script", "shopkeeper", [], { script: "tourn_start" }),
       npc("downtown-talk", "Employé", 22, 6, "left", "talk", "villager", ["Le patron du dernier étage ? Full Crate. Il reçoit peu de monde. Il paraît qu'il pose des questions auxquelles personne ne sait répondre."]),
       npc("t-suit", "Cadre pressé", 17, 5, "left", "trainer", "guard", ["Pas le temps ! Une partie rapide, ça ira ?"], { sight: 4, reward: 90, defeatedLines: ["Bien joué. Je suis en retard à ma réunion."] }),
     ],
@@ -81,6 +82,8 @@ function tower(): WorldMap {
     warps: [{ x: 6, y: 8, to: "downtown", tx: 13, ty: 5, dir: "down" }],
     npcs: [
       npc("fullcrate", "Full Crate", 6, 1, "down", "script", "fullcrate", [], { script: "champ_fullcrate" }),
+      npc("alpha", "Alpha Bee", 3, 3, "down", "script", "alpha", [], { script: "disc_alpha" }),
+      npc("xeno", "Xéno Alphonse", 9, 3, "down", "script", "xeno", [], { script: "disc_xeno" }),
       npc("tower-guide", "Réceptionniste", 1, 5, "right", "talk", "shopkeeper", ["Bienvenue ! Le bureau de M. Full Crate est tout en haut. Prenez les couloirs, puis encore des couloirs."]),
       npc("tower-clerk", "Comptable", 10, 3, "down", "talk", "villager", ["Je compte les couloirs depuis ce matin. Il y en a trop."]),
     ],
@@ -132,6 +135,7 @@ function thermal(): WorldMap {
     npcs: [
       npc("st-thermal", "Station", 4, 5, "down", "sign", "sign", ["Station de tram : Ville thermale."]),
       npc("sign-spa", "Panneau", 13, 5, "down", "sign", "sign", ["Bains de Lucius Confu. Silence et sérénité, s'il vous plaît."]),
+      npc("tourn-thermal", "Organisateur de tournoi", 22, 5, "down", "script", "shopkeeper", [], { script: "tourn_thermal" }),
       npc("thermal-talk", "Curiste", 8, 6, "right", "talk", "villager", ["Un bain chaud, une tasse de thé… et on ressort prêt à tout. Même à perdre."]),
       npc("dog", "Carton", 24, 12, "down", "script", "box", [], { script: "findDog", unless: "dogFound" }),
       npc("t-steam", "Baigneuse", 20, 6, "left", "trainer", "student", ["Tu viens te détendre ? Détends-toi donc contre moi !"], { sight: 5, reward: 80, defeatedLines: ["Quel bon duel ! Ça fait du bien."] }),
@@ -155,6 +159,8 @@ function spa(): WorldMap {
     warps: [{ x: 5, y: 6, to: "thermal", tx: 14, ty: 5, dir: "down" }],
     npcs: [
       npc("confu", "Lucius Confu", 5, 3, "down", "script", "confu", [], { script: "champ_confu" }),
+      npc("lyn", "Lyn Cena", 3, 3, "down", "script", "lyn", [], { script: "disc_lyn" }),
+      npc("hippo", "Hippo gras", 7, 3, "down", "script", "hippo", [], { script: "disc_hippo" }),
       npc("spa-guest", "Baigneur", 2, 5, "right", "talk", "villager", ["Lucius dit que celui qui perd apprend deux fois."]),
     ],
   };
@@ -212,6 +218,7 @@ function casinoCity(): WorldMap {
     npcs: [
       npc("st-casino", "Station", 4, 5, "down", "sign", "sign", ["Station de tram : Ville des néons."]),
       npc("sign-casino2", "Panneau", 13, 5, "down", "sign", "sign", ["Casino de l'Étoile. Ouvert jour et nuit. Sortie de service : ruelle du fond."]),
+      npc("tourn-casino", "Organisateur de tournoi", 8, 5, "down", "script", "shopkeeper", [], { script: "tourn_casino" }),
       npc("casino-talk", "Portier", 15, 5, "left", "talk", "guard", ["Le patron du casino ? Il a perdu ses lentilles de télescope, il est de mauvaise humeur. Cherche-les en haut du mont, à l'est, si tu veux qu'il te reçoive."]),
       npc("alley-talk", "Silhouette", 5, 11, "right", "talk", "hiker", ["Chut. Ici, il se passe des choses qu'on ne raconte pas aux touristes."]),
       npc("t-croupier", "Croupier", 20, 6, "left", "trainer", "guard", ["Faites vos jeux !"], { sight: 5, reward: 115, defeatedLines: ["Rien ne va plus… pour moi."] }),
@@ -237,6 +244,8 @@ function casino(): WorldMap {
     warps: [{ x: 6, y: 8, to: "casino_city", tx: 14, ty: 5, dir: "down" }],
     npcs: [
       npc("gall", "Gall Ill laid", 6, 3, "down", "script", "gall", [], { script: "champ_gall" }),
+      npc("lili", "Lili", 3, 3, "down", "script", "lili", [], { script: "disc_lili" }),
+      npc("levia", "Levia", 9, 3, "down", "script", "levia", [], { script: "disc_levia" }),
       npc("casino-guest", "Joueur", 2, 5, "right", "talk", "villager", ["Il regarde les étoiles à travers ses lentilles. Sans elles, il ne voit plus que les cartes."]),
       npc("casino-guest2", "Joueuse", 10, 5, "left", "talk", "student", ["Ici, on mise des cartes, pas des sous. Enfin… presque."]),
     ],
@@ -308,6 +317,7 @@ function seaCity(): WorldMap {
     npcs: [
       npc("st-sea", "Station", 4, 5, "down", "sign", "sign", ["Station de tram : Port-aux-Fléchettes."]),
       npc("sign-darts", "Panneau", 13, 5, "down", "sign", "sign", ["Salle de fléchettes d'Henri tôtes. Ici, tout ce qu'on lance a un but."]),
+      npc("tourn-sea", "Organisateur de tournoi", 22, 5, "down", "script", "shopkeeper", [], { script: "tourn_sea" }),
       npc("sea-talk", "Pêcheur", 8, 9, "down", "talk", "hiker", ["On dit qu'Henri pêche mieux qu'il ne joue. Je n'en crois pas un mot."]),
       npc("farmer", "Fermier", 24, 6, "left", "script", "villager", [], { script: "farmer" }),
       npc("t-fair", "Forain", 19, 5, "left", "trainer", "guard", ["Un duel contre un lancer de fléchette ? Pourquoi pas les deux !"], { sight: 5, reward: 105, defeatedLines: ["Dans le mille… pour toi."] }),
@@ -331,6 +341,8 @@ function dartHall(): WorldMap {
     warps: [{ x: 5, y: 6, to: "sea_city", tx: 14, ty: 5, dir: "down" }],
     npcs: [
       npc("henri", "Henri tôtes", 5, 2, "down", "script", "henri", [], { script: "champ_henri" }),
+      npc("alex", "Alex mandre", 3, 3, "down", "script", "alex", [], { script: "disc_alex" }),
+      npc("theo", "Théo raste", 7, 3, "down", "script", "theo", [], { script: "disc_theo" }),
       npc("dart-guest", "Lanceur", 2, 4, "right", "talk", "hiker", ["Le tout est plus que la somme de ses parties… mais mes fléchettes, elles, vont toujours à côté."]),
     ],
   };
@@ -392,6 +404,8 @@ function barn(): WorldMap {
     warps: [{ x: 5, y: 6, to: "countryside", tx: 13, ty: 5, dir: "down" }],
     npcs: [
       npc("pluto", "Pluto", 5, 2, "down", "script", "pluto", [], { script: "champ_pluto" }),
+      npc("xela", "Xela", 3, 3, "down", "script", "xela", [], { script: "disc_xela" }),
+      npc("mike", "Mike", 7, 3, "down", "script", "mike", [], { script: "disc_mike" }),
       npc("barn-guest", "Éleveur", 2, 4, "right", "talk", "villager", ["Ses loups aiment qu'on les laisse tranquilles. Moi aussi."]),
     ],
   };

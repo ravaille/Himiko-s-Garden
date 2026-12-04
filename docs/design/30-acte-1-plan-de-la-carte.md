@@ -4,7 +4,7 @@
 
 ## Schéma d'ensemble
 ```
-                         [ Mont de l'Observatoire ]  (quête de Gall : les lentilles)
+                         [ Mont de l'Observatoire ]  (la quête du Gall : les lentilles)
                                       |
  [ VILLE DE FULL CRATE ] --Route 2--> [ VILLE DU CASINO : Gall Ill laid ]
    départ, centre-ville                         .
@@ -28,7 +28,7 @@ Les **champions libres** : Lucius Confu, Gall Ill laid, Henri tôtes. Les **deux
 | **Ville thermale** (petite ville, tournois à 4) | bains, maison de thé, vieux quartier (2 écrans) + tram | **Lucius Confu**, PNJ de soins, mini-quêtes |
 | **Route 2** | 1 à 2 écrans | duellistes, ouvriers ; mène au casino |
 | **Ville du casino** (grande ville, tournois à 8) | rue éclairée, casino, arrière-cours sombres (3 écrans) + tram | **Gall Ill laid**, PNJ louches, tournois, échanges |
-| **Mont de l'Observatoire** | 1 écran | quête de **Gall** : retrouver les lentilles du télescope |
+| **Mont de l'Observatoire** | 1 écran | **la quête du Gall** (clin d'œil à la quête du Graal, nom de Romain) : retrouver les lentilles du télescope |
 | **Route côtière** | 1 à 2 écrans | pêcheurs, duellistes ; mène à la ville de la mer |
 | **Ville de la mer** (petite ville, tournois à 4) | port, fête foraine, jeux de fléchettes (2 écrans) + tram | **Henri tôtes** ; la **pêche** s'ouvre après sa défaite (il en fait son hobby) |
 | **Route de la ferme** | 1 à 2 écrans | accès à **Pluto**, **conditionné par une quête** |
@@ -66,6 +66,35 @@ Dans les deux cas, le ton est celui d'un papi sympa qui agit avec un clin d'œil
 | **Pêche** (mini-jeu « clique au bon moment ») | à faire |
 | **Boutique, booster gratuit (20 min, remis à zéro à une défaite), revente de cartes** | à faire (économie, étape 5) |
 
-## État de l'implémentation (2026-12-04, première version, à vérifier par Romain)
-**Codé** : un **téléphone** sur Échap (applications Ligue, Messages, Transport, plus Cartes, sauvegarde, options) ; **15 nouvelles maps** reliées (ville de Full Crate et sa tour, route et ville thermale avec les bains, route et ville des néons avec le casino et le mont de l'Observatoire, route côtière et Port-aux-Fléchettes avec la salle de fléchettes, route de la ferme, campagne et grange de Pluto) ; **16 duellistes** de rue avec 75 à 120 Heuros chacun (decks de départ) ; les **5 champions** avec leurs vraies phrases, leur deck, leur récompense et leur certificat (drapeau) ; la **porte fermée** de Full Crate la première fois et **la rivale Xela** qui se moque ; les **quêtes** des lentilles de Gall et du chien du fermier (ouvre la route de la ferme) ; **Réo** qui arrive après la maman et ouvre la Ligue ; les **deux cas d'Olga** avec les trois mots possibles ; la **défaite** (15 % de l'argent perdu, retour à la maison) ; les **tram** (station découverte en y marchant, gratuite après le champion de la ville, sinon 40 Heuros) ; 11 messages de Réo et d'Olga. Raccourci de test : ouvrir le jeu avec `#act1` à la fin de l'adresse (début d'acte 1, 800 Heuros, deck de Tomoe).
-**Pas encore codé** : tournois, pêche (Henri la propose après sa défaite, c'est tout), booster gratuit (20 min, remis à zéro à une défaite), boutique et revente, mini-quêtes des PNJ, échanges, certificats utilisés par la suite, chaîne bras droit → élève → champion (les champions se défient directement avec leur deck ; les 10 autres duellistes de département existent dans [28](28-decks-des-champions.md)), rival Xela comme duelliste de Pluto, **Réo = ShamelessR** (spoiler à poser plus tard), vrais décors et vraie musique (tuiles et personnages provisoires), l'ouverture exacte du storyboard (la maman donne toujours 200 Heuros et non 50 ; les 2-3 duels dehors ne sont pas forcés).
+## État de l'implémentation (2026-12-04, mis à jour le soir)
+**Codé** :
+- un **téléphone** sur Échap (applications Ligue avec les disciples vaincus, Messages avec pastille, Transport, plus Cartes, sauvegarde, options) ;
+- **15 nouvelles maps** reliées (ville de Full Crate et sa tour, route et ville thermale avec les bains, route et ville des néons avec le casino et le mont de l'Observatoire, route côtière et Port-aux-Fléchettes avec la salle de fléchettes, route de la ferme, campagne et grange de Pluto) ;
+- **16 duellistes de rue** à 75-120 Heuros (decks de départ) ;
+- les **5 champions** et leurs **10 disciples** (bras droit 200 Heuros, élève 150) : le champion ne reçoit le joueur qu'après avoir battu son bras droit et son élève ; leurs decks viennent de [28](28-decks-des-champions.md) ; les disciples suivent la même porte que leur maître (quête, repos, reconnaissance) ;
+- **la quête du Gall** (lentilles sur le mont), la **quête du fermier** (le chien perdu ouvre la route de la ferme) ;
+- **le début de l'histoire** : quête 1 (Olga, 200 Heuros), 2-3 duels dans l'avenue (le centre-ville reste fermé), quête 2 (« va vérifier qu'Olga va bien le lendemain », 50 Heuros), puis **Réo** arrive et la Ligue s'ouvre ;
+- **les deux cas d'Olga** (trois mots possibles) ;
+- **les tournois** : 4 joueurs dans les petites villes (thermale, port : 60 puis 140 Heuros), 8 dans les grandes (centre-ville, néons : 50, 100, 250), toutes les heures réelles, decks de départ tirés au sort, **puis decks de champions et de disciples une fois l'acte 1 fini** ; une défaite en tournoi n'a pas de pénalité ;
+- **la défaite** (15 % de l'argent perdu, retour à la maison) ; **les tram** (station découverte en y marchant, gratuite après le champion de la ville, sinon 40 Heuros) ; 11 messages.
+Raccourci de test : ouvrir le jeu avec `#act1` à la fin de l'adresse (début d'acte 1, 800 Heuros, deck de Tomoe).
+
+**Pas encore codé** : pêche (Henri la propose seulement), **booster gratuit** (20 min, remis à zéro à une défaite), **boutique, boosters, revente** (voir ROADMAP étape 5 : sans elle, le joueur n'obtient aucune nouvelle carte), mini-quêtes des PNJ, échanges, certificats utilisés par la suite, **Réo = ShamelessR** (plus tard), vrais décors et vraie musique (tuiles et personnages provisoires), tests dans un navigateur.
+
+## Choix provisoires à corriger (ouverts, à valider ou changer par Romain)
+| Sujet | Choix actuel | Pourquoi / à décider |
+|---|---|---|
+| **Le chien du fermier** | dessiné comme un **carton** dans la ville thermale | pas de modèle de chien |
+| **Récompenses** | champions 350 à 500, bras droits 200, élèves 150, quêtes 100 | chiffres provisoires, à équilibrer avec les prix de la boutique |
+| **Duellistes de rue** | l'un des 5 decks de départ, choisi par leur nom | le niveau exact (parmi les 5) n'est pas réglé |
+| **Défaite** | 15 % de l'argent, retour à la maison | Romain a dit 10-20 % |
+| **Tram** | billet 40 Heuros, gratuit après le champion de la ville | prix à valider |
+| **Tournois** | prix 60/140 et 50/100/250, une fois par heure réelle, pas d'inscription | à valider ; les prix ne donnent pas encore de cartes |
+| **Ordre des disciples** | élève et bras droit dans n'importe quel ordre, les deux avant le champion | Romain : « le bras droit, parfois un élève » (l'ordre n'est pas imposé) |
+| **Les disciples et la porte du maître** | même porte que le maître (quête, repos, reconnaissance) | à confirmer, notamment pour Full Crate (ses disciples attendent aussi) |
+| **Phrases des disciples** | brouillons de Claude (Hippo, Lyn Cena, Xéno, Mike, Xela, etc.) | à réécrire |
+| **Mots d'Olga** | trois brouillons | à réécrire dans son ton |
+| **La maman** | 200 puis 50 Heuros | conforme ; les dialogues sont des brouillons |
+| **L'ouverture** | le centre-ville est fermé tant que Réo n'est pas passé | validé comme idée, à vérifier en jeu |
+| **Pluto avant Full Crate** | oui | décidé par Claude, confirmé indirectement par Romain |
+| **Décor** | tuiles et personnages provisoires (cinq champions et dix disciples ont un look de remplissage) | art à faire |

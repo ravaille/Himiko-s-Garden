@@ -67,6 +67,10 @@ export function markDefeated(npcId: string): string | null {
   let gift: string | null = null;
   if (!state.defeated.includes(npcId)) {
     state.defeated.push(npcId);
+    story.flags.duelsWon = ((story.flags.duelsWon as number) || 0) + 1;
+    if (story.flags.momGift && !story.flags.momCheck && (story.flags.duelsWon as number) >= 2 && !story.objective?.includes("Maman")) {
+      story.objective = "Maman voudrait te parler : rentre à la maison.";
+    }
     const reward = Object.values(MAPS).flatMap((m) => m.npcs).find((n) => n.id === npcId)?.reward;
     if (reward) {
       story.money += reward;
@@ -417,6 +421,7 @@ function step(dir: Dir, now: number): void {
 }
 
 function onArrive(now: number): void {
+  if (state.map === "olga" && story.flags.momCheck) story.flags.olgaChecked = true; // the second quest: checking on Olga
   discover(story.flags, state.map);
   deriveFlags(story.flags);
   saveStory();

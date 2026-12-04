@@ -5,21 +5,23 @@
 ## TODO : de l'acte 1 à la grande finale (décidé par Romain, 2026-12-04)
 Battre les **champions de département** (acte 1) est conçu comme une **expérience complète à part entière**, finie en **démonstrateur** avant de faire le reste. Les 5 champions de département (15 duels avec bras droits et élèves) sont codés et équilibrés : [design/27](design/27-todo-personnages-et-decks.md), [28](design/28-decks-des-champions.md). Ordre de travail proposé ci-dessous ; **les étapes 1 et 2 passent en premier** (Romain donne ses préceptes, puis questions-réponses pour codifier le worldbuilding).
 
-### Acte 1 : les départements (démonstrateur)
-| # | Étape | Notes |
-|---|---|---|
-| 1 | ✅ v1 codée (2026-12-04) : **Carte et monde de l'acte 1** | Lieu de départ, les 5 zones de champions, déplacements. Inclut ce que fait le joueur **entre les duels** : narration (storytelling), partie RPG, **liberté d'affronter les gens de la région dans l'ordre de son choix**. Worldbuilding à codifier par questions-réponses avec Romain. |
-| 2 | 🟡 v1 codée (champions et duellistes de rue ; reste la chaîne bras droit/élève) : **Adversaires branchés sur la carte** | Vrais personnages avec dialogues avant et après, bras droit, élève, champion ; fin des dresseurs fictifs à decks aléatoires. Inclut les mêmes questions de storytelling que l'étape 1. |
-| 3 | 🟡 v1 (certificats = drapeaux, téléphone « Ligue ») : **Certificats et progression** | Un certificat par champion (objet d'inventaire), accès permanent au niveau régional avec les 5. État de l'histoire (`StoryState`). |
-| 4 | 🟡 v1 (Heuros par duel, champion, quêtes) : **Récompenses** | H#, cartes ; le joueur gagne-t-il les cartes du champion battu ? |
-| 5 | **Économie et cartes du joueur** (boutique, boosters, échanges) | **Il faut des cartes de rang A et B surtout, pour donner un avantage au joueur et lui permettre de battre les duellistes.** Les champions de département n'ont souvent qu'**une moitié de deck de rang C (voire moins) avec 2 synergies** ; le joueur doit pouvoir arriver avec **un deck complet de rang C et plus**. Pour cela : **lister les archétypes, les sets, et la répartition actuelle des tiers (D à S)** de tout ce qui existe, repérer les **trous évidents en A et B** (voulus par design : A/B apparaîtront surtout dans les decks régionaux et nationaux, mais il en faut pour l'**évolution du joueur**), puis créer les cartes manquantes. |
-| 6 | **Tiers : Romain dit quelle carte est de quel tier** (`src/data/tiers.ts`) | **Passe après l'étape 5** (la répartition et les trous s'y décident). |
-| 7 | **Première rencontre avec la rivale** | Xela, élève de Pluto (storyboard dans [design/26](design/26-storyboard-ligue-et-organisations.md)). |
-| 8 | **Fin d'acte** | Scène de conclusion, ce qui s'ouvre (régions, organisations), écran « fin de la démo ». |
-| 9 | **Difficulté et test par un humain** | Les champions de département sont à 60-70 % contre leur archétype de départ ; les simulations ne montrent pas le jeu d'un humain. Retours des bêta-testeurs : **avant eux, les simulations à 2 IA font foi** (Romain). |
-| 10 | **Tutoriel et confort** | Rejouer le tutoriel, aide sur les sorts à cible, expliquer dans le jeu Poison, Esquive et cartes créées dans la main. |
-| 11 | **Technique** | Vérifier à l'écran les nouveaux effets (Poison, armes de lancer créées dans la main), textes provisoires, « H€ » en texte brut. |
-| 12 | **Art** | Portraits et décors des champions, au moins provisoires. |
+### Acte 1 : les départements (démonstrateur) : où on en est (2026-12-04, le soir)
+Légende : ✅ fait · 🟡 première version codée (à valider/compléter) · ⬜ à faire.
+| # | Étape | État | Notes |
+|---|---|---|---|
+| 1 | Carte et monde de l'acte 1 | ✅ v1 | 15 maps reliées, tram, quêtes ; reste : vrai art, mini-quêtes des PNJ, pêche |
+| 2 | Adversaires branchés sur la carte | ✅ v1 | 5 champions, **10 disciples**, 16 duellistes de rue, **tournois** (4 ou 8, toutes les heures) ; reste : les vraies phrases de Romain |
+| 3 | Certificats et progression | 🟡 | certificats = drapeaux ; l'accès régional n'existe pas encore (acte 2) |
+| 4 | Récompenses | 🟡 | Heuros par duel, tournoi, quête ; pas de cartes |
+| 5 | **Économie et cartes du joueur** | ⬜ **le gros morceau** | boutique, boosters, booster gratuit (20 min, remis à zéro à la défaite), revente de cartes, échanges. **Sans elle, le joueur ne peut pas obtenir de nouvelles cartes** (Romain : « sans possibilité d'en avoir de nouvelles, le joueur n'a aucune chance »). Inclut la **liste des archétypes et de la répartition des tiers**, repérer les trous A/B et créer les cartes manquantes (**Romain : design de cartes ce week-end**) |
+| 6 | Tiers : Romain dit quelle carte est de quel tier | ⬜ après 5 | `src/data/tiers.ts` |
+| 7 | Première rencontre avec la rivale | ✅ | Xela se moque devant Full Crate, puis elle est l'élève de Pluto |
+| 8 | Fin d'acte | 🟡 | message à la défaite de Full Crate ; pas de vraie scène |
+| 9 | Difficulté et test humain | ⬜ | tester à la main ; avant les bêta-testeurs, les simulations font foi |
+| 10 | Tutoriel et confort | ⬜ | expliquer Poison, Esquive, cartes créées dans la main ; rejouer le tutoriel |
+| 11 | Technique | ⬜ | **rien n'a été testé dans un navigateur** (tests et build seulement) ; textes provisoires ; « H€ » en texte brut |
+| 12 | Art | ⬜ | tuiles et personnages provisoires |
+Le détail de ce qui est codé, et les **choix provisoires à corriger**, est dans [design/30](design/30-acte-1-plan-de-la-carte.md).
 
 ### Suite du jeu
 | # | Étape | Notes |

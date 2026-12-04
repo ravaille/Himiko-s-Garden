@@ -15,7 +15,7 @@ import { cardHtml } from "./card";
 import { currentDeck, deckbuilderClick, deckbuilderFilter, deckbuilderHtml, duelBlockers, setDeck } from "./deckbuilder";
 import { playCinematic } from "./cinematic";
 import { markDefeated, mountWorld, placeAt, sceneDuelResult, teleportTo, unmountWorld, worldState } from "./overworld";
-import { CHAMPIONS, CHAMPION_DECKS, STATUS_TEXT, TICKET_PRICE, championStatus, cityOfMap, deriveFlags, inbox, stations, unreadCount } from "../data/league";
+import { CHAMPIONS, CHAMPION_DECKS, duelistName, disciplesOf, STATUS_TEXT, TICKET_PRICE, championStatus, cityOfMap, deriveFlags, inbox, stations, unreadCount } from "../data/league";
 import { H_EURO } from "./currency";
 import { playMusic, sfx, type Track } from "./audio";
 import { options, optionsHtml, optionsInput, saveOptions } from "./options";
@@ -107,7 +107,7 @@ export function startGame(el: HTMLElement): void {
     // Developer shortcut: the start of act 1 (after Olga, the mother and Reo), a starter deck, some money.
     screen = "world";
     story.name ||= "Toi";
-    Object.assign(story.flags, { adventure: true, wakeSeen: true, tutorialDone: true, olgaMet: true, olgaTidy: true, olgaDone: true, momGift: true, reoMet: true, leagueKnown: true });
+    Object.assign(story.flags, { adventure: true, wakeSeen: true, tutorialDone: true, olgaMet: true, olgaTidy: true, olgaDone: true, momGift: true, momCheck: true, olgaChecked: true, reportDone: true, duelsWon: 2, reoMet: true, leagueKnown: true });
     story.money = Math.max(story.money, 800);
     if (currentDeck().length === 0) {
       grantCards(starterDeck("gen-tomoe"));
@@ -278,7 +278,8 @@ function baseMenuHtml(): string {
       ? `<h3>🏆 Ligue de départements</h3><div class="phone-list">${CHAMPIONS.map((c) => {
           const st = championStatus(c.id, story.flags);
           const city = cityOfMap(worldState().map)?.id === c.city ? " (ici)" : "";
-          return `<div class="phone-item ${st}"><b>${c.name}</b> · ${c.archetype}<br><span class="muted">${STATUS_TEXT[st]}${city}</span></div>`;
+          const done = disciplesOf(c.id).filter((d) => story.flags[`beat_${d.id}`]).length;
+          return `<div class="phone-item ${st}"><b>${c.name}</b> · ${c.archetype}<br><span class="muted">${STATUS_TEXT[st]}${city} · disciples : ${done}/2</span></div>`;
         }).join("")}</div>`
       : '<h3>🏆 Ligue</h3><p class="muted">Pas encore de connexion à la ligue. Parle d\'abord de la suite avec ton ami.</p>';
     body += back;
@@ -444,7 +445,7 @@ function renderWorld(): void {
         if (kind === "duel") {
           const blockers = duelBlockers();
           if (blockers.length) return blockers[0];
-          message = `⚔ Duel contre ${arg === "olga" || !arg ? "Olga" : (CHAMPIONS.find((c) => c.id === arg)?.name ?? "l'adversaire")} !`;
+          message = `⚔ Duel contre ${arg === "olga" || !arg ? "Olga" : (duelistName(arg) ?? (arg.startsWith("tourn:") ? "un participant du tournoi" : "l'adversaire"))} !`;
           newDuel(seededDeck(arg ?? "olga"), arg ?? "olga");
           return null;
         }
@@ -515,7 +516,7 @@ function render(): void {
     }
     sfx(game.winner === HUMAN ? "win" : "lose");
     defeatNote = "";
-    if (currentTrainer && (currentTrainer === "olga" || CHAMPION_DECKS[currentTrainer])) sceneDuelResult(game.winner === HUMAN); // scripted duel: the scene goes on (and handles the defeat)
+    if (currentTrainer && (currentTrainer === "olga" || CHAMPION_DECKS[currentTrainer] || currentTrainer.startsWith("tourn:"))) sceneDuelResult(game.winner === HUMAN); // scripted duel: the scene goes on (and handles the defeat)
     else if (game.winner === HUMAN && currentTrainer) defeatNote = markDefeated(currentTrainer) ?? "";
     else if (game.winner !== HUMAN && currentTrainer) {
       const lostMoney = Math.ceil(story.money * 0.15);

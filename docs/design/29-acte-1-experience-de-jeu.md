@@ -99,3 +99,11 @@ Voir la dernière réponse de la conversation.
 - **Duels dehors avant d'être rappelé** : contre de petits duellistes, **environ 75 à 120 Heuros chacun**. Après avoir acheté des cartes avec l'argent de la première quête, le **héros veut les tester** et propose d'aller voir la **map d'à côté** : « les jeunes se font des duels dans la rue de nos jours ».
 - **Tous les champions sont visibles sur le net** comme les autres ; les recommandations d'Olga ne viennent qu'avant l'enquête du joueur et de son ami.
 - **Le mot d'Olga et Gall Ill laid** : si le joueur **perd** contre Olga, Gall vient **après Lucius Confu** ; s'il **gagne**, **avant**.
+
+## Cinquième série de réponses de Romain (2026-12-04, le soir)
+- La quête de Gall s'appelle **« la quête du Gall »** (clin d'œil à la quête du Graal).
+- **Les élèves avant** : coder les bras droits et les élèves (chaque champion les a devant lui).
+- **Tournois** : à faire en priorité, **avec des decks de base**, puis **une fois tous les chefs de département battus, les decks sont ceux des départements** (et leurs élèves).
+- **La maman donne 200 Heuros pour la première quête, 50 pour la deuxième**, qui consiste à **vérifier que tout va bien le lendemain** chez Olga.
+- **Réo** : « on verra après ».
+- Sans revue des cartes ni possibilité d'en obtenir de nouvelles, **le joueur n'a aucune chance** : le week-end de Romain sera consacré au **design de cartes pour compléter les archétypes**.
