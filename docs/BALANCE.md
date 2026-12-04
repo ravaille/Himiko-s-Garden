@@ -181,18 +181,22 @@ Erreur de Claude corrigée : le deck de départ des Squelettes contenait des car
 ## Simulation n°12 : le département de Lucious Confu (2026-12-04)
 Cible de Romain : un champion de département bat le deck de base de son archétype **60 à 70 %** du temps ; son bras droit et son élève sont **plus faibles** (l'élève, sans Général, est le plus facile). Outil : `npx tsx scripts/vs.ts 600`.
 
-**Tous les essais, dans l'ordre** (chaque essai = un changement de stats par moi, pas une décision de Romain ; les effets, eux, sont ceux qu'il a validés). Les % sont des victoires contre le deck de base de Tomoe (±5 % de bruit selon qui joue en premier).
+**Tous les essais, dans l'ordre.** Chaque ligne donne ce qui a **changé** (avant → après, stats en ATK/PV). Seuls les nombres ont bougé : les effets validés par Romain sont restés tels quels. Les % sont des victoires contre le deck de base de Tomoe (±5 % de bruit).
 
-| Essai | Ce que j'ai changé | Confu | Hippo gras | Lyn Cena |
-|---|---|---|---|---|
-| 1 | Confu : stats prudentes (Kōshi 25/70, Yan Hui 14/22, Zengzi 18/36, Mencius 20/45, Novice 8/12, Vieux maître 18/22, Apothicaire 16/30). Le deck de soin est lent, Tomoe plus agressive. | **32 %** (trop faible) | - | - |
-| 2 | Confu : stats relevées (30/75, 20/26, 24/40, 28/50, 12/16, 24/26, 22/36). | **70 %** (un peu haut) | - | - |
-| 3 | Confu : Mencius 26/48, Vieux maître 22/24. Deux petites touches. | **61 %** (trop sensible) | - | - |
-| 4 | Confu : Vieux maître remis à 24/26 (Mencius reste 26/48). **Valeurs finales de Confu.** | **66 %** | - | - |
-| 5 | Premiers decks d'Hippo (Ipokura 22/65, Herboriste 14/24, Infirmier 16/32, sorts 12 et 6) et de Lyn (John 38/52 aura +8, Élève 24/14, Bambou 20). | 65 % | **20 %** (trop faible) | **65 %** (trop fort : plus fort que Confu) |
-| 6 | Hippo relevé (28/75, 20/28, 22/38). Lyn affaibli (John 32/46 aura +6, Élève 20/14, Bambou 15). | 65 % | 45 % | 60 % |
-| 7 | Hippo (30/80, 22/30, 24/40). Lyn (John 28/42 aura +5, Élève 18/14). | 65 % | 48 % | 54 % (Lyn au-dessus d'Hippo) |
-| 8 | Hippo (32/85, 24/32). Lyn (John 26/40, Élève 16/14, Bambou 12). **Valeurs finales.** | **65 %** | **51 %** | **49 %** |
+**Départ** (premières valeurs proposées, deck de Confu) : Kōshi 25/70, Yan Hui 14/22, Zengzi 18/36, Mencius 20/45, Novice 8/12, Vieux maître 18/22, Moine apothicaire 16/30. Le deck n'avait que 38 cartes : j'ai ajouté 2 Samouraïs errants (sans effet sur le résultat, 63 % puis 32 % mesurés avec 300 duels).
+
+| Essai | Changements (avant → après) | Résultat |
+|---|---|---|
+| 1 | Aucun : mesure du départ. | Confu **32 %** (trop faible : le deck de soin est lent, Tomoe l'attaque plus vite) |
+| 2 | **Confu :** Kōshi 25/70 → 30/75 · Yan Hui 14/22 → 20/26 · Zengzi 18/36 → 24/40 · Mencius 20/45 → 28/50 · Novice 8/12 → 12/16 · Vieux maître 18/22 → 24/26 · Apothicaire 16/30 → 22/36 | Confu **70 %** (un peu haut) |
+| 3 | **Confu :** Mencius 28/50 → 26/48 · Vieux maître 24/26 → 22/24 | Confu **61 %** (deux petites touches ont fait perdre 9 points) |
+| 4 | **Confu :** Vieux maître 22/24 → 24/26 (retour en arrière). Mencius reste 26/48. **Valeurs finales de Confu.** | Confu **66 %** |
+| 5 | **Création** des decks d'Hippo (Ipokura 22/65, Herboriste 14/24, Infirmier 16/32, Herbes soigne 12, Serment soigne 6) et de Lyn (John 38/52 avec aura +8 ATK, Élève turbulent 24/14, Coup de bambou 20 dégâts). Le deck de Lyn n'avait que 36 cartes : ajout de 3 Gardes de clan et 1 Moine guerrier supplémentaire. | Hippo **20 %** (trop faible) · Lyn **65 %** (aussi fort que Confu) |
+| 6 | **Hippo :** Ipokura 22/65 → 28/75 · Herboriste 14/24 → 20/28 · Infirmier 16/32 → 22/38. **Lyn :** John 38/52 → 32/46, aura +8 → +6 · Élève 24/14 → 20/14 · Bambou 20 → 15 dégâts | Hippo **45 %** · Lyn **60 %** |
+| 7 | **Hippo :** Ipokura 28/75 → 30/80 · Herboriste 20/28 → 22/30 · Infirmier 22/38 → 24/40. **Lyn :** John 32/46 → 28/42, aura +6 → +5 · Élève 20/14 → 18/14 | Hippo **48 %** · Lyn **54 %** (Lyn encore au-dessus d'Hippo) |
+| 8 | **Hippo :** Ipokura 30/80 → 32/85 · Herboriste 22/30 → 24/32. **Lyn :** John 28/42 → 26/40 · Élève 18/14 → 16/14 · Bambou 15 → 12 dégâts. **Valeurs finales.** | Hippo **51 %** · Lyn **49 %** |
+
+Les valeurs finales (Confu, essai 4 ; Hippo et Lyn, essai 8) sont dans le [doc 28](design/28-decks-des-champions.md). Pour Hippo, les sorts (Herbes 12, Serment 6) et l'effet d'Ipokura (+4 PV par sort) n'ont **jamais été changés**.
 
 **Résultat final** : Confu 65 % > Hippo gras 51 % ≈ Lyn Cena 49 % contre Tomoe. Entre eux : Confu bat Hippo 66 % et Lyn 64 % ; Hippo bat Lyn 52 %.
 Autres duels de Confu (200 duels) : Squelettes 89 %, Démons 93 %, Ronins 61 %, Bêtes 88 %, Olga 2 %. Pas inquiétant tant que ce sont des champions de département.
