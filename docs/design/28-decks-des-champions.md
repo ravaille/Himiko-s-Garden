@@ -48,3 +48,27 @@ Deck **agressif** basé sur un colonel, **sans Général** (un Général n'est p
 
 Le reste vient de Tomoe : Ashigaru, Samouraï errant, Cavalier, Cavalier d'élite, Arquebusier, Archer ashigaru, Porte-étendard, Dojo, Cri de guerre (×3 chacun), Garde de clan ×3, Moine guerrier ×2.
 Toutes les valeurs de stats sont ajustées par simulation, voir [BALANCE n°12](../BALANCE.md) : les essais y sont tous listés.
+
+## Rareté et budget de puissance (vérifié le 2026-12-04)
+Charte ([15](15-tiers-sets-acquisition.md)) : points = (ATK + PV) / énergie ; D 15-20 · C 20-25 (ou 20 + passif) · B 25-30 · A ~30 · S 35+. Un gradé est au moins C, un Général au moins B. Outil : `npx tsx scripts/tier-check.ts` ; test : `champions.test.ts`.
+Je n'avais **pas** vérifié ça en réglant les stats (j'avais visé le taux de victoire seulement). Résultat de la vérification : quatre unités dépassaient les 20 points d'une commune ; **je ne les ai pas affaiblies** (le réglage de [BALANCE n°12](../BALANCE.md) ne bouge pas), je leur ai donné le **tier que leurs points imposent** (`src/data/tiers.ts`).
+
+| Carte | Pts/énergie | Tier |
+|---|---|---|
+| Kōshi (Général) | 21,0 | B |
+| Maître Ipokura (Général) | 23,4 | B |
+| Yan Hui (commandant) | 23,0 | C |
+| Zengzi (lieutenant) | 21,3 | C |
+| Mencius (colonel) | 18,5 | C (minimum du grade ; passif fort en contrepartie) |
+| John, le rouge (colonel) | 13,2 | C (stats basses, aura +5 ATK en contrepartie) |
+| Novice du dojo | 28,0 | **B** (était D par défaut) |
+| Herboriste du dojo | 28,0 | **B** (était D) |
+| Vieux maître d'armes | 25,0 | **C** (était D) |
+| Infirmier de campagne | 21,3 | **C** (était D) |
+| Moine apothicaire | 19,3 | D |
+| Élève turbulent | 15,0 | D |
+
+À savoir :
+- Les **Généraux** (21 et 23 points) sont sous la fourchette B (25-30), comme les cinq Généraux de départ (14 à 23) : leur puissance est dans le passif.
+- Les **sorts et bâtiments** n'ont pas de budget chiffré dans la charte : leur tier reste D par défaut, **à décider par Romain** (les Entretiens, qui donnent +8/+10 et 2 cartes pour 2 énergie, sont probablement au-dessus d'une commune).
+- Deux cartes de départ existantes dépassent aussi 20 points (Maître d'armes 21,5 et Arquebusier 22,3), avant ce travail ; non touchées.

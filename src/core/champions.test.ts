@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { ANALECTS, APOTHECARY, CONFU_DECK, HERBALIST, HERBS, HIPPO_DECK, IPOKURA, KOSHI, LYN_DECK, MENCIUS, NOVICE, TEAHOUSE, TEA_CEREMONY, YAN_HUI, ZENGZI } from "../data/champions";
+import { ANALECTS, APOTHECARY, CHAMPION_CARDS, CONFU_DECK, HERBALIST, HERBS, HIPPO_DECK, IPOKURA, KOSHI, LYN_DECK, MENCIUS, NOVICE, TEAHOUSE, TEA_CEREMONY, YAN_HUI, ZENGZI } from "../data/champions";
+import { COLLECTION } from "../data/collection";
 import { starterDeckOf } from "../data/starters";
+import { tierOf } from "./tiers";
 import { validateDeck } from "./deckrules";
 import { beginTurn, endTurn, hurtUnit, newGame, playCard, summonUnit } from "./engine";
 import type { CardDef, GameState } from "./types";
@@ -160,5 +162,17 @@ describe("Hippo gras and Lyn Cena", () => {
     expect(confu).toBeGreaterThan(lyn);
     expect(hippo).toBeGreaterThan(0.35);
     expect(lyn).toBeLessThan(0.65);
+  });
+});
+
+describe("the champions' cards respect the rarity chart (stat points per energy, docs/design/15)", () => {
+  const MAX = { D: 20, C: 25, B: 30, A: 35, S: Infinity } as const;
+  it("every ordinary unit fits the points allowed by its tier (Generals follow their own rule)", () => {
+    for (const def of CHAMPION_CARDS) {
+      if (def.kind === "spell" || def.kind === "building" || def.rank === "general") continue;
+      const card = COLLECTION.find((c) => c.id === def.id)!;
+      const points = (card.attack + card.hp) / card.cost;
+      expect(points, `${card.name}: ${points.toFixed(1)} pts/energy, tier ${tierOf(card)}`).toBeLessThanOrEqual(MAX[tierOf(card)]);
+    }
   });
 });

@@ -35,4 +35,9 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "sa-cuirassier": "B",
   "sa-shogun-rider": "B",
   "sa-shogun-master": "B",
+  // League champions (docs/design/28): the tier follows the stat points per energy (docs/design/15), the stats stay as tuned.
+  "sa-novice": "B", // 28 pts/energy
+  "sa-herbalist": "B", // 28
+  "sa-old-master": "C", // 25
+  "sa-field-nurse": "C", // 21.3
 };
