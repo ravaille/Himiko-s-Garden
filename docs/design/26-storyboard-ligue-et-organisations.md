@@ -22,7 +22,7 @@ Pour le lore : une région compte 2 à 4 départements (au niveau régional on v
 |---|---|---|
 | **Département** | **5 champions**, professeurs locaux, gardiens d'un **certificat**. Chacun a un **bras droit**, parfois un **élève** en plus, à vaincre avant le test ultime (le champion). | Les duels sont **délibérément un peu plus durs** : ce sont des tests (des dojos locaux qui valident que le joueur est prêt pour le niveau régional). Battre les 5 champions **garantit à vie l'accès aux duellistes de région**. Le joueur n'est alors plus un simple joueur de loisir. |
 | **Région** | **3 champions**, chacun avec un **bras droit** et un **aspirant**. | Premiers vrais compétiteurs. La plupart des organisations s'intéressent au joueur après sa **première victoire ici**. |
-| **Pays** | **2 champions** | Affrontables seulement après avoir battu les 3 champions régionaux. Le joueur commence à être connu. **L'un des deux champions change de nom pour devenir le rival du joueur** au cours du jeu. Les deux champions nationaux sont conviés aux Worlds. |
+| **Pays** | **2 champions** | Affrontables seulement après avoir battu les 3 champions régionaux. Le joueur commence à être connu. **L'un des deux champions change de nom pour devenir le rival du joueur, Xela,** au cours du jeu. Les deux champions nationaux sont conviés aux Worlds. |
 | **Worlds** | **16 participants** (8 pays × 2 champions), **1 champion** | Un seul tournoi. Le champion actuel est **Aglom (= Olga)** ; le temps que le joueur arrive, ce sera **Lai Shi** (voir calendrier). |
 
 ### Règle « on prend la place du champion »
@@ -34,7 +34,7 @@ Le certificat d'un département est un **objet d'inventaire** (le plus simple). 
 ## Chronologie (le temps passe pendant que le joueur progresse)
 1. **Début** : Olga a pris sa retraite dans son **village natal**, comme un papi normal. Il veut du repos : les organisations le **harcèlent**. (Il ne tient pas de boutique.)
 2. Le joueur monte les départements. 
-3. **Quand il devient champion régional**, un **tournoi mondial** a lieu (avant qu'il soit champion du pays). **Sans Aglom, son rival devient champion en titre** (Lai Shi).
+3. **Quand il devient champion régional**, un **tournoi mondial** a lieu (avant qu'il soit champion du pays). **Sans Aglom, son rival devient champion en titre** (Lai Shi, à ne pas confondre avec Xela, la rivale du joueur).
 4. Le joueur devient champion du pays, est convié aux **Worlds**.
 5. **Worlds** : le joueur y bat Lai Shi et devient **champion du monde**. **Gardener's game** lui explique alors l'origine du tournoi : une fois champion du monde, on peut aller dans un **monde alternatif** pour sauver le monde des démons.
 6. **Choix final de la faction**, puis combat final adapté :
@@ -49,7 +49,7 @@ Le certificat d'un département est un **objet d'inventaire** (le plus simple). 
 - Les noms et cartes des champions, la carte du monde et le village d'Olga sont encore **à écrire par Romain** (voir la fin).
 
 ## Précisions de Romain (2026-12-04)
-- **Le rival** : quand le joueur arrive au lieu du 2ᵉ champion national, ce champion est devenu **bras droit** et dit qu'**un nouveau champion l'a battu** : c'est le rival. (Le rival a donc pris la place avant le joueur ; il porte le nom de « nouveau champion » puis est nommé.)
+- **Le rival** : quand le joueur arrive au lieu du 2ᵉ champion national, ce champion est devenu **bras droit** et dit qu'**un nouveau champion l'a battu** : c'est le rival, **Xela** (une femme, deck Bêtes à thème). Elle a donc pris la place avant le joueur.
 - **Tier des cartes de faction** : A et S seront présents. **TODO**, cartes à écrire par Romain.
 - **Perte de titre** : **seulement narratif**, dans les dialogues, pour l'instant. Aucune règle de code.
 - **Le tournoi mondial manqué** : narratif lui aussi. Il explique que Lai Shi est n°1 et plus Aglom, et montre que **le temps passe et que le monde bouge** pendant que le joueur joue.
