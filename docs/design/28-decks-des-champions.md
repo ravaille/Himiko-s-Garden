@@ -120,15 +120,18 @@ Département Bêtes, deck de base : « Le Grand méchant loup ». Le type **loup
 **Pluto** : cartes « efficaces si on les laisse se poser ».
 | Carte | Grade | Coût | Stats | Effet | Tier |
 |---|---|---|---|---|---|
-| **Gronus, l'alpha de la caverne** | Général | 5 | 44/120 | Toujours actif : chaque loup (lui-même excepté) gagne **+3 ATK par loup en jeu**. | A (32,8 pts, à valider) |
-| **Ombre de loup** | - | 1 | 12/12 | Gagne **+5 ATK par autre loup** en jeu. | C (24 pts) |
-| **Hurleur des cavernes** | Lieutenant | 3 | 24/30 | À sa pose et chaque fois qu'un loup est posé : tous tes loups gagnent **+5 ATK** pour de bon. | C |
-| **Allégorie de la caverne** (sort) | - | 2 | - | Chaque loup gagne **+8 ATK par loup** en jeu pour de bon. | D (sort) |
-Deck : Gronus ×1, Hurleur ×2, Allégorie ×2, Ombre ×3, plus le deck de base Bêtes.
+| **Gronus, l'alpha de la caverne** | Général | 5 | 44/120 | Chaque loup gagne **+3 ATK par loup en jeu**. **Au début de chaque tour, invoque un Louveteau.** | A (32,8 pts, à valider) |
+| **Ombre de loup** | - | 1 | 9/9 | **+5 ATK par autre loup** en jeu. | C (passif fort, 18 pts) |
+| **Loup des cavernes** | - | 2 | 10/8 | À sa pose, invoque un Louveteau. | D |
+| **Hurleur des cavernes** | Lieutenant | 3 | 20/26 | À sa pose et à chaque loup posé : tous tes loups gagnent **+5 ATK** pour de bon. | C |
+| **Vieux loup des cavernes** | Colonel | 4 | 20/30 | Tous les 2 tours, invoque un Louveteau. | C |
+| **Appel de la meute** (sort) | - | 1 | - | Invoque un Louveteau et pioche 1 carte. | D |
+| **Allégorie de la caverne** (sort) | - | 2 | - | Chaque loup gagne **+6 ATK par loup** en jeu, pour de bon. | D |
+Deck : Gronus, Hurleur ×2, Vieux loup ×2, Allégorie ×2, Ombre ×3, Loup des cavernes ×3, Appel ×3, plus 22 cartes du deck de base Bêtes.
 
-**Mike** (bras droit, humain ; deck à thème souris, clin d'œil à Mickey) : **Sauriso, chef de meute** (Général humain à oreilles de souris, 5 énergie, 30/80 : chaque souris gagne **+2 ATK par souris**) ; Souris de laboratoire (1, 5/6, **Poison 2**) ; Souris des égouts (2, 9/10, Poison 3) ; **Rat pestiféré** (lieutenant, 3, 12/22, Poison 6). Deck : Sauriso, Rat ×2, souris ×3 chacune + base Bêtes.
+**Mike** (bras droit, humain ; deck à thème souris, clin d'œil à Mickey) : **Sauriso, chef de meute** (Général humain à oreilles de souris, 5 énergie, 30/80 : chaque souris gagne **+2 ATK par souris**) ; Souris de laboratoire (1, 5/6, **Poison 2**) ; Souris des égouts (2, 9/10, Poison 3) ; **Rat pestiféré** (lieutenant, 3, 12/22, Poison 6) ; **Reine des égouts** (colonel, 4, 16/30, Poison 4, tous les 2 tours invoque un **Souriceau** 5/4 Poison 2) ; **Invasion de souris** (sort, 2 : invoque 2 Souriceaux).
 
-**Xela** (élève de Pluto ; **première rencontre avec la rivale**) : la **seule élève avec un Général** ; deck Célérité / agro allégé, thème qui changera à chaque rencontre. **Lupa, la louve rouge** (Général, 5, 30/75 : tes bêtes de coût ≤ 2 ont **Célérité**) ; Jeune croc (2, 14/9) ; **Louvette rouge** (colonel, 3, 18/14, Célérité, +5 ATK à chaque kill).
+**Xela** (élève de Pluto ; **première rencontre avec la rivale**) : la **seule élève avec un Général** ; deck Célérité / agro allégé, thème qui changera à chaque rencontre. **Lupa, la louve rouge** (Général, 5, 30/75 : tes bêtes de coût ≤ 2 ont **Célérité**) ; Jeune croc (2, 14/9) ; **Louvette rouge** (colonel, 3, 18/14, Célérité, +5 ATK à chaque kill) ; **Louveteau enragé** (1, 8/5, Célérité) ; **Ruée** (sort, 2 : une de tes bêtes gagne +4 ATK et attaque une fois de plus).
 
-**Mécanique ajoutée : Poison N** (mot-clé) : une carte blessée (et pas tuée) par une carte à Poison perd N PV au début de chacun de ses 3 prochains tours (relancé à chaque blessure).
-**Idée de Romain à garder** : des cartes dont la force dépend de leurs PV pleins (pas codé : il faudrait une condition « PV au maximum »).
+**Mécanique ajoutée : Poison N** (mot-clé) : une carte blessée (et pas tuée) par une carte à Poison N perd N PV au début de chacun de ses 3 prochains tours (relancé à chaque blessure). Validé par Romain.
+**Idée de Romain, pour Gall Ill laid** : des cartes dont la force dépend de leurs PV pleins (il faudra une condition « PV au maximum »).

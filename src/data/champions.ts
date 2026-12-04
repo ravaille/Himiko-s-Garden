@@ -148,12 +148,15 @@ const perMouse = (n: number, others = false): Amount => ({ per: n, of: { of: "al
 
 export const GRONUS = beastUnit("gen-gronus", "Gronus, l'alpha de la caverne", 5, 44, 120, "brave", WO, {
   rank: "general",
-  effects: [{ on: "passive", do: [{ kind: "aura", to: "allies", where: wolfPack, attack: perWolf(3) }] }],
+  effects: [
+    { on: "passive", do: [{ kind: "aura", to: "allies", where: wolfPack, attack: perWolf(3) }] },
+    { on: "turnStart", do: [{ kind: "summon", card: B.PUP_TOKEN }] },
+  ],
 });
-export const WOLF_SHADOW = beastUnit("be-wolf-shadow", "Ombre de loup", 1, 12, 12, "brave", WO, {
+export const WOLF_SHADOW = beastUnit("be-wolf-shadow", "Ombre de loup", 1, 9, 9, "brave", WO, {
   effects: [{ on: "passive", do: [{ kind: "aura", to: "self", attack: perWolf(5, true) }] }],
 });
-export const CAVE_HOWLER = beastUnit("be-cave-howler", "Hurleur des cavernes", 3, 24, 30, "brave", WO, {
+export const CAVE_HOWLER = beastUnit("be-cave-howler", "Hurleur des cavernes", 3, 20, 26, "brave", WO, {
   rank: "lieutenant",
   effects: [
     { on: "play", do: [{ kind: "buff", to: "allies", where: wolfPack, attack: 5 }] },
@@ -161,7 +164,15 @@ export const CAVE_HOWLER = beastUnit("be-cave-howler", "Hurleur des cavernes", 3
   ],
 });
 const spellOf = (id: string, name: string, cost: number, types: string[], spec: CardDef["spell"]): CardDef => ({ id, name, cost, attack: 0, hp: 0, personality: "none", kind: "spell", types, spell: spec });
-export const CAVE_ALLEGORY = spellOf("be-cave-allegory", "Allégorie de la caverne", 2, BE, { do: [{ kind: "buff", to: "allies", where: wolfPack, attack: perWolf(8) }] });
+export const CAVE_WOLF = beastUnit("be-cave-wolf", "Loup des cavernes", 2, 10, 8, "brave", WO, {
+  effects: [{ on: "play", do: [{ kind: "summon", card: B.PUP_TOKEN }] }],
+});
+export const OLD_CAVE_WOLF = beastUnit("be-old-cave-wolf", "Vieux loup des cavernes", 4, 20, 30, "brave", WO, {
+  rank: "colonel",
+  effects: [{ on: "turnStart", every: 2, do: [{ kind: "summon", card: B.PUP_TOKEN }] }],
+});
+export const PACK_CALL = spellOf("be-pack-call", "Appel de la meute", 1, BE, { do: [{ kind: "summon", card: B.PUP_TOKEN }, { kind: "draw", count: 1 }] });
+export const CAVE_ALLEGORY = spellOf("be-cave-allegory", "Allégorie de la caverne", 2, BE, { do: [{ kind: "buff", to: "allies", where: wolfPack, attack: perWolf(6) }] });
 
 // Mike's right hand: a human with mouse ears whose deck is mice with poison.
 export const SAURISO = beastUnit("gen-sauriso", "Sauriso, chef de meute", 5, 30, 80, "brave", MO, {
@@ -169,8 +180,14 @@ export const SAURISO = beastUnit("gen-sauriso", "Sauriso, chef de meute", 5, 30,
   rank: "general",
   effects: [{ on: "passive", do: [{ kind: "aura", to: "allies", where: mousePack, attack: perMouse(2) }] }],
 });
+export const MOUSELING = beastUnit("be-mouseling", "Souriceau", 0, 5, 4, "none", MO, { token: true, kw: { poison: 2 } });
 export const LAB_MOUSE = beastUnit("be-lab-mouse", "Souris de laboratoire", 1, 5, 6, "none", MO, { kw: { poison: 2 } });
 export const SEWER_MOUSE = beastUnit("be-sewer-mouse", "Souris des égouts", 2, 9, 10, "brave", MO, { kw: { poison: 3 } });
+export const SEWER_QUEEN = beastUnit("be-sewer-queen", "Reine des égouts", 4, 16, 30, "brave", MO, {
+  rank: "colonel", kw: { poison: 4 },
+  effects: [{ on: "turnStart", every: 2, do: [{ kind: "summon", card: MOUSELING }] }],
+});
+export const INFESTATION = spellOf("be-infestation", "Invasion de souris", 2, BE, { do: [{ kind: "summon", card: MOUSELING, count: 2 }] });
 export const PLAGUE_RAT = beastUnit("be-plague-rat", "Rat pestiféré", 3, 12, 22, "brave", MO, { rank: "lieutenant", kw: { poison: 6 } });
 
 // Xela's first appearance: fast and aggressive, with a General of her own.
@@ -178,6 +195,8 @@ export const LUPA = beastUnit("gen-lupa", "Lupa, la louve rouge", 5, 30, 75, "br
   rank: "general",
   effects: [{ on: "passive", do: [{ kind: "grantKeyword", to: "allies", where: { race: "beast", maxCost: 2 }, keyword: "haste" }] }],
 });
+export const RAGING_PUP = beastUnit("be-raging-pup", "Louveteau enragé", 1, 8, 5, "brave", WO, { kw: { haste: true } });
+export const RUSH = spellOf("be-rush", "Ruée", 2, BE, { target: "allyUnit", do: [{ kind: "buff", to: "chosen", attack: 4 }, { kind: "extraAttack" }] });
 export const YOUNG_FANG = beastUnit("be-young-fang", "Jeune croc", 2, 14, 9, "brave", WO);
 export const RED_PUP = beastUnit("be-red-pup", "Louvette rouge", 3, 18, 14, "brave", WO, {
   rank: "colonel", kw: { haste: true },
@@ -190,7 +209,9 @@ export const CHAMPION_CARDS: CardDef[] = [
   JOHN_RED, TURBULENT, BAMBOO,
   SAKURA, XIANTHON, SOPHIST, QUESTIONER, REFUTATION, SERENE_CONDEMNED, AGORA,
   KUSENOFON, MERCENARY, HOPLITE, MARCH, ALCIBIADES, FIERY_DISCIPLE, SPEECH,
-  GRONUS, WOLF_SHADOW, CAVE_HOWLER, CAVE_ALLEGORY, SAURISO, LAB_MOUSE, SEWER_MOUSE, PLAGUE_RAT, LUPA, YOUNG_FANG, RED_PUP,
+  GRONUS, WOLF_SHADOW, CAVE_HOWLER, CAVE_ALLEGORY, CAVE_WOLF, OLD_CAVE_WOLF, PACK_CALL,
+  SAURISO, LAB_MOUSE, SEWER_MOUSE, PLAGUE_RAT, MOUSELING, SEWER_QUEEN, INFESTATION,
+  LUPA, YOUNG_FANG, RED_PUP, RAGING_PUP, RUSH,
 ];
 
 const copies = (n: number, ...cards: CardDef[]): CardDef[] => cards.flatMap((c) => Array<CardDef>(n).fill(c));
@@ -249,18 +270,18 @@ export const ALPHA_DECK: CardDef[] = [
 /** Pluto: Gronus and the wolf pack. The base cards come from the Beast starter deck. */
 export const PLUTO_DECK: CardDef[] = [
   GRONUS,
-  ...copies(2, CAVE_HOWLER, CAVE_ALLEGORY),
-  ...copies(3, WOLF_SHADOW, B.PUP, B.GREY_WOLF, B.SHE_WOLF, B.JACKAL, B.PACK_LEADER, B.BEAR, B.PANTHER, B.HOWL, B.LITTER),
+  ...copies(2, CAVE_HOWLER, CAVE_ALLEGORY, OLD_CAVE_WOLF),
+  ...copies(3, WOLF_SHADOW, CAVE_WOLF, PACK_CALL, B.PUP, B.GREY_WOLF, B.SHE_WOLF, B.PACK_LEADER, B.HOWL, B.LITTER, B.TIGER),
   ...copies(3, B.HYENA),
-  ...copies(2, B.TIGER),
 ];
 
 /** Mike, Pluto's right hand: Sauriso and the poisonous mice, weaker than his master. */
 export const MIKE_DECK: CardDef[] = [
   SAURISO,
   ...copies(2, PLAGUE_RAT),
-  ...copies(3, LAB_MOUSE, SEWER_MOUSE, B.PUP, B.GREY_WOLF, B.SHE_WOLF, B.JACKAL, B.BEAR, B.PANTHER, B.PACK_LEADER, B.HOWL, B.LITTER),
-  ...copies(2, B.HYENA, B.TIGER),
+  ...copies(2, SEWER_QUEEN),
+  ...copies(3, LAB_MOUSE, SEWER_MOUSE, INFESTATION, B.PUP, B.GREY_WOLF, B.SHE_WOLF, B.JACKAL, B.PANTHER, B.PACK_LEADER, B.HOWL, B.LITTER),
+  ...copies(2, B.HYENA),
 ];
 
 /** Xela (Pluto's student, the rival's first appearance): fast beasts, the only student with a General. */
@@ -268,6 +289,6 @@ export const XELA_DECK: CardDef[] = [
   LUPA,
   ...copies(2, RED_PUP),
   ...copies(3, YOUNG_FANG, B.PUP, B.JACKAL, B.HYENA, B.GREY_WOLF, B.PANTHER, B.TIGER, B.BEAR, B.HOWL, B.LITTER),
-  ...copies(3, B.PACK_LEADER),
-  ...copies(2, B.SHE_WOLF, B.BUNNY),
+  ...copies(3, RUSH, RAGING_PUP),
+  ...copies(1, B.SHE_WOLF),
 ];

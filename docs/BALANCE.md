@@ -262,3 +262,13 @@ Cible : Pluto 60-70 %, Mike 50-55 %, Xela 45-50 %.
 | 3 | Ombre 8/8 → 12/12 · Hurleur 20/26 → 24/30 · Gronus aura +6 → +3 par loup (valeur voulue) | **63 %** | **49 %** | **51 %** |
 | 4 | Louvette 20/16 → 18/14 | 63 % | 49 % | 51 % (aucun effet mesurable) |
 Diagnostic : Gronus (1 exemplaire, 5 énergie) pèse presque rien dans la simulation ; la force du deck vient de l'Ombre et du Hurleur. Contre Pluto : Mike 39 %, Xela 36 %. Valeurs finales = essai 4. Xela est à 51 % (cible 45-50 %), Mike 49 % (cible 50-55 %) : à ajuster si Romain le veut.
+
+### Suite n°16 : vérification de Gronus et nouvelles cartes (2026-12-04)
+Romain doutait que le passif de Gronus serve. Mesure sur 400 parties du deck de Pluto (version du tableau ci-dessus) : le passif **est actif** (+15,8 ATK en moyenne sur les loups quand il est là), mais Gronus n'est **joué que dans 27 % des parties** (1 exemplaire, tour 5 en moyenne) et il n'y avait en moyenne **1,8 loup** sur le terrain. D'où l'effet invisible. Correctifs : 7 cartes de loups ou de souris en plus et un jeton de Louveteau par tour pour Gronus.
+| # | Changement (avant → après) | Pluto | Mike | Xela |
+|---|---|---|---|---|
+| 5 | Nouvelles cartes (Loup des cavernes, Vieux loup, Appel de la meute ; Reine des égouts, Invasion ; Louveteau enragé, Ruée) ; Gronus invoque un Louveteau par tour ; Pluto remplace Chacal/Ours/Panthère/Hyène | **78 %** | 54 % | 53 % |
+| 6 | Ombre 12/12 → 9/9 · Loup des cavernes 12/10 → 10/8 | 72 % | 54 % | 53 % |
+| 7 | Hurleur 24/30 → 20/26 · Vieux loup 24/34 → 20/30 | 71 % | 54 % | 53 % |
+| 8 | Allégorie +8 → +6 par loup · Louveteau enragé 10/5 → 8/5 · Ruée +6 → +4 | **71 %** | **54 %** | **52 %** |
+Après : 3,0 loups en moyenne sur le terrain, +17,6 ATK sur les loups quand Gronus est là. Valeurs finales = essai 8. Pluto bat Mike 65 % et Xela 68 %. Pluto un peu au-dessus de 70 % ; Xela 52 % (cible 45-50 %) : pas touchée sans accord de Romain. Gronus reste « rarement tiré » : c'est le lot d'un Général à un exemplaire.

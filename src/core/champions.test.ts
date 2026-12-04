@@ -172,7 +172,7 @@ describe("the champions' cards respect the rarity chart (stat points per energy,
   const MAX = { D: 20, C: 25, B: 30, A: 35, S: Infinity } as const;
   it("every ordinary unit fits the points allowed by its tier (Generals follow their own rule)", () => {
     for (const def of CHAMPION_CARDS) {
-      if (def.kind === "spell" || def.kind === "building" || def.rank === "general") continue;
+      if (def.kind === "spell" || def.kind === "building" || def.rank === "general" || def.token) continue;
       const card = COLLECTION.find((c) => c.id === def.id)!;
       const points = (card.attack + card.hp) / card.cost;
       expect(points, `${card.name}: ${points.toFixed(1)} pts/energy, tier ${tierOf(card)}`).toBeLessThanOrEqual(MAX[tierOf(card)]);
