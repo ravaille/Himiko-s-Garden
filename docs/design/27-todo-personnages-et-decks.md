@@ -10,7 +10,7 @@ Légende : ⬜ à proposer · 🟡 proposé, en attente de Romain · ✅ validé
 | | Champion | Archétype | Reste à faire |
 |---|---|---|---|
 | ✅ | ~~Lucious Confu~~, ~~Hippo gras~~, ~~Lyn Cena~~ (voir [28](28-decks-des-champions.md)) | Samouraïs | **fait** |
-| ⬜ | **Full Crate** (Socrate) | Ronins | idem |
+| 🟡 | **Full Crate** (Socrate) | Ronins (nouveau Général : Kojiro revient à une organisation, Musashi à Lai Shi) | proposé le 2026-12-04, en attente ; puis bras droit et élève |
 | ⬜ | **Pluto** (Platon) | Bêtes (grand méchant loup) | idem |
 | ⬜ | **Henri tôtes** (Aristote) | Ninjas | idem **+ l'archétype Ninjas lui-même** |
 | ⬜ | **Gall Ill laid** (Galilée) | Démons (alchimiste) | idem |
