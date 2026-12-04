@@ -46,11 +46,20 @@ Le certificat d'un département est un **objet d'inventaire** (le plus simple). 
 - `StoryState` : faction choisie (aucune jusqu'au choix final), certificats, champions vaincus par niveau, titre de champion actuel.
 - Données `src/data/league.ts` : département → champions → bras droit / élève ; région → champions → bras droit / aspirant ; pays → 2 champions. Chaque combattant a un **deck** (cartes) et un **niveau de difficulté** (les tests départementaux un peu plus durs).
 - Quêtes de faction : donnent Général et gradés (cartes **hors decks de départ**, à définir par Romain).
-- Les noms et cartes des champions, la carte du monde et le village d'Olga sont encore **à écrire par Romain**.
+- Les noms et cartes des champions, la carte du monde et le village d'Olga sont encore **à écrire par Romain** (voir la fin).
 
-## À préciser (Romain)
-- **Le rival** : lequel des deux champions nationaux, et à quel moment change-t-il de nom ?
-- **Les cartes** de chaque faction (Général et gradés), et leur tier (probablement A ou S pour les Généraux de faction, à confirmer).
-- **Comment un duel peut redonner le titre à un adversaire** (règles exactes de la perte de titre, si on la code).
-- **Le moment exact du tournoi mondial** (avant le champion du pays) : le joueur y participe-t-il ? (D'après le storyboard : non, il n'est pas encore champion du pays.)
-- **Qui sont les « chefs du jeu »** du combat final de Gardener's game.
+## Précisions de Romain (2026-12-04)
+- **Le rival** : quand le joueur arrive au lieu du 2ᵉ champion national, ce champion est devenu **bras droit** et dit qu'**un nouveau champion l'a battu** : c'est le rival. (Le rival a donc pris la place avant le joueur ; il porte le nom de « nouveau champion » puis est nommé.)
+- **Tier des cartes de faction** : A et S seront présents. **TODO**, cartes à écrire par Romain.
+- **Perte de titre** : **seulement narratif**, dans les dialogues, pour l'instant. Aucune règle de code.
+- **Le tournoi mondial manqué** : narratif lui aussi. Il explique que Lai Shi est n°1 et plus Aglom, et montre que **le temps passe et que le monde bouge** pendant que le joueur joue.
+- **Combat final, contre qui** :
+  - Le joueur s'oppose à **Gardener's game** (il choisit Béhémoth) : il affronte des **généraux d'Himiko**, puis **Himiko** elle-même.
+  - Le joueur s'oppose au **démon primordial** (il choisit Gardener's game) : il affronte des **généraux démons**, puis le **démon primordial** (nom à trouver éventuellement).
+- Les **chefs du jeu** de la section Chronologie sont donc ces généraux. (Le mapping exact reste à écrire par Romain.)
+
+## Boss caché : Aglom
+Si le joueur a battu **Lai Shi** et lui dit qu'il est venu là parce qu'**un vieux l'a humilié quand il a commencé**, en donnant le nom du vieux (**« Olga »**), Lai Shi le reconnaît et révèle qui il est vraiment : **Aglom** (*Aglom = Olga à l'envers, avec un M en plus*). Aglom est un **boss caché**. Les conditions de déclenchement exactes (dialogue à choix, lieu, deck) sont à préciser avec Romain.
+
+## À préciser / à venir (Romain)
+Romain doit encore apporter : **les noms**, **les decks joués** par les champions, bras droits, élèves et aspirants, les cartes de faction (Général, gradés), la carte du monde, pour que l'**écosystème soit complet**. Questions ouvertes : le nom du démon primordial, les noms des généraux d'Himiko et des généraux démons, et les conditions du combat contre Aglom.
