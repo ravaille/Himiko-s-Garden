@@ -40,6 +40,7 @@
 | [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) | Décisions prises et questions ouvertes | 🟢 vivant |
 | [BALANCE.md](BALANCE.md) | Résultats de simulation d'équilibrage | 🟢 vivant |
 | [INVENTAIRE-CARTES.md](INVENTAIRE-CARTES.md) | Inventaire des cartes par archétype (tiers, grades, hors decks), généré par `scripts/inventory.ts` | 🟢 vivant |
+| [design/31-sets-et-objectifs-de-cartes.md](design/31-sets-et-objectifs-de-cartes.md) | Six sets, archétypes et objectifs de cartes | 🟢 vivant |
 | [GLOSSARY.md](GLOSSARY.md) | Vocabulaire du jeu (termes FR/EN) | 🟡 à remplir |
 | [decisions/](decisions/) | Décisions structurantes (ADR) | 🟢 |
 

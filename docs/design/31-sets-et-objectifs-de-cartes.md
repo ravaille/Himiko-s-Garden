@@ -1,0 +1,30 @@
+# Sets, archétypes et objectifs de cartes (Romain, 2026-12-05)
+
+> Décidé par Romain après la première vue d'ensemble ([INVENTAIRE-CARTES.md](../INVENTAIRE-CARTES.md), généré par `scripts/inventory.ts`).
+
+## Six sets (~200 cartes chacun, ~1200 au total)
+| Set | Archétypes | Accès |
+|---|---|---|
+| 1. Himiko's protector | Samouraïs, Ronins, Ninjas | dès le début |
+| 2. Earth invader | Squelettes, Démons | dès le début |
+| 3. Beast and creature | Loups, Souris, Lapins (lignées des Bêtes) | dès le début |
+| 4. Folklore Folks | Oni, Yūrei (spectral), Vampires | champion de département |
+| 5. Magic Academy | Classroom, Mages, Élémentaires | champion de département |
+| 6. Modern phantasy | Robots, Modern | champion de région |
+
+Démo = sets 1 à 3, environ 600 cartes. Chaque élément listé après un set est un archétype suivi délibérément.
+Noms corrigés par Claude (fautes de frappe) : « Magic Academy », « Modern phantasy ».
+**À placer (Romain)** : Guerriers (hors samouraïs et ronins, ex. Spartatouille) et Tsukumogami (bâtiments et unités, probablement Shi khan) n'ont pas encore de set.
+
+## Objectifs par archétype (minimum)
+- 2 à 10 S, 5 à 20 A, au moins 10 B, 20 C, ~20 D : **60 à 70 cartes minimum** par archétype, idéal ~100 plus tard.
+- **A, B et C répartis équitablement entre gradés et non gradés** (point le plus en retard sur les archétypes avancés).
+- Un deck = 40 cartes.
+
+## Priorités
+1. Archétypes vides : Guerriers, Mages (presque), Élémentaires et spectres, Tsukumogami.
+2. Les plus en retard : **Oni**, **Ninjas**.
+3. Le reste ensuite.
+
+## Cartes de démonstration
+Les cartes de test qui entrent dans un archétype restent. Les 14 qui n'entraient dans aucun (gardes, archer, daimyo, tengu, prêtresse, moine, sorts et bâtiments génériques…) ont été supprimées le 2026-12-05.

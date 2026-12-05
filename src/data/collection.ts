@@ -16,27 +16,22 @@ import { TEST_POOL } from "./cards";
 const TAGS: Record<string, { race: Race; types?: string[]; rank?: Rank }> = {
   "c1-recruit": { race: "human", types: ["samurai"] },
   "c1-scout": { race: "human", types: ["ninja"] },
-  "c1-gatekeeper": { race: "human", types: ["guard"] },
   "c1-novice": { race: "human", types: ["student"] },
   "c2-samurai": { race: "human", types: ["samurai"] },
   "c2-ashigaru": { race: "human", types: ["samurai"] },
   "c2-avenger": { race: "human", types: ["ronin"] },
   "c2-kunoichi": { race: "human", types: ["ninja"] },
   "c3-oni": { race: "oni", types: ["shaman"] },
-  "c3-temple": { race: "human", types: ["guard"], rank: "lieutenant" },
   "c3-companion": { race: "beast" },
-  "c3-archer": { race: "human" },
   "c4-captain": { race: "human", types: ["samurai"] },
   "c4-ronin": { race: "human", types: ["ronin"] },
   "c4-tactician": { race: "human", types: ["tutor"], rank: "lieutenant" },
   "c4-sentinel": { race: "robot", types: ["guard"], rank: "lieutenant" },
-  "c5-daimyo": { race: "human", types: ["daimyo"] },
   "c5-shadow": { race: "human", types: ["ninja"] },
   "c5-guardian": { race: "oni", types: ["guard"] },
   "c5-hunter": { race: "human", types: ["samurai"], rank: "lieutenant" },
   "c6-dragon": { race: "beast" },
   "c6-demon": { race: "demon", types: ["demon"] },
-  "c6-tengu": { race: "henge" },
   "c6-colossus": { race: "robot" },
 };
 
@@ -48,7 +43,6 @@ const KEYWORDS: Record<string, Keywords> = {
   "c3-oni": { multihit: 2 },
   "c4-ronin": { piercing: true },
   "c6-demon": { lifesteal: true },
-  "c6-tengu": { regen: 10 },
   "c5-shadow": { haste: true },
 };
 
@@ -181,8 +175,6 @@ const EFFECT_CARDS: CardDef[] = [
   fx("imp", "Imp", 1, 8, 8, "brave", "demon", [{ on: "death", do: [{ kind: "draw", count: 1 }] }], { types: ["demon"] }),
   fx("familiar", "Familier", 1, 6, 10, "passive", "demon", [{ on: "sacrifice", do: [{ kind: "buff", to: "self", attack: 10 }] }], { types: ["demon"] }),
   fx("scribe", "Scribe", 2, 10, 16, "passive", "human", [{ on: "play", do: [{ kind: "draw", count: 1 }] }], { types: ["student"] }),
-  fx("priestess", "Prêtresse", 2, 12, 18, "brave", "human", [{ on: "play", do: [{ kind: "heal", to: "ownKing", amount: 20 }] }]),
-  fx("monk", "Moine soigneur", 2, 8, 22, "passive", "human", [{ on: "turnStart", do: [{ kind: "heal", to: "allies", amount: 5 }] }]),
   fx("sprout", "Jeune pousse", 2, 12, 14, "brave", "beast", [{ on: "turnStart", do: [{ kind: "buff", to: "self", attack: 5, hp: 5 }] }]),
   fx("kamikaze", "Oni kamikaze", 2, 26, 8, "berserk", "oni", [{ on: "death", do: [{ kind: "damage", to: "enemies", amount: 10 }] }], { types: ["samurai"] }),
   fx("bomber", "Artificier", 3, 20, 24, "brave", "human", [{ on: "play", do: [{ kind: "damage", to: "facing", amount: 20 }] }], { types: ["ninja"] }),
@@ -213,9 +205,6 @@ const SPELLS: CardDef[] = [
   sp("fireball", "Boule de feu", 2, { target: "enemyAny", do: [{ kind: "damage", to: "chosen", amount: 20 }] }, { types: ["mage"] }),
   sp("chain", "Éclair en chaîne", 3, { do: [{ kind: "damage", to: "enemies", amount: 10 }] }, { types: ["mage"] }),
   sp("study", "Étude", 1, { do: [{ kind: "draw", count: 2 }] }, { types: ["mage"] }),
-  sp("blade", "Katana béni", 1, { target: "allyUnit", do: [{ kind: "buff", to: "chosen", attack: 10 }] }, { equipment: true }),
-  sp("execution", "Exécution", 3, { target: "enemyUnit", do: [{ kind: "destroy", to: "chosen" }] }),
-  sp("onsen", "Source chaude", 2, { do: [{ kind: "heal", to: "allies", amount: 15 }] }),
   sp("pact", "Pacte de sang", 1, { do: [{ kind: "damage", to: "ownKing", amount: 20 }, { kind: "summon", card: SKELETON, count: 2 }] }, { race: "demon" }),
 ];
 
@@ -226,13 +215,10 @@ function bld(id: string, name: string, cost: number, hp: number, effects: Effect
 const BUILDINGS: CardDef[] = [
   bld("mage-tower", "Tour du mage", 2, 15, [{ on: "spell", do: [{ kind: "buff", to: "slotUnit", attack: 5 }] }], { types: ["mage"] }),
   bld("crypt", "Crypte", 3, 20, [{ on: "turnStart", do: [{ kind: "summon", card: SKELETON }] }], { race: "demon" }),
-  bld("torii", "Torii", 2, 20, [{ on: "slotAttacked", do: [{ kind: "damage", to: "source", amount: 10 }] }]),
-  bld("altar", "Autel", 2, 15, [{ on: "turnStart", do: [{ kind: "heal", to: "slotUnit", amount: 5 }] }]),
 ];
 
 const DEMOLISHERS: CardDef[] = [
   fx("demolisher", "Démolisseur", 3, 24, 36, "demolisher", "human", [], { types: ["ronin"] }),
-  sp("demolition", "Démolition", 2, { target: "enemyBuilding", do: [{ kind: "destroy", to: "chosen" }] }),
 ];
 
 const SCALING: CardDef[] = [
@@ -243,7 +229,6 @@ const SCALING: CardDef[] = [
   fx("student", "Élève", 3, 18, 24, "brave", "human", [{ on: "passive", do: [{ kind: "aura", to: "self", attack: { per: 10, of: { of: "allyUnits", filter: { type: "student" }, others: true } } }] }], { types: ["student"] }),
   fx("monitor", "Délégué", 2, 10, 16, "brave", "human", [{ on: "passive", do: [{ kind: "aura", to: "self", attack: { per: 5, of: { of: "allyUnits", filter: { type: "student" }, others: true } } }] }], { types: ["student"] }),
   fx("ghoul", "Goule", 2, 10, 14, "brave", "demon", [{ on: "passive", do: [{ kind: "aura", to: "self", attack: { per: 3, of: { of: "ownGraveyard" } } }] }], { types: ["ghoul"] }),
-  fx("avenger-king", "Vengeur du Roi", 3, 20, 24, "brave", "human", [{ on: "passive", if: [{ of: { of: "ownKingPct" }, op: "<=", value: 50 }], do: [{ kind: "aura", to: "self", attack: 20 }] }]),
   fx("mirror", "Oni miroir", 3, 14, 44, "guardian", "oni", [{ on: "damaged", do: [{ kind: "damage", to: "source", amount: { pct: 25, of: "eventDamage" } }] }], { types: ["guard"] }),
 ];
 
