@@ -98,8 +98,24 @@ export const WAR_CRY = spell("sa-war-cry", "Cri de guerre", 3, { do: [{ kind: "b
 export const ARROW_RAIN = spell("sa-arrows", "Pluie de flèches", 4, { do: [{ kind: "damage", to: "enemies", amount: 10 }] });
 export const RALLY = spell("sa-rally", "Rassemblement", 3, { do: [{ kind: "draw", count: 2 }, { kind: "heal", to: "ownKing", amount: 20 }] });
 
+// ------------------------------------------------------------------ batch 1 (docs/design/32): tier C, not in any deck yet
+export const SPEARMAN = sam("sa-spearman", "Lancier ashigaru", 2, 25, 22, "assassin", { kw: { piercing: true } });
+export const MESSENGER = sam("sa-messenger", "Messager du clan", 1, 10, 10, "passive", { effects: [{ on: "play", do: [{ kind: "draw", count: 1 }] }] });
+export const SANCTUARY_KEEPER = sam("sa-sanctuary", "Gardienne du sanctuaire", 3, 24, 46, "defensive", {
+  effects: [{ on: "turnEnd", do: [{ kind: "heal", to: "mostWoundedAlly", amount: 8 }] }],
+});
+export const HORSE_ARCHER = sam("sa-horse-archer", "Archer à cheval", 3, 36, 34, "coward", { kw: { haste: true } });
+export const FRENZIED = sam("sa-frenzied", "Samouraï enragé", 2, 30, 20, "berserk", { effects: [{ on: "damaged", do: [{ kind: "buff", to: "self", attack: 5 }] }] });
+export const SWORDSMITH = sam("sa-swordsmith", "Forgeron de sabres", 3, 25, 35, "faithful", {
+  effects: [{ on: "turnStart", do: [{ kind: "buff", to: "randomAlly", attack: 10, hp: 5 }] }],
+});
+export const MORNING_DRILL = spell("sa-drill", "Entraînement matinal", 1, { target: "allyUnit", do: [{ kind: "buff", to: "chosen", attack: 12, hp: 10 }] });
+export const SENSEI_LESSON = spell("sa-lesson", "Leçon du sensei", 3, { target: "enemyUnit", do: [{ kind: "damage", to: "chosen", amount: 28 }, { kind: "heal", to: "ownKing", amount: 12 }] });
+export const WATCHTOWER = building("sa-watchtower", "Tour de guet", 2, 25, [{ on: "slotAttacked", do: [{ kind: "damage", to: "source", amount: 10 }] }]);
+
 export const SAMURAI_CARDS: CardDef[] = [
   NOBUNAGA, TOMOE, HIDEYOSHI, IEYASU, SHINGEN, KENSHIN, MASAKO, GINCHIYO, MASAMUNE, TAKEKO, KOMATSUHIME,
   ASHIGARU, ASHIGARU_ARCHER, RONIN_ERRANT, CLAN_GUARD, HORSEMAN, SOHEI, STANDARD_BEARER, ELITE_HORSEMAN, VENGEFUL_RONIN,
   ARMS_MASTER, ARQUEBUSIER, BANNER_GUARD, SHOGUN_GUARD, SEKIGAHARA, SHOGUN_ASHIGARU, SHOGUN_ERRANT, CUIRASSIER, SHOGUN_RIDER, SHOGUN_MASTER, HACHIMAN, DOJO, CASTLE, WAR_CRY, ARROW_RAIN, RALLY,
+  SPEARMAN, MESSENGER, SANCTUARY_KEEPER, HORSE_ARCHER, FRENZIED, SWORDSMITH, MORNING_DRILL, SENSEI_LESSON, WATCHTOWER,
 ];

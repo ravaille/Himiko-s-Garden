@@ -48,4 +48,14 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "ro-questioner": "C", // 24
   "gen-gronus": "A", // 32.8 pts/energy: the chart says A (to be validated by Romain)
   "be-wolf-shadow": "C", // 24 pts/energy
+  // Samurai batch 1 (docs/design/32)
+  "sa-spearman": "C",
+  "sa-messenger": "C",
+  "sa-sanctuary": "C",
+  "sa-horse-archer": "C",
+  "sa-frenzied": "C",
+  "sa-swordsmith": "C",
+  "sa-drill": "C",
+  "sa-lesson": "C",
+  "sa-watchtower": "C",
 };

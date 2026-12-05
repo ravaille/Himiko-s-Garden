@@ -5,14 +5,15 @@
 
 | # | Carte | Coût | ATQ/PV | Pts/éner. | Personnalité | Effet | Deck qui en profite |
 |---|---|---|---|---|---|---|---|
-| 1 | **Lancier ashigaru** | 2 | 22/20 | 21 | Assassin | Perforant | Lyn (agressif), Tomoe |
-| 2 | **Messager du clan** | 1 | 9/9 | 18 | Passif | À la pose : pioche 1 | Hippo, Confu, Tomoe |
-| 3 | **Gardienne du sanctuaire** | 3 | 20/38 | 19,3 | Défensif | Fin de tour : soigne l'allié le plus blessé de 8 | Lyn (n'a aucun soin), Tomoe |
-| 4 | **Archer à cheval** | 3 | 30/22 | 17,3 | Lâche | Célérité | Lyn (célérité), Olga |
-| 5 | **Samouraï enragé** | 2 | 26/16 | 21 | Berserk | Quand il est touché : +5 ATQ | Lyn, Tomoe |
-| 6 | **Forgeron de sabres** | 3 | 20/30 | 16,7 | Fidèle | À la pose : un allié au hasard gagne +10 ATQ et +5 PV | Confu, Hippo (peu de buffs offensifs) |
-| 7 | **Entraînement matinal** (sort) | 1 | - | - | - | Un allié : +10 ATQ, +8 PV | Tomoe, Lyn |
-| 8 | **Leçon du sensei** (sort) | 3 | - | - | - | Un ennemi : 22 dégâts, soigne ton roi de 10 | Confu, Hippo (aucun retrait) |
-| 9 | **Tour de guet** (bâtiment) | 2 | 0/20 | - | - | Quand l'emplacement est attaqué : 8 dégâts à l'attaquant | Hippo, Confu (défensifs) |
+| 1 | **Lancier ashigaru** | 2 | 25/22 | 23,5 | Assassin | Perforant | Lyn, Tomoe |
+| 2 | **Messager du clan** | 1 | 10/10 | 20 | Passif | À la pose : pioche 1 | Hippo, Confu, Tomoe |
+| 3 | **Gardienne du sanctuaire** | 3 | 24/46 | 23,3 | Défensif | Fin de tour : soigne l'allié le plus blessé de 8 | Lyn, Tomoe |
+| 4 | **Archer à cheval** | 3 | 36/34 | 23,3 | Lâche | Célérité | Lyn, Olga |
+| 5 | **Samouraï enragé** | 2 | 30/20 | 25 | Berserk | Quand il est touché : +5 ATQ | Lyn, Tomoe |
+| 6 | **Forgeron de sabres** | 3 | 25/35 | 20 | Fidèle | **Chaque tour** : un allié au hasard gagne +10 ATQ et +5 PV | Confu, Hippo |
+| 7 | **Entraînement matinal** (sort) | 1 | - | - | - | Un allié : +12 ATQ, +10 PV | Tomoe, Lyn |
+| 8 | **Leçon du sensei** (sort) | 3 | - | - | - | Un ennemi : 28 dégâts, soigne ton roi de 12 | Confu, Hippo |
+| 9 | **Tour de guet** (bâtiment) | 2 | 0/25 | - | - | Quand l'emplacement est attaqué : 10 dégâts à l'attaquant | Hippo, Confu |
 
-Tier : C pour toutes (20 à 25 pts/énergie, ou autour de 20 avec un effet).
+✅ Validé et implémenté le 2026-12-05 (`src/data/samurai.ts`), tier C. Corrections de Romain : Messager 10/10, Forgeron 25/35 avec effet à chaque tour. Les cartes sont dans la collection, pas encore dans les decks de champions (leur équilibrage reste à l'identique).
+Zones de tier : D 15 à 20, C 20 à 25 (ou 20 + passif), B 25 à 30, A ~30, S 35+.
