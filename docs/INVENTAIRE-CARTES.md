@@ -27,6 +27,72 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 |  | **Total** | 269 | 164/57/42/5/1 | 164/10/18/3/1 | 0/47/24/2/0 | 58/28/18/1/1 |
 
+## Samouraïs : liste exhaustive (61 cartes)
+
+| Carte | Type | Coût | ATQ/PV | Grade | Tier | Decks |
+|---|---|---|---|---|---|---|
+| Ashigaru | créature | 1 | 9/7 |  | D | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HENRI, HIPPO, LYN, THEO |
+| Ashigaru du shogun | créature | 1 | 15/11 |  | B | Olga |
+| Cérémonie du thé | sort | 1 | - |  | D | CONFU, HIPPO |
+| Herbes médicinales | sort | 1 | - |  | D | HIPPO |
+| Novice du dojo | créature | 1 | 12/16 |  | B | CONFU |
+| Recrue | créature | 1 | 10/10 |  | D | **hors decks** |
+| Archer ashigaru | créature | 2 | 22/11 |  | D | dépt:Tomoe Gozen, la juste, HIPPO, LYN |
+| Ashigaru | créature | 2 | 20/20 |  | D | **hors decks** |
+| Coup de bambou | sort | 2 | - |  | D | LYN |
+| Dojo | bâtiment | 2 | 0/15 |  | D | Olga, dépt:Tomoe Gozen, la juste, LYN |
+| Élève turbulent | créature | 2 | 16/14 |  | D | LYN |
+| Garde de clan | créature | 2 | 11/23 |  | D | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HENRI, HIPPO, LYN, THEO |
+| Herboriste du dojo | créature | 2 | 24/32 |  | B | HIPPO |
+| Les Entretiens | sort | 2 | - |  | D | CONFU, HIPPO |
+| Maison de thé | bâtiment | 2 | 0/15 |  | D | CONFU, HIPPO |
+| Porte-étendard | créature | 2 | 13/13 |  | D | Olga, dépt:Tomoe Gozen, la juste, ALEX, CONFU, HIPPO, LYN |
+| Samouraï du shogun | créature | 2 | 29/22 |  | B | Olga |
+| Samouraï errant | créature | 2 | 22/18 |  | D | **hors decks** |
+| Samouraï errant | créature | 2 | 20/14 |  | D | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HIPPO, LYN, THEO |
+| Serment du médecin | sort | 2 | - |  | D | HIPPO |
+| Vieux maître d'armes | créature | 2 | 24/26 |  | C | CONFU |
+| Yan Hui, le disciple modèle | créature | 2 | 20/26 | Lieutenant | C | CONFU |
+| Arquebusier | créature | 3 | 40/27 |  | C | dépt:Tomoe Gozen, la juste, LYN |
+| Cavalier | créature | 3 | 31/22 |  | D | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HIPPO, LYN, THEO |
+| Cavalier cuirassé | créature | 3 | 43/36 |  | B | Olga |
+| Cavalier d'élite | créature | 3 | 32/27 |  | D | dépt:Tomoe Gozen, la juste, LYN |
+| Cavalier du shogun | créature | 3 | 44/36 |  | B | Olga |
+| Cri de guerre | sort | 3 | - |  | D | Olga, dépt:Tomoe Gozen, la juste, LYN |
+| Date Masamune | créature | 3 | 40/15 | Lieutenant | C | Olga |
+| Infirmier de campagne | créature | 3 | 24/40 |  | C | HIPPO |
+| Komatsuhime | créature | 3 | 20/30 | Lieutenant | C | Olga |
+| Moine apothicaire | créature | 3 | 22/36 |  | D | CONFU |
+| Moine guerrier | créature | 3 | 16/36 |  | D | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HENRI, HIPPO, LYN, THEO |
+| Nakano Takeko | créature | 3 | 25/30 | Lieutenant | C | Olga |
+| Rassemblement | sort | 3 | - |  | D | dépt:Tomoe Gozen, la juste |
+| Ronin vengeur | créature | 3 | 27/29 |  | C | **hors decks** |
+| Tachibana Ginchiyo | créature | 3 | 35/25 | Lieutenant | C | Olga |
+| Veilleur | créature | 3 | 18/28 |  | D | **hors decks** |
+| Zengzi, gardien des rites | créature | 3 | 24/40 | Lieutenant | C | CONFU |
+| Capitaine | créature | 4 | 40/40 | Colonel | C | **hors decks** |
+| Château | bâtiment | 4 | 0/40 |  | B | **hors decks** |
+| Garde de bannière | créature | 4 | 45/50 |  | B | Olga |
+| Garde du shogun | créature | 4 | 60/60 |  | A | Olga |
+| Hojo Masako | créature | 4 | 15/45 | Colonel | C | **hors decks** |
+| Maître d'armes | créature | 4 | 36/50 |  | C | dépt:Tomoe Gozen, la juste |
+| Maître d'armes du shogun | créature | 4 | 54/49 |  | B | Olga |
+| Mencius, le bon naturel | créature | 4 | 26/48 | Colonel | C | CONFU |
+| Pluie de flèches | sort | 4 | - |  | B | **hors decks** |
+| Tokugawa Ieyasu, le patient | créature | 4 | 15/60 | Colonel | C | Olga |
+| Champion de Sekigahara | créature | 5 | 80/75 |  | A | Olga |
+| Chasseur de démons | créature | 5 | 55/45 | Lieutenant | C | **hors decks** |
+| John, le rouge | créature | 5 | 26/40 | Colonel | C | LYN |
+| Kōshi, le maître des rites | créature | 5 | 34/90 | Général | B | CONFU |
+| Maître Ipokura, le médecin du dojo | créature | 5 | 36/95 | Général | B | HIPPO |
+| Takeda Shingen, le tigre de Kai | créature | 5 | 25/55 | Colonel | C | **hors decks** |
+| Tomoe Gozen, la juste | créature | 5 | 30/70 | Général | B | dépt:Tomoe Gozen, la juste |
+| Toyotomi Hideyoshi, le charmeur | créature | 5 | 20/60 | Général | B | **hors decks** |
+| Uesugi Kenshin, le dragon d'Echigo | créature | 5 | 40/40 | Colonel | C | Olga |
+| Hachiman, dieu de la guerre | créature | 6 | 120/100 |  | S | **hors decks** |
+| Oda Nobunaga, le shogun | créature | 6 | 40/90 | Général | A | Olga |
+| Shogun Ashikaga | créature | 7 | 60/80 | Général | B | **hors decks** |
+
 ## Ninjas : liste exhaustive (19 cartes)
 
 | Carte | Type | Coût | ATQ/PV | Grade | Tier | Decks |

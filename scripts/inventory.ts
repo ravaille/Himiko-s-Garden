@@ -49,12 +49,16 @@ const row = (set: string, label: string, cs: CardDef[]) =>
 for (const a of ARCHS) row(a.set, a.label, cards.filter((c) => archOf(c) === a));
 row("", "**Total**", cards);
 
-const nin = cards.filter((c) => archOf(c).label === "Ninjas");
 const kind = (c: CardDef) => (c.kind === "spell" ? "sort" : c.kind === "building" ? "bâtiment" : "créature");
 const rk = (c: CardDef) => ({ general: "Général", colonel: "Colonel", lieutenant: "Lieutenant" } as Record<string, string>)[c.rank ?? ""] ?? "";
-console.log(`\n## Ninjas : liste exhaustive (${nin.length} cartes)\n`);
-console.log("| Carte | Type | Coût | ATQ/PV | Grade | Tier | Decks |\n|---|---|---|---|---|---|---|");
-for (const c of [...nin].sort((a, b) => (a.cost - b.cost) || a.name.localeCompare(b.name))) {
-  const d = decksOf(c.id);
-  console.log(`| ${c.name} | ${kind(c)} | ${c.cost} | ${c.kind === "spell" ? "-" : c.kind === "building" ? `0/${c.hp}` : `${c.attack}/${c.hp}`} | ${rk(c)} | ${tierOf(c)} | ${d.length ? d.join(", ") : "**hors decks**"} |`);
+function detail(label: string): void {
+  const cs = cards.filter((c) => archOf(c).label === label);
+  console.log(`\n## ${label} : liste exhaustive (${cs.length} cartes)\n`);
+  console.log("| Carte | Type | Coût | ATQ/PV | Grade | Tier | Decks |\n|---|---|---|---|---|---|---|");
+  for (const c of [...cs].sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name))) {
+    const d = decksOf(c.id);
+    console.log(`| ${c.name} | ${kind(c)} | ${c.cost} | ${c.kind === "spell" ? "-" : c.kind === "building" ? `0/${c.hp}` : `${c.attack}/${c.hp}`} | ${rk(c)} | ${tierOf(c)} | ${d.length ? d.join(", ") : "**hors decks**"} |`);
+  }
 }
+detail("Samouraïs");
+detail("Ninjas");
