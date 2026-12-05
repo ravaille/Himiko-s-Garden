@@ -33,23 +33,24 @@ Règle de Romain : ambitieux sur les stats **ou** sur le passif, pas les deux ; 
 Honda : ses stats baissent (30/60 → 26/52) parce qu'il a maintenant un passif de soin.
 Noms de Romain encore disponibles pour de futures cartes : Hideyoshi (autre général) ; colonels Ieyasu, Shingen, Kenshin, Masako et commandants Ginchiyo, Masamune, Takeko, Komatsuhime (déjà faits : voir la liste).
 
-# Lot 3 : 7 cartes A et 4 cartes S (🟡 proposition du 2026-12-06)
+# Lot 3 : 7 cartes A et 4 cartes S (✅ validé et implémenté le 2026-12-06)
 
-Objectif de Romain : 10 A et 5 S pour les Samouraïs, moitié gradés, moitié non gradés, 1 à 2 sorts en A et un sort en S, de l'original, en lien avec les decks existants.
-Départ : A = 3 (Garde du shogun, Sekigahara, Nobunaga), S = 1 (Hachiman). À ajouter : 7 A (4 gradés, 3 non gradés dont 2 sorts) et 4 S (2 gradés, 2 non gradés dont 1 sort). Zones : A ~30 pts avec passif, S 35+.
+Objectif de Romain : 10 A et 5 S pour les Samouraïs, moitié gradés, moitié non gradés, 1 à 2 sorts en A et un en S. Résultat : A = 10 (5 gradés, 5 non gradés), S = 5 (2 gradés, 3 non gradés).
+Corrections de Romain appliquées : passifs du Héraut et de Jūbei échangés, Héraut doublé et coût 2, Ōishi +20, Kawanakajima « tous les samouraïs attaquent » avec coût +1, Armure renommée, Kiyomori refait (« pour chaque mort »), Vent divin renommé.
 
-| Tier | Carte | Grade | Coût | ATQ/PV | Pts | Personnalité | Effet | Deck |
-|---|---|---|---|---|---|---|---|---|
-| A | **Héraut du shogun** | - | 1 | 16/14 | 30 | Fidèle | À la pose : tous les samouraïs alliés gagnent +10 ATQ | Olga, Tomoe, Lyn |
-| A | **Yagyū Jūbei, l'œil unique** | Lieutenant | 2 | 30/30 | 30 | Rancunier | Quand il est touché, il inflige 15 dégâts à l'attaquant | Lyn, Olga |
-| A | **Ōishi Kuranosuke, chef des quarante-sept** | Colonel | 3 | 30/54 | 28 | Fidèle | Quand un samouraï allié meurt : tous les samouraïs alliés gagnent +6 ATQ | Tomoe, Olga |
-| A | **Saigō Takamori, le dernier samouraï** | Colonel | 4 | 44/64 | 27 | Brave | Quand il meurt : tous les samouraïs alliés gagnent +15 ATQ et +15 PV | Tomoe, Lyn |
-| A | **Minamoto no Yoritomo, le premier shogun** | Général | 5 | 40/90 | 26 | Stratège | Début de tour : pioche un samouraï du deck. Deck 100 % samouraï | nouveau deck |
-| A | **Grande cérémonie du thé** (sort) | - | 3 | - | - | - | Soigne tous tes alliés de 20, +10 PV max, pioche 1 | Confu, Hippo |
-| A | **Charge de Kawanakajima** (sort) | - | 4 | - | - | - | Tous les samouraïs alliés gagnent +15 ATQ et +10 PV | Tomoe, Olga, Lyn |
-| S | **Armure des mille batailles** | - | 3 | 45/75 | 40 | Brave | Bushido, revient 1 fois avec tous ses PV | tous les decks samouraïs |
-| S | **Hōjō Tokimune, le vainqueur des Mongols** | Colonel | 5 | 45/90 | 27 | Défensif | Les samouraïs alliés gagnent +10 ATQ et +10 PV ; quand un allié meurt : soigne ton roi de 20 | Tomoe, Confu |
-| S | **Taira no Kiyomori, le maître de la mer** | Général | 6 | 50/100 | 25 | Stratège | Quand un samouraï allié tue une carte : il gagne +10 ATQ et +10 PV pour toujours. Deck 100 % samouraï | nouveau deck |
-| S | **Le vent divin** (sort) | - | 6 | - | - | - | Détruit toutes les cartes ennemies | Tokimune, tous |
+| Tier | Carte | Grade | Coût | ATQ/PV | Personnalité | Effet |
+|---|---|---|---|---|---|---|
+| A | **Héraut du shogun** | - | 2 | 28/32 | Fidèle | Quand il est touché : 15 dégâts à l'attaquant |
+| A | **Yagyū Jūbei, l'œil unique** | Lieutenant | 2 | 20/40 | Rancunier | À la pose : tous les samouraïs alliés gagnent +10 ATQ |
+| A | **Ōishi Kuranosuke, chef des quarante-sept** | Colonel | 3 | 30/54 | Fidèle | Quand un samouraï allié meurt : tous les samouraïs alliés, lui compris, gagnent +20 ATQ |
+| A | **Saigō Takamori, le dernier samouraï** | Colonel | 4 | 44/64 | Brave | Quand il meurt : tous les samouraïs alliés gagnent +15 ATQ et +15 PV |
+| A | **Minamoto no Yoritomo, le premier shogun** | Général | 5 | 40/90 | Stratège | Début de tour : pioche un samouraï du deck. Deck 100 % samouraï |
+| A | **Grande cérémonie du thé** (sort) | - | 3 | - | - | Soigne tous les alliés de 20, +10 PV, pioche 1 |
+| A | **Charge de Kawanakajima** (sort) | - | 5 | - | - | Tous les samouraïs alliés attaquent une seconde fois |
+| S | **Le Vétéran des mille batailles** | - | 3 | 45/75 | Brave | Bushido, revient 1 fois avec tous ses PV |
+| S | **Hōjō Tokimune, le vainqueur des Mongols** | Colonel | 5 | 45/90 | Défensif | Samouraïs alliés +10 ATQ et +10 PV ; quand un allié meurt : soigne ton roi de 20 |
+| S | **Taira no Kiyomori, le maître de la mer** | Général | 7 | 50/100 | Stratège | Perforant. Pour chaque carte qui meurt, alliée ou ennemie : +5 ATQ et +10 PV. Deck 100 % samouraï |
+| S | **Massacre divin** (sort) | - | 6 | - | - | Détruit toutes les cartes ennemies |
 
-Résultat visé : A = 10 (5 gradés, 5 non gradés), S = 5 (2 gradés, 3 non gradés).
+Notes d'interprétation (à corriger si besoin) : « échange PV et DMG » appliqué au Héraut doublé (32/28 devient 28/32) ; « Ōishi +20 » lu comme « le bonus devient +20 ATQ » (au lieu de +6) ; le Vétéran « revient » seulement s'il meurt au combat ou par un effet de son camp (règle existante de Revive).
+Moteur : l'action `extraAttack` accepte maintenant des cibles (`to`, `where`).

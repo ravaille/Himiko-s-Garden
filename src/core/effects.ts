@@ -448,6 +448,12 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       if (c.unit) c.unit.evade = true;
       return;
     case "extraAttack": {
+      if (action.to) {
+        // Every selected card attacks once more, one after the other.
+        const units = resolve(state, c, action.to, ev, false, action.where).flatMap((r) => (r.kind === "unit" && unitMatches(r.unit, action.where) ? [r.unit] : []));
+        for (const u of units) attackAgain(state, c.side, u, action.at);
+        return;
+      }
       // A card's own effect, or a spell: the card the player picked attacks one more time right now.
       const ch = c.chosen;
       const unit = c.unit ?? (ch && ch.kind === "unit" ? state.players[ch.side].board[ch.slot] : null);

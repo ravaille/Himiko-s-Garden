@@ -203,8 +203,8 @@ export type Action =
   | { kind: "duel"; fighter: Selector; foe: Selector }
   /** The carrying card cancels the next blow aimed at it (use with "attacked"). */
   | { kind: "evade" }
-  /** The carrying card attacks once more, right now. */
-  | { kind: "extraAttack"; at?: "facing" }
+  /** The carrying card attacks once more, right now; with `to` (and `where`), every card selected attacks once more instead. */
+  | { kind: "extraAttack"; at?: "facing"; to?: Selector; where?: CardFilter }
   /** Puts a copy of the carrying card on a free slot of its side. */
   | { kind: "duplicate" }
   /** Fires the "death" effects of the targets as if they had just died (they stay on the board). */

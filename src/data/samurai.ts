@@ -129,10 +129,56 @@ export const SANADA = sam("sa-sanada", "Sanada Yukimura, le dernier héros", 4, 
 });
 export const YOSHITSUNE = sam("sa-yoshitsune", "Minamoto no Yoshitsune, le prodige", 5, 48, 95, "brave", { rank: "colonel", kw: { haste: true } });
 
+// ------------------------------------------------------------------ batch 3 (docs/design/32): tiers A and S, not in any deck yet
+const SAMURAI_ALLIES = { type: "samurai" } as const;
+export const HERALD = sam("sa-herald", "Héraut du shogun", 2, 28, 32, "faithful", {
+  effects: [{ on: "damaged", do: [{ kind: "damage", to: "source", amount: 15 }] }],
+});
+export const JUBEI = sam("sa-jubei", "Yagyū Jūbei, l'œil unique", 2, 20, 40, "vengeful", {
+  rank: "lieutenant",
+  effects: [{ on: "play", do: [{ kind: "buff", to: "allies", where: SAMURAI_ALLIES, attack: 10 }] }],
+});
+export const OISHI = sam("sa-oishi", "Ōishi Kuranosuke, chef des quarante-sept", 3, 30, 54, "faithful", {
+  rank: "colonel",
+  effects: [{ on: "allyDeath", subject: SAMURAI_ALLIES, do: [{ kind: "buff", to: "allies", where: SAMURAI_ALLIES, attack: 20 }, { kind: "buff", to: "self", attack: 20 }] }],
+});
+export const SAIGO = sam("sa-saigo", "Saigō Takamori, le dernier samouraï", 4, 44, 64, "brave", {
+  rank: "colonel",
+  effects: [{ on: "death", do: [{ kind: "buff", to: "allies", where: SAMURAI_ALLIES, attack: 15, hp: 15 }] }],
+});
+export const YORITOMO = sam("gen-yoritomo", "Minamoto no Yoritomo, le premier shogun", 5, 40, 90, "strategist", {
+  rank: "general",
+  deckRule: { types: SA },
+  effects: [{ on: "turnStart", do: [{ kind: "fetch", filter: { type: "samurai" } }] }],
+});
+export const GREAT_TEA = spell("sa-great-tea", "Grande cérémonie du thé", 3, {
+  do: [{ kind: "heal", to: "allies", amount: 20 }, { kind: "buff", to: "allies", hp: 10 }, { kind: "draw", count: 1 }],
+});
+export const KAWANAKAJIMA = spell("sa-kawanakajima", "Charge de Kawanakajima", 5, { do: [{ kind: "extraAttack", to: "allies", where: SAMURAI_ALLIES }] });
+export const VETERAN = sam("sa-veteran", "Le Vétéran des mille batailles", 3, 45, 75, "brave", { kw: { bushido: true, revive: 1 } });
+export const TOKIMUNE = sam("sa-tokimune", "Hōjō Tokimune, le vainqueur des Mongols", 5, 45, 90, "defensive", {
+  rank: "colonel",
+  effects: [
+    { on: "passive", do: [{ kind: "aura", to: "allies", where: SAMURAI_ALLIES, attack: 10, hp: 10 }] },
+    { on: "allyDeath", do: [{ kind: "heal", to: "ownKing", amount: 20 }] },
+  ],
+});
+export const KIYOMORI = sam("gen-kiyomori", "Taira no Kiyomori, le maître de la mer", 7, 50, 100, "strategist", {
+  rank: "general",
+  deckRule: { types: SA },
+  kw: { piercing: true },
+  effects: [
+    { on: "allyDeath", do: [{ kind: "buff", to: "self", attack: 5, hp: 10 }] },
+    { on: "enemyDeath", do: [{ kind: "buff", to: "self", attack: 5, hp: 10 }] },
+  ],
+});
+export const DIVINE_SLAUGHTER = spell("sa-divine-slaughter", "Massacre divin", 6, { do: [{ kind: "destroy", to: "enemies" }] });
+
 export const SAMURAI_CARDS: CardDef[] = [
   NOBUNAGA, TOMOE, HIDEYOSHI, IEYASU, SHINGEN, KENSHIN, MASAKO, GINCHIYO, MASAMUNE, TAKEKO, KOMATSUHIME,
   ASHIGARU, ASHIGARU_ARCHER, RONIN_ERRANT, CLAN_GUARD, HORSEMAN, SOHEI, STANDARD_BEARER, ELITE_HORSEMAN, VENGEFUL_RONIN,
   ARMS_MASTER, ARQUEBUSIER, BANNER_GUARD, SHOGUN_GUARD, SEKIGAHARA, SHOGUN_ASHIGARU, SHOGUN_ERRANT, CUIRASSIER, SHOGUN_RIDER, SHOGUN_MASTER, HACHIMAN, DOJO, CASTLE, WAR_CRY, ARROW_RAIN, RALLY,
   SPEARMAN, MESSENGER, SANCTUARY_KEEPER, HORSE_ARCHER, FRENZIED, SWORDSMITH, MORNING_DRILL, SENSEI_LESSON, WATCHTOWER,
   SAITO, HIJIKATA, HONDA, SANADA, YOSHITSUNE,
+  HERALD, JUBEI, OISHI, SAIGO, YORITOMO, GREAT_TEA, KAWANAKAJIMA, VETERAN, TOKIMUNE, KIYOMORI, DIVINE_SLAUGHTER,
 ];

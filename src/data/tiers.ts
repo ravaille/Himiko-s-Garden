@@ -64,4 +64,16 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "sa-honda": "B",
   "sa-sanada": "B",
   "sa-yoshitsune": "B",
+  // Samurai batch 3: tiers A and S
+  "sa-herald": "A",
+  "sa-jubei": "A",
+  "sa-oishi": "A",
+  "sa-saigo": "A",
+  "gen-yoritomo": "A",
+  "sa-great-tea": "A",
+  "sa-kawanakajima": "A",
+  "sa-veteran": "S",
+  "sa-tokimune": "S",
+  "gen-kiyomori": "S",
+  "sa-divine-slaughter": "S",
 };

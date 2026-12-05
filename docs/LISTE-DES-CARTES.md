@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 281 cartes.
+Total : 292 cartes.
 
 ## Oni (20)
 
@@ -27,26 +27,31 @@ Total : 281 cartes.
 - Seigneur de guerre oni (5, 55/45, D)
 - Oni géant (6, 60/60, D)
 
-## Samouraïs (73)
+## Samouraïs (84)
 
 - Saitō Hajime, le loup de Mibu (1, 20/10, B, Lieutenant)
 - Hijikata Toshizō, le vice-commandant démon (2, 22/24, B, Lieutenant)
+- Yagyū Jūbei, l'œil unique (2, 20/40, A, Lieutenant)
 - Yan Hui, le disciple modèle (2, 20/26, C, Lieutenant)
 - Date Masamune (3, 40/15, C, Lieutenant)
 - Honda Tadakatsu, la lance jamais blessée (3, 26/52, B, Lieutenant)
 - Komatsuhime (3, 20/30, C, Lieutenant)
 - Nakano Takeko (3, 25/30, C, Lieutenant)
+- Ōishi Kuranosuke, chef des quarante-sept (3, 30/54, A, Colonel)
 - Tachibana Ginchiyo (3, 35/25, C, Lieutenant)
 - Zengzi, gardien des rites (3, 24/40, C, Lieutenant)
 - Capitaine (4, 40/40, C, Colonel)
 - Hojo Masako (4, 15/45, C, Colonel)
 - Mencius, le bon naturel (4, 26/48, C, Colonel)
+- Saigō Takamori, le dernier samouraï (4, 44/64, A, Colonel)
 - Sanada Yukimura, le dernier héros (4, 25/50, B, Colonel)
 - Tokugawa Ieyasu, le patient (4, 15/60, C, Colonel)
 - Chasseur de démons (5, 55/45, C, Lieutenant)
+- Hōjō Tokimune, le vainqueur des Mongols (5, 45/90, S, Colonel)
 - John, le rouge (5, 26/40, C, Colonel)
 - Kōshi, le maître des rites (5, 34/90, B, Général)
 - Maître Ipokura, le médecin du dojo (5, 36/95, B, Général)
+- Minamoto no Yoritomo, le premier shogun (5, 40/90, A, Général)
 - Minamoto no Yoshitsune, le prodige (5, 48/95, B, Colonel)
 - Takeda Shingen, le tigre de Kai (5, 25/55, C, Colonel)
 - Tomoe Gozen, la juste (5, 30/70, B, Général)
@@ -54,6 +59,7 @@ Total : 281 cartes.
 - Uesugi Kenshin, le dragon d'Echigo (5, 40/40, C, Colonel)
 - Oda Nobunaga, le shogun (6, 40/90, A, Général)
 - Shogun Ashikaga (7, 60/80, B, Général)
+- Taira no Kiyomori, le maître de la mer (7, 50/100, S, Général)
 - Ashigaru (1, 9/7, D)
 - Ashigaru du shogun (1, 15/11, B)
 - Cérémonie du thé (1, sort, D)
@@ -67,6 +73,7 @@ Total : 281 cartes.
 - Dojo (2, bât. 15, D)
 - Élève turbulent (2, 16/14, D)
 - Garde de clan (2, 11/23, D)
+- Héraut du shogun (2, 28/32, A)
 - Herboriste du dojo (2, 24/32, B)
 - Lancier ashigaru (2, 25/22, C)
 - Les Entretiens (2, sort, D)
@@ -87,7 +94,9 @@ Total : 281 cartes.
 - Cri de guerre (3, sort, D)
 - Forgeron de sabres (3, 25/35, C)
 - Gardienne du sanctuaire (3, 24/46, C)
+- Grande cérémonie du thé (3, sort, A)
 - Infirmier de campagne (3, 24/40, C)
+- Le Vétéran des mille batailles (3, 45/75, S)
 - Leçon du sensei (3, sort, C)
 - Moine apothicaire (3, 22/36, D)
 - Moine guerrier (3, 16/36, D)
@@ -101,7 +110,9 @@ Total : 281 cartes.
 - Maître d'armes du shogun (4, 54/49, B)
 - Pluie de flèches (4, sort, B)
 - Champion de Sekigahara (5, 80/75, A)
+- Charge de Kawanakajima (5, sort, A)
 - Hachiman, dieu de la guerre (6, 120/100, S)
+- Massacre divin (6, sort, S)
 
 ## Ronins (38)
 

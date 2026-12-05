@@ -137,6 +137,7 @@ function actionText(a: Action): string {
     case "evade":
       return "esquive le coup";
     case "extraAttack":
+      if (a.to) return `${SELECTOR[a.to]}${a.where ? ` ${filterText(a.where)}` : ""} : attaque une seconde fois`;
       return a.at === "facing" ? "attaque l'ennemi en face" : "attaque une seconde fois";
     case "duplicate":
       return "se duplique";
