@@ -39,6 +39,7 @@
 | [ROADMAP.md](ROADMAP.md) | Jalons et suivi | 🟡 à remplir après les specs |
 | [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) | Décisions prises et questions ouvertes | 🟢 vivant |
 | [BALANCE.md](BALANCE.md) | Résultats de simulation d'équilibrage | 🟢 vivant |
+| [INVENTAIRE-CARTES.md](INVENTAIRE-CARTES.md) | Inventaire des cartes par archétype (tiers, grades, hors decks), généré par `scripts/inventory.ts` | 🟢 vivant |
 | [GLOSSARY.md](GLOSSARY.md) | Vocabulaire du jeu (termes FR/EN) | 🟡 à remplir |
 | [decisions/](decisions/) | Décisions structurantes (ADR) | 🟢 |
 
