@@ -17,8 +17,6 @@ const TAGS: Record<string, { race: Race; types?: string[]; rank?: Rank }> = {
   "c1-recruit": { race: "human", types: ["samurai"] },
   "c1-scout": { race: "human", types: ["ninja"] },
   "c1-novice": { race: "human", types: ["student"] },
-  "c2-samurai": { race: "human", types: ["samurai"] },
-  "c2-ashigaru": { race: "human", types: ["samurai"] },
   "c2-avenger": { race: "human", types: ["ronin"] },
   "c2-kunoichi": { race: "human", types: ["ninja"] },
   "c3-oni": { race: "oni", types: ["shaman"] },
@@ -39,7 +37,6 @@ const TAGS: Record<string, { race: Race; types?: string[]; rank?: Rank }> = {
 const KEYWORDS: Record<string, Keywords> = {
   "c1-scout": { haste: true },
   "c2-kunoichi": { haste: true },
-  "c2-samurai": { bushido: true },
   "c3-oni": { multihit: 2 },
   "c4-ronin": { piercing: true },
   "c6-demon": { lifesteal: true },

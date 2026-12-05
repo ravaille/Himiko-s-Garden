@@ -23,8 +23,6 @@ export const TEST_POOL: CardDef[] = [
   unit("c1-scout", "Éclaireur", 1, 0.6, "assassin"),
   unit("c1-novice", "Novice", 1, 0.3, "passive"),
   // cost 2
-  unit("c2-samurai", "Samouraï errant", 2, 0.55, "brave"),
-  unit("c2-ashigaru", "Ashigaru", 2, 0.5, "defensive"),
   unit("c2-avenger", "Vengeur masqué", 2, 0.5, "vengeful"),
   unit("c2-kunoichi", "Kunoichi", 2, 0.55, "assassin"),
   // cost 3
