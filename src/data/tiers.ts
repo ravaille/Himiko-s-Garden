@@ -76,4 +76,17 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "sa-tokimune": "S",
   "gen-kiyomori": "S",
   "sa-divine-slaughter": "S",
+  // Ronin batch 1 (docs/design/33): tier C
+  "ro-pilgrim": "C",
+  "ro-bounty": "C",
+  "ro-lone-archer": "C",
+  "ro-bridge-guard": "C",
+  "ro-blind": "C",
+  "ro-scarred": "C",
+  "ro-wrist": "C",
+  "ro-inn": "C",
+  "ro-ryoma": "C",
+  "ro-tesshu": "C",
+  "ro-gensai": "C",
+  "ro-nakaoka": "C",
 };

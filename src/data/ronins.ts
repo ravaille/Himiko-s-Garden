@@ -102,8 +102,35 @@ export const RO_RESOLVE = spell("ro-resolve", "Résolution", 2, {
 });
 export const RO_TEMPLE = spell("ro-temple", "Retraite au temple", 2, { do: [{ kind: "draw", count: 2 }] });
 
+// ------------------------------------------------------------------ batch 1 (docs/design/33): tier C, not in any deck yet
+export const PILGRIM = ronin("ro-pilgrim", "Pèlerin du Tōkaidō", 1, 12, 12, "passive", { effects: [isolated(10)] });
+export const BOUNTY_HUNTER = ronin("ro-bounty", "Chasseur de primes", 2, 24, 22, "finisher", { effects: [{ on: "kill", do: [{ kind: "draw", count: 1 }] }] });
+export const LONE_ARCHER = ronin("ro-lone-archer", "Archer solitaire", 2, 28, 20, "coward", { effects: [isolated(12)] });
+export const BRIDGE_GUARD = ronin("ro-bridge-guard", "Garde du pont", 3, 24, 46, "guardian", { effects: [{ on: "attacked", do: [{ kind: "damage", to: "source", amount: 10 }] }] });
+export const BLIND_SWORDSMAN = ronin("ro-blind", "Épéiste aveugle", 3, 28, 26, "berserk", { kw: { multihit: 2 }, effects: [isolated(10)] });
+export const SCARRED_RONIN = ronin("ro-scarred", "Ronin aux mille cicatrices", 4, 30, 60, "defensive", { kw: { regen: 10 }, effects: [isolated(12)] });
+export const WRIST_STRIKE = spell("ro-wrist", "Coup au poignet", 1, { target: "enemyUnit", do: [{ kind: "buff", to: "chosen", attack: -15 }] });
+export const ROADSIDE_INN: CardDef = {
+  id: "ro-inn", name: "Auberge du bord de route", cost: 2, attack: 0, hp: 15, personality: "none", kind: "building", types: RO,
+  effects: [{ on: "turnStart", do: [{ kind: "heal", to: "ownKing", amount: 10 }] }],
+};
+export const RYOMA = ronin("ro-ryoma", "Sakamoto Ryōma, le ronin du Tosa", 1, 10, 20, "faithful", { rank: "lieutenant", effects: [{ on: "play", do: [{ kind: "draw", count: 1 }] }] });
+export const TESSHU = ronin("ro-tesshu", "Yamaoka Tesshū, le maître sans épée", 3, 24, 48, "faithful", {
+  rank: "lieutenant",
+  effects: [{ on: "turnStart", do: [{ kind: "buff", to: "self", attack: 4 }] }],
+});
+export const GENSAI = ronin("ro-gensai", "Kawakami Gensai, le tueur sans pitié", 4, 30, 46, "assassin", {
+  rank: "colonel",
+  effects: [{ on: "turnStart", do: [{ kind: "buff", to: "allies", where: { type: "ronin" }, attack: 5 }] }],
+});
+export const NAKAOKA = ronin("ro-nakaoka", "Nakaoka Shintarō, l'organisateur", 5, 36, 60, "strategist", {
+  rank: "colonel",
+  effects: [{ on: "allyKill", subject: { type: "ronin" }, do: [{ kind: "draw", count: 1 }] }],
+});
+
 export const RONIN_CARDS: CardDef[] = [
   MUSASHI, KOJIRO, HIMURA, BOKUDEN, MUNENORI, OKITA, ITTOSAI,
   RN_VAGABOND, RN_DUELIST, RN_SWORDSMAN, RN_YOJIMBO, RN_BLADE, RN_SHADOW, RN_MASTER, RN_LEGEND,
   RO_DUEL, RO_BLADE_SWAP, RO_FOCUS, RO_RESOLVE, RO_TEMPLE,
+  PILGRIM, BOUNTY_HUNTER, LONE_ARCHER, BRIDGE_GUARD, BLIND_SWORDSMAN, SCARRED_RONIN, WRIST_STRIKE, ROADSIDE_INN, RYOMA, TESSHU, GENSAI, NAKAOKA,
 ];

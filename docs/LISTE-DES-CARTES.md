@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 292 cartes.
+Total : 304 cartes.
 
 ## Oni (20)
 
@@ -114,21 +114,30 @@ Total : 292 cartes.
 - Hachiman, dieu de la guerre (6, 120/100, S)
 - Massacre divin (6, sort, S)
 
-## Ronins (38)
+## Ronins (50)
 
+- Sakamoto Ryōma, le ronin du Tosa (1, 10/20, C, Lieutenant)
 - Ito Ittosai, l'implacable (3, 24/6, C, Lieutenant)
 - Okita Soji, le prodige (3, 8/16, C, Lieutenant)
+- Yamaoka Tesshū, le maître sans épée (3, 24/48, C, Lieutenant)
 - Himura Kenshin, le vagabond (4, 25/60, B, Général)
+- Kawakami Gensai, le tueur sans pitié (4, 30/46, C, Colonel)
 - Tsukahara Bokuden, le serein (4, 10/55, C, Colonel)
 - Xianthon, l'époux impitoyable (4, 36/66, B, Colonel)
 - Yagyu Munenori, le calculateur (4, 20/40, C, Colonel)
 - Alcibiade, le transfuge (5, 24/28, C, Colonel)
 - Kusenofon, le stratège des Dix-Mille (5, 30/95, B, Général)
 - Miyamoto Musashi, le pragmatique (5, 12/60, B, Général)
+- Nakaoka Shintarō, l'organisateur (5, 36/60, C, Colonel)
 - Sakura, sage illustre (5, 40/105, B, Général)
 - Sasaki Kojiro, l'orgueilleux (5, 25/50, B, Général)
 - Concentration (1, sort, D)
+- Coup au poignet (1, sort, C)
+- Pèlerin du Tōkaidō (1, 12/12, C)
 - Ronin vagabond (1, 8/7, D)
+- Archer solitaire (2, 28/20, C)
+- Auberge du bord de route (2, bât. 15, C)
+- Chasseur de primes (2, 24/22, C)
 - Disciple fougueux (2, 10/8, D)
 - Discours enflammé (2, sort, D)
 - Duel à mort (2, sort, D)
@@ -147,12 +156,15 @@ Total : 292 cartes.
 - Vengeur masqué (2, 20/20, D)
 - Yojimbo (2, 10/13, D)
 - Démolisseur (3, 24/36, D)
+- Épéiste aveugle (3, 28/26, C)
 - Escrimeur de l'ombre (3, 13/13, D)
+- Garde du pont (3, 24/46, C)
 - Lame solitaire (3, 22/15, D)
 - Mercenaire des Dix-Mille (3, 26/22, D)
 - Sophiste rusé (3, 28/34, C)
 - Maître sans maître (4, 33/26, D)
 - Ronin (4, 48/32, D)
+- Ronin aux mille cicatrices (4, 30/60, C)
 - Ronin légendaire (5, 37/33, D)
 
 ## Ninjas (19)
