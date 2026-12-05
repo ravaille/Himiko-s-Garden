@@ -7,7 +7,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Set | Archétype | Cartes | Total D/C/B/A/S | Non gradés D/C/B/A/S | Gradés D/C/B/A/S | Hors decks D/C/B/A/S |
 |---|---|---|---|---|---|---|
 | Folklore Folks | Oni | 20 | 19/0/1/0/0 | 19/0/0/0/0 | 0/0/1/0/0 | 19/0/1/0/0 |
-| Himiko's protector | Samouraïs | 61 | 23/19/15/3/1 | 23/5/10/2/1 | 0/14/5/1/0 | 4/5/4/0/1 |
+| Himiko's protector | Samouraïs | 73 | 21/28/20/3/1 | 21/14/10/2/1 | 0/14/10/1/0 | 2/14/9/0/1 |
 | Himiko's protector | Ronins | 38 | 25/7/6/0/0 | 25/2/0/0/0 | 0/5/6/0/0 | 4/4/2/0/0 |
 | Himiko's protector | Ninjas | 19 | 14/3/2/0/0 | 14/0/0/0/0 | 0/3/2/0/0 | 4/0/0/0/0 |
 | Earth invader | Squelettes | 23 | 13/6/4/0/0 | 13/1/3/0/0 | 0/5/1/0/0 | 0/6/3/0/0 |
@@ -25,34 +25,40 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Modern phantasy | Robots | 2 | 1/1/0/0/0 | 1/0/0/0/0 | 0/1/0/0/0 | 1/1/0/0/0 |
 | Modern phantasy | Modern | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
-|  | **Total** | 269 | 164/57/42/5/1 | 164/10/18/3/1 | 0/47/24/2/0 | 58/28/18/1/1 |
+|  | **Total** | 281 | 162/66/47/5/1 | 162/19/18/3/1 | 0/47/29/2/0 | 56/37/23/1/1 |
 
-## Samouraïs : liste exhaustive (61 cartes)
+## Samouraïs : liste exhaustive (73 cartes)
 
 | Carte | Type | Coût | ATQ/PV | Grade | Tier | Decks |
 |---|---|---|---|---|---|---|
 | Ashigaru | créature | 1 | 9/7 |  | D | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HENRI, HIPPO, LYN, THEO |
 | Ashigaru du shogun | créature | 1 | 15/11 |  | B | Olga |
 | Cérémonie du thé | sort | 1 | - |  | D | CONFU, HIPPO |
+| Entraînement matinal | sort | 1 | - |  | C | **hors decks** |
 | Herbes médicinales | sort | 1 | - |  | D | HIPPO |
+| Messager du clan | créature | 1 | 10/10 |  | C | **hors decks** |
 | Novice du dojo | créature | 1 | 12/16 |  | B | CONFU |
 | Recrue | créature | 1 | 10/10 |  | D | **hors decks** |
+| Saitō Hajime, le loup de Mibu | créature | 1 | 20/10 | Lieutenant | B | **hors decks** |
 | Archer ashigaru | créature | 2 | 22/11 |  | D | dépt:Tomoe Gozen, la juste, HIPPO, LYN |
-| Ashigaru | créature | 2 | 20/20 |  | D | **hors decks** |
 | Coup de bambou | sort | 2 | - |  | D | LYN |
 | Dojo | bâtiment | 2 | 0/15 |  | D | Olga, dépt:Tomoe Gozen, la juste, LYN |
 | Élève turbulent | créature | 2 | 16/14 |  | D | LYN |
 | Garde de clan | créature | 2 | 11/23 |  | D | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HENRI, HIPPO, LYN, THEO |
 | Herboriste du dojo | créature | 2 | 24/32 |  | B | HIPPO |
+| Hijikata Toshizō, le vice-commandant démon | créature | 2 | 22/24 | Lieutenant | B | **hors decks** |
+| Lancier ashigaru | créature | 2 | 25/22 |  | C | **hors decks** |
 | Les Entretiens | sort | 2 | - |  | D | CONFU, HIPPO |
 | Maison de thé | bâtiment | 2 | 0/15 |  | D | CONFU, HIPPO |
 | Porte-étendard | créature | 2 | 13/13 |  | D | Olga, dépt:Tomoe Gozen, la juste, ALEX, CONFU, HIPPO, LYN |
 | Samouraï du shogun | créature | 2 | 29/22 |  | B | Olga |
-| Samouraï errant | créature | 2 | 22/18 |  | D | **hors decks** |
+| Samouraï enragé | créature | 2 | 30/20 |  | C | **hors decks** |
 | Samouraï errant | créature | 2 | 20/14 |  | D | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HIPPO, LYN, THEO |
 | Serment du médecin | sort | 2 | - |  | D | HIPPO |
+| Tour de guet | bâtiment | 2 | 0/25 |  | C | **hors decks** |
 | Vieux maître d'armes | créature | 2 | 24/26 |  | C | CONFU |
 | Yan Hui, le disciple modèle | créature | 2 | 20/26 | Lieutenant | C | CONFU |
+| Archer à cheval | créature | 3 | 36/34 |  | C | **hors decks** |
 | Arquebusier | créature | 3 | 40/27 |  | C | dépt:Tomoe Gozen, la juste, LYN |
 | Cavalier | créature | 3 | 31/22 |  | D | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HIPPO, LYN, THEO |
 | Cavalier cuirassé | créature | 3 | 43/36 |  | B | Olga |
@@ -60,8 +66,12 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Cavalier du shogun | créature | 3 | 44/36 |  | B | Olga |
 | Cri de guerre | sort | 3 | - |  | D | Olga, dépt:Tomoe Gozen, la juste, LYN |
 | Date Masamune | créature | 3 | 40/15 | Lieutenant | C | Olga |
+| Forgeron de sabres | créature | 3 | 25/35 |  | C | **hors decks** |
+| Gardienne du sanctuaire | créature | 3 | 24/46 |  | C | **hors decks** |
+| Honda Tadakatsu, la lance jamais blessée | créature | 3 | 26/52 | Lieutenant | B | **hors decks** |
 | Infirmier de campagne | créature | 3 | 24/40 |  | C | HIPPO |
 | Komatsuhime | créature | 3 | 20/30 | Lieutenant | C | Olga |
+| Leçon du sensei | sort | 3 | - |  | C | **hors decks** |
 | Moine apothicaire | créature | 3 | 22/36 |  | D | CONFU |
 | Moine guerrier | créature | 3 | 16/36 |  | D | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HENRI, HIPPO, LYN, THEO |
 | Nakano Takeko | créature | 3 | 25/30 | Lieutenant | C | Olga |
@@ -79,12 +89,14 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Maître d'armes du shogun | créature | 4 | 54/49 |  | B | Olga |
 | Mencius, le bon naturel | créature | 4 | 26/48 | Colonel | C | CONFU |
 | Pluie de flèches | sort | 4 | - |  | B | **hors decks** |
+| Sanada Yukimura, le dernier héros | créature | 4 | 25/50 | Colonel | B | **hors decks** |
 | Tokugawa Ieyasu, le patient | créature | 4 | 15/60 | Colonel | C | Olga |
 | Champion de Sekigahara | créature | 5 | 80/75 |  | A | Olga |
 | Chasseur de démons | créature | 5 | 55/45 | Lieutenant | C | **hors decks** |
 | John, le rouge | créature | 5 | 26/40 | Colonel | C | LYN |
 | Kōshi, le maître des rites | créature | 5 | 34/90 | Général | B | CONFU |
 | Maître Ipokura, le médecin du dojo | créature | 5 | 36/95 | Général | B | HIPPO |
+| Minamoto no Yoshitsune, le prodige | créature | 5 | 48/95 | Colonel | B | **hors decks** |
 | Takeda Shingen, le tigre de Kai | créature | 5 | 25/55 | Colonel | C | **hors decks** |
 | Tomoe Gozen, la juste | créature | 5 | 30/70 | Général | B | dépt:Tomoe Gozen, la juste |
 | Toyotomi Hideyoshi, le charmeur | créature | 5 | 20/60 | Général | B | **hors decks** |

@@ -113,9 +113,26 @@ export const MORNING_DRILL = spell("sa-drill", "Entraînement matinal", 1, { tar
 export const SENSEI_LESSON = spell("sa-lesson", "Leçon du sensei", 3, { target: "enemyUnit", do: [{ kind: "damage", to: "chosen", amount: 28 }, { kind: "heal", to: "ownKing", amount: 12 }] });
 export const WATCHTOWER = building("sa-watchtower", "Tour de guet", 2, 25, [{ on: "slotAttacked", do: [{ kind: "damage", to: "source", amount: 10 }] }]);
 
+// ------------------------------------------------------------------ batch 2 (docs/design/32): tier B officers, not in any deck yet
+export const SAITO = sam("sa-saito", "Saitō Hajime, le loup de Mibu", 1, 20, 10, "assassin", { rank: "lieutenant", kw: { haste: true } });
+export const HIJIKATA = sam("sa-hijikata", "Hijikata Toshizō, le vice-commandant démon", 2, 22, 24, "finisher", {
+  rank: "lieutenant",
+  effects: [{ on: "kill", do: [{ kind: "extraAttack" }] }],
+});
+export const HONDA = sam("sa-honda", "Honda Tadakatsu, la lance jamais blessée", 3, 26, 52, "guardian", {
+  rank: "lieutenant",
+  effects: [{ on: "turnStart", do: [{ kind: "heal", to: "self", amount: 12 }, { kind: "heal", to: "allies", amount: 12 }] }],
+});
+export const SANADA = sam("sa-sanada", "Sanada Yukimura, le dernier héros", 4, 25, 50, "strategist", {
+  rank: "colonel",
+  effects: [{ on: "allyPlay", subject: { type: "samurai" }, do: [{ kind: "damage", to: "enemyKing", amount: 10 }] }],
+});
+export const YOSHITSUNE = sam("sa-yoshitsune", "Minamoto no Yoshitsune, le prodige", 5, 48, 95, "brave", { rank: "colonel", kw: { haste: true } });
+
 export const SAMURAI_CARDS: CardDef[] = [
   NOBUNAGA, TOMOE, HIDEYOSHI, IEYASU, SHINGEN, KENSHIN, MASAKO, GINCHIYO, MASAMUNE, TAKEKO, KOMATSUHIME,
   ASHIGARU, ASHIGARU_ARCHER, RONIN_ERRANT, CLAN_GUARD, HORSEMAN, SOHEI, STANDARD_BEARER, ELITE_HORSEMAN, VENGEFUL_RONIN,
   ARMS_MASTER, ARQUEBUSIER, BANNER_GUARD, SHOGUN_GUARD, SEKIGAHARA, SHOGUN_ASHIGARU, SHOGUN_ERRANT, CUIRASSIER, SHOGUN_RIDER, SHOGUN_MASTER, HACHIMAN, DOJO, CASTLE, WAR_CRY, ARROW_RAIN, RALLY,
   SPEARMAN, MESSENGER, SANCTUARY_KEEPER, HORSE_ARCHER, FRENZIED, SWORDSMITH, MORNING_DRILL, SENSEI_LESSON, WATCHTOWER,
+  SAITO, HIJIKATA, HONDA, SANADA, YOSHITSUNE,
 ];

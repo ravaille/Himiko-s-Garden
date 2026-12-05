@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FRENZIED, HORSE_ARCHER, MESSENGER, MORNING_DRILL, SANCTUARY_KEEPER, SENSEI_LESSON, SPEARMAN, SWORDSMITH, WATCHTOWER } from "../data/samurai";
+import { HIJIKATA, HONDA, SAITO, SANADA, YOSHITSUNE, FRENZIED, HORSE_ARCHER, MESSENGER, MORNING_DRILL, SANCTUARY_KEEPER, SENSEI_LESSON, SPEARMAN, SWORDSMITH, WATCHTOWER } from "../data/samurai";
 import { COLLECTION } from "../data/collection";
 import { actionPhase, beginTurn, endTurn, hurtUnit, newGame, playCard, summonUnit } from "./engine";
 import { tierOf } from "./tiers";
@@ -82,5 +82,50 @@ describe("samurai batch 1 (tier C)", () => {
     s.current = 0;
     actionPhase(s);
     expect(atk.hp).toBe(40);
+  });
+
+  it("batch 2: five tier B officers, three lieutenants and two colonels, none a duplicate name", () => {
+    const list = [SAITO, HIJIKATA, HONDA, SANADA, YOSHITSUNE];
+    expect(list.map((c) => c.rank)).toEqual(["lieutenant", "lieutenant", "lieutenant", "colonel", "colonel"]);
+    for (const c of list) expect(tierOf(COLLECTION.find((x) => x.id === c.id)!), c.name).toBe("B");
+    const names = COLLECTION.filter((c) => !c.token).map((c) => c.name);
+    expect(new Set(names).size).toBe(names.length);
+  });
+  it("Hijikata attacks again when he kills a card", () => {
+    const s = game();
+    const h = summonUnit(s, 0, HIJIKATA, 3)!;
+    h.deployedOn = 1;
+    s.players[0].turnsPlayed = 5;
+    summonUnit(s, 1, plain("a", 1, 10), 3);
+    const king = s.players[1].kingHp;
+    s.current = 0;
+    actionPhase(s);
+    expect(s.players[1].board[3]).toBeNull();
+    expect(s.players[1].kingHp).toBe(king - 22); // the first blow kills, the second goes to the king
+  });
+  it("Honda heals himself and his allies 12 at the start of his turn", () => {
+    const s = game();
+    const honda = summonUnit(s, 0, HONDA, 3)!;
+    const ally = summonUnit(s, 0, plain("a", 5, 40), 2)!;
+    honda.hp = 20;
+    ally.hp = 10;
+    endTurn(s);
+    beginTurn(s);
+    endTurn(s);
+    beginTurn(s);
+    expect(honda.hp).toBe(32);
+    expect(ally.hp).toBe(22);
+  });
+  it("Sanada deals 10 to the enemy king each time another samurai is played", () => {
+    const s = game();
+    summonUnit(s, 0, SANADA, 3);
+    s.players[0].hand = [SPEARMAN];
+    const before = s.players[1].kingHp;
+    playCard(s, 0, 2);
+    expect(s.players[1].kingHp).toBe(before - 10);
+  });
+  it("Saito and Yoshitsune act the turn they are played", () => {
+    expect(SAITO.keywords?.haste).toBe(true);
+    expect(YOSHITSUNE.keywords?.haste).toBe(true);
   });
 });

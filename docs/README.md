@@ -40,6 +40,7 @@
 | [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) | Décisions prises et questions ouvertes | 🟢 vivant |
 | [BALANCE.md](BALANCE.md) | Résultats de simulation d'équilibrage | 🟢 vivant |
 | [INVENTAIRE-CARTES.md](INVENTAIRE-CARTES.md) | Inventaire des cartes par archétype (tiers, grades, hors decks), généré par `scripts/inventory.ts` | 🟢 vivant |
+| [LISTE-DES-CARTES.md](LISTE-DES-CARTES.md) | Toutes les cartes par archétype, pour éviter les doublons de noms (généré par `scripts/card-list.ts`) | 🟢 vivant |
 | [design/31-sets-et-objectifs-de-cartes.md](design/31-sets-et-objectifs-de-cartes.md) | Six sets, archétypes et objectifs de cartes | 🟢 vivant |
 | [design/32-samourais-lot-1.md](design/32-samourais-lot-1.md) | Samouraïs : lot 1 de 9 cartes C proposées | ✅ lot 1 implémenté |
 | [GLOSSARY.md](GLOSSARY.md) | Vocabulaire du jeu (termes FR/EN) | 🟡 à remplir |
