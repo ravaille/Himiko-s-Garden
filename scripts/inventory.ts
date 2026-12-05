@@ -26,8 +26,6 @@ for (const a of ARCHETYPES) {
     ARCHS.push({ label: "Bêtes (autres, sans lignée)", set: a.set, test: inArch("Bêtes") });
   } else ARCHS.push({ label: a.label, set: a.set, test: inArch(a.label) });
 }
-ARCHS.push({ label: "Guerriers (hors samouraïs et ronins)", set: "à placer", test: () => false });
-ARCHS.push({ label: "Tsukumogami (bâtiments et unités)", set: "à placer", test: () => false });
 ARCHS.push({ label: "Sans archétype (reste de test)", set: "-", test: () => true });
 const archOf = (c: CardDef) => ARCHS.find((a) => a.test(c))!;
 void setOf;

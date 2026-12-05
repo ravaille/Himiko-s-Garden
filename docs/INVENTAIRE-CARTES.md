@@ -16,13 +16,12 @@
 | Beast and creature | Lapins | 3 | D 2, C 1, B 0, A 0, S 0 | - | 1C | - | 1C |
 | Beast and creature | Bêtes (autres, sans lignée) | 19 | D 16, C 3, B 0, A 0, S 0 | 2C | 1C | - | 5D 3C |
 | Folklore Folks | Yūrei | 3 | D 3, C 0, B 0, A 0, S 0 | - | - | - | 3D |
+| Folklore Folks | Tsukumogami | 0 | D 0, C 0, B 0, A 0, S 0 | - | - | - | - |
 | Magic Academy | Classroom | 6 | D 4, C 1, B 1, A 0, S 0 | 1C | - | 1B | 4D 1C 1B |
 | Magic Academy | Mages | 6 | D 5, C 1, B 0, A 0, S 0 | 1C | - | - | 5D 1C |
 | Magic Academy | Élémentaires | 0 | D 0, C 0, B 0, A 0, S 0 | - | - | - | - |
 | Modern phantasy | Robots | 2 | D 1, C 1, B 0, A 0, S 0 | 1C | - | - | 1D 1C |
 | Modern phantasy | Modern | 0 | D 0, C 0, B 0, A 0, S 0 | - | - | - | - |
-| à placer | Guerriers (hors samouraïs et ronins) | 0 | D 0, C 0, B 0, A 0, S 0 | - | - | - | - |
-| à placer | Tsukumogami (bâtiments et unités) | 0 | D 0, C 0, B 0, A 0, S 0 | - | - | - | - |
 | - | Sans archétype (reste de test) | 0 | D 0, C 0, B 0, A 0, S 0 | - | - | - | - |
 | | **Total** | 269 | D 164, C 57, B 42, A 5, S 1 | 24C | 23C 1B | 23B 2A | 58D 28C 18B 1A 1S |
 

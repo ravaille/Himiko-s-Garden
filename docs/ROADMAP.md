@@ -26,7 +26,7 @@ Le détail de ce qui est codé, et les **choix provisoires à corriger**, est da
 ### Suite du jeu
 | # | Étape | Notes |
 |---|---|---|
-| 13 | **Acte 2 : les régions** | Spartatouille (Guerriers), Hayasi Mo (Sorts), Shi khan (Bâtiments) avec bras droits et aspirants, **3 archétypes à créer** ; les 2 champions de pays (ShamelessR, Xela/le panda). |
+| 13 | **Acte 2 : les régions** | Spartatouille (deck mixte, sans archétype Guerriers), Hayasi Mo (Sorts), Shi khan (Tsukumogami) avec bras droits et aspirants, archétypes à créer : Mages, Tsukumogami ; les 2 champions de pays (ShamelessR, Xela/le panda). |
 | 14 | **Acte 3 : les Worlds** | Le tournoi, Lai Shi (Oni), le boss caché Aglom (Olga), la ligue (voir [design/26](design/26-storyboard-ligue-et-organisations.md)). |
 | 15 | **Grande finale** | Choix final d'organisation, Himiko et ses généraux ou Ter Ming Yinator et ses généraux démons, cartes de faction de rang A et S. |
 

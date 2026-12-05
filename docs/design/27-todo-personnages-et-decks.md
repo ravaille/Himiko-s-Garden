@@ -18,7 +18,7 @@ Légende : ⬜ à proposer · 🟡 proposé, en attente de Romain · ✅ validé
 ## Régions (70-90 % contre les départements ; chacun a un bras droit et un aspirant)
 | | Champion | Archétype | Orga |
 |---|---|---|---|
-| ⬜ | **Spartatouille** (Spartacus) | Guerriers (**archétype à créer**) | 3 |
+| ⬜ | **Spartatouille** (Spartacus) | Deck mixte (cartes de Himiko's protector + un peu des 3 archétypes, pas d'archétype Guerriers) | 3 |
 | ⬜ | **Hayasi Mo** (Simo Häyhä) | Sorts (**archétype à créer**) | 1 |
 | ⬜ | **Shi khan** (Gengis Khan) | Bâtiments (**archétype à créer**) | 2 |
 
@@ -38,7 +38,7 @@ Légende : ⬜ à proposer · 🟡 proposé, en attente de Romain · ✅ validé
 | ⬜ | **Ter Ming Yinator** (démon primordial ; ses généraux démons) | idem |
 
 ## Archétypes à créer
-✅ Ninjas (créé avec Henri ; à enrichir) · ⬜ Guerriers · ⬜ Sorts · ⬜ Bâtiments · ⬜ Oni
+✅ Ninjas (créé avec Henri ; à enrichir) · ⬜ Sorts (Mages) · ⬜ Tsukumogami (Shi khan) · ⬜ Oni (Guerriers supprimé)
 
 ## Cartes de faction (Général + gradés, par quêtes)
 ⬜ Béhémoth (Démons, Himiko incluse) · ⬜ Gardener's game (humains) · ⬜ Élus du bon sens (un peu de tout, notamment Bêtes). Tiers A et S.

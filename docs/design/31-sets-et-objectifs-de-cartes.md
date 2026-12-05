@@ -8,13 +8,14 @@
 | 1. Himiko's protector | Samouraïs, Ronins, Ninjas | dès le début |
 | 2. Earth invader | Squelettes, Démons | dès le début |
 | 3. Beast and creature | Loups, Souris, Lapins (lignées des Bêtes) | dès le début |
-| 4. Folklore Folks | Oni, Yūrei (spectral), Vampires | champion de département |
+| 4. Folklore Folks | Oni, Yūrei (spectral), Vampires, Tsukumogami (bâtiments et unités, probablement le deck de Shi khan) | champion de département |
 | 5. Magic Academy | Classroom, Mages, Élémentaires | champion de département |
 | 6. Modern phantasy | Robots, Modern | champion de région |
 
 Démo = sets 1 à 3, environ 600 cartes. Chaque élément listé après un set est un archétype suivi délibérément.
 Noms corrigés par Claude (fautes de frappe) : « Magic Academy », « Modern phantasy ».
-**À placer (Romain)** : Guerriers (hors samouraïs et ronins, ex. Spartatouille) et Tsukumogami (bâtiments et unités, probablement Shi khan) n'ont pas encore de set.
+**Tsukumogami** : set 4 (Folklore Folks), décidé par Romain le 2026-12-05.
+**Guerriers** : plus d'archétype. Le duelliste qui les utilise (Spartatouille) aura un deck qui emprunte des cartes de Himiko's protector et un peu des trois archétypes du set, pour être plus fort qu'un deck sans mélange.
 
 ## Objectifs par archétype (minimum)
 - 2 à 10 S, 5 à 20 A, au moins 10 B, 20 C, ~20 D : **60 à 70 cartes minimum** par archétype, idéal ~100 plus tard.
@@ -22,7 +23,7 @@ Noms corrigés par Claude (fautes de frappe) : « Magic Academy », « Modern ph
 - Un deck = 40 cartes.
 
 ## Priorités
-1. Archétypes vides : Guerriers, Mages (presque), Élémentaires et spectres, Tsukumogami.
+1. Archétypes vides : Mages (presque), Élémentaires, Yūrei, Tsukumogami.
 2. Les plus en retard : **Oni**, **Ninjas**.
 3. Le reste ensuite.
 

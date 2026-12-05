@@ -29,6 +29,7 @@ export const ARCHETYPES: Archetype[] = [
   // Wolves, mice and rabbits are the three lines of the beast archetype (the starter deck mixes them with other beasts).
   { types: ["beast"], races: ["beast"], label: "Bêtes", set: "Beast and creature" },
   { types: ["spectral"], races: ["yurei"], label: "Yūrei", set: "Folklore Folks" },
+  { types: ["tsukumogami"], label: "Tsukumogami", set: "Folklore Folks" },
   { types: ["student", "tutor"], label: "Classroom", set: "Magic Academy" },
   { types: ["mage"], label: "Mages", set: "Magic Academy" },
   { types: ["elemental"], label: "Élémentaires", set: "Magic Academy" },
