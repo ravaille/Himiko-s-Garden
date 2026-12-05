@@ -32,3 +32,20 @@ Total visé : 72 cartes. À valider : l'objectif A/S est-il le même que les Sam
 | 13 | **Nakaoka Shintarō, l'organisateur** | Colonel | 5 | 36/60 | Stratège | Quand un ronin allié tue une carte : pioche 1 |
 
 Tier C pour toutes. Code : `src/data/ronins.ts`, tests : `src/core/ronin-batch.test.ts`.
+
+## Lot 2 : 8 B non gradés + 2 B gradés (🟡 proposition du 2026-12-06)
+
+Romain : 8 non gradés et 2 gradés en B. À décider avec lui : monter certains Généraux ronins de B à A (Musashi au moins), ce qui change le décompte des gradés B.
+
+| # | Carte | Grade | Coût | ATQ/PV | Pts | Personnalité | Effet |
+|---|---|---|---|---|---|---|---|
+| 1 | **Apprenti sans maître** | - | 1 | 16/14 | 30 | Rancunier | Isolé : +10 ATQ |
+| 2 | **Conteur de la route** | - | 1 | 8/10 | 18 | Passif | Début de tour : pioche 1 |
+| 3 | **Spadassin aux deux lames** | - | 2 | 26/24 | 25 | Brave | Multihit 2. Isolé : +10 ATQ |
+| 4 | **Duel d'honneur** (sort) | - | 2 | - | - | - | Duel à mort (ton ronin frappe en premier), puis ton ronin récupère 25 PV et tu pioches 1 |
+| 5 | **Lame fulgurante** (sort) | - | 2 | - | - | - | Un ronin gagne +20 ATQ pour de bon et attaque tout de suite |
+| 6 | **Ronin du crépuscule** | - | 3 | 42/36 | 26 | Brave | Bushido. Isolé : +16 ATQ |
+| 7 | **Le Loup du col** | - | 4 | 56/48 | 26 | Brave | Perforant. Isolé : +20 ATQ |
+| 8 | **Le Tigre du Tōkaidō** | - | 5 | 70/60 | 26 | Brave | Bushido. Isolé : +15 ATQ |
+| 9 | **Takasugi Shinsaku, le tigre de Chōshū** | Lieutenant | 2 | 24/26 | 25 | Brave | À la pose : 20 dégâts à une carte ou au roi ennemi au hasard |
+| 10 | **Katsu Kaishū, le maître de la mer** | Colonel | 4 | 28/56 | 21 | Stratège | Les autres ronins alliés gagnent +8 ATQ et +8 PV |
