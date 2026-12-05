@@ -68,6 +68,7 @@ const COUNTER: Record<Counter, string> = {
   enemyKingPct: "% de PV du Roi adverse",
   selfEquipment: "équipement porté",
   adjacentUnits: "carte alliée adjacente",
+  facingUnit: "carte ennemie en face",
   slotUnit: "carte sur cette case",
   slotFree: "case libre",
   ownFreeSlots: "case libre sur ton terrain",

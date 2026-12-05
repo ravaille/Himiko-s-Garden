@@ -123,6 +123,14 @@ export const GENSAI = ronin("ro-gensai", "Kawakami Gensai, le tueur sans pitié"
   rank: "colonel",
   effects: [{ on: "turnStart", do: [{ kind: "buff", to: "allies", where: { type: "ronin" }, attack: 5 }] }],
 });
+/** The assassin always strikes the king: his passive works on the card in front (20 damage), or draws when nothing stands there. */
+export const OKADA = ronin("ro-okada", "Okada Izō, le tueur", 3, 36, 26, "assassin", {
+  rank: "lieutenant",
+  effects: [
+    { on: "attack", if: [{ of: { of: "facingUnit" }, op: "==", value: 0 }], do: [{ kind: "draw", count: 1 }] },
+    { on: "attack", do: [{ kind: "damage", to: "facing", amount: 20 }] },
+  ],
+});
 export const NAKAOKA = ronin("ro-nakaoka", "Nakaoka Shintarō, l'organisateur", 5, 36, 60, "strategist", {
   rank: "colonel",
   effects: [{ on: "allyKill", subject: { type: "ronin" }, do: [{ kind: "draw", count: 1 }] }],
@@ -132,5 +140,5 @@ export const RONIN_CARDS: CardDef[] = [
   MUSASHI, KOJIRO, HIMURA, BOKUDEN, MUNENORI, OKITA, ITTOSAI,
   RN_VAGABOND, RN_DUELIST, RN_SWORDSMAN, RN_YOJIMBO, RN_BLADE, RN_SHADOW, RN_MASTER, RN_LEGEND,
   RO_DUEL, RO_BLADE_SWAP, RO_FOCUS, RO_RESOLVE, RO_TEMPLE,
-  PILGRIM, BOUNTY_HUNTER, LONE_ARCHER, BRIDGE_GUARD, BLIND_SWORDSMAN, SCARRED_RONIN, WRIST_STRIKE, ROADSIDE_INN, RYOMA, TESSHU, GENSAI, NAKAOKA,
+  PILGRIM, BOUNTY_HUNTER, LONE_ARCHER, BRIDGE_GUARD, BLIND_SWORDSMAN, SCARRED_RONIN, WRIST_STRIKE, ROADSIDE_INN, RYOMA, OKADA, TESSHU, GENSAI, NAKAOKA,
 ];

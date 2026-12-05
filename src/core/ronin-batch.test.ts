@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RN_DUELIST, BLIND_SWORDSMAN, BOUNTY_HUNTER, BRIDGE_GUARD, GENSAI, LONE_ARCHER, NAKAOKA, PILGRIM, ROADSIDE_INN, RYOMA, SCARRED_RONIN, TESSHU, WRIST_STRIKE } from "../data/ronins";
+import { OKADA, RN_DUELIST, BLIND_SWORDSMAN, BOUNTY_HUNTER, BRIDGE_GUARD, GENSAI, LONE_ARCHER, NAKAOKA, PILGRIM, ROADSIDE_INN, RYOMA, SCARRED_RONIN, TESSHU, WRIST_STRIKE } from "../data/ronins";
 import { COLLECTION } from "../data/collection";
 import { actionPhase, beginTurn, endTurn, newGame, playCard, summonUnit } from "./engine";
 import { tierOf } from "./tiers";
@@ -94,5 +94,23 @@ describe("ronin batch 1 (tier C)", () => {
     s.current = 0;
     actionPhase(s);
     expect(s.players[0].hand.length).toBe(hand + 1);
+  });
+  it("Okada hits the king as an assassin, deals 20 to the card in front, or draws when nothing stands there", () => {
+    const s = game();
+    const o = summonUnit(s, 0, OKADA, 3)!;
+    ready(o);
+    const foe = summonUnit(s, 1, plain("e", 1, 50), 3)!;
+    const king = s.players[1].kingHp;
+    s.current = 0;
+    actionPhase(s);
+    expect(foe.hp).toBe(30);
+    expect(s.players[1].kingHp).toBe(king - OKADA.attack);
+    const t = game();
+    const o2 = summonUnit(t, 0, OKADA, 3)!;
+    ready(o2);
+    const hand = t.players[0].hand.length;
+    t.current = 0;
+    actionPhase(t);
+    expect(t.players[0].hand.length).toBe(hand + 1);
   });
 });

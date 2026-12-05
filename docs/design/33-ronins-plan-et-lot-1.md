@@ -13,7 +13,7 @@ Ronins = 38 cartes, D/C/B/A/S = 25/7/6/0/0 ; non gradés 25/2/0/0/0 ; gradés 0/
 | 3 | A (5 gradés, 5 non gradés dont 1 à 2 sorts) et S (2 à 3 gradés, 2 à 3 non gradés dont 1 sort) | 15 |
 Total visé : 72 cartes. À valider : l'objectif A/S est-il le même que les Samouraïs (10 A et 5 S) ?
 
-## Lot 1 : 12 cartes C implémentées + 1 en attente (✅ validé le 2026-12-06, sauf Okada)
+## Lot 1 : 13 cartes C (✅ validées et implémentées le 2026-12-06)
 
 | # | Carte | Grade | Coût | ATQ/PV | Personnalité | Effet |
 |---|---|---|---|---|---|---|
@@ -26,7 +26,7 @@ Total visé : 72 cartes. À valider : l'objectif A/S est-il le même que les Sam
 | 7 | **Coup au poignet** (sort) | - | 1 | - | - | Un ennemi perd 15 ATQ pour de bon |
 | 8 | **Auberge du bord de route** (bâtiment) | - | 2 | 0/15 | - | Début de tour : soigne ton roi de **10** |
 | 9 | **Sakamoto Ryōma, le ronin du Tosa** | Lieutenant | **1** | **10/20** | Fidèle | À la pose : pioche 1 (écart de stats voulu à cause du Fidèle) |
-| 10 | Okada Izō, le tueur | Lieutenant | 3 | 36/26 | Assassin | ⏳ **en attente** : un assassin vise toujours le roi, il ne tue jamais de carte seul (voir ci-dessous) |
+| 10 | **Okada Izō, le tueur** | Lieutenant | 3 | 36/26 | Assassin | Quand il attaque : 20 dégâts à la carte en face ; **s'il n'y en a pas, pioche 1** (choix de Romain : B puis C, un assassin vise toujours le roi) |
 | 11 | **Yamaoka Tesshū, le maître sans épée** | Lieutenant | 3 | 24/**48** | Fidèle | Début de tour : +4 ATQ pour de bon |
 | 12 | **Kawakami Gensai, le tueur sans pitié** | Colonel | 4 | 30/46 | Assassin | **Début de tour** : les autres ronins alliés gagnent +5 ATQ pour de bon |
 | 13 | **Nakaoka Shintarō, l'organisateur** | Colonel | 5 | 36/60 | Stratège | Quand un ronin allié tue une carte : pioche 1 |

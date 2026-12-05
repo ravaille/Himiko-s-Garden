@@ -118,6 +118,8 @@ export type Counter =
   | "selfEquipment"
   /** Friendly cards next to the card carrying the effect. */
   | "adjacentUnits"
+  /** 1 if an enemy card stands in front of the card carrying the effect, else 0. */
+  | "facingUnit"
   /** 1 if the friendly card on the same slot (buildings) matches the filter, else 0. */
   | "slotUnit"
   /** 1 if no friendly card stands on the same slot (buildings), else 0. */

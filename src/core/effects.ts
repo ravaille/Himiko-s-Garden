@@ -152,6 +152,8 @@ function measure(state: GameState, c: Ctx, m: Measure): number {
       return me.deck.filter((d) => cardMatches(d, m.filter)).length;
     case "selfEquipment":
       return c.unit?.equipped ?? 0;
+    case "facingUnit":
+      return c.slot >= 0 && state.players[c.side === 0 ? 1 : 0].board[c.slot] ? 1 : 0;
     case "adjacentUnits":
       return c.slot < 0 ? 0 : [c.slot - 1, c.slot + 1].filter((s) => me.board[s]).length;
     case "slotUnit": {

@@ -86,6 +86,7 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "ro-wrist": "C",
   "ro-inn": "C",
   "ro-ryoma": "C",
+  "ro-okada": "C",
   "ro-tesshu": "C",
   "ro-gensai": "C",
   "ro-nakaoka": "C",

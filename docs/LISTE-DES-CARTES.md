@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 304 cartes.
+Total : 305 cartes.
 
 ## Oni (20)
 
@@ -114,10 +114,11 @@ Total : 304 cartes.
 - Hachiman, dieu de la guerre (6, 120/100, S)
 - Massacre divin (6, sort, S)
 
-## Ronins (50)
+## Ronins (51)
 
 - Sakamoto Ryōma, le ronin du Tosa (1, 10/20, C, Lieutenant)
 - Ito Ittosai, l'implacable (3, 24/6, C, Lieutenant)
+- Okada Izō, le tueur (3, 36/26, C, Lieutenant)
 - Okita Soji, le prodige (3, 8/16, C, Lieutenant)
 - Yamaoka Tesshū, le maître sans épée (3, 24/48, C, Lieutenant)
 - Himura Kenshin, le vagabond (4, 25/60, B, Général)
