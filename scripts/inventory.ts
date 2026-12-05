@@ -39,13 +39,15 @@ const fmtRep = (cs: CardDef[]) => TIER_ORDER.map((t) => `${t} ${cs.filter((c) =>
 
 console.log("# Inventaire des cartes par archétype\n");
 console.log("> Généré par `npx tsx scripts/inventory.ts` (cartes de la collection, jetons exclus). Tiers : D commune, C peu commune, B rare, A légendaire, S mythique. « Hors decks » = carte absente de tous les decks (de départ, d'Olga, de champions).\n");
-console.log("| Set | Archétype | Cartes | Répartition | Lieutenants | Colonels | Généraux | Hors decks |\n|---|---|---|---|---|---|---|---|");
-for (const a of ARCHS) {
-  const cs = cards.filter((c) => archOf(c) === a);
-  const r = (k: string) => fmt(cs.filter((c) => c.rank === k));
-  console.log(`| ${a.set} | ${a.label} | ${cs.length} | ${fmtRep(cs)} | ${r("lieutenant")} | ${r("colonel")} | ${r("general")} | ${fmt(cs.filter((c) => !inDeck.has(c.id)))} |`);
-}
-console.log(`| | **Total** | ${cards.length} | ${fmtRep(cards)} | ${fmt(cards.filter((c) => c.rank === "lieutenant"))} | ${fmt(cards.filter((c) => c.rank === "colonel"))} | ${fmt(cards.filter((c) => c.rank === "general"))} | ${fmt(cards.filter((c) => !inDeck.has(c.id)))} |`);
+const ds = (cs: CardDef[]) => TIER_ORDER.map((t) => cs.filter((c) => tierOf(c) === t).length).join("/");
+const gr = (c: CardDef) => !!c.rank;
+const H = "D/C/B/A/S";
+console.log(`Colonnes ${H} = nombre de cartes de chaque tier. Gradés = lieutenants, colonels et généraux.\n`);
+console.log(`| Set | Archétype | Cartes | Total ${H} | Non gradés ${H} | Gradés ${H} | Hors decks ${H} |\n|---|---|---|---|---|---|---|`);
+const row = (set: string, label: string, cs: CardDef[]) =>
+  console.log(`| ${set} | ${label} | ${cs.length} | ${ds(cs)} | ${ds(cs.filter((c) => !gr(c)))} | ${ds(cs.filter(gr))} | ${ds(cs.filter((c) => !inDeck.has(c.id)))} |`);
+for (const a of ARCHS) row(a.set, a.label, cards.filter((c) => archOf(c) === a));
+row("", "**Total**", cards);
 
 const nin = cards.filter((c) => archOf(c).label === "Ninjas");
 const kind = (c: CardDef) => (c.kind === "spell" ? "sort" : c.kind === "building" ? "bâtiment" : "créature");

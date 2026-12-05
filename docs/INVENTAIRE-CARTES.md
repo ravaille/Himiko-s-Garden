@@ -2,28 +2,30 @@
 
 > Généré par `npx tsx scripts/inventory.ts` (cartes de la collection, jetons exclus). Tiers : D commune, C peu commune, B rare, A légendaire, S mythique. « Hors decks » = carte absente de tous les decks (de départ, d'Olga, de champions).
 
-| Set | Archétype | Cartes | Répartition | Lieutenants | Colonels | Généraux | Hors decks |
-|---|---|---|---|---|---|---|---|
-| Folklore Folks | Oni | 20 | D 19, C 0, B 1, A 0, S 0 | - | - | 1B | 19D 1B |
-| Himiko's protector | Samouraïs | 61 | D 23, C 19, B 15, A 3, S 1 | 7C | 7C | 5B 1A | 4D 5C 4B 1S |
-| Himiko's protector | Ronins | 38 | D 25, C 7, B 6, A 0, S 0 | 2C | 3C 1B | 5B | 4D 4C 2B |
-| Himiko's protector | Ninjas | 19 | D 14, C 3, B 2, A 0, S 0 | 1C | 2C | 2B | 4D |
-| Earth invader | Squelettes | 23 | D 13, C 6, B 4, A 0, S 0 | 3C | 2C | 1B | 6C 3B |
-| Folklore Folks | Vampires | 1 | D 1, C 0, B 0, A 0, S 0 | - | - | - | 1D |
-| Earth invader | Démons | 47 | D 27, C 9, B 10, A 1, S 0 | 4C | 4C | 5B | 8D 6C 7B 1A |
-| Beast and creature | Loups | 16 | D 9, C 4, B 2, A 1, S 0 | 1C | 2C | 2B 1A | - |
-| Beast and creature | Souris | 5 | D 2, C 2, B 1, A 0, S 0 | 1C | 1C | 1B | - |
-| Beast and creature | Lapins | 3 | D 2, C 1, B 0, A 0, S 0 | - | 1C | - | 1C |
-| Beast and creature | Bêtes (autres, sans lignée) | 19 | D 16, C 3, B 0, A 0, S 0 | 2C | 1C | - | 5D 3C |
-| Folklore Folks | Yūrei | 3 | D 3, C 0, B 0, A 0, S 0 | - | - | - | 3D |
-| Folklore Folks | Tsukumogami | 0 | D 0, C 0, B 0, A 0, S 0 | - | - | - | - |
-| Magic Academy | Classroom | 6 | D 4, C 1, B 1, A 0, S 0 | 1C | - | 1B | 4D 1C 1B |
-| Magic Academy | Mages | 6 | D 5, C 1, B 0, A 0, S 0 | 1C | - | - | 5D 1C |
-| Magic Academy | Élémentaires | 0 | D 0, C 0, B 0, A 0, S 0 | - | - | - | - |
-| Modern phantasy | Robots | 2 | D 1, C 1, B 0, A 0, S 0 | 1C | - | - | 1D 1C |
-| Modern phantasy | Modern | 0 | D 0, C 0, B 0, A 0, S 0 | - | - | - | - |
-| - | Sans archétype (reste de test) | 0 | D 0, C 0, B 0, A 0, S 0 | - | - | - | - |
-| | **Total** | 269 | D 164, C 57, B 42, A 5, S 1 | 24C | 23C 1B | 23B 2A | 58D 28C 18B 1A 1S |
+Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, colonels et généraux.
+
+| Set | Archétype | Cartes | Total D/C/B/A/S | Non gradés D/C/B/A/S | Gradés D/C/B/A/S | Hors decks D/C/B/A/S |
+|---|---|---|---|---|---|---|
+| Folklore Folks | Oni | 20 | 19/0/1/0/0 | 19/0/0/0/0 | 0/0/1/0/0 | 19/0/1/0/0 |
+| Himiko's protector | Samouraïs | 61 | 23/19/15/3/1 | 23/5/10/2/1 | 0/14/5/1/0 | 4/5/4/0/1 |
+| Himiko's protector | Ronins | 38 | 25/7/6/0/0 | 25/2/0/0/0 | 0/5/6/0/0 | 4/4/2/0/0 |
+| Himiko's protector | Ninjas | 19 | 14/3/2/0/0 | 14/0/0/0/0 | 0/3/2/0/0 | 4/0/0/0/0 |
+| Earth invader | Squelettes | 23 | 13/6/4/0/0 | 13/1/3/0/0 | 0/5/1/0/0 | 0/6/3/0/0 |
+| Folklore Folks | Vampires | 1 | 1/0/0/0/0 | 1/0/0/0/0 | 0/0/0/0/0 | 1/0/0/0/0 |
+| Earth invader | Démons | 47 | 27/9/10/1/0 | 27/1/5/1/0 | 0/8/5/0/0 | 8/6/7/1/0 |
+| Beast and creature | Loups | 16 | 9/4/2/1/0 | 9/1/0/0/0 | 0/3/2/1/0 | 0/0/0/0/0 |
+| Beast and creature | Souris | 5 | 2/2/1/0/0 | 2/0/0/0/0 | 0/2/1/0/0 | 0/0/0/0/0 |
+| Beast and creature | Lapins | 3 | 2/1/0/0/0 | 2/0/0/0/0 | 0/1/0/0/0 | 0/1/0/0/0 |
+| Beast and creature | Bêtes (autres, sans lignée) | 19 | 16/3/0/0/0 | 16/0/0/0/0 | 0/3/0/0/0 | 5/3/0/0/0 |
+| Folklore Folks | Yūrei | 3 | 3/0/0/0/0 | 3/0/0/0/0 | 0/0/0/0/0 | 3/0/0/0/0 |
+| Folklore Folks | Tsukumogami | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
+| Magic Academy | Classroom | 6 | 4/1/1/0/0 | 4/0/0/0/0 | 0/1/1/0/0 | 4/1/1/0/0 |
+| Magic Academy | Mages | 6 | 5/1/0/0/0 | 5/0/0/0/0 | 0/1/0/0/0 | 5/1/0/0/0 |
+| Magic Academy | Élémentaires | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
+| Modern phantasy | Robots | 2 | 1/1/0/0/0 | 1/0/0/0/0 | 0/1/0/0/0 | 1/1/0/0/0 |
+| Modern phantasy | Modern | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
+| - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
+|  | **Total** | 269 | 164/57/42/5/1 | 164/10/18/3/1 | 0/47/24/2/0 | 58/28/18/1/1 |
 
 ## Ninjas : liste exhaustive (19 cartes)
 
