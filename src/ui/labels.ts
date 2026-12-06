@@ -147,6 +147,10 @@ function actionText(a: Action): string {
       return `${SELECTOR[a.fighter]} défie tous les ennemis un à un, frappe en premier et récupère ${a.heal} PV après chaque victoire`;
     case "duelLine":
       return "tes cartes et les ennemies s'affrontent de gauche à droite en duels à mort : le survivant défie la carte suivante, jusqu'à ce qu'un camp n'ait plus de cartes";
+    case "reviveFromGraveyard":
+      return `ramène ${a.count === undefined ? "une carte" : `${amountText(a.count)} cartes`} du cimetière (${filterText(a.filter) || "toutes"}) sur le plateau`;
+    case "grantLifestealTurn":
+      return `${SELECTOR[a.to]}${a.where ? ` ${filterText(a.where)}` : ""} : vol de vie jusqu'à la fin du tour`;
     case "preventDeaths":
       return "aucune carte alliée (roi compris) ne peut mourir jusqu'à la fin du tour";
     case "duplicate":

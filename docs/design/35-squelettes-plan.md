@@ -141,7 +141,10 @@ Noms vérifiés contre [LISTE-DES-CARTES.md](../LISTE-DES-CARTES.md) (« Colosse
 
 Résultat : 25 cartes ajoutées (8 D, 10 C non gradées, 6 C gradées, 1 B). Squelettes = 48 cartes. Les cartes C supprimées ou non faites laissent des places à reprendre dans les lots suivants (C non gradés : 11 sur 14 visés, C gradés : 11 sur 14).
 
-## Lot 2 : 15 B (🟡 proposition du 2026-12-06)
+## Lot 2 : 14 B (✅ validé et implémenté le 2026-12-06)
+
+Retours de Romain : Tourbillon d'os à **20** dégâts ; Cavalier de la tombe **30/35** ; Nécromancien novice limité aux squelettes de coût **2 ou moins** ; **Rok Zul** refait autour de la pioche (« chaque fois que tu pioches : invoque un Squelette guerrier ») ; **Mor Kai 10/10, revient 3 fois**, même passif ; **Hek Dor** crée **2** Tours d'os ; **Pol Rak** supprimé ; **Dak Mol** donne des **PV** (+10 par bâtiment) au lieu d'ATQ. Moteur : actions `reviveFromGraveyard` et `grantLifestealTurn`. Tableau initial ci-dessous (voir les corrections ci-dessus) :
+
 Départ : 5 B (Xol Tol Ok, Éclair nécrotique, Moisson funèbre, Linceul d'os, Ulm Kar). Avec ce lot : 20 B, 10 gradés et 10 non gradés. Moteur à ajouter : action `reviveFromGraveyard` (ramène des squelettes du cimetière avec tous leurs PV) et vol de vie temporaire pour les mages.
 
 | # | Carte | Grade | Coût | ATQ/PV | Personnalité | Effet | Axe |
@@ -161,3 +164,21 @@ Départ : 5 B (Xol Tol Ok, Éclair nécrotique, Moisson funèbre, Linceul d'os, 
 | 13 | **Ixa Mor, la reine des liches** | Colonel | 5 | 28/60 | Stratège | Une fois par tour, quand tu lances un sort : ramène un squelette du cimetière | mages / mort |
 | 14 | **Dak Mol, le maître des cryptes** | Colonel | 4 | 24/58 | Défensif | Les squelettes alliés gagnent +6 ATQ par bâtiment allié | bâtiments |
 | 15 | **Vel Tur, la faucheuse** | Colonel | 4 | 30/48 | Rancunier | Une fois par tour, quand une carte ennemie meurt : invoque un Squelette guerrier | nuée |
+
+Résultat : Squelettes = 62 cartes, D/C/B/A/S = 21/22/19/0/0. Banquet des morts : le Mage invoqué reçoit aussi le vol de vie.
+
+## Lot 3 : 10 A (🟡 proposition du 2026-12-06 ; les S viendront après)
+Plusieurs cartes autour de la pioche (demande de Romain). Départ : 0 A. Avec ce lot : 10 A, 5 gradés (dont 1 Général) et 5 non gradés.
+
+| # | Carte | Grade | Coût | ATQ/PV | Personnalité | Effet | Axe |
+|---|---|---|---|---|---|---|---|
+| 1 | **Grimoire des os** (bâtiment 0/30) | - | 3 | - | - | Une fois par tour, quand tu lances un sort : pioche 1 | pioche / mages |
+| 2 | **Marée de squelettes** (sort) | - | 5 | - | - | Invoque 4 Squelettes guerriers et pioche 2 | nuée / pioche |
+| 3 | **Nécromancie de masse** (sort) | - | 5 | - | - | Ramène 4 squelettes du cimetière | mort |
+| 4 | **Gashadokuro, le géant des os** | - | 6 | 50/100 | Brave | Perforant. Quand un squelette allié meurt : +10 ATQ et +10 PV | sacrifice |
+| 5 | **Copiste des os** | - | 2 | 20/24 | Fidèle | Chaque fois que tu pioches : +3 ATQ pour de bon | pioche |
+| 6 | **Izanami, la reine du Yomi** | Général | 6 | 40/100 | Défensif | Début de tour : ramène un squelette du cimetière | mort |
+| 7 | **Ono Kur, le bibliothécaire** | Lieutenant | 3 | 30/34 | Stratège | Chaque fois que tu pioches : 5 dégâts à une carte ennemie ou au roi ennemi au hasard | pioche |
+| 8 | **Kor Vash, le sacrificateur** | Lieutenant | 3 | 30/32 | Berserk | Quand un squelette allié meurt : tous tes squelettes gagnent +6 ATQ pour de bon | sacrifice |
+| 9 | **Zhen Kor, le grand stratège** | Colonel | 4 | 28/52 | Stratège | Tes squelettes qui coûtent 2 ou moins ont la célérité | nuée |
+| 10 | **Mara Ul, la mère des mages** | Colonel | 5 | 30/60 | Stratège | Les effets « quand tu lances un sort » de tes mages s'activent 2 fois | mages |

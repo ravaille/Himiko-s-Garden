@@ -518,6 +518,20 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
     case "preventDeaths":
       state.players[c.side].deathWardTurn = state.turn;
       return;
+    case "reviveFromGraveyard": {
+      const p = state.players[c.side];
+      for (let i = 0, count = action.count === undefined ? 1 : n(action.count); i < count && state.winner === null; i++) {
+        const free = SUMMON_ORDER.some((s) => !p.board[s]);
+        const options = p.graveyard.flatMap((d, j) => ((!d.kind || d.kind === "creature") && cardMatches(d, action.filter) ? [j] : []));
+        if (!free || !options.length) break;
+        const [def] = p.graveyard.splice(options[Math.floor(nextRandom(state) * options.length)], 1);
+        summonUnit(state, c.side, def);
+      }
+      return;
+    }
+    case "grantLifestealTurn":
+      for (const r of resolve(state, c, action.to, ev, false, action.where)) if (r.kind === "unit" && unitMatches(r.unit, action.where)) r.unit.lifestealTurn = state.turn;
+      return;
     case "duplicate":
       if (c.unit) {
         // `mirror`: the copy appears on the symmetric slot when it is free (better for strategy), else on the first free one.

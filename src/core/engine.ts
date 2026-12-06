@@ -290,6 +290,9 @@ export const kw = (u: Unit): Keywords => {
   return u.auraKw ? { ...base, ...u.auraKw } : base;
 };
 
+/** Lifesteal from the card itself, or granted for this turn only. */
+export const lifesteals = (state: GameState, u: Unit): boolean => !!kw(u).lifesteal || u.lifestealTurn === state.turn;
+
 /** Deployment delay: a unit placed this turn does not act, unless it has Haste. */
 export const isDeploying = (p: PlayerState, u: Unit): boolean => u.deployedOn >= p.turnsPlayed && !kw(u).haste;
 
@@ -587,19 +590,19 @@ function deal(state: GameState, pi: 0 | 1, from: number, attacker: Unit, t: Targ
   if (t.kind === "king") {
     state.events.push({ side: pi, from, to: "king", damage: amount, killed: false });
     hurtKing(state, foe, amount);
-    if (kw(attacker).lifesteal) healUnit(state, pi, attacker, Math.floor(amount / 2));
+    if (lifesteals(state, attacker)) healUnit(state, pi, attacker, Math.floor(amount / 2));
     return { killed: false, excess: 0 };
   }
   if (t.kind === "building") {
     const r = hurtBuilding(state, foe, t.building, amount);
     state.events.push({ side: pi, from, to: t.slot, damage: amount, killed: r.killed });
-    if (kw(attacker).lifesteal) healUnit(state, pi, attacker, Math.floor(Math.min(amount, r.before) / 2));
+    if (lifesteals(state, attacker)) healUnit(state, pi, attacker, Math.floor(Math.min(amount, r.before) / 2));
     return { killed: r.killed, excess: r.killed ? amount - r.before : 0 };
   }
   const victim = t.unit;
   const { before, killed } = hurtUnit(state, foe, victim, amount, attacker);
   state.events.push({ side: pi, from, to: t.slot, damage: amount, killed });
-  if (kw(attacker).lifesteal) healUnit(state, pi, attacker, Math.floor(Math.min(amount, before) / 2));
+  if (lifesteals(state, attacker)) healUnit(state, pi, attacker, Math.floor(Math.min(amount, before) / 2));
   if (!killed && kw(attacker).poison) victim.poisoned = { dmg: Math.max(kw(attacker).poison!, victim.poisoned?.dmg ?? 0), turns: 3 };
   // Bushido: a clean kill (nobody else touched the target) heals the attacker fully.
   if (killed && kw(attacker).bushido && victim.touchedBy!.every((id) => id === attacker.uid)) {

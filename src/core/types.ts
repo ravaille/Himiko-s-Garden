@@ -224,6 +224,10 @@ export type Action =
   /** Until the end of this turn, no card of the carrying side (nor its king) can die: damage stops at 1 HP. */
   | { kind: "preventDeaths" }
   | { kind: "duplicate"; mirror?: boolean }
+  /** Brings `count` (default 1) random creatures matching `filter` back from the owner's graveyard onto free slots, at full HP (nothing if there is no room or no match). */
+  | { kind: "reviveFromGraveyard"; filter?: CardFilter; count?: Amount }
+  /** The selected cards have Lifesteal until the end of this turn. */
+  | { kind: "grantLifestealTurn"; to: Selector; where?: CardFilter }
   /** Fires the "death" effects of the targets as if they had just died (they stay on the board). */
   | { kind: "triggerDeath"; to: Selector }
   /** The carrying card absorbs the stats of its adjacent friendly cards and destroys them. */
@@ -375,6 +379,8 @@ export interface Unit {
   cycle?: number;
   /** Revivals left. */
   revives?: number;
+  /** Has Lifesteal during this state.turn (see "grantLifestealTurn"). */
+  lifestealTurn?: number;
   fired?: Record<number, number>;
   /** uids of the cards that damaged this one (-1 = something else), for Bushido. */
   touchedBy?: number[];

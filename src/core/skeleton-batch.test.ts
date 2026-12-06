@@ -24,7 +24,7 @@ const cast = (s: GameState, c: CardDef) => {
 
 describe("skeleton batch 1 (D and C)", () => {
   it("25 new cards, all in the collection and all skeletons; tiers D, C and B", () => {
-    expect(S.SKELETON_EXTRA_CARDS).toHaveLength(25);
+    expect(S.SKELETON_EXTRA_CARDS).toHaveLength(39);
     const d = [S.GRINNING_SKULL, S.SK_FOOTMAN, S.SK_SAPPER, S.SK_LOOTER, S.SK_HALBERDIER, S.RIB_SHARDS, S.GRAVE_DIGGING, S.CHARNEL];
     const c = [S.GRAVEYARD_ACOLYTE, S.BATTLE_MAGE, S.TENACIOUS_SKELETON, S.CHARNEL_GUARD, S.SK_MARTYR, S.BONE_CALL, S.BONE_PACT, S.BONE_STORM, S.OSSUARY, S.MAGE_CHAPEL, S.DOR_GUL, S.MAL_EK, S.TUK_REM, S.VOR_ZAN, S.ASH_UL, S.GOR_TAL];
     for (const x of S.SKELETON_EXTRA_CARDS) expect(archetypeOf(COLLECTION.find((y) => y.id === x.id)!)?.label, x.name).toBe("Squelettes");
@@ -174,5 +174,118 @@ describe("skeleton batch 1 (D and C)", () => {
     cast(u, S.RIB_SHARDS);
     cast(u, S.RIB_SHARDS);
     expect(count(u, SK_MAGE.id)).toBe(1);
+  });
+});
+
+describe("skeleton batch 2 (B)", () => {
+  const killOnSlot3 = (s: GameState) => {
+    summonUnit(s, 1, plain("killer", 999, 999), 3)!.deployedOn = 1;
+    s.players[1].turnsPlayed = 5;
+    s.current = 1;
+    actionPhase(s);
+  };
+  it("14 new B cards in the collection, all skeletons", () => {
+    const b = [S.RECALL_OF_THE_DEAD, S.BANQUET_OF_THE_DEAD, S.BONE_WHIRLWIND, S.BONE_ALTAR, S.BONE_KNIGHT, S.GRAVE_RIDER, S.NOVICE_NECROMANCER, S.ROK_ZUL, S.SIL_NOR, S.MOR_KAI, S.HEK_DOR, S.IXA_MOR, S.DAK_MOL, S.VEL_TUR];
+    for (const x of b) {
+      expect(tierOf(COLLECTION.find((y) => y.id === x.id)!), x.name).toBe("B");
+      expect(archetypeOf(COLLECTION.find((y) => y.id === x.id)!)?.label, x.name).toBe("Squelettes");
+    }
+    expect([S.ROK_ZUL.rank, S.MOR_KAI.rank, S.IXA_MOR.rank]).toEqual(["general", "lieutenant", "colonel"]);
+  });
+  it("Rappel des morts brings back two skeletons from the graveyard, at full HP", () => {
+    const s = game();
+    s.players[0].graveyard = [S.SK_SAPPER, S.SK_LOOTER, S.SK_HALBERDIER, plain("human", 1, 1)];
+    cast(s, S.RECALL_OF_THE_DEAD);
+    expect(s.players[0].board.filter(Boolean)).toHaveLength(2);
+    expect(s.players[0].graveyard.filter((d) => d.types?.includes("skeleton") && d.kind !== "spell")).toHaveLength(1); // the third skeleton stays
+    expect(s.players[0].board.every((u) => !u || u.def.types?.includes("skeleton"))).toBe(true);
+  });
+  it("the Novice Necromancer only brings back skeletons that cost 2 or less", () => {
+    const s = game();
+    s.players[0].graveyard = [S.SK_HALBERDIER];
+    summonUnit(s, 0, S.NOVICE_NECROMANCER, 0);
+    expect(count(s, S.SK_HALBERDIER.id)).toBe(0);
+    s.players[0].graveyard = [S.SK_HALBERDIER, S.SK_SAPPER];
+    summonUnit(s, 0, S.NOVICE_NECROMANCER, 1);
+    expect(count(s, S.SK_SAPPER.id)).toBe(1);
+    expect(count(s, S.SK_HALBERDIER.id)).toBe(0);
+  });
+  it("the Banquet calls a mage, draws 2 and gives the mages lifesteal for this turn only", () => {
+    const s = game();
+    const mage = summonUnit(s, 0, SK_MAGE, 1)!;
+    const deck = s.players[0].deck.length;
+    cast(s, S.BANQUET_OF_THE_DEAD);
+    expect(count(s, SK_MAGE.id)).toBe(2);
+    expect(deck - s.players[0].deck.length).toBe(2);
+    expect(mage.lifestealTurn).toBe(s.turn);
+    const fresh = game();
+    const m = summonUnit(fresh, 0, SK_MAGE, 1)!;
+    expect(m.lifestealTurn).toBeUndefined();
+  });
+  it("the Whirlwind hits every enemy for 20 and draws", () => {
+    const s = game();
+    const e = summonUnit(s, 1, plain("e", 1, 50), 2)!;
+    const deck = s.players[0].deck.length;
+    cast(s, S.BONE_WHIRLWIND);
+    expect(e.hp).toBe(30);
+    expect(deck - s.players[0].deck.length).toBe(1);
+  });
+  it("the Altar sends 10 damage when a skeleton of yours dies; the Bone Knight comes back once", () => {
+    const s = game();
+    s.players[0].buildings[0] = { uid: 74, def: S.BONE_ALTAR, hp: 25, maxHp: 25 };
+    summonUnit(s, 0, S.SK_SAPPER, 3);
+    const king = s.players[1].kingHp;
+    killOnSlot3(s);
+    expect(king - s.players[1].kingHp).toBe(10);
+    const t = game();
+    summonUnit(t, 0, S.BONE_KNIGHT, 3);
+    killOnSlot3(t);
+    expect(count(t, S.BONE_KNIGHT.id)).toBe(1);
+  });
+  it("Rok Zul: every card drawn calls a warrior; Mor Kai (10/10) comes back three times and draws when he dies", () => {
+    const s = game();
+    summonUnit(s, 0, S.ROK_ZUL, 0);
+    cast(s, S.GRAVE_DIGGING);
+    expect(count(s, SK_WARRIOR.id)).toBe(1);
+    const m = game();
+    const kai = summonUnit(m, 0, S.MOR_KAI, 3)!;
+    expect([kai.attack, kai.maxHp, kai.revives]).toEqual([10, 10, 3]);
+    const deck = m.players[0].deck.length;
+    killOnSlot3(m);
+    expect(count(m, S.MOR_KAI.id)).toBe(1);
+    expect(m.players[0].deck.length).toBe(deck - 1);
+  });
+  it("Hek Dor gives two Tours d'os, Sil Nor grows the mages, Ixa Mor raises one skeleton per turn on a spell", () => {
+    const s = game();
+    summonUnit(s, 0, S.HEK_DOR, 0);
+    expect(s.players[0].hand.filter((c) => c.id === "sk-bone-tower")).toHaveLength(2);
+    const t = game();
+    summonUnit(t, 0, S.SIL_NOR, 0);
+    const mage = summonUnit(t, 0, SK_MAGE, 1)!;
+    cast(t, S.RIB_SHARDS);
+    expect(mage.attack).toBe(SK_MAGE.attack + 3);
+    const u = game();
+    summonUnit(u, 0, S.IXA_MOR, 0);
+    u.players[0].graveyard = [S.SK_SAPPER, S.SK_LOOTER];
+    cast(u, S.RIB_SHARDS);
+    cast(u, S.RIB_SHARDS);
+    expect(u.players[0].graveyard.filter((d) => d.kind !== "spell")).toHaveLength(1);
+  });
+  it("Dak Mol gives +10 HP to every skeleton per building of yours; Vel Tur calls a warrior when an enemy dies, once per turn", () => {
+    const s = game();
+    const dak = summonUnit(s, 0, S.DAK_MOL, 0)!;
+    const sk = summonUnit(s, 0, S.SK_SAPPER, 1)!;
+    const base = sk.maxHp;
+    s.players[0].buildings[0] = { uid: 75, def: S.CHARNEL, hp: 12, maxHp: 12 };
+    s.players[0].buildings[1] = { uid: 76, def: S.CHARNEL, hp: 12, maxHp: 12 };
+    cast(s, S.GRAVE_DIGGING);
+    expect(sk.maxHp).toBe(base + 20);
+    expect(dak.maxHp).toBe(S.DAK_MOL.hp); // the aura is for the other skeletons
+    const t = game();
+    summonUnit(t, 0, S.VEL_TUR, 0);
+    summonUnit(t, 1, plain("a", 1, 5), 2);
+    summonUnit(t, 1, plain("b", 1, 5), 4);
+    cast(t, S.RIB_SHARDS);
+    expect(count(t, SK_WARRIOR.id)).toBe(1);
   });
 });

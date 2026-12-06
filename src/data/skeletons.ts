@@ -1,5 +1,5 @@
 import type { CardDef, Effect, Keywords, Personality } from "../core/types";
-import { SK_GUARDIAN, SK_MAGE, SK_WARRIOR } from "./archetypes";
+import { BONE_TOWER, SK_GUARDIAN, SK_MAGE, SK_WARRIOR } from "./archetypes";
 
 /**
  * Skeleton cards added after Xol Tol Ok's starter (docs/design/35-squelettes-plan.md): in the collection, in no deck yet.
@@ -69,8 +69,56 @@ export const ULM_KAR = skel("sk-ulm-kar", "Ulm Kar, le premier mage mort", 5, 30
   effects: [{ on: "spell", oncePerTurn: true, do: [{ kind: "summon", card: SK_MAGE }] }],
 });
 
+// ------------------------------------------------------------------ lot 2: tier B
+export const RECALL_OF_THE_DEAD = spell("sk-recall", "Rappel des morts", 3, { do: [{ kind: "reviveFromGraveyard", filter: skeletonFilter, count: 2 }] });
+/** The "4 energy: a Mage, draw 2, the Mages gain Lifesteal this turn" card of doc 16. */
+export const BANQUET_OF_THE_DEAD = spell("sk-banquet", "Banquet des morts", 4, {
+  do: [{ kind: "summon", card: SK_MAGE }, { kind: "draw", count: 2 }, { kind: "grantLifestealTurn", to: "allies", where: { type: "mage" } }],
+});
+export const BONE_WHIRLWIND = spell("sk-whirlwind", "Tourbillon d'os", 4, { do: [{ kind: "damage", to: "enemies", amount: 20 }, { kind: "draw", count: 1 }] });
+export const BONE_ALTAR = building("sk-altar", "Autel d'os", 2, 25, [{ on: "allyDeath", subject: skeletonFilter, do: [{ kind: "damage", to: "randomEnemyAny", amount: 10 }] }]);
+export const BONE_KNIGHT = skel("sk-bone-knight", "Chevalier d'os", 4, 36, 44, "brave", { kw: { revive: 1 } });
+export const GRAVE_RIDER = skel("sk-grave-rider", "Cavalier de la tombe", 3, 30, 35, "brave", { kw: { haste: true } });
+export const NOVICE_NECROMANCER = skel("sk-novice-necromancer", "Nécromancien novice", 2, 16, 24, "strategist", {
+  types: SK_MAGE_TYPES,
+  effects: [{ on: "play", do: [{ kind: "reviveFromGraveyard", filter: { ...skeletonFilter, maxCost: 2 } }] }],
+});
+/** General: every card its owner draws calls a Squelette guerrier (draw effects become a swarm engine). */
+export const ROK_ZUL = skel("gen-rok-zul", "Rok Zul, le roi des os", 5, 30, 85, "strategist", {
+  rank: "general",
+  effects: [{ on: "draw", do: [{ kind: "summon", card: SK_WARRIOR }] }],
+});
+export const SIL_NOR = skel("sk-sil-nor", "Sil Nor, l'élève de Xol", 2, 18, 26, "strategist", {
+  rank: "lieutenant",
+  effects: [{ on: "spell", do: [{ kind: "buff", to: "allies", where: { type: "mage" }, attack: 3 }] }],
+});
+export const MOR_KAI = skel("sk-mor-kai", "Mor Kai, le chevalier déchu", 3, 10, 10, "brave", {
+  rank: "lieutenant",
+  kw: { revive: 3 },
+  effects: [{ on: "death", do: [{ kind: "draw", count: 1 }] }],
+});
+export const HEK_DOR = skel("sk-hek-dor", "Hek Dor, le maçon d'os", 2, 20, 28, "defensive", {
+  rank: "lieutenant",
+  effects: [{ on: "play", do: [{ kind: "createInHand", card: BONE_TOWER }, { kind: "createInHand", card: BONE_TOWER }] }],
+});
+export const IXA_MOR = skel("sk-ixa-mor", "Ixa Mor, la reine des liches", 5, 28, 60, "strategist", {
+  rank: "colonel",
+  types: SK_MAGE_TYPES,
+  effects: [{ on: "spell", oncePerTurn: true, do: [{ kind: "reviveFromGraveyard", filter: skeletonFilter }] }],
+});
+export const DAK_MOL = skel("sk-dak-mol", "Dak Mol, le maître des cryptes", 4, 24, 58, "defensive", {
+  rank: "colonel",
+  effects: [{ on: "passive", do: [{ kind: "aura", to: "allies", where: skeletonFilter, hp: { per: 10, of: { of: "allyBuildings" } } }] }],
+});
+export const VEL_TUR = skel("sk-vel-tur", "Vel Tur, la faucheuse", 4, 30, 48, "vengeful", {
+  rank: "colonel",
+  effects: [{ on: "enemyDeath", oncePerTurn: true, do: [{ kind: "summon", card: SK_WARRIOR }] }],
+});
+
 export const SKELETON_EXTRA_CARDS: CardDef[] = [
   GRINNING_SKULL, SK_FOOTMAN, SK_SAPPER, SK_LOOTER, SK_HALBERDIER, RIB_SHARDS, GRAVE_DIGGING, CHARNEL,
   GRAVEYARD_ACOLYTE, BATTLE_MAGE, TENACIOUS_SKELETON, CHARNEL_GUARD, SK_MARTYR, BONE_CALL, BONE_PACT, BONE_STORM, OSSUARY, MAGE_CHAPEL,
   DOR_GUL, MAL_EK, TUK_REM, VOR_ZAN, ASH_UL, GOR_TAL, ULM_KAR,
+  RECALL_OF_THE_DEAD, BANQUET_OF_THE_DEAD, BONE_WHIRLWIND, BONE_ALTAR, BONE_KNIGHT, GRAVE_RIDER, NOVICE_NECROMANCER,
+  ROK_ZUL, SIL_NOR, MOR_KAI, HEK_DOR, IXA_MOR, DAK_MOL, VEL_TUR,
 ];
