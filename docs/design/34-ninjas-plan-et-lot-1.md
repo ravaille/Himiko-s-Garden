@@ -42,3 +42,21 @@ Thèmes demandés par Romain : gain de sorts peu chers (shuriken, kunai), bonus 
 Les noms ont été vérifiés contre [LISTE-DES-CARTES.md](../LISTE-DES-CARTES.md).
 
 Les cartes sont dans la collection mais dans aucun deck de champion pour l'instant (leur équilibrage reste inchangé).
+
+## Lot 2 : 9 cartes B (🟡 proposition du 2026-12-06)
+
+Objectif : B de 3 à 12 (6 non gradés, 6 gradés). Un Général répond au problème « les assassins sont faibles ».
+
+| # | Carte | Grade | Coût | ATQ/PV | Pts | Personnalité | Effet |
+|---|---|---|---|---|---|---|---|
+| 1 | **Lame de l'aube** | - | 1 | 18/12 | 30 | Assassin | Célérité |
+| 2 | **Réserve secrète** (sort) | - | 1 | - | - | - | Crée 2 Kunai en main |
+| 3 | **Garrot** (sort) | - | 3 | - | - | - | Détruit une carte ennemie |
+| 4 | **Lanceuse en danse** | - | 2 | 22/22 | 22 | Assassin | Quand elle attaque : crée un Shuriken en main |
+| 5 | **Yamabushi des cimes** | - | 3 | 46/40 | 28,7 | Brave | Célérité |
+| 6 | **Armurerie secrète** (bâtiment) | - | 3 | 0/25 | - | - | Début de tour : crée un Kunai en main |
+| 7 | **Ishikawa Goemon, le voleur légendaire** | Lieutenant | 2 | 24/26 | 25 | Brave | À la pose : crée 2 Kunai en main |
+| 8 | **Momochi Sandayū, le double visage** | Colonel | 4 | 30/50 | 20 | Stratège | Chaque fois que tu lances un sort : tous les autres ninjas alliés gagnent +3 ATQ pour de bon |
+| 9 | **Hattori Hanzō, l'ombre du shogun** | Général | 5 | 30/80 | 22 | Aucune | Depuis le deck : chaque assassin allié inflige 12 dégâts de plus au roi ennemi quand il attaque |
+
+Moteur nécessaire : un filtre de personnalité dans les effets (pour viser les assassins).
