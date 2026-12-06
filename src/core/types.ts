@@ -77,6 +77,7 @@ export type Trigger =
 export type Selector =
   | "self"
   | "facing" // the enemy card in front
+  | "facingBuilding" // the enemy building on the slot in front
   | "enemies" // all enemy cards
   | "allies" // all other friendly cards
   | "adjacent" // friendly cards next to it
@@ -214,7 +215,7 @@ export type Action =
   | { kind: "duelChain"; fighter: Selector; heal: number }
   /** Until the end of this turn, no card of the carrying side (nor its king) can die: damage stops at 1 HP. */
   | { kind: "preventDeaths" }
-  | { kind: "duplicate" }
+  | { kind: "duplicate"; mirror?: boolean }
   /** Fires the "death" effects of the targets as if they had just died (they stay on the board). */
   | { kind: "triggerDeath"; to: Selector }
   /** The carrying card absorbs the stats of its adjacent friendly cards and destroys them. */

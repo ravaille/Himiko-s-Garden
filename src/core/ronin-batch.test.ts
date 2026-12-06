@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHIBA, DUSK_RONIN, EXECUTIONER, FLASH_BLADE, HONOR_DUEL, KATSU, LAST_BATTLE, MASTERLESS_APPRENTICE, SEPPUKU, SNOW_HERMIT, STORYTELLER, TAKASUGI, TWO_BLADES, MUSASHI, KOJIRO, OKADA, RN_DUELIST, BLIND_SWORDSMAN, BOUNTY_HUNTER, BRIDGE_GUARD, GENSAI, LONE_ARCHER, NAKAOKA, PILGRIM, ROADSIDE_INN, RYOMA, SCARRED_RONIN, TESSHU, WRIST_STRIKE } from "../data/ronins";
+import { DIOGENES, HANPEITA, INSHUN, KIYOKAWA, KYOTO_GHOST, ROAD_TWINS, YAMADA, CHIBA, DUSK_RONIN, EXECUTIONER, FLASH_BLADE, HONOR_DUEL, KATSU, LAST_BATTLE, MASTERLESS_APPRENTICE, SEPPUKU, SNOW_HERMIT, STORYTELLER, TAKASUGI, TWO_BLADES, MUSASHI, KOJIRO, OKADA, RN_DUELIST, BLIND_SWORDSMAN, BOUNTY_HUNTER, BRIDGE_GUARD, GENSAI, LONE_ARCHER, NAKAOKA, PILGRIM, ROADSIDE_INN, RYOMA, SCARRED_RONIN, TESSHU, WRIST_STRIKE } from "../data/ronins";
 import { COLLECTION } from "../data/collection";
 import { actionPhase, beginTurn, endTurn, hurtKing, hurtUnit, newGame, playCard, summonUnit } from "./engine";
 import { tierOf } from "./tiers";
@@ -218,5 +218,69 @@ describe("ronin batch 2 (B and A)", () => {
     expect(r.hp).toBeGreaterThan(50);
     expect(t.players[0].hand.length).toBe(hand);
     void DUSK_RONIN;
+  });
+});
+
+describe("ronin batch 3 (A and the S executioner)", () => {
+  it("tiers and stats: Yamada is S, the other six are A, the ghost attacks 20", () => {
+    const t = (id: string) => tierOf(COLLECTION.find((x) => x.id === id)!);
+    expect(t("ro-yamada")).toBe("S");
+    for (const c of [KIYOKAWA, DIOGENES, HANPEITA, INSHUN, KYOTO_GHOST, ROAD_TWINS]) expect(t(c.id), c.name).toBe("A");
+    expect(KYOTO_GHOST.attack).toBe(20);
+    expect(KYOTO_GHOST.keywords?.ghostly).toBe(true);
+  });
+  it("Yamada destroys the card in front when played, and the enemy building on that slot too", () => {
+    const s = game();
+    summonUnit(s, 1, plain("e", 5, 500), 3);
+    s.players[1].buildings[3] = { uid: 70, def: { id: "b", name: "b", cost: 1, attack: 0, hp: 99, personality: "none", kind: "building" }, hp: 99, maxHp: 99 };
+    s.players[1].buildings[5] = { uid: 71, def: { id: "b2", name: "b2", cost: 1, attack: 0, hp: 99, personality: "none", kind: "building" }, hp: 99, maxHp: 99 };
+    s.players[0].hand = [YAMADA];
+    playCard(s, 0, 3);
+    expect(s.players[1].board[3]).toBeNull();
+    expect(s.players[1].buildings[3]).toBeNull();
+    expect(s.players[1].buildings[5]).not.toBeNull();
+  });
+  it("the twins appear in a mirror pair and do not duplicate endlessly", () => {
+    const s = game();
+    s.players[0].hand = [ROAD_TWINS];
+    playCard(s, 0, 1);
+    const ids = s.players[0].board.map((u) => u?.def.id ?? null);
+    expect(ids[1]).toBe("ro-twins");
+    expect(ids[5]).toBe("ro-twins");
+    expect(ids.filter(Boolean)).toHaveLength(2);
+  });
+  it("Diogenes halves the attack of the card in front each turn", () => {
+    const s = game();
+    summonUnit(s, 0, DIOGENES, 3);
+    const foe = summonUnit(s, 1, plain("e", 40, 50), 3)!;
+    endTurn(s);
+    beginTurn(s);
+    endTurn(s);
+    beginTurn(s);
+    expect(foe.attack).toBeLessThan(40);
+  });
+  it("Hanpeita hits the king for 40, plus 30 more through his passive", () => {
+    const s = game();
+    const h = summonUnit(s, 0, HANPEITA, 3)!;
+    ready(h);
+    const king = s.players[1].kingHp;
+    s.current = 0;
+    actionPhase(s);
+    expect(king - s.players[1].kingHp).toBe(70);
+  });
+  it("Inshun pierces, and Kiyokawa (from the deck) makes a ronin that kills grow +8/+8", () => {
+    expect(INSHUN.keywords?.piercing).toBe(true);
+    const deck = [KIYOKAWA, ...Array.from({ length: 39 }, () => RN_DUELIST)];
+    const s = newGame([deck, filler], 4);
+    beginTurn(s);
+    const d = summonUnit(s, 0, RN_DUELIST, 1)!;
+    ready(d);
+    s.players[0].turnsPlayed = 5;
+    summonUnit(s, 1, plain("e", 1, 5), 1);
+    const [a, h] = [d.attack, d.maxHp];
+    s.current = 0;
+    actionPhase(s);
+    expect(d.attack).toBe(a + 8);
+    expect(d.maxHp).toBe(h + 8);
   });
 });

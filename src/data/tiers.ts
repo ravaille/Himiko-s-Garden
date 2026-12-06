@@ -93,6 +93,14 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "ro-masterless-apprentice": "A",
   "ro-seppuku": "A",
   "ro-last-battle": "A",
+  // Ronin batch 3
+  "gen-kiyokawa": "A",
+  "ro-diogenes": "A",
+  "ro-hanpeita": "A",
+  "ro-inshun": "A",
+  "ro-kyoto-ghost": "A",
+  "ro-twins": "A",
+  "ro-yamada": "S", // destroys the card in front (and its building) for 3 energy
   "ro-storyteller": "B",
   "ro-two-blades": "B",
   "ro-honor-duel": "B",

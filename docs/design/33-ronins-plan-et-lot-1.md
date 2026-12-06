@@ -56,16 +56,18 @@ Décisions de Romain : Musashi et Kojiro passent de B à **A** puis à **S** («
 Moteur : actions `scaleAttack` (pourcentage de l'attaque), `duelChain` (duel contre tous les ennemis) et `preventDeaths` (les PV s'arrêtent à 1 pour le tour en cours ; le roi aussi).
 Interprétations : Seppuku et Dernière bataille ne ciblent que des ronins (comme les autres sorts de l'archétype).
 
-## Lot 3 : 7 cartes A (🟡 proposition du 2026-12-06)
+## Lot 3 : 6 cartes A + 1 carte S (✅ validé et implémenté le 2026-12-06)
 
-Après la montée de Musashi et Kojiro en S, les Ronins ont 3 A (tous non gradés : Apprenti sans maître, Seppuku, Dernière bataille). Objectif : 10 A, dont 5 gradés et 5 non gradés. À ajouter : **5 gradés et 2 non gradés** (les deux sorts A existent déjà).
+Après la montée de Musashi et Kojiro en S : A = 3 non gradés au départ. Corrections de Romain : Yamada passe en **S** (la destruction touche aussi le bâtiment en face), le fantôme descend à 20 d'attaque, les jumeaux apparaissent en symétrie. Le trou laissé par Yamada côté A n'est pas remplacé.
 
-| # | Carte | Grade | Coût | ATQ/PV | Personnalité | Effet |
+| Tier | Carte | Grade | Coût | ATQ/PV | Personnalité | Effet |
 |---|---|---|---|---|---|---|
-| 1 | **Kiyokawa Hachirō, le chef des rōshi** | Général | 4 | 30/70 | Brave | Depuis le deck : chaque ronin allié gagne +8 ATQ et +8 PV pour de bon quand il tue une carte |
-| 2 | **Diogène, le cynique au tonneau** | Colonel | 3 | 24/50 | Défensif | Début de tour : la carte ennemie en face perd la moitié de son attaque |
-| 3 | **Takechi Hanpeita, le roi des assassins** | Colonel | 5 | 40/70 | Assassin | Quand il attaque : 30 dégâts supplémentaires au roi ennemi |
-| 4 | **Hōzōin Inshun, la lance en croix** | Lieutenant | 2 | 34/30 | Brave | Perforant. Isolé : +10 ATQ |
-| 5 | **Yamada Asaemon, l'exécuteur du shogun** | Lieutenant | 3 | 28/32 | Rancunier | À la pose : détruit la carte ennemie en face |
-| 6 | **Le fantôme de Kyōto** | - | 2 | 28/22 | Brave | Spectral (seules les cartes spectrales et les sorts peuvent le cibler). Isolé : +12 ATQ |
-| 7 | **Les jumeaux de la route** | - | 3 | 24/22 | Lâche | À la pose : se duplique. Isolé : +14 ATQ |
+| A | **Kiyokawa Hachirō, le chef des rōshi** | Général | 4 | 30/70 | Brave | Depuis le deck : chaque ronin allié gagne +8 ATQ et +8 PV pour de bon quand il tue une carte |
+| A | **Diogène, le cynique au tonneau** | Colonel | 3 | 24/50 | Défensif | Début de tour : la carte ennemie en face perd la moitié de son attaque |
+| A | **Takechi Hanpeita, le roi des assassins** | Colonel | 5 | 40/70 | Assassin | Quand il attaque : 30 dégâts supplémentaires au roi ennemi |
+| A | **Hōzōin Inshun, la lance en croix** | Lieutenant | 2 | 34/30 | Brave | Perforant. Isolé : +10 ATQ |
+| A | **Le fantôme de Kyōto** | - | 2 | **20**/22 | Brave | Spectral. Isolé : +12 ATQ |
+| A | **Les jumeaux de la route** | - | 3 | 24/22 | Lâche | À la pose : une copie apparaît **sur la case symétrique** (si libre). Isolé : +14 ATQ |
+| **S** | **Yamada Asaemon, l'exécuteur du shogun** | Lieutenant | 3 | 28/32 | Rancunier | À la pose : détruit la carte ennemie en face **et le bâtiment ennemi de cette case** |
+
+Moteur : sélecteur `facingBuilding`, option `mirror` de l'action `duplicate` (la copie ne se duplique pas elle-même).

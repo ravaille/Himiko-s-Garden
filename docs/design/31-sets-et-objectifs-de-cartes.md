@@ -29,3 +29,6 @@ Noms corrigés par Claude (fautes de frappe) : « Magic Academy », « Modern ph
 
 ## Cartes de démonstration
 Les cartes de test qui entrent dans un archétype restent. Les 14 qui n'entraient dans aucun (gardes, archer, daimyo, tengu, prêtresse, moine, sorts et bâtiments génériques…) ont été supprimées le 2026-12-05.
+
+## Volume par archétype (Romain, 2026-12-06)
+Les Samouraïs, les Démons et les Squelettes sont des decks « nombreux » : ils ont le plus de cartes. Les autres archétypes peuvent en avoir un peu moins, de 3 à 10 cartes de moins (pas davantage).

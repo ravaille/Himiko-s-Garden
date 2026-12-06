@@ -281,6 +281,10 @@ function resolve(state: GameState, c: Ctx, sel: Selector, ev: GameEvent | null, 
       const u = c.slot >= 0 ? state.players[foe].board[c.slot] : null;
       return u && reach(u) ? asRefs(foe, [u]) : [];
     }
+    case "facingBuilding": {
+      const b = c.slot >= 0 ? state.players[foe].buildings[c.slot] : null;
+      return b ? [{ kind: "building" as const, side: foe, slot: c.slot, building: b }] : [];
+    }
     case "enemies":
       return [...asRefs(foe, targetable()), ...(withBuildings ? buildings(state, foe) : [])];
     case "allies":
@@ -485,7 +489,14 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       state.players[c.side].deathWardTurn = state.turn;
       return;
     case "duplicate":
-      if (c.unit) summonUnit(state, c.side, c.def);
+      if (c.unit) {
+        // `mirror`: the copy appears on the symmetric slot when it is free (better for strategy), else on the first free one.
+        const mirror = BOARD_SIZE - 1 - c.slot;
+        const free = action.mirror && c.slot >= 0 && !state.players[c.side].board[mirror];
+        // The copy does not duplicate again: its own "duplicate on play" effect is removed.
+        const copy: CardDef = { ...c.def, effects: c.def.effects?.filter((e) => !(e.on === "play" && e.do.some((a) => a.kind === "duplicate"))) };
+        summonUnit(state, c.side, copy, free ? mirror : undefined);
+      }
       return;
     case "echo":
     case "grantEffect":

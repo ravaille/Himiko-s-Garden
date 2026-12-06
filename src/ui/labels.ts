@@ -30,6 +30,7 @@ const TRIGGER: Record<Trigger, string> = {
 const SELECTOR: Record<Selector, string> = {
   self: "elle-même",
   facing: "l'ennemi en face",
+  facingBuilding: "le bâtiment ennemi en face",
   enemies: "tous les ennemis",
   allies: "tous les alliés",
   adjacent: "les alliés adjacents",

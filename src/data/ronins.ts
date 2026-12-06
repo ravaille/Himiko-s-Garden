@@ -177,10 +177,41 @@ export const LAST_BATTLE = spell("ro-last-battle", "Dernière bataille", 4, {
   do: [{ kind: "duelChain", fighter: "chosen", heal: 10 }],
 });
 
+// ------------------------------------------------------------------ batch 3 (docs/design/33): tier A (and the S executioner)
+export const KIYOKAWA = ronin("gen-kiyokawa", "Kiyokawa Hachirō, le chef des rōshi", 4, 30, 70, "brave", {
+  rank: "general",
+  effects: [
+    {
+      on: "passive",
+      zone: "deck",
+      do: [{ kind: "grantEffect", where: { type: "ronin" }, effect: { on: "kill", do: [{ kind: "buff", to: "self", attack: 8, hp: 8 }] } }],
+    },
+  ],
+});
+export const DIOGENES = ronin("ro-diogenes", "Diogène, le cynique au tonneau", 3, 24, 50, "defensive", {
+  rank: "colonel",
+  effects: [{ on: "turnStart", do: [{ kind: "scaleAttack", to: "facing", pct: -50 }] }],
+});
+export const HANPEITA = ronin("ro-hanpeita", "Takechi Hanpeita, le roi des assassins", 5, 40, 70, "assassin", {
+  rank: "colonel",
+  effects: [{ on: "attack", do: [{ kind: "damage", to: "enemyKing", amount: 30 }] }],
+});
+export const INSHUN = ronin("ro-inshun", "Hōzōin Inshun, la lance en croix", 2, 34, 30, "brave", { rank: "lieutenant", kw: { piercing: true }, effects: [isolated(10)] });
+/** Tier S: for 3 energy it destroys the card in front, and the building on that slot too. */
+export const YAMADA = ronin("ro-yamada", "Yamada Asaemon, l'exécuteur du shogun", 3, 28, 32, "vengeful", {
+  rank: "lieutenant",
+  effects: [{ on: "play", do: [{ kind: "destroy", to: "facing" }, { kind: "destroy", to: "facingBuilding" }] }],
+});
+export const KYOTO_GHOST = ronin("ro-kyoto-ghost", "Le fantôme de Kyōto", 2, 20, 22, "brave", { kw: { ghostly: true }, effects: [isolated(12)] });
+export const ROAD_TWINS = ronin("ro-twins", "Les jumeaux de la route", 3, 24, 22, "coward", {
+  effects: [{ on: "play", do: [{ kind: "duplicate", mirror: true }] }, isolated(14)],
+});
+
 export const RONIN_CARDS: CardDef[] = [
   MUSASHI, KOJIRO, HIMURA, BOKUDEN, MUNENORI, OKITA, ITTOSAI,
   RN_VAGABOND, RN_DUELIST, RN_SWORDSMAN, RN_YOJIMBO, RN_BLADE, RN_SHADOW, RN_MASTER, RN_LEGEND,
   RO_DUEL, RO_BLADE_SWAP, RO_FOCUS, RO_RESOLVE, RO_TEMPLE,
   PILGRIM, BOUNTY_HUNTER, LONE_ARCHER, BRIDGE_GUARD, BLIND_SWORDSMAN, SCARRED_RONIN, WRIST_STRIKE, ROADSIDE_INN, RYOMA, OKADA, TESSHU, GENSAI, NAKAOKA,
   MASTERLESS_APPRENTICE, STORYTELLER, TWO_BLADES, HONOR_DUEL, FLASH_BLADE, DUSK_RONIN, TAKASUGI, SNOW_HERMIT, EXECUTIONER, CHIBA, KATSU, SEPPUKU, LAST_BATTLE,
+  KIYOKAWA, DIOGENES, HANPEITA, INSHUN, YAMADA, KYOTO_GHOST, ROAD_TWINS,
 ];

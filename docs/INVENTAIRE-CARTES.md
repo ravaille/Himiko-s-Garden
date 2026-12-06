@@ -8,7 +8,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 |---|---|---|---|---|---|---|
 | Folklore Folks | Oni | 20 | 19/0/1/0/0 | 19/0/0/0/0 | 0/0/1/0/0 | 19/0/1/0/0 |
 | Himiko's protector | Samouraïs | 84 | 21/28/20/10/5 | 21/14/10/5/3 | 0/14/10/5/2 | 2/14/9/7/5 |
-| Himiko's protector | Ronins | 64 | 25/20/14/3/2 | 25/10/8/3/0 | 0/10/6/0/2 | 4/17/10/3/2 |
+| Himiko's protector | Ronins | 71 | 25/20/14/9/3 | 25/10/8/5/0 | 0/10/6/4/3 | 4/17/10/9/3 |
 | Himiko's protector | Ninjas | 19 | 14/3/2/0/0 | 14/0/0/0/0 | 0/3/2/0/0 | 4/0/0/0/0 |
 | Earth invader | Squelettes | 23 | 13/6/4/0/0 | 13/1/3/0/0 | 0/5/1/0/0 | 0/6/3/0/0 |
 | Folklore Folks | Vampires | 1 | 1/0/0/0/0 | 1/0/0/0/0 | 0/0/0/0/0 | 1/0/0/0/0 |
@@ -25,7 +25,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Modern phantasy | Robots | 2 | 1/1/0/0/0 | 1/0/0/0/0 | 0/1/0/0/0 | 1/1/0/0/0 |
 | Modern phantasy | Modern | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
-|  | **Total** | 318 | 162/79/55/15/7 | 162/27/26/9/3 | 0/52/29/6/4 | 56/50/31/11/7 |
+|  | **Total** | 325 | 162/79/55/21/8 | 162/27/26/11/3 | 0/52/29/10/5 | 56/50/31/17/8 |
 
 ## Samouraïs : liste exhaustive (84 cartes)
 

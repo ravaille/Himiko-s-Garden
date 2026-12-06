@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 318 cartes.
+Total : 325 cartes.
 
 ## Oni (20)
 
@@ -114,17 +114,21 @@ Total : 318 cartes.
 - Hachiman, dieu de la guerre (6, 120/100, S)
 - Massacre divin (6, sort, S)
 
-## Ronins (64)
+## Ronins (71)
 
 - Sakamoto Ryōma, le ronin du Tosa (1, 10/20, C, Lieutenant)
 - Chiba Shūsaku, le maître de l'Hokushin (2, 24/26, B, Lieutenant)
+- Hōzōin Inshun, la lance en croix (2, 34/30, A, Lieutenant)
+- Diogène, le cynique au tonneau (3, 24/50, A, Colonel)
 - Ito Ittosai, l'implacable (3, 24/6, C, Lieutenant)
 - Okada Izō, le tueur (3, 36/26, C, Lieutenant)
 - Okita Soji, le prodige (3, 8/16, C, Lieutenant)
+- Yamada Asaemon, l'exécuteur du shogun (3, 28/32, S, Lieutenant)
 - Yamaoka Tesshū, le maître sans épée (3, 24/48, C, Lieutenant)
 - Himura Kenshin, le vagabond (4, 25/60, B, Général)
 - Katsu Kaishū, le maître de la mer (4, 28/56, B, Colonel)
 - Kawakami Gensai, le tueur sans pitié (4, 30/46, C, Colonel)
+- Kiyokawa Hachirō, le chef des rōshi (4, 30/70, A, Général)
 - Tsukahara Bokuden, le serein (4, 10/55, C, Colonel)
 - Xianthon, l'époux impitoyable (4, 36/66, B, Colonel)
 - Yagyu Munenori, le calculateur (4, 20/40, C, Colonel)
@@ -134,6 +138,7 @@ Total : 318 cartes.
 - Nakaoka Shintarō, l'organisateur (5, 36/60, C, Colonel)
 - Sakura, sage illustre (5, 40/105, B, Général)
 - Sasaki Kojiro, l'orgueilleux (5, 40/90, S, Général)
+- Takechi Hanpeita, le roi des assassins (5, 40/70, A, Colonel)
 - Apprenti sans maître (1, 16/14, A)
 - Concentration (1, sort, D)
 - Conteur de la route (1, 8/10, B)
@@ -152,6 +157,7 @@ Total : 318 cartes.
 - Hoplite de l'Anabase (2, 18/20, D)
 - L'Agora (2, bât. 15, D)
 - Le condamné serein (2, sort, D)
+- Le fantôme de Kyōto (2, 20/22, A)
 - Le questionneur (2, 22/26, C)
 - Marche vers la mer (2, sort, D)
 - Réfutation (2, sort, D)
@@ -170,6 +176,7 @@ Total : 318 cartes.
 - Garde du pont (3, 24/46, C)
 - Lame fulgurante (3, sort, B)
 - Lame solitaire (3, 22/15, D)
+- Les jumeaux de la route (3, 24/22, A)
 - Mercenaire des Dix-Mille (3, 26/22, D)
 - Ronin du crépuscule (3, 42/36, B)
 - Seppuku (3, sort, A)
