@@ -71,3 +71,12 @@ Après la montée de Musashi et Kojiro en S : A = 3 non gradés au départ. Corr
 | **S** | **Yamada Asaemon, l'exécuteur du shogun** | Lieutenant | 3 | 28/32 | Rancunier | À la pose : détruit la carte ennemie en face **et le bâtiment ennemi de cette case** |
 
 Moteur : sélecteur `facingBuilding`, option `mirror` de l'action `duplicate` (la copie ne se duplique pas elle-même).
+
+## Lot 4 : 2 cartes S non gradées (🟡 proposition du 2026-12-06)
+
+| Carte | Coût | ATQ/PV | Pts | Personnalité | Effet |
+|---|---|---|---|---|---|
+| **Le Sans-Nom** | 3 | 60/45 | 35 | Brave | Bushido. Isolé : +30 ATQ (soit 90 d'attaque) |
+| **La nuit des mille lames** (sort) | 5 | - | - | - | Chacun de tes ronins défie la carte ennemie en face (duel à mort, ton ronin frappe en premier) |
+
+Moteur nécessaire pour le sort : action `duelFacing` (chaque carte alliée qui correspond au filtre défie l'ennemi de sa case).
