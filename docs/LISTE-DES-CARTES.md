@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 408 cartes.
+Total : 414 cartes.
 
 ## Oni (20)
 
@@ -245,9 +245,10 @@ Total : 408 cartes.
 - Tempête de shuriken (4, sort, A)
 - Ninja d'ombre (5, 60/40, D)
 
-## Squelettes (71)
+## Squelettes (77)
 
 - Dor Gul, le sergent d'os (2, 20/20, C, Lieutenant)
+- Gui Rok, le chasseur d'âmes (2, 28/26, A, Lieutenant)
 - Hek Dor, le maçon d'os (2, 20/28, B, Lieutenant)
 - Mal Ek, l'archiviste de cendres (2, 12/24, C, Lieutenant)
 - Sil Nor, l'élève de Xol (2, 18/26, B, Lieutenant)
@@ -260,6 +261,7 @@ Total : 408 cartes.
 - Vor Zan, le briseur (3, 30/26, C, Lieutenant)
 - Dak Mol, le maître des cryptes (4, 24/58, B, Colonel)
 - Gor Tal, le seigneur des os (4, 24/50, C, Colonel)
+- Hol Zan, l'oracle des tombes (4, 28/54, A, Colonel)
 - NOB, le champion squelettique (4, 35/45, C, Lieutenant)
 - Swot Lok Do, le stratège squelettique (4, 10/20, C, Colonel)
 - Vel Tur, la faucheuse (4, 30/48, B, Colonel)
@@ -270,6 +272,7 @@ Total : 408 cartes.
 - Ximo le Liche (5, 30/40, C, Colonel)
 - Xol Tol Ok, le nécromancien (5, 30/80, B, Général)
 - Zhen Kor, le grand stratège (5, 30/85, A, Général)
+- Enma, le juge des squelettes (6, 45/110, S, Général)
 - Izanami, la reine du Yomi (6, 40/100, A, Général)
 - Acolyte du cimetière (1, 8/10, C)
 - Crâne rieur (1, 10/6, D)
@@ -292,6 +295,7 @@ Total : 408 cartes.
 - Squelette fantassin (2, 18/14, D)
 - Squelette guerrier (2, 8/12, D)
 - Squelette pilleur (2, 22/8, D)
+- Squelette sans repos (2, 32/32, S)
 - Squelette sapeur (2, 8/22, D)
 - Squelette tenace (2, 14/16, C)
 - Tour d'os (2, bât. 10, D)
@@ -312,12 +316,14 @@ Total : 408 cartes.
 - Armée squelettique (4, 28/37, D)
 - Banquet des morts (4, sort, B)
 - Brume d'os (4, sort, D)
+- Cathédrale d'os (4, bât. 35, S)
 - Chevalier d'os (4, 36/44, B)
 - Tourbillon d'os (4, sort, B)
 - Linceul d'os (5, sort, B)
 - Marée de squelettes (5, sort, A)
 - Nécromancie de masse (5, sort, A)
 - Gashadokuro, le géant des os (6, 50/100, A)
+- L'appel d'Enma (6, sort, S)
 
 ## Vampires (1)
 
