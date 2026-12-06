@@ -150,7 +150,7 @@ function actionText(a: Action): string {
     case "duelLine":
       return "tes cartes et les ennemies s'affrontent de gauche à droite en duels à mort : le survivant défie la carte suivante, jusqu'à ce qu'un camp n'ait plus de cartes";
     case "reviveFromGraveyard":
-      return `ramène ${a.count === undefined ? "une carte" : `${amountText(a.count)} cartes`} du cimetière (${filterText(a.filter) || "toutes"}) sur le plateau`;
+      return `ramène ${a.count === undefined ? "une carte" : `${amountText(a.count)} cartes`} du cimetière (${filterText(a.filter) || "toutes"}${a.notSelf ? ", elle-même exclue" : ""}) sur le plateau`;
     case "discard":
       return a.of === "own" ? `tu défausses ${amountText(a.count)} carte(s) au hasard` : `l'adversaire défausse ${amountText(a.count)} carte(s) au hasard`;
     case "noKingHeal":

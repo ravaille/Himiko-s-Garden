@@ -529,7 +529,7 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       const p = state.players[c.side];
       for (let i = 0, count = action.count === undefined ? 1 : n(action.count); i < count && state.winner === null; i++) {
         const free = SUMMON_ORDER.some((s) => !p.board[s]);
-        const options = p.graveyard.flatMap((d, j) => ((!d.kind || d.kind === "creature") && !d.token && cardMatches(d, action.filter) ? [j] : []));
+        const options = p.graveyard.flatMap((d, j) => ((!d.kind || d.kind === "creature") && !d.token && !(action.notSelf && d.id === c.def.id) && cardMatches(d, action.filter) ? [j] : []));
         if (!free || !options.length) break;
         const [def] = p.graveyard.splice(options[Math.floor(nextRandom(state) * options.length)], 1);
         summonUnit(state, c.side, def);

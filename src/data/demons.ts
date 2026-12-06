@@ -90,8 +90,43 @@ export const GAAP = demon("dm-gaap", "Gaap, le seigneur des vœux", 4, 32, 46, "
 });
 export const FURFUR = demon("dm-furfur", "Furfur, le collecteur", 4, 28, 52, "guardian", { rank: "colonel", effects: [{ on: "enemyDiscard", do: [{ kind: "energy", amount: 1 }] }] });
 
+// ------------------------------------------------------------------ lot B (docs/design/36-demons-plan.md §8): death, sacrifice, graveyard
+export const PYRE_OF_THE_DAMNED = building("dm-pyre", "Bûcher des damnés", 3, 16, [{ on: "sacrifice", do: [{ kind: "damage", to: "randomEnemyAny", amount: 15 }] }]);
+/** Tier A at cost 4 (Romain: at cost 2 it was far too strong). The demon's death effect still happens. */
+export const BLOOD_RITUAL = spell("dm-blood-ritual", "Rituel de sang", 4, {
+  target: "allyUnit",
+  filter: demonFilter,
+  do: [{ kind: "damage", to: "enemies", amount: { pct: 100, of: "chosenAttack" } }, { kind: "destroy", to: "chosen" }],
+});
+export const ECHO_OF_THE_DAMNED = spell("dm-echo-damned", "Écho des damnés", 4, { do: [{ kind: "triggerDeath", to: "allies" }] });
+export const LORD_OF_ASHES = demon("dm-ash-lord", "Seigneur des cendres", 4, 24, 36, "brave", {
+  effects: [{ on: "death", do: [{ kind: "reviveFromGraveyard", filter: demonFilter, notSelf: true }, { kind: "damage", to: "randomEnemyAny", amount: 15 }] }],
+});
+/** From the deck: works wherever the card is. */
+export const BAAL = general("gen-baal", "Baal, le sacrificateur", 5, 28, 70, "strategist", [
+  { on: "sacrifice", zone: "deck", do: [{ kind: "summon", card: DM_IMP, count: 2 }] },
+]);
+/** Every demon of cost 2 or more leaves an Imp behind (Imps themselves do not, or they would never stop). */
+export const ASTAROTH = general("gen-astaroth", "Astaroth, le déchu", 6, 35, 85, "brave", [
+  { on: "passive", zone: "deck", do: [{ kind: "grantEffect", where: { ...demonFilter, minCost: 2 }, effect: { on: "death", do: [{ kind: "summon", card: DM_IMP }] } }] },
+]);
+export const MARBAS = demon("dm-marbas", "Marbas, le charognard", 5, 36, 56, "vengeful", {
+  rank: "colonel",
+  effects: [{ on: "death", do: [{ kind: "buff", to: "allies", where: demonFilter, attack: 10, hp: 10 }] }],
+});
+export const RONOVE = demon("dm-ronove", "Ronove, le fossoyeur", 4, 28, 52, "defensive", {
+  rank: "colonel",
+  effects: [{ on: "turnStart", do: [{ kind: "reviveFromGraveyard", filter: { ...demonFilter, maxCost: 3 } }] }],
+});
+/** From the deck: every sacrifice makes the demons on the board a little stronger. */
+export const ZEPAR = demon("dm-zepar", "Zepar, l'affamé", 2, 20, 20, "vengeful", {
+  rank: "lieutenant",
+  effects: [{ on: "sacrifice", zone: "deck", do: [{ kind: "buff", to: "allies", where: demonFilter, attack: 2, hp: 2 }] }],
+});
+
 export const DEMON_EXTRA_CARDS: CardDef[] = [
   LUCIFER, SATAN, BELZEBUTH, MAMMON, LEVIATHAN, BELIAL, KIKTH,
   DREAM_THIEF, PICKPOCKET, ARCHIVE_CERBERUS, EMPTY_HAND, NIGHTMARE, ALTAR_OF_OBLIVION, POSSESSED, GARGOYLE, ASH_PACT, BRAZIER, SOUL_MERCHANT, HELLHOUND, INSATIABLE_HUNGER,
   MORGUL, NYX, OSE, VASSAGO, GAAP, FURFUR,
+  PYRE_OF_THE_DAMNED, BLOOD_RITUAL, ECHO_OF_THE_DAMNED, LORD_OF_ASHES, BAAL, ASTAROTH, MARBAS, RONOVE, ZEPAR,
 ];

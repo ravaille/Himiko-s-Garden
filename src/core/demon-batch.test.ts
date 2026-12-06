@@ -27,7 +27,7 @@ const round = (s: GameState) => {
 
 describe("demon batch: the sins and Kikth", () => {
   it("7 sin Generals in the collection, demons, tiers A and S", () => {
-    expect(D.DEMON_EXTRA_CARDS).toHaveLength(26);
+    expect(D.DEMON_EXTRA_CARDS).toHaveLength(35);
     const sins = [D.LUCIFER, D.SATAN, D.BELZEBUTH, D.MAMMON, D.LEVIATHAN, D.BELIAL, D.KIKTH];
     for (const x of sins) {
       const c = COLLECTION.find((y) => y.id === x.id)!;
@@ -259,5 +259,92 @@ describe("demon batch: lot C", () => {
   });
   it("Chien de l'enfer has haste and lifesteal", () => {
     expect(D.HELLHOUND.keywords).toEqual({ haste: true, lifesteal: true });
+  });
+});
+
+describe("demon batch: lot B", () => {
+  const lotB = [D.PYRE_OF_THE_DAMNED, D.BLOOD_RITUAL, D.ECHO_OF_THE_DAMNED, D.LORD_OF_ASHES, D.BAAL, D.ASTAROTH, D.MARBAS, D.RONOVE, D.ZEPAR];
+  it("9 new demons: B, except Rituel de sang (A)", () => {
+    for (const x of lotB) expect(archetypeOf(COLLECTION.find((y) => y.id === x.id)!)?.label, x.name).toBe("Démons");
+    for (const x of lotB) expect(tierOf(x), x.name).toBe(x === D.BLOOD_RITUAL ? "A" : "B");
+    expect(D.BLOOD_RITUAL.cost).toBe(4);
+  });
+  it("Bûcher: 15 damage to a random enemy on each sacrifice", () => {
+    const s = game();
+    s.players[0].buildings[1] = { uid: 80, def: D.PYRE_OF_THE_DAMNED, hp: 16, maxHp: 16 };
+    s.players[0].hand = [plain("sac", 1, 1)];
+    const king = s.players[1].kingHp;
+    offer(s, 0);
+    expect(s.players[1].kingHp).toBe(king - 15);
+  });
+  it("Rituel de sang: the demon's attack hits every enemy, then it dies (death effect included)", () => {
+    const s = game();
+    const mika = summonUnit(s, 0, demonCard("d", 30, 10), 2)!;
+    const e = summonUnit(s, 1, plain("e", 1, 100), 3)!;
+    s.players[0].hand = [D.BLOOD_RITUAL];
+    playCard(s, 0, 0, { kind: "unit", side: 0, slot: 2 });
+    expect(e.hp).toBe(70);
+    expect(s.players[0].board[2]).toBeNull();
+    expect(mika.hp).toBeLessThanOrEqual(0);
+  });
+  it("Écho des damnés triggers every ally's death effect without killing them", () => {
+    const s = game();
+    summonUnit(s, 0, D.POSSESSED, 1);
+    summonUnit(s, 0, D.POSSESSED, 5);
+    s.players[1].hand = [plain("a", 1, 1), plain("b", 1, 1), plain("c", 1, 1)];
+    const king = s.players[1].kingHp;
+    s.players[0].hand = [D.ECHO_OF_THE_DAMNED];
+    playCard(s, 0, 0);
+    expect(s.players[1].kingHp).toBe(king - 10);
+    expect(s.players[1].hand).toHaveLength(1);
+    expect(s.players[0].board[1]).toBeTruthy();
+  });
+  it("Seigneur des cendres raises a demon and hits for 15 when he dies", () => {
+    const s = game();
+    const lord = summonUnit(s, 0, D.LORD_OF_ASHES, 3)!;
+    s.players[0].graveyard = [demonCard("old", 5, 5), plain("human", 1, 1)];
+    const king = s.players[1].kingHp;
+    hurtUnit(s, 0, lord, 99, null, 1);
+    expect(s.players[0].board.some((u) => u?.def.id === "old")).toBe(true);
+    expect(s.players[1].kingHp).toBe(king - 15);
+  });
+  it("Baal (from the deck): 2 Imps on each sacrifice", () => {
+    const s = game([D.BAAL, ...filler]);
+    s.players[0].hand = [plain("sac", 1, 1)];
+    offer(s, 0);
+    expect(s.players[0].board.filter((u) => u?.def.id === "dm-imp")).toHaveLength(2);
+  });
+  it("Astaroth (from the deck): demons of cost 2+ leave an Imp, Imps do not", () => {
+    const s = game([D.ASTAROTH, ...filler]);
+    const d = summonUnit(s, 0, { ...demonCard("big", 1, 5), cost: 3 }, 3)!;
+    hurtUnit(s, 0, d, 99, null, 1);
+    const imps = () => s.players[0].board.filter((u) => u?.def.id === "dm-imp");
+    expect(imps()).toHaveLength(1);
+    hurtUnit(s, 0, imps()[0]!, 99, null, 1);
+    expect(imps()).toHaveLength(0);
+  });
+  it("Marbas's death gives every demon +10/+10; Ronove raises a cheap demon each turn", () => {
+    const s = game();
+    const m = summonUnit(s, 0, D.MARBAS, 3)!;
+    const d = summonUnit(s, 0, demonCard("d", 5, 5), 2)!;
+    hurtUnit(s, 0, m, 999, null, 1);
+    expect(d.attack).toBe(15);
+    expect(d.maxHp).toBe(15);
+    const t = game();
+    summonUnit(t, 0, D.RONOVE, 3);
+    t.players[0].graveyard = [demonCard("cheap", 5, 5), { ...demonCard("dear", 5, 5), cost: 5 }];
+    round(t);
+    expect(t.players[0].board.some((u) => u?.def.id === "cheap")).toBe(true);
+    expect(t.players[0].board.some((u) => u?.def.id === "dear")).toBe(false);
+  });
+  it("Zepar (from the deck): each sacrifice gives the demons on the board +2/+2", () => {
+    const s = game([D.ZEPAR, ...filler]);
+    const d = summonUnit(s, 0, demonCard("d", 5, 5), 2)!;
+    const o = summonUnit(s, 0, plain("o", 5, 5), 3)!;
+    s.players[0].hand = [plain("sac", 1, 1)];
+    offer(s, 0);
+    expect(d.attack).toBe(7);
+    expect(d.maxHp).toBe(7);
+    expect(o.attack).toBe(5);
   });
 });

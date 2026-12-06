@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 440 cartes.
+Total : 449 cartes.
 
 ## Oni (20)
 
@@ -329,10 +329,11 @@ Total : 440 cartes.
 
 - Sabre vampirique (4, 34/36, D)
 
-## Démons (73)
+## Démons (82)
 
 - Ose, le trompeur (2, 22/20, C, Lieutenant)
 - Sita, l'organisatrice (2, 10/15, C, Lieutenant)
+- Zepar, l'affamé (2, 20/20, B, Lieutenant)
 - Alchimiste du dernier souffle (3, 16/22, C, Lieutenant)
 - Chat démon de Sylfur (3, 10/10, C, Colonel)
 - Morgul, le voleur de mains (3, 26/44, C, Colonel)
@@ -343,13 +344,17 @@ Total : 440 cartes.
 - Gardien du cimetière (4, 10/50, C, Colonel)
 - Infirmière des ombres (4, 12/24, C, Colonel)
 - Le Grand Œuvre (4, 28/40, C, Colonel)
+- Ronove, le fossoyeur (4, 28/52, B, Colonel)
 - Sylfur, le démon alchimiste (4, 15/40, B, Général)
 - Vassago, le pilleur d'âmes (4, 30/50, C, Colonel)
 - Abyssia, la marée d'ombre (5, 22/60, B, Général)
+- Baal, le sacrificateur (5, 28/70, B, Général)
 - Bélial, le dormeur (5, 25/110, A, Général)
 - Héliodor, l'astronome alchimiste (5, 38/105, B, Général)
 - Mammon, le trésorier (5, 30/90, A, Général)
+- Marbas, le charognard (5, 36/56, B, Colonel)
 - Mika, le kamikaze (5, 40/20, C, Lieutenant)
+- Astaroth, le déchu (6, 35/85, B, Général)
 - Belzébuth, le seigneur des mouches (6, 40/90, S, Général)
 - Kikth, la dévoreuse de cartes (6, 40/90, S, Général)
 - Léviathan, le serpent jaloux (6, 40/100, A, Général)
@@ -386,6 +391,7 @@ Total : 440 cartes.
 - Possédé (2, 18/16, C)
 - Voleur de songes (2, 14/12, C)
 - Autel des oublis (3, bât. 14, A)
+- Bûcher des damnés (3, bât. 16, B)
 - Cerbère des archives (3, 30/34, C)
 - Chien de l'enfer (3, 28/20, C)
 - Collecteur d'âmes (3, 20/30, B)
@@ -398,7 +404,10 @@ Total : 440 cartes.
 - Résonance (3, sort, B)
 - Brute fendue (4, 21/37, D)
 - Condamnation (4, sort, D)
+- Écho des damnés (4, sort, B)
 - Fournaise (4, sort, D)
+- Rituel de sang (4, sort, A)
+- Seigneur des cendres (4, 24/36, B)
 - Apocalypse (6, sort, A)
 - Colosse éclaté (6, 25/50, D)
 - Démon (6, 72/48, D)

@@ -229,7 +229,7 @@ export type Action =
   | { kind: "preventDeaths" }
   | { kind: "duplicate"; mirror?: boolean }
   /** Brings `count` (default 1) random creatures matching `filter` back from the owner's graveyard onto free slots, at full HP (nothing if there is no room or no match). */
-  | { kind: "reviveFromGraveyard"; filter?: CardFilter; count?: Amount }
+  | { kind: "reviveFromGraveyard"; filter?: CardFilter; count?: Amount; /** Never brings back the card carrying the effect itself (a dying card would otherwise raise itself forever). */ notSelf?: boolean }
   /** The selected cards have Lifesteal until the end of this turn. */
   | { kind: "grantLifestealTurn"; to: Selector; where?: CardFilter }
   /** The opponent (default) or the owner discards `count` random cards from the hand, which go to their graveyard. */

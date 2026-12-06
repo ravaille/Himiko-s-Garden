@@ -74,5 +74,19 @@ Corrections de Romain appliquées : Voleur de songes plus faible (14/12) ; **Lut
 | Gaap, le seigneur des vœux | colonel | 4 | 32/46 défensif | C | À la pose : l'adversaire défausse 2 ; les effets « quand l'adversaire défausse » des démons se déclenchent 2 fois |
 | Furfur, le collecteur | colonel | 4 | 28/52 gardien | C | Quand l'adversaire défausse : +1 énergie ce tour |
 
-## 8. Avancement
-Démons : 73 cartes. Prochain lot : B (reste ~7 à ajouter), puis A/S non Généraux. Voir l'inventaire pour les comptes à jour.
+## 8. Lot B (✅ validé par Romain, codé dans `src/data/demons.ts`, 9 cartes)
+Corrections de Romain : Rituel de sang coûte **4 et passe en A** (à 2 il était trop fort) ; Baal agit depuis le deck ; Astaroth reste (un deck n'a qu'un Général, donc pas de cumul avec Sylfur) ; Zepar agit depuis le deck, mais donne +2/+2 aux démons du plateau. Choix de Claude : Astaroth ne concerne que les démons de coût 2 ou plus (sinon les Diablotins se relanceraient sans fin) ; Seigneur des cendres ne peut pas se ramener lui-même (option `notSelf` de l'action de renaissance).
+| Carte | Type | Coût | ATQ/PV | Tier | Effet |
+|---|---|---|---|---|---|
+| Bûcher des damnés | bâtiment | 3 | 0/16 | B | Quand tu sacrifies une carte : 15 dégâts à un ennemi au hasard (Roi inclus) |
+| Rituel de sang | sort | 4 | - | **A** | Cible un démon allié : 100 % de son attaque en dégâts à tous les ennemis, puis il est détruit (effet de mort inclus) |
+| Écho des damnés | sort | 4 | - | B | Déclenche l'effet de mort de tous tes autres alliés (ils restent) |
+| Seigneur des cendres | créature | 4 | 24/36 brave | B | À sa mort : ramène 1 démon du cimetière (pas lui) et 15 dégâts à un ennemi au hasard |
+| Baal, le sacrificateur | Général | 5 | 28/70 stratège | B | Depuis le deck : quand tu sacrifies une carte, invoque 2 Diablotins |
+| Astaroth, le déchu | Général | 6 | 35/85 brave | B | Depuis le deck : les démons de coût ≥ 2 laissent un Diablotin à leur mort |
+| Marbas, le charognard | colonel | 5 | 36/56 rancunier | B | À sa mort : tous tes démons gagnent +10/+10 |
+| Ronove, le fossoyeur | colonel | 4 | 28/52 défensif | B | Début de tour : ramène 1 démon de coût ≤ 3 du cimetière |
+| Zepar, l'affamé | lieutenant | 2 | 20/20 vengeur | B | Depuis le deck : à chaque sacrifice, les démons du plateau gagnent +2/+2 |
+
+## 9. Avancement
+Démons : 82 cartes. Prochain lot : A et S non Généraux.
