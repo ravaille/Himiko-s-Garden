@@ -1,6 +1,6 @@
 # Squelettes : état des lieux et plan de complétion
 
-> Même méthode que les Samouraïs ([32](32-samourais-lot-1.md)), les Ronins ([33](33-ronins-plan-et-lot-1.md)) et les Ninjas ([34](34-ninjas-plan-et-lot-1.md)). Identité de l'archétype : [16](16-archetype-squelettes.md). Objectifs : [31](31-sets-et-objectifs-de-cartes.md) (« nombreux » : au niveau des Samouraïs, environ 84 cartes). Statut : 🟡 **plan à valider**, aucune carte ajoutée.
+> Même méthode que les Samouraïs ([32](32-samourais-lot-1.md)), les Ronins ([33](33-ronins-plan-et-lot-1.md)) et les Ninjas ([34](34-ninjas-plan-et-lot-1.md)). Identité de l'archétype : [16](16-archetype-squelettes.md). Objectifs : [31](31-sets-et-objectifs-de-cartes.md) (« nombreux » : au niveau des Samouraïs, environ 84 cartes). Statut : ✅ plan validé le 2026-12-06 (80 à 100 cartes, axe « achèvement » retiré) ; lot 1 en proposition.
 
 ## 1. Ce qui existe (2026-12-06) : 23 cartes
 
@@ -59,13 +59,14 @@ Les cartes ci-dessous sont des directions, pas des cartes : les vraies propositi
 
 | # | Axe | Idée | Cartes | Existant qui s'y rattache |
 |---|---|---|---|---|
-| 1 | **La nuée** | Beaucoup de petits squelettes, des bonus par squelette en jeu, de gros squelettes qui grandissent avec le nombre | ~12 | Swot, Armée, Éclat/Éclair, tours |
-| 2 | **Mages et sorts** | Plus de mages (liches, nécromanciens, acolytes), bonus quand tu lances un sort, sorts peu chers qui nourrissent les mages, le vol de vie temporaire du doc 16 | ~12 | Squelette mage, NIB, Xol |
-| 3 | **Mort et renaissance** | Des squelettes qui reviennent (cimetière, « revient 1 fois »), effets à la mort, jetons de relique | ~11 | Ximo, Reliquaire |
-| 4 | **Sacrifice et pioche** | Détruire ses propres squelettes pour un effet fort (pioche, dégâts, soin), bâtiments de pioche | ~8 | Rituel / Sacrifice d'os, Tour d'os |
-| 5 | **Bâtiments** | Cryptes, ossuaire, autel d'os : invoquer, soigner, renforcer, piéger | ~7 | Tour squelettique, Tour d'os |
-| 6 | **Achèvement et assassins** | Squelettes qui finissent les blessés ou visent le roi, gains à chaque mise à mort | ~6 | NAB, NOB |
-| 7 | **Sorts de zone et retrait** | Dégâts de zone (au-delà de Brume et Linceul), destruction ciblée qui laisse un squelette | ~5 | Moisson funèbre, Glanage, Brume, Linceul |
+| 1 | **La nuée** | Beaucoup de petits squelettes, des bonus par squelette en jeu, de gros squelettes qui grandissent avec le nombre | ~13 | Swot, Armée, Éclat/Éclair, tours |
+| 2 | **Mages et sorts** | Plus de mages (liches, nécromanciens, acolytes), bonus quand tu lances un sort, sorts peu chers qui nourrissent les mages, le vol de vie temporaire du doc 16 | ~14 | Squelette mage, NIB, Xol |
+| 3 | **Mort et renaissance** | Des squelettes qui reviennent (cimetière, « revient 1 fois »), effets à la mort, jetons de relique | ~12 | Ximo, Reliquaire |
+| 4 | **Sacrifice et pioche** | Détruire ses propres squelettes pour un effet fort (pioche, dégâts, soin), bâtiments de pioche | ~9 | Rituel / Sacrifice d'os, Tour d'os |
+| 5 | **Bâtiments** | Cryptes, ossuaire, autel d'os : invoquer, soigner, renforcer, piéger | ~8 | Tour squelettique, Tour d'os |
+| 6 | **Sorts de zone et retrait** | Dégâts de zone (au-delà de Brume et Linceul), destruction ciblée qui laisse un squelette | ~5 | Moisson funèbre, Glanage, Brume, Linceul |
+
+Axe « achèvement et assassins » retiré par Romain (NAB et NOB suffisent). Objectif revu : **80 à 100 cartes** (84 visées).
 
 Les trois Généraux nouveaux suivraient trois de ces axes : un chef de nuée (B), un maître de la renaissance (A), un maître du sacrifice et des sorts (S).
 
@@ -83,3 +84,53 @@ Les cartes restent dans la collection, sans les ajouter au deck de Xol (l'équil
 2. Les sept axes, et si un axe en manque ou en trop (par exemple : plus de bâtiments ?).
 3. Moteur à ajouter : faire revenir une carte du cimetière (axe 3) et un mot-clé temporaire (vol de vie pour un tour).
 4. Les mages (liches, nécromanciens) restent dans les Squelettes avec le type squelette ou mage ; Xol Tol Ok reste le seul « nécromancien » hors type squelette.
+
+## Décisions de Romain (2026-12-06)
+Objectif 80 à 100 cartes ; axe « achèvement » retiré ; moteur : retour du cimetière et vol de vie temporaire acceptés ; les nouveaux mages ont le type squelette (sauf exceptions).
+
+## Lot 1 : 8 D et 22 C (🟡 proposition)
+Échelle des squelettes : « faibles pour leur coût » (doc 16), donc stats autour de 10 à 16 points par énergie, la force venant du nombre et des effets. Tout est hors decks.
+
+### 8 cartes D (non gradées)
+| # | Carte | Coût | ATQ/PV | Personnalité | Effet |
+|---|---|---|---|---|---|
+| 1 | **Crâne rieur** | 1 | 10/6 | Berserk | - |
+| 2 | **Squelette fantassin** | 2 | 18/14 | Fidèle | - |
+| 3 | **Squelette sapeur** | 2 | 8/22 | Défensif | - |
+| 4 | **Squelette pilleur** | 2 | 22/8 | Rancunier | - |
+| 5 | **Squelette hallebardier** | 3 | 20/24 | Brave | - |
+| 6 | **Éclats de côtes** (sort) | 2 | - | - | 5 dégâts à tous les ennemis |
+| 7 | **Fouille des tombes** (sort) | 1 | - | - | Pioche 1 |
+| 8 | **Charnier** (bâtiment 0/12) | 2 | - | - | Début de tour : soigne ton roi de 5 |
+
+### 13 cartes C non gradées
+| # | Carte | Coût | ATQ/PV | Personnalité | Effet | Axe |
+|---|---|---|---|---|---|---|
+| 9 | **Légionnaire d'os** | 2 | 14/14 | Fidèle | +2 ATQ par autre squelette allié | nuée |
+| 10 | **Mur de côtes** | 3 | 6/32 | Gardien | Les squelettes voisins gagnent +8 PV | nuée |
+| 11 | **Géant d'os** | 5 | 28/40 | Brave | +3 ATQ et +3 PV par autre squelette allié | nuée |
+| 12 | **Acolyte du cimetière** | 1 | 8/10 | Fidèle | Chaque fois que tu lances un sort : soigne ton roi de 10 | mages |
+| 13 | **Mage de bataille squelette** | 3 | 22/22 | Stratège | Chaque fois que tu lances un sort : 10 dégâts à la carte en face | mages |
+| 14 | **Squelette tenace** | 2 | 14/16 | Défensif | Revient 1 fois avec tous ses PV | mort |
+| 15 | **Gardien du charnier** | 3 | 16/28 | Gardien | À sa mort : invoque un Squelette gardien | mort |
+| 16 | **Squelette martyr** | 1 | 12/6 | Lâche | À sa mort : 15 dégâts au roi ennemi | sacrifice |
+| 17 | **Appel des os** (sort) | 3 | - | - | Invoque 3 Squelettes guerriers | nuée |
+| 18 | **Pacte d'os** (sort) | 1 | - | - | Détruit un de tes squelettes, pioche 2 | sacrifice |
+| 19 | **Tempête d'os** (sort) | 3 | - | - | 12 dégâts à tous les ennemis | zone |
+| 20 | **Ossuaire** (bâtiment 0/20) | 3 | - | - | Une fois par tour, quand un squelette allié meurt : pioche 1 | sacrifice |
+| 21 | **Chapelle des mages** (bâtiment 0/15) | 3 | - | - | Tous les 2 tours : invoque un Squelette mage | mages |
+
+### 9 cartes C gradées
+| # | Carte | Grade | Coût | ATQ/PV | Personnalité | Effet | Axe |
+|---|---|---|---|---|---|---|---|
+| 22 | **Dor Gul, le sergent d'os** | Lieutenant | 2 | 20/20 | Brave | À la pose : invoque un Squelette guerrier | nuée |
+| 23 | **Mal Ek, l'archiviste de cendres** | Lieutenant | 2 | 12/24 | Stratège | Le premier sort que tu lances chaque tour : pioche 1 | mages |
+| 24 | **Tuk Rem, le fossoyeur** | Lieutenant | 3 | 24/30 | Fidèle | Quand un squelette allié meurt : +5 ATQ pour de bon | mort |
+| 25 | **Vor Zan, le briseur** | Lieutenant | 3 | 30/26 | Berserk | Quand il est touché : invoque un Squelette guerrier | nuée |
+| 26 | **Ash Ul, le revenant** | Lieutenant | 3 | 24/30 | Défensif | Revient 1 fois avec tous ses PV | mort |
+| 27 | **Gor Tal, le seigneur des os** | Colonel | 4 | 24/50 | Stratège | Début de tour : invoque un Squelette guerrier | nuée |
+| 28 | **Nyx Orm, la prêtresse du cimetière** | Colonel | 4 | 22/46 | Défensif | Quand un squelette allié meurt : soigne ton roi de 8 | mort |
+| 29 | **Zar Kul, le maître-sacrificateur** | Colonel | 4 | 28/44 | Brave | Début de tour : un squelette allié au hasard gagne +8 ATQ et +8 PV | sacrifice |
+| 30 | **Ulm Kar, le premier mage mort** | Colonel | 5 | 30/50 | Stratège | Une fois par tour, quand tu lances un sort : invoque un Squelette mage | mages |
+
+Noms vérifiés contre [LISTE-DES-CARTES.md](../LISTE-DES-CARTES.md) (« Colosse », « Crypte » et « Offrande » existent : j'ai évité ces noms). Résultat si validé : Squelettes 53 cartes, D 21, C 28 (14/14), B 4.
