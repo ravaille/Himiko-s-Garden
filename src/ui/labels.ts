@@ -145,6 +145,8 @@ function actionText(a: Action): string {
       return `${SELECTOR[a.to]}${a.where ? ` ${filterText(a.where)}` : ""} : ${a.pct < 0 ? "perd" : "gagne"} ${Math.abs(a.pct)} % de son attaque`;
     case "duelChain":
       return `${SELECTOR[a.fighter]} défie tous les ennemis un à un, frappe en premier et récupère ${a.heal} PV après chaque victoire`;
+    case "duelLine":
+      return "tes cartes et les ennemies s'affrontent de gauche à droite en duels à mort : le survivant défie la carte suivante, jusqu'à ce qu'un camp n'ait plus de cartes";
     case "preventDeaths":
       return "aucune carte alliée (roi compris) ne peut mourir jusqu'à la fin du tour";
     case "duplicate":

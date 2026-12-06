@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 325 cartes.
+Total : 327 cartes.
 
 ## Oni (20)
 
@@ -114,7 +114,7 @@ Total : 325 cartes.
 - Hachiman, dieu de la guerre (6, 120/100, S)
 - Massacre divin (6, sort, S)
 
-## Ronins (71)
+## Ronins (73)
 
 - Sakamoto Ryōma, le ronin du Tosa (1, 10/20, C, Lieutenant)
 - Chiba Shūsaku, le maître de l'Hokushin (2, 24/26, B, Lieutenant)
@@ -176,6 +176,7 @@ Total : 325 cartes.
 - Garde du pont (3, 24/46, C)
 - Lame fulgurante (3, sort, B)
 - Lame solitaire (3, 22/15, D)
+- Le Sans-Nom (3, 60/45, S)
 - Les jumeaux de la route (3, 24/22, A)
 - Mercenaire des Dix-Mille (3, 26/22, D)
 - Ronin du crépuscule (3, 42/36, B)
@@ -186,6 +187,7 @@ Total : 325 cartes.
 - Maître sans maître (4, 33/26, D)
 - Ronin (4, 48/32, D)
 - Ronin aux mille cicatrices (4, 30/60, C)
+- Il ne peut en rester qu'un (5, sort, S)
 - Ronin légendaire (5, 37/33, D)
 
 ## Ninjas (19)

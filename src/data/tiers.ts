@@ -100,6 +100,8 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "ro-inshun": "A",
   "ro-kyoto-ghost": "A",
   "ro-twins": "A",
+  "ro-nameless": "S",
+  "ro-only-one": "S",
   "ro-yamada": "S", // destroys the card in front (and its building) for 3 energy
   "ro-storyteller": "B",
   "ro-two-blades": "B",

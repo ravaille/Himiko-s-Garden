@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DIOGENES, HANPEITA, INSHUN, KIYOKAWA, KYOTO_GHOST, ROAD_TWINS, YAMADA, CHIBA, DUSK_RONIN, EXECUTIONER, FLASH_BLADE, HONOR_DUEL, KATSU, LAST_BATTLE, MASTERLESS_APPRENTICE, SEPPUKU, SNOW_HERMIT, STORYTELLER, TAKASUGI, TWO_BLADES, MUSASHI, KOJIRO, OKADA, RN_DUELIST, BLIND_SWORDSMAN, BOUNTY_HUNTER, BRIDGE_GUARD, GENSAI, LONE_ARCHER, NAKAOKA, PILGRIM, ROADSIDE_INN, RYOMA, SCARRED_RONIN, TESSHU, WRIST_STRIKE } from "../data/ronins";
+import { NAMELESS, ONLY_ONE, DIOGENES, HANPEITA, INSHUN, KIYOKAWA, KYOTO_GHOST, ROAD_TWINS, YAMADA, CHIBA, DUSK_RONIN, EXECUTIONER, FLASH_BLADE, HONOR_DUEL, KATSU, LAST_BATTLE, MASTERLESS_APPRENTICE, SEPPUKU, SNOW_HERMIT, STORYTELLER, TAKASUGI, TWO_BLADES, MUSASHI, KOJIRO, OKADA, RN_DUELIST, BLIND_SWORDSMAN, BOUNTY_HUNTER, BRIDGE_GUARD, GENSAI, LONE_ARCHER, NAKAOKA, PILGRIM, ROADSIDE_INN, RYOMA, SCARRED_RONIN, TESSHU, WRIST_STRIKE } from "../data/ronins";
 import { COLLECTION } from "../data/collection";
 import { actionPhase, beginTurn, endTurn, hurtKing, hurtUnit, newGame, playCard, summonUnit } from "./engine";
 import { tierOf } from "./tiers";
@@ -282,5 +282,53 @@ describe("ronin batch 3 (A and the S executioner)", () => {
     actionPhase(s);
     expect(d.attack).toBe(a + 8);
     expect(d.maxHp).toBe(h + 8);
+  });
+});
+
+describe("ronin batch 4 (the two S cards)", () => {
+  const rn = (id: string, attack: number, hp: number): CardDef => ({ ...plain(id, attack, hp), types: ["ronin"] });
+  it("the Nameless: 60/45 for 3, bushido, isolated +30; both cards are S", () => {
+    expect([NAMELESS.cost, NAMELESS.attack, NAMELESS.hp]).toEqual([3, 60, 45]);
+    const s = game();
+    const u = summonUnit(s, 0, NAMELESS, 3)!;
+    expect(u.attack).toBe(90);
+    for (const c of [NAMELESS, ONLY_ONE]) expect(tierOf(COLLECTION.find((x) => x.id === c.id)!), c.name).toBe("S");
+    expect(ONLY_ONE.cost).toBe(5);
+  });
+  it("Only one: the first ronin kills the first enemy and goes on to the next, until the enemy has none left", () => {
+    const s = game();
+    const r1 = summonUnit(s, 0, rn("r1", 30, 100), 2)!;
+    summonUnit(s, 0, rn("r2", 30, 100), 4);
+    summonUnit(s, 1, plain("e1", 1, 20), 1);
+    summonUnit(s, 1, plain("e2", 1, 50), 3);
+    summonUnit(s, 1, plain("e3", 1, 50), 5);
+    s.players[0].hand = [ONLY_ONE];
+    playCard(s, 0, 0);
+    expect(s.players[1].board.filter(Boolean)).toHaveLength(0);
+    expect(s.players[0].board[2]).toBe(r1);
+    expect(r1.hp).toBeLessThan(100);
+  });
+  it("Only one: when the ronin dies, the surviving enemy challenges the next ronin and strikes first", () => {
+    const s = game();
+    summonUnit(s, 0, rn("weak", 5, 10), 1);
+    const strong = summonUnit(s, 0, rn("strong", 60, 100), 3)!;
+    summonUnit(s, 1, plain("e1", 40, 100), 2);
+    summonUnit(s, 1, plain("e2", 1, 10), 4);
+    s.players[0].hand = [ONLY_ONE];
+    playCard(s, 0, 0);
+    expect(s.players[0].board[1]).toBeNull(); // the weak ronin lost
+    expect(s.players[1].board.filter(Boolean)).toHaveLength(0); // the strong one killed both enemies in the end
+    expect(s.players[0].board[3]).toBe(strong);
+    expect(strong.hp).toBeLessThan(100);
+  });
+  it("Only one ends when the ronins are all dead, leaving the enemy survivors", () => {
+    const s = game();
+    summonUnit(s, 0, rn("weak", 1, 5), 1);
+    summonUnit(s, 1, plain("e1", 40, 100), 2);
+    summonUnit(s, 1, plain("e2", 40, 100), 4);
+    s.players[0].hand = [ONLY_ONE];
+    playCard(s, 0, 0);
+    expect(s.players[0].board.filter(Boolean)).toHaveLength(0);
+    expect(s.players[1].board.filter(Boolean)).toHaveLength(2);
   });
 });

@@ -213,6 +213,12 @@ export type Action =
   | { kind: "scaleAttack"; to: Selector; where?: CardFilter; pct: number }
   /** The selected fighter duels every enemy card one after the other (striking first each time), healing `heal` after each win; stops when it dies. */
   | { kind: "duelChain"; fighter: Selector; heal: number }
+  /**
+   * "Only one can remain": the friendly cards matching `where` (left to right) and the enemy cards (left to right) fight in a line.
+   * The first of each duels to the death (the friendly one strikes first); the survivor challenges the next card of the other side
+   * and strikes first, until one side has no card left.
+   */
+  | { kind: "duelLine"; where?: CardFilter }
   /** Until the end of this turn, no card of the carrying side (nor its king) can die: damage stops at 1 HP. */
   | { kind: "preventDeaths" }
   | { kind: "duplicate"; mirror?: boolean }

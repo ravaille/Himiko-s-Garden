@@ -207,6 +207,10 @@ export const ROAD_TWINS = ronin("ro-twins", "Les jumeaux de la route", 3, 24, 22
   effects: [{ on: "play", do: [{ kind: "duplicate", mirror: true }] }, isolated(14)],
 });
 
+// ------------------------------------------------------------------ batch 4 (docs/design/33): the two S cards without rank
+export const NAMELESS = ronin("ro-nameless", "Le Sans-Nom", 3, 60, 45, "brave", { kw: { bushido: true }, effects: [isolated(30)] });
+export const ONLY_ONE = spell("ro-only-one", "Il ne peut en rester qu'un", 5, { do: [{ kind: "duelLine", where: { type: "ronin" } }] });
+
 export const RONIN_CARDS: CardDef[] = [
   MUSASHI, KOJIRO, HIMURA, BOKUDEN, MUNENORI, OKITA, ITTOSAI,
   RN_VAGABOND, RN_DUELIST, RN_SWORDSMAN, RN_YOJIMBO, RN_BLADE, RN_SHADOW, RN_MASTER, RN_LEGEND,
@@ -214,4 +218,5 @@ export const RONIN_CARDS: CardDef[] = [
   PILGRIM, BOUNTY_HUNTER, LONE_ARCHER, BRIDGE_GUARD, BLIND_SWORDSMAN, SCARRED_RONIN, WRIST_STRIKE, ROADSIDE_INN, RYOMA, OKADA, TESSHU, GENSAI, NAKAOKA,
   MASTERLESS_APPRENTICE, STORYTELLER, TWO_BLADES, HONOR_DUEL, FLASH_BLADE, DUSK_RONIN, TAKASUGI, SNOW_HERMIT, EXECUTIONER, CHIBA, KATSU, SEPPUKU, LAST_BATTLE,
   KIYOKAWA, DIOGENES, HANPEITA, INSHUN, YAMADA, KYOTO_GHOST, ROAD_TWINS,
+  NAMELESS, ONLY_ONE,
 ];

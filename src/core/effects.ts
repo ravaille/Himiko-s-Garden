@@ -485,6 +485,35 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       }
       return;
     }
+    case "duelLine": {
+      const side = c.side;
+      const foeSide = side === 0 ? 1 : 0;
+      const line = (s: 0 | 1, f?: CardFilter) => state.players[s].board.filter((u): u is Unit => !!u && (s !== side || unitMatches(u, f)));
+      const allies = line(side, action.where);
+      const foes = line(foeSide);
+      const alive = (s: 0 | 1, u: Unit) => state.players[s].board.includes(u);
+      let i = 0;
+      let j = 0;
+      let allyChallenges = true;
+      for (let guard = 0; guard < 100 && state.winner === null; guard++) {
+        while (i < allies.length && !alive(side, allies[i])) i++;
+        while (j < foes.length && !alive(foeSide, foes[j])) j++;
+        if (i >= allies.length || j >= foes.length) return;
+        const [a, f] = [allies[i], foes[j]];
+        if (allyChallenges) duelToDeath(state, side, a, f);
+        else duelToDeath(state, foeSide, f, a);
+        const [aAlive, fAlive] = [alive(side, a), alive(foeSide, f)];
+        if (aAlive && !fAlive) allyChallenges = true;
+        else if (!aAlive && fAlive) allyChallenges = false;
+        else {
+          // Both gone (or neither can hurt the other): the next two face each other, the friendly one first.
+          i += aAlive ? 1 : 0;
+          j += fAlive ? 1 : 0;
+          allyChallenges = true;
+        }
+      }
+      return;
+    }
     case "preventDeaths":
       state.players[c.side].deathWardTurn = state.turn;
       return;

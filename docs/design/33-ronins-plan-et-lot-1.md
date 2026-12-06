@@ -72,11 +72,13 @@ Après la montée de Musashi et Kojiro en S : A = 3 non gradés au départ. Corr
 
 Moteur : sélecteur `facingBuilding`, option `mirror` de l'action `duplicate` (la copie ne se duplique pas elle-même).
 
-## Lot 4 : 2 cartes S non gradées (🟡 proposition du 2026-12-06)
+## Lot 4 : 2 cartes S non gradées (✅ validé et implémenté le 2026-12-06)
 
-| Carte | Coût | ATQ/PV | Pts | Personnalité | Effet |
-|---|---|---|---|---|---|
-| **Le Sans-Nom** | 3 | 60/45 | 35 | Brave | Bushido. Isolé : +30 ATQ (soit 90 d'attaque) |
-| **La nuit des mille lames** (sort) | 5 | - | - | - | Chacun de tes ronins défie la carte ennemie en face (duel à mort, ton ronin frappe en premier) |
+| Carte | Coût | ATQ/PV | Personnalité | Effet |
+|---|---|---|---|---|
+| **Le Sans-Nom** | 3 | 60/45 | Brave | Bushido. Isolé : +30 ATQ (soit 90 d'attaque) |
+| **Il ne peut en rester qu'un** (sort) | 5 | - | - | Tes ronins et les cartes ennemies s'affrontent de gauche à droite : le premier ronin défie le premier ennemi en duel à mort (il frappe en premier) ; le survivant défie la carte suivante de l'autre camp et frappe en premier ; jusqu'à ce qu'un camp n'ait plus de cartes |
 
-Moteur nécessaire pour le sort : action `duelFacing` (chaque carte alliée qui correspond au filtre défie l'ennemi de sa case).
+Précisions : seuls les ronins alliés participent ; aucun soin entre les duels (les blessures restent) ; si un ronin gagne, il défie l'ennemi suivant, si c'est l'ennemi qui gagne, il défie le ronin suivant. Moteur : action `duelLine`.
+
+Résultat : les Ronins sont à 73 cartes, 5 S (3 gradés, 2 non gradés), objectif atteint.
