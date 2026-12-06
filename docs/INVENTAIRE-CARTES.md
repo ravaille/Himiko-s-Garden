@@ -9,7 +9,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Folklore Folks | Oni | 20 | 19/0/1/0/0 | 19/0/0/0/0 | 0/0/1/0/0 | 19/0/1/0/0 |
 | Himiko's protector | Samouraïs | 84 | 21/28/20/10/5 | 21/14/10/5/3 | 0/14/10/5/2 | 2/14/9/7/5 |
 | Himiko's protector | Ronins | 73 | 25/20/14/9/5 | 25/10/8/5/2 | 0/10/6/4/3 | 4/17/10/9/5 |
-| Himiko's protector | Ninjas | 39 | 20/15/3/1/0 | 20/8/0/0/0 | 0/7/3/1/0 | 10/12/1/1/0 |
+| Himiko's protector | Ninjas | 49 | 20/15/12/2/0 | 20/8/6/1/0 | 0/7/6/1/0 | 10/12/10/2/0 |
 | Earth invader | Squelettes | 23 | 13/6/4/0/0 | 13/1/3/0/0 | 0/5/1/0/0 | 0/6/3/0/0 |
 | Folklore Folks | Vampires | 1 | 1/0/0/0/0 | 1/0/0/0/0 | 0/0/0/0/0 | 1/0/0/0/0 |
 | Earth invader | Démons | 47 | 27/9/10/1/0 | 27/1/5/1/0 | 0/8/5/0/0 | 8/6/7/1/0 |
@@ -25,7 +25,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Modern phantasy | Robots | 2 | 1/1/0/0/0 | 1/0/0/0/0 | 0/1/0/0/0 | 1/1/0/0/0 |
 | Modern phantasy | Modern | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
-|  | **Total** | 342 | 168/88/55/21/10 | 168/34/26/11/5 | 0/54/29/10/5 | 62/59/31/17/10 |
+|  | **Total** | 352 | 168/88/64/22/10 | 168/34/32/12/5 | 0/54/32/10/5 | 62/59/40/18/10 |
 
 ## Samouraïs : liste exhaustive (84 cartes)
 
@@ -116,7 +116,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Shogun Ashikaga | créature | 7 | 60/80 | Général | B | **hors decks** |
 | Taira no Kiyomori, le maître de la mer | créature | 7 | 50/100 | Général | S | **hors decks** |
 
-## Ninjas : liste exhaustive (39 cartes)
+## Ninjas : liste exhaustive (49 cartes)
 
 | Carte | Type | Coût | ATQ/PV | Grade | Tier | Decks |
 |---|---|---|---|---|---|---|
@@ -124,37 +124,47 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Éclaireur | créature | 1 | 12/8 |  | D | **hors decks** |
 | Genin fébrile | créature | 1 | 9/6 |  | D | ALEX, HENRI, THEO |
 | Kunai | sort | 1 | - |  | D | ALEX, HENRI, THEO |
+| Lame de l'aube | créature | 1 | 18/12 |  | B | **hors decks** |
 | Message codé | sort | 1 | - |  | C | **hors decks** |
 | Ninja apprenti | créature | 1 | 8/6 |  | D | ALEX, HENRI, THEO |
 | Poudre aveuglante | sort | 1 | - |  | D | **hors decks** |
+| Réserve secrète | sort | 1 | - |  | B | **hors decks** |
 | Saitō Hajime, le loup de Mibu | créature | 1 | 20/10 | Lieutenant | B | **hors decks** |
 | Dépôt de shurikens | bâtiment | 2 | 0/15 |  | C | **hors decks** |
 | Élève du lancer | créature | 2 | 20/20 |  | C | **hors decks** |
 | Fosse aux pieux | bâtiment | 2 | 0/10 |  | C | **hors decks** |
+| Grappin d'assaut | sort | 2 | - |  | B | **hors decks** |
 | Guetteur des toits | créature | 2 | 10/24 |  | D | **hors decks** |
 | Infiltré | créature | 2 | 14/12 |  | D | ALEX, HENRI, THEO |
+| Ishikawa Goemon, le voleur légendaire | créature | 2 | 24/26 | Lieutenant | B | **hors decks** |
 | Kunoichi | créature | 2 | 22/18 |  | D | **hors decks** |
 | Kunoichi de ruelle | créature | 2 | 20/16 |  | D | **hors decks** |
 | Kunoichi empoisonneuse | créature | 2 | 14/14 |  | D | ALEX, HENRI, THEO |
 | Lanceur de l'ombre | créature | 2 | 13/14 |  | D | ALEX, HENRI, THEO |
+| Lanceuse en danse | créature | 2 | 22/22 |  | B | **hors decks** |
 | Lancier ashigaru | créature | 2 | 25/22 |  | C | **hors decks** |
 | Ninja fou | créature | 2 | 24/14 |  | D | **hors decks** |
 | Nuage de fumée | sort | 2 | - |  | C | **hors decks** |
 | Volée de shurikens | sort | 2 | - |  | D | HENRI |
 | Archer de l'ombre | créature | 3 | 32/24 |  | D | **hors decks** |
+| Armurerie secrète | bâtiment | 3 | 0/25 |  | B | **hors decks** |
 | Artificier | créature | 3 | 20/24 |  | D | **hors decks** |
 | Artificier de fumée | créature | 3 | 16/20 |  | D | HENRI, THEO |
 | Cadet impatient | créature | 3 | 16/12 | Colonel | C | ALEX |
 | Espionne du palais | créature | 3 | 34/28 |  | C | **hors decks** |
 | Fūma Kotarō, le seigneur des ombres | créature | 3 | 28/32 | Lieutenant | C | **hors decks** |
+| Garrot | sort | 3 | - |  | A | **hors decks** |
 | Maître des ricochets | créature | 3 | 30/34 |  | C | **hors decks** |
 | Maître du kunaï | créature | 3 | 18/22 | Lieutenant | C | HENRI, THEO |
 | Okada Izō, le tueur | créature | 3 | 36/26 | Lieutenant | C | **hors decks** |
 | Pluie de kunaïs | sort | 3 | - |  | D | HENRI |
+| Poseur de pièges | créature | 3 | 26/32 |  | B | **hors decks** |
 | Protecteur du village | créature | 3 | 16/40 |  | D | **hors decks** |
 | Assassin tapi dans l'ombre | créature | 4 | 14/30 | Colonel | C | HENRI |
 | Kawakami Gensai, le tueur sans pitié | créature | 4 | 30/46 | Colonel | C | **hors decks** |
 | Mochizuki Chiyome, la maîtresse des kunoichi | créature | 4 | 32/48 | Colonel | C | **hors decks** |
+| Momochi Sandayū, le double visage | créature | 4 | 30/50 | Colonel | B | **hors decks** |
+| Hattori Hanzō, l'ombre du shogun | créature | 5 | 30/80 | Général | B | **hors decks** |
 | Ninja d'ombre | créature | 5 | 60/40 |  | D | **hors decks** |
 | Shinobu, le lanceur discret | créature | 5 | 32/90 | Général | B | THEO |
 | Stagirite, le maître du lancé | créature | 5 | 38/100 | Général | B | HENRI |

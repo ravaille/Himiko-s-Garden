@@ -43,20 +43,21 @@ Les noms ont été vérifiés contre [LISTE-DES-CARTES.md](../LISTE-DES-CARTES.m
 
 Les cartes sont dans la collection mais dans aucun deck de champion pour l'instant (leur équilibrage reste inchangé).
 
-## Lot 2 : 9 cartes B (🟡 proposition du 2026-12-06)
+## Lot 2 : 9 cartes B + le Garrot en A (✅ validé et implémenté le 2026-12-06)
 
-Objectif : B de 3 à 12 (6 non gradés, 6 gradés). Un Général répond au problème « les assassins sont faibles ».
+Corrections de Romain : Garrot passe en **A** (3 énergie, détruit une carte) ; le Yamabushi (célérité seule) est remplacé par le **Poseur de pièges** ; Goemon reçoit Célérité et « à chaque coup : crée un Kunai » ; Hanzō lance un shuriken de 12 dégâts au hasard après l'attaque de chaque assassin. Le Grappin d'assaut complète les 6 B non gradés. Thème : les ninjas jouent autour des gadgets (sorts).
 
-| # | Carte | Grade | Coût | ATQ/PV | Pts | Personnalité | Effet |
-|---|---|---|---|---|---|---|---|
-| 1 | **Lame de l'aube** | - | 1 | 18/12 | 30 | Assassin | Célérité |
-| 2 | **Réserve secrète** (sort) | - | 1 | - | - | - | Crée 2 Kunai en main |
-| 3 | **Garrot** (sort) | - | 3 | - | - | - | Détruit une carte ennemie |
-| 4 | **Lanceuse en danse** | - | 2 | 22/22 | 22 | Assassin | Quand elle attaque : crée un Shuriken en main |
-| 5 | **Yamabushi des cimes** | - | 3 | 46/40 | 28,7 | Brave | Célérité |
-| 6 | **Armurerie secrète** (bâtiment) | - | 3 | 0/25 | - | - | Début de tour : crée un Kunai en main |
-| 7 | **Ishikawa Goemon, le voleur légendaire** | Lieutenant | 2 | 24/26 | 25 | Brave | À la pose : crée 2 Kunai en main |
-| 8 | **Momochi Sandayū, le double visage** | Colonel | 4 | 30/50 | 20 | Stratège | Chaque fois que tu lances un sort : tous les autres ninjas alliés gagnent +3 ATQ pour de bon |
-| 9 | **Hattori Hanzō, l'ombre du shogun** | Général | 5 | 30/80 | 22 | Aucune | Depuis le deck : chaque assassin allié inflige 12 dégâts de plus au roi ennemi quand il attaque |
+| Tier | Carte | Grade | Coût | ATQ/PV | Personnalité | Effet |
+|---|---|---|---|---|---|---|
+| B | **Lame de l'aube** | - | 1 | 18/12 | Assassin | Célérité |
+| B | **Réserve secrète** (sort) | - | 1 | - | - | Crée 2 Kunai en main |
+| B | **Lanceuse en danse** | - | 2 | 22/22 | Assassin | Quand elle attaque : crée un Shuriken en main |
+| B | **Grappin d'assaut** (sort) | - | 2 | - | - | Un ninja gagne +10 ATQ et attaque tout de suite |
+| B | **Poseur de pièges** | - | 3 | 26/32 | Défensif | Tous les 2 tours : crée une Fosse aux pieux en main |
+| B | **Armurerie secrète** (bâtiment) | - | 3 | 0/25 | - | Début de tour : crée un Kunai en main |
+| B | **Ishikawa Goemon, le voleur légendaire** | Lieutenant | 2 | 24/26 | Brave | Célérité. À chaque coup porté : crée un Kunai en main |
+| B | **Momochi Sandayū, le double visage** | Colonel | 4 | 30/50 | Stratège | Chaque fois que tu lances un sort : les autres ninjas alliés gagnent +3 ATQ pour de bon |
+| B | **Hattori Hanzō, l'ombre du shogun** | Général | 5 | 30/80 | Aucune | Depuis le deck : chaque assassin allié lance après son attaque un shuriken de 12 dégâts à une carte ennemie au hasard |
+| A | **Garrot** (sort) | - | 3 | - | - | Détruit une carte ennemie |
 
-Moteur nécessaire : un filtre de personnalité dans les effets (pour viser les assassins).
+Moteur : filtre `personality` dans `CardFilter` (viser les assassins). Hanzō touche aussi les assassins des Samouraïs et des Ronins.

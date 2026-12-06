@@ -1,5 +1,5 @@
 import type { CardDef, Effect, Keywords, Personality } from "../core/types";
-import { SHURIKEN } from "./champions";
+import { KUNAI, SHURIKEN } from "./champions";
 
 /**
  * Ninja cards added after the first three ninja champions (docs/design/34-ninjas-plan-et-lot-1.md): they are in the
@@ -44,7 +44,43 @@ export const CHIYOME = ninja("ni-chiyome", "Mochizuki Chiyome, la maîtresse des
   effects: [{ on: "spell", do: [{ kind: "draw", count: 1 }] }],
 });
 
+// ------------------------------------------------------------------ lot 2: tier B (and the A garrote)
+const giveKunai: Effect["do"][number] = { kind: "createInHand", card: KUNAI };
+export const DAWN_BLADE = ninja("ni-dawn-blade", "Lame de l'aube", 1, 18, 12, "assassin", { kw: { haste: true } });
+export const SECRET_STOCK = spell("ni-secret-stock", "Réserve secrète", 1, { do: [giveKunai, giveKunai] });
+/** Tier A: destroys any enemy card for 3 energy. */
+export const GARROTE = spell("ni-garrote", "Garrot", 3, { target: "enemyUnit", do: [{ kind: "destroy", to: "chosen" }] });
+export const DANCING_THROWER = ninja("ni-dancer", "Lanceuse en danse", 2, 22, 22, "assassin", { effects: [{ on: "attack", do: [giveShuriken] }] });
+export const TRAPPER = ninja("ni-trapper", "Poseur de pièges", 3, 26, 32, "defensive", { effects: [{ on: "turnStart", every: 2, do: [{ kind: "createInHand", card: SPIKE_PIT }] }] });
+export const SECRET_ARMORY = building("ni-armory", "Armurerie secrète", 3, 25, [{ on: "turnStart", do: [giveKunai] }]);
+export const GRAPPLING_HOOK = spell("ni-grapple", "Grappin d'assaut", 2, {
+  target: "allyUnit",
+  filter: { type: "ninja" },
+  do: [{ kind: "buff", to: "chosen", attack: 10 }, { kind: "extraAttack" }],
+});
+export const GOEMON = ninja("ni-goemon", "Ishikawa Goemon, le voleur légendaire", 2, 24, 26, "brave", {
+  rank: "lieutenant",
+  kw: { haste: true },
+  effects: [{ on: "hit", do: [giveKunai] }],
+});
+export const SANDAYU = ninja("ni-sandayu", "Momochi Sandayū, le double visage", 4, 30, 50, "strategist", {
+  rank: "colonel",
+  effects: [{ on: "spell", do: [{ kind: "buff", to: "allies", where: { type: "ninja" }, attack: 3 }] }],
+});
+/** The General that answers "assassins are weak": from the deck, every assassin throws a 12-damage shuriken at a random enemy card after attacking. */
+export const HANZO = ninja("gen-hanzo", "Hattori Hanzō, l'ombre du shogun", 5, 30, 80, "none", {
+  rank: "general",
+  effects: [
+    {
+      on: "passive",
+      zone: "deck",
+      do: [{ kind: "grantEffect", where: { personality: "assassin" }, effect: { on: "attack", do: [{ kind: "damage", to: "randomEnemy", amount: 12 }] } }],
+    },
+  ],
+});
+
 export const NINJA_CARDS: CardDef[] = [
   ALLEY_KUNOICHI, ROOF_WATCHER, MAD_NINJA, SHADOW_ARCHER, VILLAGE_GUARD, BLINDING_POWDER,
   CODED_MESSAGE, SMOKE_CLOUD, SHURIKEN_DEPOT, SPIKE_PIT, THROWING_PUPIL, RICOCHET_MASTER, PALACE_SPY, FUMA, CHIYOME,
+  DAWN_BLADE, SECRET_STOCK, GARROTE, DANCING_THROWER, TRAPPER, SECRET_ARMORY, GRAPPLING_HOOK, GOEMON, SANDAYU, HANZO,
 ];

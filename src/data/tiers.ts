@@ -110,6 +110,17 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "ni-palace-spy": "C",
   "ni-fuma": "C",
   "ni-chiyome": "C",
+  // Ninja batch 2: B, and the garrote in A
+  "ni-dawn-blade": "B",
+  "ni-secret-stock": "B",
+  "ni-dancer": "B",
+  "ni-trapper": "B",
+  "ni-armory": "B",
+  "ni-grapple": "B",
+  "ni-goemon": "B",
+  "ni-sandayu": "B",
+  "gen-hanzo": "B",
+  "ni-garrote": "A",
   "ro-nameless": "S",
   "ro-only-one": "S",
   "ro-yamada": "S", // destroys the card in front (and its building) for 3 energy

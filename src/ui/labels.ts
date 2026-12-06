@@ -78,7 +78,7 @@ const COUNTER: Record<Counter, string> = {
 
 function filterText(f: CardFilter | undefined): string {
   if (!f) return "";
-  const parts = [f.type ? `[${f.type}]` : "", f.race ? RACE[f.race] : "", f.rank ? RANK[f.rank] : "", f.maxCost !== undefined ? `coût ≤ ${f.maxCost}` : "", f.minCost !== undefined ? `coût ≥ ${f.minCost}` : "", f.fullHp ? "à PV pleins" : ""];
+  const parts = [f.type ? `[${f.type}]` : "", f.race ? RACE[f.race] : "", f.rank ? RANK[f.rank] : "", f.maxCost !== undefined ? `coût ≤ ${f.maxCost}` : "", f.minCost !== undefined ? `coût ≥ ${f.minCost}` : "", f.fullHp ? "à PV pleins" : "", f.personality ? PERSONALITY[f.personality].label : ""];
   return parts.filter(Boolean).join(" ");
 }
 

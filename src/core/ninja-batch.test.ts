@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { KUNAI, SHURIKEN } from "../data/champions";
-import { ALLEY_KUNOICHI, BLINDING_POWDER, CHIYOME, CODED_MESSAGE, FUMA, MAD_NINJA, PALACE_SPY, RICOCHET_MASTER, ROOF_WATCHER, SHADOW_ARCHER, SHURIKEN_DEPOT, SMOKE_CLOUD, SPIKE_PIT, THROWING_PUPIL, VILLAGE_GUARD } from "../data/ninjas";
+import { DANCING_THROWER, DAWN_BLADE, GARROTE, GOEMON, GRAPPLING_HOOK, HANZO, SANDAYU, SECRET_ARMORY, SECRET_STOCK, TRAPPER, ALLEY_KUNOICHI, BLINDING_POWDER, CHIYOME, CODED_MESSAGE, FUMA, MAD_NINJA, PALACE_SPY, RICOCHET_MASTER, ROOF_WATCHER, SHADOW_ARCHER, SHURIKEN_DEPOT, SMOKE_CLOUD, SPIKE_PIT, THROWING_PUPIL, VILLAGE_GUARD } from "../data/ninjas";
 import { COLLECTION } from "../data/collection";
 import { archetypesOf } from "../data/sets";
 import { actionPhase, beginTurn, endTurn, newGame, playCard, summonUnit } from "./engine";
@@ -92,5 +92,84 @@ describe("ninja batch 1 (D and C)", () => {
     s.current = 0;
     actionPhase(s);
     expect(s.players[0].hand.length).toBe(hand + 1);
+  });
+});
+
+describe("ninja batch 2 (B, and the A garrote)", () => {
+  const kunais = (s: GameState) => s.players[0].hand.filter((c) => c.id === KUNAI.id).length;
+  it("tiers: nine B cards, the garrote is A; Goemon is a hasty lieutenant, Sandayu a colonel, Hanzo a General", () => {
+    for (const x of [DAWN_BLADE, SECRET_STOCK, DANCING_THROWER, TRAPPER, SECRET_ARMORY, GRAPPLING_HOOK, GOEMON, SANDAYU, HANZO]) expect(tierOf(COLLECTION.find((y) => y.id === x.id)!), x.name).toBe("B");
+    expect(tierOf(COLLECTION.find((y) => y.id === GARROTE.id)!)).toBe("A");
+    expect([GOEMON.rank, SANDAYU.rank, HANZO.rank]).toEqual(["lieutenant", "colonel", "general"]);
+    expect(GOEMON.keywords?.haste).toBe(true);
+  });
+  it("the secret stock gives two kunai, the armory one per turn, Goemon one each time he hits", () => {
+    const s = game();
+    s.players[0].hand = [SECRET_STOCK];
+    playCard(s, 0, 0);
+    expect(kunais(s)).toBe(2);
+    const t = game();
+    t.players[0].buildings[0] = { uid: 90, def: SECRET_ARMORY, hp: 25, maxHp: 25 };
+    endTurn(t);
+    beginTurn(t);
+    endTurn(t);
+    beginTurn(t);
+    expect(kunais(t)).toBeGreaterThanOrEqual(1);
+    const g = game();
+    const goemon = summonUnit(g, 0, GOEMON, 3)!;
+    goemon.deployedOn = 1;
+    summonUnit(g, 1, plain("e", 1, 99), 3);
+    g.current = 0;
+    actionPhase(g);
+    expect(kunais(g)).toBe(1);
+  });
+  it("the garrote destroys an enemy card; the grappling hook gives +10 and an extra attack to a ninja", () => {
+    const s = game();
+    summonUnit(s, 1, plain("e", 5, 500), 3);
+    s.players[0].hand = [GARROTE];
+    playCard(s, 0, 0, { kind: "unit", side: 1, slot: 3 });
+    expect(s.players[1].board[3]).toBeNull();
+    const t = game();
+    const n = summonUnit(t, 0, ALLEY_KUNOICHI, 3)!;
+    const king = t.players[1].kingHp;
+    t.players[0].hand = [GRAPPLING_HOOK];
+    playCard(t, 0, 0, { kind: "unit", side: 0, slot: 3 });
+    expect(n.attack).toBe(ALLEY_KUNOICHI.attack + 10);
+    expect(king - t.players[1].kingHp).toBe(ALLEY_KUNOICHI.attack + 10);
+  });
+  it("the dancer throws a shuriken into the hand when she attacks; the trapper gives a pit every two turns; Sandayu buffs ninjas on a spell", () => {
+    const s = game();
+    const d = summonUnit(s, 0, DANCING_THROWER, 3)!;
+    d.deployedOn = 1;
+    s.current = 0;
+    actionPhase(s);
+    expect(shurikens(s)).toBe(1);
+    const t = game();
+    summonUnit(t, 0, TRAPPER, 3);
+    for (let i = 0; i < 4; i++) {
+      endTurn(t);
+      beginTurn(t);
+    }
+    expect(t.players[0].hand.some((c) => c.id === "ni-pit")).toBe(true);
+    const u = game();
+    summonUnit(u, 0, SANDAYU, 3);
+    const pupil = summonUnit(u, 0, THROWING_PUPIL, 2)!;
+    u.players[0].hand = [SHURIKEN];
+    playCard(u, 0, 0, { kind: "king", side: 1 });
+    expect(pupil.attack).toBe(THROWING_PUPIL.attack + 4 + 3);
+  });
+  it("Hanzo (from the deck): every assassin throws a 12-damage shuriken at a random enemy card after attacking", () => {
+    const deck = [HANZO, ...Array.from({ length: 39 }, () => ALLEY_KUNOICHI)];
+    const s = newGame([deck, filler], 5);
+    beginTurn(s);
+    s.players[0].turnsPlayed = 5;
+    const a = summonUnit(s, 0, ALLEY_KUNOICHI, 3)!;
+    a.deployedOn = 1;
+    const e = summonUnit(s, 1, plain("e", 1, 50), 5)!;
+    const king = s.players[1].kingHp;
+    s.current = 0;
+    actionPhase(s);
+    expect(e.hp).toBe(38);
+    expect(king - s.players[1].kingHp).toBe(ALLEY_KUNOICHI.attack);
   });
 });

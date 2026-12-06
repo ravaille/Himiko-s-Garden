@@ -136,6 +136,8 @@ export interface CardFilter {
   /** Counts cards that have this type, including types granted by auras. */
   type?: string;
   rank?: Rank;
+  /** Only cards of this personality (e.g. the assassins). */
+  personality?: Personality;
   minCost?: number;
   maxCost?: number;
   /** Units only: the card is at full HP. */

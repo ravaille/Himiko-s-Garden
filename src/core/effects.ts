@@ -116,6 +116,7 @@ function matchesFilter(def: CardDef, types: string[], f?: CardFilter): boolean {
   if (f.race && def.race !== f.race) return false;
   if (f.type && !types.includes(f.type)) return false;
   if (f.rank && def.rank !== f.rank) return false;
+  if (f.personality && def.personality !== f.personality) return false;
   if (f.minCost !== undefined && def.cost < f.minCost) return false;
   if (f.maxCost !== undefined && def.cost > f.maxCost) return false;
   return true;
