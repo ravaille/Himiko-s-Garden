@@ -462,6 +462,28 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       if (unit) attackAgain(state, c.side, unit, action.at);
       return;
     }
+    case "scaleAttack": {
+      for (const r of resolve(state, c, action.to, ev, false, action.where)) {
+        if (r.kind === "unit" && unitMatches(r.unit, action.where)) r.unit.attack = Math.max(0, Math.floor((r.unit.attack * (100 + action.pct)) / 100));
+      }
+      return;
+    }
+    case "duelChain": {
+      const fighter = resolve(state, c, action.fighter, ev)[0];
+      if (!fighter || fighter.kind !== "unit") return;
+      const foeSide = fighter.side === 0 ? 1 : 0;
+      const foes = state.players[foeSide].board.filter((u): u is Unit => !!u);
+      for (const foe of foes) {
+        if (state.winner !== null || !state.players[fighter.side].board.includes(fighter.unit)) return;
+        if (!state.players[foeSide].board.includes(foe)) continue;
+        duelToDeath(state, fighter.side, fighter.unit, foe);
+        if (state.players[fighter.side].board.includes(fighter.unit)) healUnit(state, fighter.side, fighter.unit, action.heal);
+      }
+      return;
+    }
+    case "preventDeaths":
+      state.players[c.side].deathWardTurn = state.turn;
+      return;
     case "duplicate":
       if (c.unit) summonUnit(state, c.side, c.def);
       return;

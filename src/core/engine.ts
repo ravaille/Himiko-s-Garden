@@ -506,6 +506,7 @@ export function hurtUnit(
   if (slot < 0) return { before: 0, killed: false };
   const before = unit.hp;
   unit.hp -= amount;
+  if (unit.hp <= 0 && p.deathWardTurn === state.turn) unit.hp = 1;
   if (source) unit.lastAttackerUid = source.uid;
   (unit.touchedBy ??= []).push(source?.uid ?? -1);
   emit(state, { type: "damaged", side, slot, uid: unit.uid, amount, sourceUid: source?.uid ?? null });
@@ -549,6 +550,7 @@ export function hurtBuilding(state: GameState, side: 0 | 1, building: Building, 
 export function hurtKing(state: GameState, side: 0 | 1, amount: number): void {
   const p = state.players[side];
   p.kingHp -= amount;
+  if (p.kingHp <= 0 && p.deathWardTurn === state.turn) p.kingHp = 1;
   emit(state, { type: "kingHit", side, amount });
   if (p.kingHp <= 0 && state.winner === null) state.winner = side === 0 ? 1 : 0;
 }

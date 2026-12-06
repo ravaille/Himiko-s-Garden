@@ -140,6 +140,12 @@ function actionText(a: Action): string {
     case "extraAttack":
       if (a.to) return `${SELECTOR[a.to]}${a.where ? ` ${filterText(a.where)}` : ""} : attaque une seconde fois`;
       return a.at === "facing" ? "attaque l'ennemi en face" : "attaque une seconde fois";
+    case "scaleAttack":
+      return `${SELECTOR[a.to]}${a.where ? ` ${filterText(a.where)}` : ""} : ${a.pct < 0 ? "perd" : "gagne"} ${Math.abs(a.pct)} % de son attaque`;
+    case "duelChain":
+      return `${SELECTOR[a.fighter]} défie tous les ennemis un à un, frappe en premier et récupère ${a.heal} PV après chaque victoire`;
+    case "preventDeaths":
+      return "aucune carte alliée (roi compris) ne peut mourir jusqu'à la fin du tour";
     case "duplicate":
       return "se duplique";
     case "triggerDeath":

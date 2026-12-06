@@ -208,6 +208,12 @@ export type Action =
   /** The carrying card attacks once more, right now; with `to` (and `where`), every card selected attacks once more instead. */
   | { kind: "extraAttack"; at?: "facing"; to?: Selector; where?: CardFilter }
   /** Puts a copy of the carrying card on a free slot of its side. */
+  /** Every selected card loses (pct < 0) or gains (pct > 0) that percentage of its current attack. */
+  | { kind: "scaleAttack"; to: Selector; where?: CardFilter; pct: number }
+  /** The selected fighter duels every enemy card one after the other (striking first each time), healing `heal` after each win; stops when it dies. */
+  | { kind: "duelChain"; fighter: Selector; heal: number }
+  /** Until the end of this turn, no card of the carrying side (nor its king) can die: damage stops at 1 HP. */
+  | { kind: "preventDeaths" }
   | { kind: "duplicate" }
   /** Fires the "death" effects of the targets as if they had just died (they stay on the board). */
   | { kind: "triggerDeath"; to: Selector }
@@ -380,6 +386,8 @@ export interface PlayerState {
   energy: number;
   turnsPlayed: number;
   offered: boolean;
+  /** `state.turn` during which this side's cards and king cannot die (see the preventDeaths action). */
+  deathWardTurn?: number;
 }
 
 /** One attack, recorded so a UI can replay it. */

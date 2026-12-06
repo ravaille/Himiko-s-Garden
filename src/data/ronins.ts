@@ -136,9 +136,51 @@ export const NAKAOKA = ronin("ro-nakaoka", "Nakaoka Shintarō, l'organisateur", 
   effects: [{ on: "allyKill", subject: { type: "ronin" }, do: [{ kind: "draw", count: 1 }] }],
 });
 
+// ------------------------------------------------------------------ batch 2 (docs/design/33): tiers B and A
+export const MASTERLESS_APPRENTICE = ronin("ro-masterless-apprentice", "Apprenti sans maître", 1, 16, 14, "vengeful", { effects: [isolated(10)] });
+export const STORYTELLER = ronin("ro-storyteller", "Conteur de la route", 1, 8, 10, "passive", { effects: [{ on: "turnStart", do: [{ kind: "draw", count: 1 }] }] });
+export const TWO_BLADES = ronin("ro-two-blades", "Spadassin aux deux lames", 2, 20, 24, "brave", { kw: { multihit: 2 }, effects: [isolated(10)] });
+export const HONOR_DUEL = spell("ro-honor-duel", "Duel d'honneur", 2, {
+  target: "duel",
+  filter: { type: "ronin" },
+  do: [{ kind: "duel", fighter: "chosen", foe: "chosen2" }, { kind: "heal", to: "chosen", amount: 25 }, { kind: "draw", count: 1 }],
+});
+export const FLASH_BLADE = spell("ro-flash-blade", "Lame fulgurante", 3, {
+  target: "allyUnit",
+  filter: { type: "ronin" },
+  do: [{ kind: "buff", to: "chosen", attack: 20 }, { kind: "extraAttack" }],
+});
+export const DUSK_RONIN = ronin("ro-dusk", "Ronin du crépuscule", 3, 42, 36, "brave", { kw: { bushido: true }, effects: [isolated(16)] });
+export const TAKASUGI = ronin("ro-takasugi", "Takasugi Shinsaku, le tigre de Chōshū", 2, 24, 26, "brave", {
+  effects: [{ on: "play", do: [{ kind: "damage", to: "randomEnemyAny", amount: 20 }] }],
+});
+export const SNOW_HERMIT = ronin("ro-hermit", "Ermite des neiges", 2, 18, 24, "defensive", {
+  effects: [{ on: "turnStart", if: [{ of: { of: "adjacentUnits" }, op: "==", value: 0 }], do: [{ kind: "buff", to: "self", attack: 10, hp: 10 }] }],
+});
+export const EXECUTIONER = ronin("ro-executioner", "Bourreau de Kyōto", 4, 44, 40, "finisher", { effects: [{ on: "kill", do: [{ kind: "damage", to: "enemyKing", amount: 20 }] }] });
+export const CHIBA = ronin("ro-chiba", "Chiba Shūsaku, le maître de l'Hokushin", 2, 24, 26, "brave", {
+  rank: "lieutenant",
+  effects: [{ on: "spell", do: [{ kind: "buff", to: "self", attack: 6 }] }],
+});
+export const KATSU = ronin("ro-katsu", "Katsu Kaishū, le maître de la mer", 4, 28, 56, "strategist", {
+  rank: "colonel",
+  effects: [{ on: "death", do: [{ kind: "preventDeaths" }] }],
+});
+export const SEPPUKU = spell("ro-seppuku", "Seppuku", 3, {
+  target: "allyUnit",
+  filter: { type: "ronin" },
+  do: [{ kind: "destroy", to: "chosen" }, { kind: "scaleAttack", to: "enemies", pct: -50 }],
+});
+export const LAST_BATTLE = spell("ro-last-battle", "Dernière bataille", 4, {
+  target: "allyUnit",
+  filter: { type: "ronin" },
+  do: [{ kind: "duelChain", fighter: "chosen", heal: 10 }],
+});
+
 export const RONIN_CARDS: CardDef[] = [
   MUSASHI, KOJIRO, HIMURA, BOKUDEN, MUNENORI, OKITA, ITTOSAI,
   RN_VAGABOND, RN_DUELIST, RN_SWORDSMAN, RN_YOJIMBO, RN_BLADE, RN_SHADOW, RN_MASTER, RN_LEGEND,
   RO_DUEL, RO_BLADE_SWAP, RO_FOCUS, RO_RESOLVE, RO_TEMPLE,
   PILGRIM, BOUNTY_HUNTER, LONE_ARCHER, BRIDGE_GUARD, BLIND_SWORDSMAN, SCARRED_RONIN, WRIST_STRIKE, ROADSIDE_INN, RYOMA, OKADA, TESSHU, GENSAI, NAKAOKA,
+  MASTERLESS_APPRENTICE, STORYTELLER, TWO_BLADES, HONOR_DUEL, FLASH_BLADE, DUSK_RONIN, TAKASUGI, SNOW_HERMIT, EXECUTIONER, CHIBA, KATSU, SEPPUKU, LAST_BATTLE,
 ];

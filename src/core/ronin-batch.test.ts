@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { OKADA, RN_DUELIST, BLIND_SWORDSMAN, BOUNTY_HUNTER, BRIDGE_GUARD, GENSAI, LONE_ARCHER, NAKAOKA, PILGRIM, ROADSIDE_INN, RYOMA, SCARRED_RONIN, TESSHU, WRIST_STRIKE } from "../data/ronins";
+import { CHIBA, DUSK_RONIN, EXECUTIONER, FLASH_BLADE, HONOR_DUEL, KATSU, LAST_BATTLE, MASTERLESS_APPRENTICE, SEPPUKU, SNOW_HERMIT, STORYTELLER, TAKASUGI, TWO_BLADES, MUSASHI, KOJIRO, OKADA, RN_DUELIST, BLIND_SWORDSMAN, BOUNTY_HUNTER, BRIDGE_GUARD, GENSAI, LONE_ARCHER, NAKAOKA, PILGRIM, ROADSIDE_INN, RYOMA, SCARRED_RONIN, TESSHU, WRIST_STRIKE } from "../data/ronins";
 import { COLLECTION } from "../data/collection";
-import { actionPhase, beginTurn, endTurn, newGame, playCard, summonUnit } from "./engine";
+import { actionPhase, beginTurn, endTurn, hurtKing, hurtUnit, newGame, playCard, summonUnit } from "./engine";
 import { tierOf } from "./tiers";
 import type { CardDef, GameState } from "./types";
 
@@ -112,5 +112,108 @@ describe("ronin batch 1 (tier C)", () => {
     t.current = 0;
     actionPhase(t);
     expect(t.players[0].hand.length).toBe(hand + 1);
+  });
+});
+
+const MORNING_SPELL: CardDef = { id: "t-spell", name: "t-spell", cost: 0, attack: 0, hp: 0, personality: "none", kind: "spell", spell: { do: [{ kind: "draw", count: 0 }] } };
+
+describe("ronin batch 2 (B and A)", () => {
+  it("tiers: Musashi and Kojiro are A, the masterless apprentice, Seppuku and Last Battle are A, the rest B", () => {
+    const t = (id: string) => tierOf(COLLECTION.find((x) => x.id === id)!);
+    for (const id of ["gen-musashi", "gen-kojiro", "ro-masterless-apprentice", "ro-seppuku", "ro-last-battle"]) expect(t(id), id).toBe("A");
+    for (const c of [STORYTELLER, TWO_BLADES, HONOR_DUEL, FLASH_BLADE, DUSK_RONIN, TAKASUGI, SNOW_HERMIT, EXECUTIONER, CHIBA, KATSU]) expect(t(c.id), c.name).toBe("B");
+    expect(TWO_BLADES.attack).toBe(20);
+    expect(FLASH_BLADE.cost).toBe(3);
+    void MUSASHI; void KOJIRO;
+  });
+  it("Katsu: when he dies, no allied card or king can die until the end of the turn", () => {
+    const s = game();
+    const katsu = summonUnit(s, 0, KATSU, 3)!;
+    const ally = summonUnit(s, 0, plain("a", 5, 10), 2)!;
+    hurtUnit(s, 0, katsu, 999, null, 1);
+    hurtUnit(s, 0, ally, 999, null, 1);
+    expect(ally.hp).toBe(1);
+    expect(s.players[0].board[2]).toBe(ally);
+    s.players[0].kingHp = 5;
+    hurtKing(s, 0, 50);
+    expect(s.players[0].kingHp).toBe(1);
+    expect(s.winner).toBeNull();
+    s.turn++; // the next turn the protection is over
+    hurtUnit(s, 0, ally, 5, null, 1);
+    expect(s.players[0].board[2]).toBeNull();
+  });
+  it("Seppuku destroys a ronin ally and halves the attack of every enemy", () => {
+    const s = game();
+    const mine = summonUnit(s, 0, PILGRIM, 3)!;
+    void mine;
+    const e1 = summonUnit(s, 1, plain("e1", 40, 50), 3)!;
+    const e2 = summonUnit(s, 1, plain("e2", 15, 50), 2)!;
+    s.players[0].hand = [SEPPUKU];
+    playCard(s, 0, 0, { kind: "unit", side: 0, slot: 3 });
+    expect(s.players[0].board[3]).toBeNull();
+    expect([e1.attack, e2.attack]).toEqual([20, 7]);
+  });
+  it("Last Battle: the ronin duels every enemy in turn, striking first, healing 10 after each win", () => {
+    const s = game();
+    const r = summonUnit(s, 0, { ...plain("champ", 30, 100), types: ["ronin"] }, 3)!;
+    summonUnit(s, 1, plain("a", 10, 40), 3);
+    summonUnit(s, 1, plain("b", 10, 40), 2);
+    summonUnit(s, 1, plain("c", 10, 40), 4);
+    s.players[0].hand = [LAST_BATTLE];
+    playCard(s, 0, 0, { kind: "unit", side: 0, slot: 3 });
+    expect(s.players[1].board.filter(Boolean)).toHaveLength(0);
+    expect(s.players[0].board[3]).toBe(r);
+    expect(r.hp).toBeGreaterThan(0);
+  });
+  it("Last Battle stops when the ronin dies", () => {
+    const s = game();
+    summonUnit(s, 0, { ...plain("weak", 5, 10), types: ["ronin"] }, 3);
+    summonUnit(s, 1, plain("a", 50, 100), 3);
+    summonUnit(s, 1, plain("b", 10, 10), 2);
+    s.players[0].hand = [LAST_BATTLE];
+    playCard(s, 0, 0, { kind: "unit", side: 0, slot: 3 });
+    expect(s.players[0].board[3]).toBeNull();
+    expect(s.players[1].board[2]).not.toBeNull();
+  });
+  it("the storyteller draws each turn, the hermit grows when alone, Chiba grows with spells, the executioner hits the king on a kill", () => {
+    const s = game();
+    summonUnit(s, 0, STORYTELLER, 1);
+    const h = summonUnit(s, 0, SNOW_HERMIT, 5)!;
+    const c = summonUnit(s, 0, CHIBA, 3)!;
+    endTurn(s);
+    beginTurn(s);
+    endTurn(s);
+    beginTurn(s);
+    expect(h.attack).toBeGreaterThan(SNOW_HERMIT.attack);
+    s.players[0].hand = [MORNING_SPELL];
+    playCard(s, 0, 0);
+    expect(c.attack).toBe(CHIBA.attack + 6);
+    const t = game();
+    const ex = summonUnit(t, 0, EXECUTIONER, 3)!;
+    ready(ex);
+    summonUnit(t, 1, plain("e", 1, 5), 3);
+    const king = t.players[1].kingHp;
+    t.current = 0;
+    actionPhase(t);
+    expect(t.players[1].kingHp).toBe(king - 20);
+  });
+  it("Takasugi deals 20 to a random enemy card or king when played; the apprentice is isolated +10; Honor Duel heals 25 and draws", () => {
+    const s = game();
+    const king = s.players[1].kingHp;
+    s.players[0].hand = [TAKASUGI];
+    playCard(s, 0, 2);
+    expect(king - s.players[1].kingHp).toBe(20);
+    const a = summonUnit(s, 0, MASTERLESS_APPRENTICE, 6)!;
+    expect(a.attack).toBe(MASTERLESS_APPRENTICE.attack + 10);
+    const t = game();
+    const r = summonUnit(t, 0, { ...plain("r", 30, 100), types: ["ronin"] }, 3)!;
+    r.hp = 50;
+    summonUnit(t, 1, plain("e", 5, 20), 3);
+    t.players[0].hand = [HONOR_DUEL];
+    const hand = t.players[0].hand.length;
+    playCard(t, 0, 0, { kind: "unit", side: 0, slot: 3 }, { kind: "unit", side: 1, slot: 3 });
+    expect(r.hp).toBeGreaterThan(50);
+    expect(t.players[0].hand.length).toBe(hand);
+    void DUSK_RONIN;
   });
 });
