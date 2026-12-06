@@ -63,6 +63,7 @@ const COUNTER: Record<Counter, string> = {
   ownGraveyard: "carte dans ton cimetière",
   enemyGraveyard: "carte dans le cimetière adverse",
   ownHand: "carte dans ta main",
+  enemyHand: "carte dans la main adverse",
   ownDeck: "carte dans ta pioche",
   ownKingHp: "PV de ton Roi",
   enemyKingHp: "PV du Roi adverse",

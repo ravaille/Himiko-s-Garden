@@ -12,7 +12,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Himiko's protector | Ninjas | 57 | 20/15/12/5/5 | 20/8/6/2/2 | 0/7/6/3/3 | 10/12/10/5/5 |
 | Earth invader | Squelettes | 77 | 21/22/19/10/5 | 21/11/10/5/3 | 0/11/9/5/2 | 8/22/18/10/5 |
 | Folklore Folks | Vampires | 1 | 1/0/0/0/0 | 1/0/0/0/0 | 0/0/0/0/0 | 1/0/0/0/0 |
-| Earth invader | Démons | 54 | 27/9/10/4/4 | 27/1/5/1/0 | 0/8/5/3/4 | 8/6/7/4/4 |
+| Earth invader | Démons | 73 | 27/25/11/6/4 | 27/11/6/3/0 | 0/14/5/3/4 | 8/22/8/6/4 |
 | Beast and creature | Loups | 16 | 9/4/2/1/0 | 9/1/0/0/0 | 0/3/2/1/0 | 0/0/0/0/0 |
 | Beast and creature | Souris | 5 | 2/2/1/0/0 | 2/0/0/0/0 | 0/2/1/0/0 | 0/0/0/0/0 |
 | Beast and creature | Lapins | 3 | 2/1/0/0/0 | 2/0/0/0/0 | 0/1/0/0/0 | 0/1/0/0/0 |
@@ -25,7 +25,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Modern phantasy | Robots | 2 | 1/1/0/0/0 | 1/0/0/0/0 | 0/1/0/0/0 | 1/1/0/0/0 |
 | Modern phantasy | Modern | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
-|  | **Total** | 421 | 176/104/79/38/24 | 176/44/39/18/10 | 0/60/40/20/14 | 70/75/55/34/24 |
+|  | **Total** | 440 | 176/120/80/40/24 | 176/54/40/20/10 | 0/66/40/20/14 | 70/91/56/36/24 |
 
 ## Samouraïs : liste exhaustive (84 cartes)
 
@@ -260,7 +260,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Izanami, la reine du Yomi | créature | 6 | 40/100 | Général | A | Début de tour : ramène une carte du cimetière ([skeleton]) sur le plateau. | **hors decks** |
 | L'appel d'Enma | sort | 6 | - |  | S | Se joue n'importe où. ramène 7 cartes du cimetière ([skeleton]) sur le plateau, tous les alliés [skeleton] : +10⚔ +10♥. | **hors decks** |
 
-## Démons : liste exhaustive (54 cartes)
+## Démons : liste exhaustive (73 cartes)
 
 | Carte | Type | Coût | ATQ/PV | Grade | Tier | Effet | Decks |
 |---|---|---|---|---|---|---|---|
@@ -268,39 +268,58 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Chien démon | créature | 1 | 8/6 |  | D |  | dépt:Sylfur, le démon alchimiste |
 | Cultiste fanatique | créature | 1 | 9/9 |  | D | Quand un allié meurt : elle-même : +5⚔. | dépt:Sylfur, le démon alchimiste, GALL, LEVIA, LILI |
 | Diablotin | créature | 1 | 11/6 |  | D |  | dépt:Sylfur, le démon alchimiste |
+| Faim insatiable | sort | 1 | - |  | C | Se joue n'importe où. pioche 2, tu défausses 1 carte(s) au hasard. | **hors decks** |
 | Familier | créature | 1 | 6/10 |  | D | Quand tu sacrifies une carte : elle-même : +10⚔. | **hors decks** |
 | Fiole instable | créature | 1 | 8/8 |  | D | À sa mort : 8 dégâts à un ennemi au hasard (Roi inclus), soigne ton Roi de 6. | LILI |
 | Four d'athanor | bâtiment | 1 | 0/12 |  | D | Début de tour : un allié à PV pleins [demon] : +5⚔. | GALL |
 | Imp | créature | 1 | 8/8 |  | D | À sa mort : pioche 1. | **hors decks** |
+| Lutin pickpocket | créature | 1 | 12/10 |  | A | Quand elle blesse une carte (une fois par tour) : l'adversaire défausse 1 carte(s) au hasard. | **hors decks** |
+| Pacte de cendres | sort | 1 | - |  | C | Cible : un allié. détruit la cible, pioche 2, +1⚡ ce tour. | **hors decks** |
 | Pacte de sang | sort | 1 | - |  | D | Se joue n'importe où. 20 dégâts à ton Roi, invoque 2 Squelette. | **hors decks** |
 | Pacte du sacrifice | sort | 1 | - |  | D | Cible : un allié. détruit la cible, pioche 2. | dépt:Sylfur, le démon alchimiste, LILI |
 | Rejeton démon | créature | 1 | 9/9 |  | D |  | dépt:Sylfur, le démon alchimiste, GALL, LEVIA, LILI |
 | Autel de sang | bâtiment | 2 | 0/10 |  | D | Quand un allié meurt : soigne ton Roi de 10. | dépt:Sylfur, le démon alchimiste, GALL, LEVIA, LILI |
 | Bain de soufre | sort | 2 | - |  | D | Se joue n'importe où. soigne tous les alliés de 15. | GALL, LEVIA, LILI |
 | Bouchère du clan | créature | 2 | 9/9 |  | D | À la pose (si carte alliée adjacente ≥ 1) : détruit l'allié adjacent le plus faible, pioche 1. | dépt:Sylfur, le démon alchimiste, LEVIA, LILI |
+| Brasero | bâtiment | 2 | 0/12 |  | C | Quand un allié meurt (cartes [demon]) : 5 dégâts à le Roi adverse. | **hors decks** |
+| Cauchemar | sort | 2 | - |  | C | Se joue n'importe où. l'adversaire défausse 1 carte(s) au hasard, 10 dégâts à le Roi adverse. | **hors decks** |
 | Démon fendu | créature | 2 | 9/9 |  | D | À sa mort : invoque Rejeton démon. | dépt:Sylfur, le démon alchimiste, LEVIA, LILI |
 | Démon mineur | créature | 2 | 17/17 |  | D |  | dépt:Sylfur, le démon alchimiste, GALL, LEVIA, LILI |
 | Goule | créature | 2 | 10/14 |  | D | Passif : elle-même : +3 par carte dans ton cimetière ⚔. | **hors decks** |
 | Homoncule | créature | 2 | 10/10 |  | D | À sa mort : invoque 2 Diablotin. | GALL, LEVIA, LILI |
+| Marchand d'âmes | créature | 2 | 14/18 |  | C | À la pose : +1⚡ ce tour. | **hors decks** |
 | Offrande | sort | 2 | - |  | C | Cible : un allié. détruit la cible, un allié au hasard : +10⚔ +10♥. | **hors decks** |
+| Ose, le trompeur | créature | 2 | 22/20 | Lieutenant | C | Quand tu sacrifies une carte : pioche 1. | **hors decks** |
 | Pierre de mercure | sort | 2 | - |  | D | Cible : un allié. la cible : +20♥, soigne la cible de 100 % de ses PV max, pioche 1. | GALL, LEVIA |
+| Possédé | créature | 2 | 18/16 |  | C | À sa mort : l'adversaire défausse 1 carte(s) au hasard, 5 dégâts à le Roi adverse. | **hors decks** |
 | Sita, l'organisatrice | créature | 2 | 10/15 | Lieutenant | C | À sa mort : pioche 2. | **hors decks** |
+| Voleur de songes | créature | 2 | 14/12 |  | C | À la pose : l'adversaire défausse 1 carte(s) au hasard. | **hors decks** |
 | Alchimiste du dernier souffle | créature | 3 | 16/22 | Lieutenant | C | À sa mort : soigne ton Général de 100 % de ses PV max, soigne tous les alliés de 10. | GALL, LEVIA |
+| Autel des oublis | bâtiment | 3 | 0/14 |  | A | Début de tour : l'adversaire défausse 1 carte(s) au hasard. | **hors decks** |
+| Cerbère des archives | créature | 3 | 30/34 |  | C | Quand l'adversaire défausse une carte : elle-même : +5⚔ +5♥. | **hors decks** |
 | Chat démon de Sylfur | créature | 3 | 10/10 | Colonel | C |  | **hors decks** |
+| Chien de l'enfer | créature | 3 | 28/20 |  | C |  | **hors decks** |
 | Collecteur d'âmes | créature | 3 | 20/30 |  | B | Quand un allié meurt : elle-même : +5⚔ +5♥. | **hors decks** |
 | Crypte | bâtiment | 3 | 0/20 |  | D | Début de tour : invoque Squelette. | **hors decks** |
 | Dévoreur | créature | 3 | 15/15 |  | B | À la pose : dévore ses voisins alliés (ajoute leurs stats aux siennes). | **hors decks** |
 | Four infernal | bâtiment | 3 | 0/10 |  | B | Quand un allié meurt (cartes [demon]) (une fois par tour) : invoque Diablotin. | **hors decks** |
+| Gargouille | créature | 3 | 15/40 |  | C | À sa mort : invoque 2 Diablotin. | **hors decks** |
+| Main vide | sort | 3 | - |  | B | Se joue n'importe où. l'adversaire défausse 2 carte(s) au hasard, pioche 1. | **hors decks** |
 | Marché infernal | sort | 3 | - |  | B | Se joue n'importe où. détruit un allié au hasard, détruit un allié au hasard, pioche 3. | **hors decks** |
+| Morgul, le voleur de mains | créature | 3 | 26/44 | Colonel | C | Quand l'adversaire défausse une carte : pioche 1. | **hors decks** |
+| Nyx, l'ombre qui murmure | créature | 3 | 26/30 | Lieutenant | C | Début de tour (si carte dans la main adverse ≥ 4) : l'adversaire défausse 1 carte(s) au hasard. | **hors decks** |
 | Pita, l'artificier | créature | 3 | 15/20 | Lieutenant | C | À la pose : déclenche l'effet de mort de les alliés adjacents. | **hors decks** |
 | Résonance | sort | 3 | - |  | B | Cible : un allié. déclenche l'effet de mort de la cible, déclenche l'effet de mort de la cible. | **hors decks** |
 | Brute fendue | créature | 4 | 21/37 |  | D | À sa mort : invoque 2 Rejeton démon. | dépt:Sylfur, le démon alchimiste, GALL, LEVIA, LILI |
 | Condamnation | sort | 4 | - |  | D | Cible : n'importe quelle carte. détruit la cible. | dépt:Sylfur, le démon alchimiste, GALL, LEVIA |
 | Fournaise | sort | 4 | - |  | D | Se joue n'importe où. déclenche l'effet de mort de tous les alliés. | dépt:Sylfur, le démon alchimiste |
+| Furfur, le collecteur | créature | 4 | 28/52 | Colonel | C | Quand l'adversaire défausse une carte : +1⚡ ce tour. | **hors decks** |
+| Gaap, le seigneur des vœux | créature | 4 | 32/46 | Colonel | C | À la pose : l'adversaire défausse 2 carte(s) au hasard. Passif : les effets « Quand l'adversaire défausse une carte » des cartes [demon] s'activent 2 fois. | **hors decks** |
 | Gardien du cimetière | créature | 4 | 10/50 | Colonel | C | Passif : les effets « À sa mort » des cartes alliées s'activent 2 fois. | **hors decks** |
 | Infirmière des ombres | créature | 4 | 12/24 | Colonel | C | Début de tour : soigne l'allié le plus blessé de 5. | LILI |
 | Le Grand Œuvre | créature | 4 | 28/40 | Colonel | C | Début de tour : un allié à PV pleins [demon] : +6⚔ +6♥. | GALL |
 | Sylfur, le démon alchimiste | créature | 4 | 15/40 | Général | B | Depuis le deck · Passif : les cartes [demon] gagnent : À sa mort : 5 dégâts à un ennemi au hasard (Roi inclus), 5 dégâts à l'attaquant. | dépt:Sylfur, le démon alchimiste |
+| Vassago, le pilleur d'âmes | créature | 4 | 30/50 | Colonel | C | Quand un allié meurt (cartes [demon]) (une fois par tour) : pioche 1. | **hors decks** |
 | Abyssia, la marée d'ombre | créature | 5 | 22/60 | Général | B | Quand un allié est soigné (cartes [demon]) (une fois par tour) : invoque Diablotin. | LEVIA |
 | Bélial, le dormeur | créature | 5 | 25/110 | Général | A | Début de tour : tous les ennemis : perd 20 % de son attaque. | **hors decks** |
 | Héliodor, l'astronome alchimiste | créature | 5 | 38/105 | Général | B | Passif : tous les alliés [demon] à PV pleins : +10⚔, tous les alliés [demon] : +5♥. | GALL |
@@ -311,10 +330,10 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Colosse éclaté | créature | 6 | 25/50 |  | D | À sa mort : invoque 4 Rejeton démon. | **hors decks** |
 | Démon | créature | 6 | 72/48 |  | D |  | **hors decks** |
 | Démon invocateur dément | créature | 6 | 17/50 |  | D | Début de tour : invoque Chien démon. | dépt:Sylfur, le démon alchimiste, GALL, LEVIA, LILI |
-| Kikth, la dévoreuse de cartes | créature | 6 | 40/90 | Général | S | Depuis le deck · Début de tour : l'adversaire défausse 1 carte(s) au hasard. Quand l'adversaire défausse une carte : 8 dégâts à le Roi adverse. | **hors decks** |
+| Kikth, la dévoreuse de cartes | créature | 6 | 40/90 | Général | S | Début de tour : l'adversaire défausse 1 carte(s) au hasard. Depuis le deck · Quand l'adversaire défausse une carte : 8 dégâts à le Roi adverse. | **hors decks** |
 | Léviathan, le serpent jaloux | créature | 6 | 40/100 | Général | A | Quand un ennemi meurt : elle-même : +8⚔ +8♥. | **hors decks** |
 | Satan, l'incendie | créature | 6 | 60/80 | Général | S | Quand ton Roi est touché : elle-même : +10⚔, tous les alliés [demon] : +10⚔, attaque une seconde fois. | **hors decks** |
 | Seigneur démon | créature | 6 | 64/46 |  | D | Quand ton Roi est touché : elle-même : +10⚔. | **hors decks** |
 | Asmodée, le vide | créature | 7 | 60/80 | Général | B | Depuis le deck · Quand ta pioche est vide (au lieu de perdre 10 PV) : tu gagnes la partie. | **hors decks** |
 | Belphégor, la faim | créature | 7 | 60/80 | Général | B | Depuis le deck · Quand ta pioche est vide (au lieu de perdre 10 PV) : 10 dégâts à le Roi adverse. | **hors decks** |
-| Lucifer, l'étoile déchue | créature | 7 | 60/120 | Général | S | Depuis le deck · Passif (si % de PV de ton Roi > 75) : tous les alliés [demon] : +15⚔. Depuis le deck · Passif : ton Roi ne peut plus être soigné. | **hors decks** |
+| Lucifer, l'étoile déchue | créature | 7 | 60/120 | Général | S | Depuis le deck · Passif (si % de PV de ton Roi > 75) : tous les alliés [demon] : +15⚔ +20♥. Depuis le deck · Passif : ton Roi ne peut plus être soigné. | **hors decks** |

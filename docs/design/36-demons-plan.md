@@ -28,7 +28,7 @@ Généraux de fin de jeu (A et S), dont l'effet fait référence au péché. **L
 
 | Péché | Général | Tier | Coût | ATQ/PV | Personnalité | Effet |
 |---|---|---|---|---|---|---|
-| Orgueil | **Lucifer, l'étoile déchue** | S | 7 | 60/120 | Brave | Depuis le deck : tant que ton roi a plus de 75 % de ses PV, tes démons gagnent +15 ATQ ; ton roi ne peut plus être soigné (« l'orgueil ne se soigne pas ») |
+| Orgueil | **Lucifer, l'étoile déchue** | S | 7 | 60/120 | Brave | Depuis le deck : tant que ton roi a plus de 75 % de ses PV, tes démons gagnent +15 ATQ ; tes démons gagnent aussi +20 PV ; ton roi ne peut plus être soigné (« l'orgueil ne se soigne pas ») |
 | Colère | **Satan, l'incendie** | S | 6 | 60/80 | Berserk | Chaque fois que ton roi est touché : lui et tes autres démons gagnent +10 ATQ pour de bon, et il attaque une seconde fois |
 | Gourmandise | **Belzébuth, le seigneur des mouches** | S | 6 | 40/90 | Brave | Début de tour : dévore ses voisins alliés (leurs stats s'ajoutent aux siennes) |
 | Avarice | **Mammon, le trésorier** | A | 5 | 30/90 | Stratège | Chaque fois qu'un démon allié meurt : +1 énergie ce tour |
@@ -40,7 +40,7 @@ Généraux de fin de jeu (A et S), dont l'effet fait référence au péché. **L
 Nouvel axe des Démons : **faire défausser l'adversaire**. Moteur ajouté : action `discard` (l'adversaire, ou soi, défausse N cartes de sa main au hasard, elles vont à son cimetière), action passive `noKingHeal`, déclencheur `enemyDiscard` (« quand l'adversaire défausse une carte »).
 | Général | Tier | Coût | ATQ/PV | Personnalité | Effet |
 |---|---|---|---|---|---|
-| **Kikth, la dévoreuse de cartes** | S | 6 | 40/90 | Assassin | Depuis le deck : au début de chacun de tes tours, l'adversaire défausse 1 carte. Sur le plateau : chaque fois que l'adversaire défausse, 8 dégâts à son Roi |
+| **Kikth, la dévoreuse de cartes** | S | 6 | 40/90 | Assassin | Sur le plateau : au début de chacun de tes tours, l'adversaire défausse 1 carte. Depuis le deck : chaque fois que l'adversaire défausse, 8 dégâts à son Roi (inversé sur demande de Romain) |
 
 ## 5. Comment je compte compléter les autres rangs
 Axes : **sacrifice** (détruire ses démons pour un effet), **effets de mort** (doublés, déclenchés, ramassés), **énergie** (sacrifice → énergie, comme Mammon), **bâtiments démoniaques**, **soin / cimetière** (les démons ne se soignent pas facilement), **cartes liées aux péchés** pour les rangs bas (jetons de péché, sorts).
@@ -50,9 +50,29 @@ Lots : 1 = C (19 cartes), 2 = B (10), 3 = A et S non Généraux (7).
 - ✅ Lot « péchés » : 6 Généraux + Kikth (7 cartes, tests dans `src/core/demon-batch.test.ts`). Total Démons : 54. Tiers D/C/B/A/S = 27/9/10/4/4 (Apocalypse + Mammon, Léviathan, Bélial en A ; Lucifer, Satan, Belzébuth, Kikth en S).
 - 🟡 Lot C (19 cartes) : proposé à Romain, à valider.
 
-## 7. Lot C proposé (19 cartes, 🟡 à valider) : défausse, sacrifice, effets de mort
-Chiffres de premier jet. Non gradés (13) puis gradés (6).
-**Défausse adverse (6)** : Voleur de songes (2, 20/18, à la pose : l'adversaire défausse 1) · Lutin pickpocket (1, 12/10, quand il blesse une carte : défausse 1, une fois par tour) · Cerbère des archives (3, 30/34, +5 ATQ pour de bon à chaque défausse adverse) · Main vide (sort 3 : l'adversaire défausse 2, tu pioches 1) · Cauchemar (sort 2 : défausse 1 et 10 dégâts au Roi) · Autel des oublis (bâtiment 3, 14 PV : début de ton tour, l'adversaire défausse 1).
-**Mort / sacrifice (4)** : Possédé (2, 18/16, à sa mort : l'adversaire défausse 1 et 5 dégâts au Roi) · Gargouille (3, 15/40 gardien, à sa mort : 2 diablotins) · Pacte de cendres (sort 2 : détruis un démon allié, pioche 2 et +1 énergie) · Brasero (bâtiment 2 : quand un démon allié meurt, 5 dégâts au Roi ennemi).
-**Énergie / pioche (3)** : Marchand d'âmes (2, 14/18, à la pose : +1 énergie) · Chien de l'enfer (3, 28/20, célérité, vol de vie) · Faim insatiable (sort 3 : pioche 2, tu défausses 1).
-**Gradés (6)** : Morgul, le voleur de mains (lieutenant 2, 20/18 assassin : +5 ATQ à chaque défausse adverse) · Nyx, l'ombre qui murmure (lieutenant 3, 26/30 : début de tour, défausse 1 si l'adversaire a 4 cartes ou plus) · Ose, le trompeur (lieutenant 2, 22/20 : sacrifice, pioche 1) · Vassago, le pilleur d'âmes (colonel 4, 30/50 : quand un démon allié meurt, pioche 1, une fois par tour) · Gaap, le seigneur des vœux (colonel 4, 32/46 : à la pose, l'adversaire défausse 2) · Furfur, le collecteur (colonel 4, 28/52 : quand l'adversaire défausse, +1 énergie ce tour).
+## 7. Lot C (✅ validé par Romain, codé dans `src/data/demons.ts`, 19 cartes)
+Corrections de Romain appliquées : Voleur de songes plus faible (14/12) ; **Lutin pickpocket rang A** ; Cerbère +5/+5 ; **Main vide rang B** ; **Autel des oublis rang A** ; Pacte de cendres coûte 1 ; Marchand d'âmes rembourse 1 énergie (temporaire, jamais de max) ; Faim insatiable coûte 1 ; Morgul devient colonel et pioche 1 quand l'adversaire défausse ; Gaap double les effets « quand l'adversaire défausse » des démons. Nouveau compteur : `enemyHand` (cartes dans la main adverse).
+| Carte | Type | Coût | ATQ/PV | Tier | Effet |
+|---|---|---|---|---|---|
+| Voleur de songes | créature | 2 | 14/12 assassin | C | À la pose : l'adversaire défausse 1 |
+| Lutin pickpocket | créature | 1 | 12/10 rancunier | **A** | Quand il blesse une carte : l'adversaire défausse 1 (1×/tour) |
+| Cerbère des archives | créature | 3 | 30/34 gardien | C | Quand l'adversaire défausse : +5/+5 |
+| Main vide | sort | 3 | - | **B** | L'adversaire défausse 2, tu pioches 1 |
+| Cauchemar | sort | 2 | - | C | L'adversaire défausse 1 et 10 dégâts à son Roi |
+| Autel des oublis | bâtiment | 3 | 0/14 | **A** | Début de tour : l'adversaire défausse 1 |
+| Possédé | créature | 2 | 18/16 brave | C | À sa mort : l'adversaire défausse 1 et 5 dégâts à son Roi |
+| Gargouille | créature | 3 | 15/40 gardien | C | À sa mort : 2 diablotins |
+| Pacte de cendres | sort | 1 | - | C | Détruit un démon allié ; pioche 2 et +1 énergie ce tour |
+| Brasero | bâtiment | 2 | 0/12 | C | Quand un démon allié meurt : 5 dégâts au Roi adverse |
+| Marchand d'âmes | créature | 2 | 14/18 lâche | C | À la pose : +1 énergie ce tour |
+| Chien de l'enfer | créature | 3 | 28/20 brave | C | Célérité, vol de vie |
+| Faim insatiable | sort | 1 | - | C | Pioche 2, tu défausses 1 |
+| Morgul, le voleur de mains | colonel | 3 | 26/44 assassin | C | Quand l'adversaire défausse : tu pioches 1 |
+| Nyx, l'ombre qui murmure | lieutenant | 3 | 26/30 stratège | C | Début de tour : si l'adversaire a ≥ 4 cartes en main, il défausse 1 |
+| Ose, le trompeur | lieutenant | 2 | 22/20 rancunier | C | Quand tu sacrifies une carte : pioche 1 |
+| Vassago, le pilleur d'âmes | colonel | 4 | 30/50 brave | C | Quand un démon allié meurt : pioche 1 (1×/tour) |
+| Gaap, le seigneur des vœux | colonel | 4 | 32/46 défensif | C | À la pose : l'adversaire défausse 2 ; les effets « quand l'adversaire défausse » des démons se déclenchent 2 fois |
+| Furfur, le collecteur | colonel | 4 | 28/52 gardien | C | Quand l'adversaire défausse : +1 énergie ce tour |
+
+## 8. Avancement
+Démons : 73 cartes. Prochain lot : B (reste ~7 à ajouter), puis A/S non Généraux. Voir l'inventaire pour les comptes à jour.

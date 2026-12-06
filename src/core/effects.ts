@@ -152,6 +152,8 @@ function measure(state: GameState, c: Ctx, m: Measure): number {
       return op.graveyard.filter((d) => cardMatches(d, m.filter)).length;
     case "ownHand":
       return me.hand.filter((d) => cardMatches(d, m.filter)).length;
+    case "enemyHand":
+      return op.hand.filter((d) => cardMatches(d, m.filter)).length;
     case "ownDeck":
       return me.deck.filter((d) => cardMatches(d, m.filter)).length;
     case "selfEquipment":

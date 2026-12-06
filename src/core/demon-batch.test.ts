@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import * as D from "../data/demons";
 import { COLLECTION } from "../data/collection";
 import { archetypeOf } from "../data/sets";
-import { beginTurn, endTurn, hurtKing, hurtUnit, newGame, playCard, summonUnit } from "./engine";
+import { beginTurn, endTurn, hurtKing, hurtUnit, newGame, offer, playCard, summonUnit } from "./engine";
 import { tierOf } from "./tiers";
 import type { CardDef, GameState } from "./types";
 
@@ -26,9 +26,10 @@ const round = (s: GameState) => {
 };
 
 describe("demon batch: the sins and Kikth", () => {
-  it("7 Generals in the collection, demons, tiers A and S", () => {
-    expect(D.DEMON_EXTRA_CARDS).toHaveLength(7);
-    for (const x of D.DEMON_EXTRA_CARDS) {
+  it("7 sin Generals in the collection, demons, tiers A and S", () => {
+    expect(D.DEMON_EXTRA_CARDS).toHaveLength(26);
+    const sins = [D.LUCIFER, D.SATAN, D.BELZEBUTH, D.MAMMON, D.LEVIATHAN, D.BELIAL, D.KIKTH];
+    for (const x of sins) {
       const c = COLLECTION.find((y) => y.id === x.id)!;
       expect(archetypeOf(c)?.label, x.name).toBe("Démons");
       expect(c.rank).toBe("general");
@@ -98,8 +99,9 @@ describe("demon batch: the sins and Kikth", () => {
     round(s);
     expect(e.attack).toBe(40);
   });
-  it("Kikth: from the deck, the opponent discards a card each of your turns; on the board each discard costs the king 8", () => {
-    const s = game([D.KIKTH, ...filler]);
+  it("Kikth: on the board the opponent discards a card each of your turns; from the deck each discard costs their king 8", () => {
+    const s = game();
+    summonUnit(s, 0, D.KIKTH, 3);
     s.players[1].graveyard = [];
     s.players[1].hand = [plain("a", 1, 1), plain("b", 1, 1), plain("c", 1, 1)];
     endTurn(s);
@@ -109,15 +111,153 @@ describe("demon batch: the sins and Kikth", () => {
     beginTurn(s); // start of side 0's turn: the opponent discards 1
     expect(s.players[1].hand.length).toBe(handAfterOwnTurn - 1);
     expect(s.players[1].graveyard).toHaveLength(1);
-    // On the board, each discard also costs the enemy king 8.
-    const t = game();
-    summonUnit(t, 0, D.KIKTH, 3);
+    const t = game([D.KIKTH, ...filler]);
     t.players[1].hand = [plain("x", 1, 1)];
     const king = t.players[1].kingHp;
-    const disc: CardDef = { ...plain("dc", 0, 0), kind: "spell", spell: { do: [{ kind: "discard", count: 2 }] } };
-    t.players[0].hand = [disc];
+    t.players[0].hand = [D.EMPTY_HAND];
     playCard(t, 0, 0);
     expect(t.players[1].hand).toHaveLength(0);
     expect(t.players[1].kingHp).toBe(king - 8); // one card to discard, one hit
+  });
+});
+
+describe("demon batch: lot C", () => {
+  const lotC = [D.DREAM_THIEF, D.PICKPOCKET, D.ARCHIVE_CERBERUS, D.EMPTY_HAND, D.NIGHTMARE, D.ALTAR_OF_OBLIVION, D.POSSESSED, D.GARGOYLE, D.ASH_PACT, D.BRAZIER, D.SOUL_MERCHANT, D.HELLHOUND, D.INSATIABLE_HUNGER, D.MORGUL, D.NYX, D.OSE, D.VASSAGO, D.GAAP, D.FURFUR];
+  it("19 new demons with Romain's tiers", () => {
+    expect(lotC).toHaveLength(19);
+    for (const x of lotC) expect(archetypeOf(COLLECTION.find((y) => y.id === x.id)!)?.label, x.name).toBe("Démons");
+    expect(tierOf(D.PICKPOCKET)).toBe("A");
+    expect(tierOf(D.ALTAR_OF_OBLIVION)).toBe("A");
+    expect(tierOf(D.EMPTY_HAND)).toBe("B");
+    expect(tierOf(D.DREAM_THIEF)).toBe("C");
+    expect(tierOf(D.MORGUL)).toBe("C");
+    expect([D.MORGUL, D.VASSAGO, D.GAAP, D.FURFUR].every((c) => c.rank === "colonel")).toBe(true);
+  });
+  it("Voleur de songes, Main vide and Cauchemar make the opponent discard", () => {
+    const s = game();
+    const hand = (n: number) => (s.players[1].hand = Array.from({ length: n }, (_, i) => plain(`h${i}`, 1, 1)));
+    hand(5);
+    summonUnit(s, 0, D.DREAM_THIEF, 3);
+    expect(s.players[1].hand).toHaveLength(4);
+    s.players[0].hand = [D.EMPTY_HAND];
+    const mine = s.players[0].hand.length;
+    playCard(s, 0, 0);
+    expect(s.players[1].hand).toHaveLength(2);
+    expect(s.players[0].hand.length).toBe(mine - 1 + 1); // the spell left, one card drawn
+    const king = s.players[1].kingHp;
+    s.players[0].hand = [D.NIGHTMARE];
+    playCard(s, 0, 0);
+    expect(s.players[1].hand).toHaveLength(1);
+    expect(s.players[1].kingHp).toBe(king - 10);
+  });
+  it("Cerbère grows +5/+5 and Morgul draws when the opponent discards; Furfur gives energy", () => {
+    const s = game();
+    const c = summonUnit(s, 0, D.ARCHIVE_CERBERUS, 2)!;
+    summonUnit(s, 0, D.MORGUL, 3);
+    summonUnit(s, 0, D.FURFUR, 4);
+    s.players[1].hand = [plain("a", 1, 1)];
+    s.players[0].hand = [];
+    s.players[0].energy = 0;
+    s.players[0].deck = [plain("d1", 1, 1), plain("d2", 1, 1)];
+    s.players[0].hand = [D.NIGHTMARE];
+    s.players[0].energy = 2;
+    playCard(s, 0, 0);
+    expect(c.attack).toBe(35);
+    expect(c.maxHp).toBe(39);
+    expect(s.players[0].hand).toHaveLength(1); // Morgul drew
+    expect(s.players[0].energy).toBe(1); // 2 - 2 (Nightmare) + 1 (Furfur)
+  });
+  it("Gaap makes the discard effects of the demons happen twice", () => {
+    const s = game();
+    const c = summonUnit(s, 0, D.ARCHIVE_CERBERUS, 2)!;
+    summonUnit(s, 0, D.GAAP, 3);
+    const before = c.attack; // Gaap's own discards already count twice
+    s.players[1].hand = [plain("a", 1, 1), plain("b", 1, 1)];
+    s.players[0].hand = [D.NIGHTMARE];
+    playCard(s, 0, 0);
+    expect(c.attack).toBe(before + 10); // one discard, doubled
+  });
+  it("Lutin pickpocket: discard once per turn when it hurts a card; Autel des oublis each turn", () => {
+    const s = game();
+    const p = summonUnit(s, 0, D.PICKPOCKET, 3)!;
+    const foe = summonUnit(s, 1, plain("e", 1, 500), 3)!;
+    s.players[1].hand = [plain("a", 1, 1), plain("b", 1, 1)];
+    hurtUnit(s, 1, foe, 1, p, 0);
+    hurtUnit(s, 1, foe, 1, p, 0);
+    expect(s.players[1].hand).toHaveLength(1);
+    const t = game();
+    t.players[0].buildings[2] = { uid: 90, def: D.ALTAR_OF_OBLIVION, hp: 14, maxHp: 14 };
+    t.players[1].hand = [plain("a", 1, 1), plain("b", 1, 1), plain("c", 1, 1)];
+    round(t);
+    expect(t.players[1].hand.length).toBe(3 + 1 - 1); // drew on its own turn, discarded one
+  });
+  it("Nyx only discards when the opponent holds 4 cards or more", () => {
+    const s = game();
+    summonUnit(s, 0, D.NYX, 3);
+    s.players[1].hand = [plain("a", 1, 1), plain("b", 1, 1)];
+    s.players[1].graveyard = [];
+    endTurn(s);
+    s.players[1].hand = [plain("a", 1, 1), plain("b", 1, 1)];
+    s.players[1].deck = [];
+    endTurn(s);
+    s.players[1].hand = [plain("a", 1, 1)];
+    beginTurn(s);
+    expect(s.players[1].hand).toHaveLength(1);
+    endTurn(s);
+    endTurn(s);
+    s.players[1].hand = Array.from({ length: 4 }, (_, i) => plain(`h${i}`, 1, 1));
+    beginTurn(s);
+    expect(s.players[1].hand).toHaveLength(3);
+  });
+  it("Possédé, Gargouille, Brasero, Pacte de cendres", () => {
+    const s = game();
+    const p = summonUnit(s, 0, D.POSSESSED, 1)!;
+    summonUnit(s, 0, D.GARGOYLE, 3);
+    s.players[0].buildings[5] = { uid: 91, def: D.BRAZIER, hp: 12, maxHp: 12 };
+    s.players[1].hand = [plain("a", 1, 1)];
+    const king = s.players[1].kingHp;
+    hurtUnit(s, 0, p, 99, null, 1);
+    expect(s.players[1].hand).toHaveLength(0);
+    expect(s.players[1].kingHp).toBe(king - 5 - 5); // Possédé's death + the Brazier
+    const g = s.players[0].board[3]!;
+    hurtUnit(s, 0, g, 999, null, 1);
+    expect(s.players[0].board.filter((u) => u?.def.id === "dm-imp")).toHaveLength(2);
+    const t = game();
+    const d = summonUnit(t, 0, demonCard("d", 1, 5), 2)!;
+    t.players[0].hand = [D.ASH_PACT];
+    t.players[0].energy = 1;
+    t.players[0].deck = [plain("x", 1, 1), plain("y", 1, 1)];
+    playCard(t, 0, 0, { kind: "unit", side: 0, slot: 2 });
+    expect(t.players[0].board[2]).toBeNull();
+    expect(d.hp).toBeLessThanOrEqual(0);
+    expect(t.players[0].hand).toHaveLength(2);
+    expect(t.players[0].energy).toBe(1);
+  });
+  it("Marchand d'âmes refunds 1 energy, Ose draws on a sacrifice, Vassago draws once per turn, Faim insatiable draws 2 and discards 1", () => {
+    const s = game();
+    s.players[0].energy = 5;
+    summonUnit(s, 0, D.SOUL_MERCHANT, 3);
+    expect(s.players[0].energy).toBe(6);
+    summonUnit(s, 0, D.OSE, 2);
+    s.players[0].hand = [plain("sac", 1, 1)];
+    s.players[0].deck = [plain("x", 1, 1), plain("y", 1, 1), plain("z", 1, 1), plain("w", 1, 1)];
+    s.players[0].offered = false;
+    offer(s, 0);
+    expect(s.players[0].hand).toHaveLength(1);
+    summonUnit(s, 0, D.VASSAGO, 4);
+    const d1 = summonUnit(s, 0, demonCard("d1", 1, 5), 1)!;
+    const d2 = summonUnit(s, 0, demonCard("d2", 1, 5), 5)!;
+    s.players[0].hand = [];
+    hurtUnit(s, 0, d1, 99, null, 1);
+    hurtUnit(s, 0, d2, 99, null, 1);
+    expect(s.players[0].hand).toHaveLength(1);
+    s.players[0].hand = [D.INSATIABLE_HUNGER, plain("keep", 1, 1)];
+    s.players[0].deck = [plain("x", 1, 1), plain("y", 1, 1)];
+    playCard(s, 0, 0);
+    expect(s.players[0].hand).toHaveLength(2); // keep + 2 drawn - 1 discarded
+    expect(s.players[0].graveyard.length).toBeGreaterThan(0);
+  });
+  it("Chien de l'enfer has haste and lifesteal", () => {
+    expect(D.HELLHOUND.keywords).toEqual({ haste: true, lifesteal: true });
   });
 });

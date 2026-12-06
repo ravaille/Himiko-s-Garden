@@ -110,6 +110,7 @@ export type Counter =
   | "ownGraveyard"
   | "enemyGraveyard"
   | "ownHand"
+  | "enemyHand"
   | "ownDeck"
   | "ownKingHp"
   | "enemyKingHp"
