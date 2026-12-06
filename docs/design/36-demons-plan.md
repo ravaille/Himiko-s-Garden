@@ -75,7 +75,7 @@ Corrections de Romain appliquées : Voleur de songes plus faible (14/12) ; **Lut
 | Furfur, le collecteur | colonel | 4 | 28/52 gardien | C | Quand l'adversaire défausse : +1 énergie ce tour |
 
 ## 8. Lot B (✅ validé par Romain, codé dans `src/data/demons.ts`, 9 cartes)
-Corrections de Romain : Rituel de sang coûte **4 et passe en A** (à 2 il était trop fort) ; Baal agit depuis le deck ; Astaroth reste (un deck n'a qu'un Général, donc pas de cumul avec Sylfur) ; Zepar agit depuis le deck, mais donne +2/+2 aux démons du plateau. Choix de Claude : Astaroth ne concerne que les démons de coût 2 ou plus (sinon les Diablotins se relanceraient sans fin) ; Seigneur des cendres ne peut pas se ramener lui-même (option `notSelf` de l'action de renaissance).
+Corrections de Romain : Rituel de sang coûte **4 et passe en A** (à 2 il était trop fort) ; Baal agit depuis le deck ; Astaroth reste (un deck n'a qu'un Général, donc pas de cumul avec Sylfur) ; Zepar : +2/+2 pour lui seul (corrigé ensuite, voir ci-dessous). Choix de Claude : Astaroth ne concerne que les démons de coût 2 ou plus (sinon les Diablotins se relanceraient sans fin) ; Seigneur des cendres ne peut pas se ramener lui-même (option `notSelf` de l'action de renaissance).
 | Carte | Type | Coût | ATQ/PV | Tier | Effet |
 |---|---|---|---|---|---|
 | Bûcher des damnés | bâtiment | 3 | 0/16 | B | Quand tu sacrifies une carte : 15 dégâts à un ennemi au hasard (Roi inclus) |
@@ -86,7 +86,15 @@ Corrections de Romain : Rituel de sang coûte **4 et passe en A** (à 2 il étai
 | Astaroth, le déchu | Général | 6 | 35/85 brave | B | Depuis le deck : les démons de coût ≥ 2 laissent un Diablotin à leur mort |
 | Marbas, le charognard | colonel | 5 | 36/56 rancunier | B | À sa mort : tous tes démons gagnent +10/+10 |
 | Ronove, le fossoyeur | colonel | 4 | 28/52 défensif | B | Début de tour : ramène 1 démon de coût ≤ 3 du cimetière |
-| Zepar, l'affamé | lieutenant | 2 | 20/20 vengeur | B | Depuis le deck : à chaque sacrifice, les démons du plateau gagnent +2/+2 |
+| Zepar, l'affamé | lieutenant | 2 | 20/20 vengeur | B | +2/+2 (lui seul) par carte sacrifiée depuis le début du duel, même avant son arrivée (compteur `ownSacrifices`) |
 
-## 9. Avancement
-Démons : 82 cartes. Prochain lot : A et S non Généraux.
+## 9. Lot A et S (✅ validé par Romain, codé, 4 cartes)
+| Carte | Type | Coût | ATQ/PV | Tier | Effet |
+|---|---|---|---|---|---|
+| Moloch, le dévoreur | colonel | 5 | 45/60 brave | A | Quand tu sacrifies une carte : il attaque une seconde fois (sans limite, sans gain) |
+| Dantalion, le lecteur d'esprits | lieutenant | 2 | 25/25 assassin | A | Depuis le deck : chaque sort que tu lances fait défausser 1 carte à l'adversaire |
+| Grand Sabbat | sort | 5 | - | A | Ramène 3 démons du cimetière, puis tes démons gagnent +5/+5 |
+| Porte des Enfers | bâtiment | 5 | 0/40 | **S** | Début de tour : 2 Diablotins et l'adversaire défausse 1 ; quand un démon allié meurt (1×/tour) : 10 dégâts à un ennemi au hasard ; les démons de coût 1 (Diablotins) ont Célérité |
+
+## 10. Avancement
+Démons : 86 cartes. Proposé à Romain : 4 autres S non Généraux (Banqueroute, Méphisto, Béhémoth, Pacte du Prince).

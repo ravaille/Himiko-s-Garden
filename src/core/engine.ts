@@ -33,6 +33,7 @@ function newPlayer(deck: CardDef[], state: { rngState: number }, cfg: Config): P
     energy: 0,
     turnsPlayed: 0,
     offered: false,
+    sacrifices: 0,
   };
 }
 
@@ -102,6 +103,7 @@ export function offer(state: GameState, handIndex: number): void {
   p.maxEnergy += gain;
   p.energy += gain;
   p.offered = true;
+  p.sacrifices++;
   emit(state, { type: "sacrificed", side: state.current, card });
 }
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import * as D from "../data/demons";
 import { COLLECTION } from "../data/collection";
 import { archetypeOf } from "../data/sets";
-import { beginTurn, endTurn, hurtKing, hurtUnit, newGame, offer, playCard, summonUnit } from "./engine";
+import { actionPhase, beginTurn, isDeploying, endTurn, hurtKing, hurtUnit, newGame, offer, playCard, summonUnit } from "./engine";
 import { tierOf } from "./tiers";
 import type { CardDef, GameState } from "./types";
 
@@ -27,7 +27,7 @@ const round = (s: GameState) => {
 
 describe("demon batch: the sins and Kikth", () => {
   it("7 sin Generals in the collection, demons, tiers A and S", () => {
-    expect(D.DEMON_EXTRA_CARDS).toHaveLength(35);
+    expect(D.DEMON_EXTRA_CARDS).toHaveLength(39);
     const sins = [D.LUCIFER, D.SATAN, D.BELZEBUTH, D.MAMMON, D.LEVIATHAN, D.BELIAL, D.KIKTH];
     for (const x of sins) {
       const c = COLLECTION.find((y) => y.id === x.id)!;
@@ -337,14 +337,63 @@ describe("demon batch: lot B", () => {
     expect(t.players[0].board.some((u) => u?.def.id === "cheap")).toBe(true);
     expect(t.players[0].board.some((u) => u?.def.id === "dear")).toBe(false);
   });
-  it("Zepar (from the deck): each sacrifice gives the demons on the board +2/+2", () => {
-    const s = game([D.ZEPAR, ...filler]);
+  it("Zepar: +2/+2 per card sacrificed so far, even sacrifices made before he came in; only him", () => {
+    const s = game();
     const d = summonUnit(s, 0, demonCard("d", 5, 5), 2)!;
-    const o = summonUnit(s, 0, plain("o", 5, 5), 3)!;
     s.players[0].hand = [plain("sac", 1, 1)];
     offer(s, 0);
-    expect(d.attack).toBe(7);
-    expect(d.maxHp).toBe(7);
-    expect(o.attack).toBe(5);
+    const z = summonUnit(s, 0, D.ZEPAR, 3)!;
+    s.players[0].hand = [];
+    actionPhase(s);
+    expect(z.attack).toBe(22);
+    expect(z.maxHp).toBe(22);
+    expect(d.attack).toBe(5);
+  });
+});
+
+describe("demon batch: lot A", () => {
+  it("tiers: Moloch, Dantalion, Grand Sabbat A; Porte des Enfers S", () => {
+    expect([D.MOLOCH, D.DANTALION, D.GRAND_SABBAT, D.HELLGATE].map((c) => tierOf(c))).toEqual(["A", "A", "A", "S"]);
+    for (const x of [D.MOLOCH, D.DANTALION, D.GRAND_SABBAT, D.HELLGATE]) expect(archetypeOf(COLLECTION.find((y) => y.id === x.id)!)?.label, x.name).toBe("Démons");
+  });
+  it("Moloch attacks again on every sacrifice, with no gain", () => {
+    const s = game();
+    const m = summonUnit(s, 0, D.MOLOCH, 3)!;
+    m.deployedOn = -5;
+    const foe = summonUnit(s, 1, plain("e", 1, 500), 3)!;
+    s.players[0].hand = [plain("sac", 1, 1)];
+    offer(s, 0);
+    expect(foe.hp).toBe(455);
+    expect(m.attack).toBe(45);
+  });
+  it("Dantalion (from the deck): each spell you cast makes the opponent discard", () => {
+    const s = game([D.DANTALION, ...filler]);
+    s.players[1].hand = [plain("a", 1, 1), plain("b", 1, 1)];
+    s.players[0].hand = [D.GRAND_SABBAT];
+    playCard(s, 0, 0);
+    expect(s.players[1].hand).toHaveLength(1);
+  });
+  it("Grand Sabbat raises 3 demons and gives every demon +5/+5", () => {
+    const s = game();
+    const d = summonUnit(s, 0, demonCard("d", 5, 5), 3)!;
+    s.players[0].graveyard = [demonCard("a", 1, 1), demonCard("b", 1, 1), demonCard("c", 1, 1), demonCard("e", 1, 1)];
+    s.players[0].hand = [D.GRAND_SABBAT];
+    playCard(s, 0, 0);
+    expect(s.players[0].board.filter((u) => u && ["a", "b", "c", "e"].includes(u.def.id))).toHaveLength(3);
+    expect(d.attack).toBe(10);
+    expect(s.players[0].board.find((u) => u && ["a", "b", "c", "e"].includes(u.def.id))!.attack).toBe(6);
+  });
+  it("Porte des Enfers: 2 hasty Imps and a discard each turn, 10 damage when a demon dies (once per turn)", () => {
+    const s = game();
+    s.players[0].buildings[0] = { uid: 95, def: D.HELLGATE, hp: 40, maxHp: 40 };
+    s.players[1].hand = [plain("a", 1, 1), plain("b", 1, 1), plain("c", 1, 1)];
+    round(s);
+    const imps = s.players[0].board.filter((u) => u?.def.id === "dm-imp");
+    expect(imps).toHaveLength(2);
+    expect(imps.every((u) => !isDeploying(s.players[0], u!))).toBe(true);
+    const king = s.players[1].kingHp;
+    hurtUnit(s, 0, imps[0]!, 99, null, 1);
+    hurtUnit(s, 0, imps[1]!, 99, null, 1);
+    expect(s.players[1].kingHp).toBe(king - 10);
   });
 });

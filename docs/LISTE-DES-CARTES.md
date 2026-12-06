@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 449 cartes.
+Total : 453 cartes.
 
 ## Oni (20)
 
@@ -329,8 +329,9 @@ Total : 449 cartes.
 
 - Sabre vampirique (4, 34/36, D)
 
-## Démons (82)
+## Démons (86)
 
+- Dantalion, le lecteur d'esprits (2, 25/25, A, Lieutenant)
 - Ose, le trompeur (2, 22/20, C, Lieutenant)
 - Sita, l'organisatrice (2, 10/15, C, Lieutenant)
 - Zepar, l'affamé (2, 20/20, B, Lieutenant)
@@ -354,6 +355,7 @@ Total : 449 cartes.
 - Mammon, le trésorier (5, 30/90, A, Général)
 - Marbas, le charognard (5, 36/56, B, Colonel)
 - Mika, le kamikaze (5, 40/20, C, Lieutenant)
+- Moloch, le dévoreur (5, 45/60, A, Colonel)
 - Astaroth, le déchu (6, 35/85, B, Général)
 - Belzébuth, le seigneur des mouches (6, 40/90, S, Général)
 - Kikth, la dévoreuse de cartes (6, 40/90, S, Général)
@@ -408,6 +410,8 @@ Total : 449 cartes.
 - Fournaise (4, sort, D)
 - Rituel de sang (4, sort, A)
 - Seigneur des cendres (4, 24/36, B)
+- Grand Sabbat (5, sort, A)
+- Porte des Enfers (5, bât. 40, S)
 - Apocalypse (6, sort, A)
 - Colosse éclaté (6, 25/50, D)
 - Démon (6, 72/48, D)

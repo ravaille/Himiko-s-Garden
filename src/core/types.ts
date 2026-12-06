@@ -110,6 +110,7 @@ export type Counter =
   | "ownGraveyard"
   | "enemyGraveyard"
   | "ownHand"
+  | "ownSacrifices"
   | "enemyHand"
   | "ownDeck"
   | "ownKingHp"
@@ -415,6 +416,8 @@ export interface PlayerState {
   energy: number;
   turnsPlayed: number;
   offered: boolean;
+  /** Cards sacrificed (offered) by this player so far in the duel. */
+  sacrifices: number;
   /** `state.turn` during which this side's cards and king cannot die (see the preventDeaths action). */
   deathWardTurn?: number;
 }

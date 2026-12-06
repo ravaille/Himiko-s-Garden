@@ -118,15 +118,34 @@ export const RONOVE = demon("dm-ronove", "Ronove, le fossoyeur", 4, 28, 52, "def
   rank: "colonel",
   effects: [{ on: "turnStart", do: [{ kind: "reviveFromGraveyard", filter: { ...demonFilter, maxCost: 3 } }] }],
 });
-/** From the deck: every sacrifice makes the demons on the board a little stronger. */
+/** +2/+2 for every card its owner has sacrificed so far, whenever he comes in (so it "works from the deck": sacrifices made while he waited count). */
 export const ZEPAR = demon("dm-zepar", "Zepar, l'affamé", 2, 20, 20, "vengeful", {
   rank: "lieutenant",
-  effects: [{ on: "sacrifice", zone: "deck", do: [{ kind: "buff", to: "allies", where: demonFilter, attack: 2, hp: 2 }] }],
+  effects: [{ on: "passive", do: [{ kind: "aura", to: "self", attack: { per: 2, of: { of: "ownSacrifices" } }, hp: { per: 2, of: { of: "ownSacrifices" } } }] }],
 });
+
+// ------------------------------------------------------------------ lot A and S (docs/design/36-demons-plan.md §10)
+/** Tier A (Romain: no gain, no limit: each sacrifice simply makes him strike again). */
+export const MOLOCH = demon("dm-moloch", "Moloch, le dévoreur", 5, 45, 60, "brave", { rank: "colonel", effects: [{ on: "sacrifice", do: [{ kind: "extraAttack" }] }] });
+/** Tier A, from the deck: every spell the owner casts makes the opponent discard. */
+export const DANTALION = demon("dm-dantalion", "Dantalion, le lecteur d'esprits", 2, 25, 25, "assassin", {
+  rank: "lieutenant",
+  effects: [{ on: "spell", zone: "deck", do: [{ kind: "discard", count: 1 }] }],
+});
+export const GRAND_SABBAT = spell("dm-sabbat", "Grand Sabbat", 5, {
+  do: [{ kind: "reviveFromGraveyard", filter: demonFilter, count: 3 }, { kind: "buff", to: "allies", where: demonFilter, attack: 5, hp: 5 }],
+});
+/** Tier S: Imps (every demon of cost 1) get Haste while it stands. */
+export const HELLGATE = building("dm-hellgate", "Porte des Enfers", 5, 40, [
+  { on: "turnStart", do: [{ kind: "summon", card: DM_IMP, count: 2 }, { kind: "discard", count: 1 }] },
+  { on: "allyDeath", subject: demonFilter, oncePerTurn: true, do: [{ kind: "damage", to: "randomEnemyAny", amount: 10 }] },
+  { on: "passive", do: [{ kind: "grantKeyword", to: "allies", where: { ...demonFilter, maxCost: 1 }, keyword: "haste" }] },
+]);
 
 export const DEMON_EXTRA_CARDS: CardDef[] = [
   LUCIFER, SATAN, BELZEBUTH, MAMMON, LEVIATHAN, BELIAL, KIKTH,
   DREAM_THIEF, PICKPOCKET, ARCHIVE_CERBERUS, EMPTY_HAND, NIGHTMARE, ALTAR_OF_OBLIVION, POSSESSED, GARGOYLE, ASH_PACT, BRAZIER, SOUL_MERCHANT, HELLHOUND, INSATIABLE_HUNGER,
   MORGUL, NYX, OSE, VASSAGO, GAAP, FURFUR,
   PYRE_OF_THE_DAMNED, BLOOD_RITUAL, ECHO_OF_THE_DAMNED, LORD_OF_ASHES, BAAL, ASTAROTH, MARBAS, RONOVE, ZEPAR,
+  MOLOCH, DANTALION, GRAND_SABBAT, HELLGATE,
 ];
