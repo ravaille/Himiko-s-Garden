@@ -100,6 +100,16 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "ro-inshun": "A",
   "ro-kyoto-ghost": "A",
   "ro-twins": "A",
+  // Ninja batch 1 (docs/design/34): the D cards are default, these nine are C
+  "ni-coded-message": "C",
+  "ni-smoke-cloud": "C",
+  "ni-depot": "C",
+  "ni-pit": "C",
+  "ni-pupil": "C",
+  "ni-ricochet": "C",
+  "ni-palace-spy": "C",
+  "ni-fuma": "C",
+  "ni-chiyome": "C",
   "ro-nameless": "S",
   "ro-only-one": "S",
   "ro-yamada": "S", // destroys the card in front (and its building) for 3 energy

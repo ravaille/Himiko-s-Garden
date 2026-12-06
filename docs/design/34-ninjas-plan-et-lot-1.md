@@ -14,7 +14,7 @@
 
 Thèmes demandés par Romain : gain de sorts peu chers (shuriken, kunai), bonus quand on lance un sort, assassins, un peu de pioche, des bâtiments (logistique, pièges).
 
-## Lot 1 (🟡 proposition du 2026-12-06)
+## Lot 1 (✅ validé et implémenté le 2026-12-06 : `src/data/ninjas.ts`, tests `src/core/ninja-batch.test.ts`)
 
 ### 6 cartes D (communes)
 | # | Carte | Coût | ATQ/PV | Pts | Personnalité | Effet |
@@ -37,6 +37,8 @@ Thèmes demandés par Romain : gain de sorts peu chers (shuriken, kunai), bonus 
 | 12 | **Maître des ricochets** | - | 3 | 30/34 | 21,3 | Brave | Chaque fois que tu lances un sort : 5 dégâts à une carte ou au roi ennemi au hasard |
 | 13 | **Espionne du palais** | - | 3 | 34/28 | 20,7 | Assassin | Quand elle attaque : pioche 1 |
 | 14 | **Fūma Kotarō, le seigneur des ombres** | Lieutenant | 3 | 28/32 | 20 | Stratège | Le premier sort que tu lances chaque tour : crée un Shuriken en main |
-| 15 | **Mochizuki Chiyome, la maîtresse des kunoichi** | Colonel | 4 | 32/48 | 20 | Défensif | À la pose : pioche 2 |
+| 15 | **Mochizuki Chiyome, la maîtresse des kunoichi** | Colonel | 4 | 32/48 | 20 | Défensif | Chaque fois que tu lances un sort : pioche 1 (changé par Romain : « pioche 2 à la pose » ne collait pas à un colonel) |
 
 Les noms ont été vérifiés contre [LISTE-DES-CARTES.md](../LISTE-DES-CARTES.md).
+
+Les cartes sont dans la collection mais dans aucun deck de champion pour l'instant (leur équilibrage reste inchangé).

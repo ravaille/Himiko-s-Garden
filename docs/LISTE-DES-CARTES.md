@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 327 cartes.
+Total : 342 cartes.
 
 ## Oni (20)
 
@@ -190,26 +190,41 @@ Total : 327 cartes.
 - Il ne peut en rester qu'un (5, sort, S)
 - Ronin légendaire (5, 37/33, D)
 
-## Ninjas (19)
+## Ninjas (34)
 
 - Cadet impatient (3, 16/12, C, Colonel)
+- Fūma Kotarō, le seigneur des ombres (3, 28/32, C, Lieutenant)
 - Maître du kunaï (3, 18/22, C, Lieutenant)
 - Assassin tapi dans l'ombre (4, 14/30, C, Colonel)
+- Mochizuki Chiyome, la maîtresse des kunoichi (4, 32/48, C, Colonel)
 - Shinobu, le lanceur discret (5, 32/90, B, Général)
 - Stagirite, le maître du lancé (5, 38/100, B, Général)
 - Shuriken (0, sort, D)
 - Éclaireur (1, 12/8, D)
 - Genin fébrile (1, 9/6, D)
 - Kunai (1, sort, D)
+- Message codé (1, sort, C)
 - Ninja apprenti (1, 8/6, D)
+- Poudre aveuglante (1, sort, D)
+- Dépôt de shurikens (2, bât. 15, C)
+- Élève du lancer (2, 20/20, C)
+- Fosse aux pieux (2, bât. 10, C)
+- Guetteur des toits (2, 10/24, D)
 - Infiltré (2, 14/12, D)
 - Kunoichi (2, 22/18, D)
+- Kunoichi de ruelle (2, 20/16, D)
 - Kunoichi empoisonneuse (2, 14/14, D)
 - Lanceur de l'ombre (2, 13/14, D)
+- Ninja fou (2, 24/14, D)
+- Nuage de fumée (2, sort, C)
 - Volée de shurikens (2, sort, D)
+- Archer de l'ombre (3, 32/24, D)
 - Artificier (3, 20/24, D)
 - Artificier de fumée (3, 16/20, D)
+- Espionne du palais (3, 34/28, C)
+- Maître des ricochets (3, 30/34, C)
 - Pluie de kunaïs (3, sort, D)
+- Protecteur du village (3, 16/40, D)
 - Ninja d'ombre (5, 60/40, D)
 
 ## Squelettes (23)
