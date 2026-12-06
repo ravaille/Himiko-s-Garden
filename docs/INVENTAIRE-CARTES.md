@@ -9,7 +9,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Folklore Folks | Oni | 20 | 19/0/1/0/0 | 19/0/0/0/0 | 0/0/1/0/0 | 19/0/1/0/0 |
 | Himiko's protector | Samouraïs | 84 | 21/28/20/10/5 | 21/14/10/5/3 | 0/14/10/5/2 | 2/14/9/7/5 |
 | Himiko's protector | Ronins | 73 | 25/20/14/9/5 | 25/10/8/5/2 | 0/10/6/4/3 | 4/17/10/9/5 |
-| Himiko's protector | Ninjas | 19 | 14/3/2/0/0 | 14/0/0/0/0 | 0/3/2/0/0 | 4/0/0/0/0 |
+| Himiko's protector | Ninjas | 24 | 14/6/3/1/0 | 14/1/0/0/0 | 0/5/3/1/0 | 4/3/1/1/0 |
 | Earth invader | Squelettes | 23 | 13/6/4/0/0 | 13/1/3/0/0 | 0/5/1/0/0 | 0/6/3/0/0 |
 | Folklore Folks | Vampires | 1 | 1/0/0/0/0 | 1/0/0/0/0 | 0/0/0/0/0 | 1/0/0/0/0 |
 | Earth invader | Démons | 47 | 27/9/10/1/0 | 27/1/5/1/0 | 0/8/5/0/0 | 8/6/7/1/0 |
@@ -116,7 +116,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Shogun Ashikaga | créature | 7 | 60/80 | Général | B | **hors decks** |
 | Taira no Kiyomori, le maître de la mer | créature | 7 | 50/100 | Général | S | **hors decks** |
 
-## Ninjas : liste exhaustive (19 cartes)
+## Ninjas : liste exhaustive (24 cartes)
 
 | Carte | Type | Coût | ATQ/PV | Grade | Tier | Decks |
 |---|---|---|---|---|---|---|
@@ -125,17 +125,22 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Genin fébrile | créature | 1 | 9/6 |  | D | ALEX, HENRI, THEO |
 | Kunai | sort | 1 | - |  | D | ALEX, HENRI, THEO |
 | Ninja apprenti | créature | 1 | 8/6 |  | D | ALEX, HENRI, THEO |
+| Saitō Hajime, le loup de Mibu | créature | 1 | 20/10 | Lieutenant | B | **hors decks** |
 | Infiltré | créature | 2 | 14/12 |  | D | ALEX, HENRI, THEO |
 | Kunoichi | créature | 2 | 22/18 |  | D | **hors decks** |
 | Kunoichi empoisonneuse | créature | 2 | 14/14 |  | D | ALEX, HENRI, THEO |
 | Lanceur de l'ombre | créature | 2 | 13/14 |  | D | ALEX, HENRI, THEO |
+| Lancier ashigaru | créature | 2 | 25/22 |  | C | **hors decks** |
 | Volée de shurikens | sort | 2 | - |  | D | HENRI |
 | Artificier | créature | 3 | 20/24 |  | D | **hors decks** |
 | Artificier de fumée | créature | 3 | 16/20 |  | D | HENRI, THEO |
 | Cadet impatient | créature | 3 | 16/12 | Colonel | C | ALEX |
 | Maître du kunaï | créature | 3 | 18/22 | Lieutenant | C | HENRI, THEO |
+| Okada Izō, le tueur | créature | 3 | 36/26 | Lieutenant | C | **hors decks** |
 | Pluie de kunaïs | sort | 3 | - |  | D | HENRI |
 | Assassin tapi dans l'ombre | créature | 4 | 14/30 | Colonel | C | HENRI |
+| Kawakami Gensai, le tueur sans pitié | créature | 4 | 30/46 | Colonel | C | **hors decks** |
 | Ninja d'ombre | créature | 5 | 60/40 |  | D | **hors decks** |
 | Shinobu, le lanceur discret | créature | 5 | 32/90 | Général | B | THEO |
 | Stagirite, le maître du lancé | créature | 5 | 38/100 | Général | B | HENRI |
+| Takechi Hanpeita, le roi des assassins | créature | 5 | 40/70 | Colonel | A | **hors decks** |

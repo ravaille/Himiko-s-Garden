@@ -3,7 +3,7 @@ import type { CardDef, Tier } from "../src/core/types";
 import { tierOf, TIER_ORDER } from "../src/core/tiers";
 import { COLLECTION } from "../src/data/collection";
 import * as C from "../src/data/champions";
-import { ARCHETYPES, archetypeOf } from "../src/data/sets";
+import { ARCHETYPES, archetypeOf, archetypesOf } from "../src/data/sets";
 import { OLGA_DECK, STARTERS } from "../src/data/starters";
 
 const decks: Record<string, CardDef[]> = { Olga: OLGA_DECK };
@@ -15,20 +15,23 @@ const decksOf = (id: string) => Object.entries(decks).filter(([, d]) => d.some((
 
 type Arch = { label: string; set: string; test: (c: CardDef) => boolean };
 const has = (c: CardDef, ...t: string[]) => t.some((x) => c.types?.includes(x));
-const inArch = (label: string) => (c: CardDef) => archetypeOf(c)?.label === label;
+const inArch = (label: string) => (c: CardDef) => archetypesOf(c).some((a) => a.label === label);
 const setOf = (label: string) => ARCHETYPES.find((a) => a.label === label)!.set;
 const ARCHS: Arch[] = [];
 for (const a of ARCHETYPES) {
   if (a.label === "Bêtes") {
-    ARCHS.push({ label: "Loups", set: a.set, test: (c) => inArch("Bêtes")(c) && has(c, "wolf") });
-    ARCHS.push({ label: "Souris", set: a.set, test: (c) => inArch("Bêtes")(c) && has(c, "mouse") });
-    ARCHS.push({ label: "Lapins", set: a.set, test: (c) => inArch("Bêtes")(c) && has(c, "rabbit") || ["be-bunny", "be-rabbit", "be-doe"].includes(c.id) });
-    ARCHS.push({ label: "Bêtes (autres, sans lignée)", set: a.set, test: inArch("Bêtes") });
+    const wolf = (c: CardDef) => has(c, "wolf");
+    const mouse = (c: CardDef) => has(c, "mouse");
+    const rabbit = (c: CardDef) => has(c, "rabbit") || ["be-bunny", "be-rabbit", "be-doe"].includes(c.id);
+    const beast = inArch("Bêtes");
+    ARCHS.push({ label: "Loups", set: a.set, test: (c) => beast(c) && wolf(c) });
+    ARCHS.push({ label: "Souris", set: a.set, test: (c) => beast(c) && mouse(c) });
+    ARCHS.push({ label: "Lapins", set: a.set, test: (c) => beast(c) && rabbit(c) });
+    ARCHS.push({ label: "Bêtes (autres, sans lignée)", set: a.set, test: (c) => beast(c) && !wolf(c) && !mouse(c) && !rabbit(c) });
   } else ARCHS.push({ label: a.label, set: a.set, test: inArch(a.label) });
 }
-ARCHS.push({ label: "Sans archétype (reste de test)", set: "-", test: () => true });
-const archOf = (c: CardDef) => ARCHS.find((a) => a.test(c))!;
-void setOf;
+ARCHS.push({ label: "Sans archétype (reste de test)", set: "-", test: (c) => !archetypeOf(c) });
+
 
 const cards = COLLECTION.filter((c) => !c.token);
 const fmt = (cs: CardDef[]) => {
@@ -46,13 +49,13 @@ console.log(`Colonnes ${H} = nombre de cartes de chaque tier. Gradés = lieutena
 console.log(`| Set | Archétype | Cartes | Total ${H} | Non gradés ${H} | Gradés ${H} | Hors decks ${H} |\n|---|---|---|---|---|---|---|`);
 const row = (set: string, label: string, cs: CardDef[]) =>
   console.log(`| ${set} | ${label} | ${cs.length} | ${ds(cs)} | ${ds(cs.filter((c) => !gr(c)))} | ${ds(cs.filter(gr))} | ${ds(cs.filter((c) => !inDeck.has(c.id)))} |`);
-for (const a of ARCHS) row(a.set, a.label, cards.filter((c) => archOf(c) === a));
+for (const a of ARCHS) row(a.set, a.label, cards.filter(a.test));
 row("", "**Total**", cards);
 
 const kind = (c: CardDef) => (c.kind === "spell" ? "sort" : c.kind === "building" ? "bâtiment" : "créature");
 const rk = (c: CardDef) => ({ general: "Général", colonel: "Colonel", lieutenant: "Lieutenant" } as Record<string, string>)[c.rank ?? ""] ?? "";
 function detail(label: string): void {
-  const cs = cards.filter((c) => archOf(c).label === label);
+  const cs = cards.filter((c) => ARCHS.find((a) => a.label === label)!.test(c));
   console.log(`\n## ${label} : liste exhaustive (${cs.length} cartes)\n`);
   console.log("| Carte | Type | Coût | ATQ/PV | Grade | Tier | Decks |\n|---|---|---|---|---|---|---|");
   for (const c of [...cs].sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name))) {

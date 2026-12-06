@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { TIER_ORDER, minTier, tierOf } from "../core/tiers";
 import type { CardDef } from "../core/types";
 import { COLLECTION } from "../data/collection";
-import { ARCHETYPES, archetypeOf } from "../data/sets";
+import { ARCHETYPES, archetypeOf, archetypesOf } from "../data/sets";
 import { STARTERS } from "../data/starters";
 import { RN_BLADE } from "../data/ronins";
 import { SKELETON_SPELLS } from "../data/archetypes";
@@ -78,5 +78,20 @@ describe("tiers, archetypes and sets", () => {
   });
   it("every card of an archetype's starter deck is found in that archetype", () => {
     for (const s of STARTERS) for (const c of s.deck as CardDef[]) expect(archetypeOf(c)?.label, c.name).toBe(s.archetype);
+  });
+});
+
+describe("cards in two archetypes", () => {
+  it("an assassin of the same set also counts as a ninja", () => {
+    const okada = COLLECTION.find((c) => c.id === "ro-okada")!;
+    expect(archetypesOf(okada).map((a) => a.label)).toEqual(["Ronins", "Ninjas"]);
+    const saito = COLLECTION.find((c) => c.id === "sa-saito")!;
+    expect(archetypesOf(saito).map((a) => a.label)).toEqual(["Samouraïs", "Ninjas"]);
+  });
+  it("a ninja stays a ninja only, and an assassin of another set does not count", () => {
+    const apprentice = COLLECTION.find((c) => c.id === "ninja-apprentice" || c.name === "Ninja apprenti")!;
+    expect(archetypesOf(apprentice).map((a) => a.label)).toEqual(["Ninjas"]);
+    const maskedOni = COLLECTION.find((c) => c.id === "oni-masked")!;
+    expect(archetypesOf(maskedOni).map((a) => a.label)).toEqual(["Oni"]);
   });
 });

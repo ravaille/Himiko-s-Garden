@@ -1,4 +1,4 @@
-import type { CardDef } from "../core/types";
+import type { CardDef, Personality } from "../core/types";
 
 /**
  * Sets and archetypes (docs/design/15-tiers-sets-acquisition.md, docs/design/31-sets-et-objectifs-de-cartes.md).
@@ -13,6 +13,8 @@ export interface Archetype {
   /** Races that also make a card part of it (checked with the types). */
   races?: string[];
   label: string;
+  /** Cards of this personality that belong to another archetype of the same set also count in this one (Romain: assassins count as ninjas). */
+  alsoPersonalities?: Personality[];
   set: (typeof SETS)[number];
 }
 
@@ -21,7 +23,7 @@ export const ARCHETYPES: Archetype[] = [
   { types: [], races: ["oni"], label: "Oni", set: "Folklore Folks" },
   { types: ["samurai"], label: "Samouraïs", set: "Himiko's protector" },
   { types: ["ronin"], label: "Ronins", set: "Himiko's protector" },
-  { types: ["ninja"], label: "Ninjas", set: "Himiko's protector" },
+  { types: ["ninja"], label: "Ninjas", set: "Himiko's protector", alsoPersonalities: ["assassin"] },
   // Xol Tol Ok is a necromancer, not a skeleton (he does not count among the skeletons), but he leads this archetype.
   { types: ["skeleton", "necromancer"], label: "Squelettes", set: "Earth invader" },
   { types: ["vampire"], label: "Vampires", set: "Folklore Folks" },
@@ -40,3 +42,14 @@ export const ARCHETYPES: Archetype[] = [
 /** The archetype a card belongs to, if any (a card outside every archetype is a leftover test card). */
 export const archetypeOf = (def: CardDef): Archetype | undefined =>
   ARCHETYPES.find((a) => a.types.some((t) => def.types?.includes(t)) || (def.race !== undefined && a.races?.includes(def.race)));
+
+/**
+ * Every archetype a card counts in: its own first, then those whose `alsoPersonalities` include its personality
+ * when they belong to the same set (a card can be in two archetypes: an assassin samurai or ronin also counts as a ninja).
+ */
+export function archetypesOf(def: CardDef): Archetype[] {
+  const own = archetypeOf(def);
+  if (!own) return [];
+  const extra = ARCHETYPES.filter((a) => a !== own && a.set === own.set && a.alsoPersonalities?.includes(def.personality));
+  return [own, ...extra];
+}

@@ -2,7 +2,7 @@ import { DECK_MAX, DECK_MIN, RANK_LIMIT, activeRule, autoFill, canAdd, maxCopies
 import type { CardDef, Rank } from "../core/types";
 import { TIER_LABEL, TIER_ORDER, tierOf } from "../core/tiers";
 import { COLLECTION, cardById } from "../data/collection";
-import { ARCHETYPES, SETS, archetypeOf } from "../data/sets";
+import { ARCHETYPES, SETS, archetypeOf, archetypesOf } from "../data/sets";
 import { KIND_LABEL, SORT_LABEL, compareBy, kindOf, matchesQuery, type Kind, type SortKey } from "./cardsearch";
 import { ownedCount, ownershipCheck } from "../core/inventory";
 import { cardHtml } from "./card";
@@ -103,7 +103,7 @@ function matches(c: CardDef): boolean {
   if (filters.rank && (filters.rank === "none" ? !!c.rank : c.rank !== filters.rank)) return false;
   const arch = archetypeOf(c);
   if (filters.set && (filters.set === "other" ? !!arch : arch?.set !== filters.set)) return false;
-  if (filters.archetype && (filters.archetype === "other" ? !!arch : arch?.label !== filters.archetype)) return false;
+  if (filters.archetype && (filters.archetype === "other" ? !!arch : !archetypesOf(c).some((a) => a.label === filters.archetype))) return false;
   if (filters.tier && tierOf(c) !== filters.tier) return false;
   if (filters.own === "owned" && !owns(c)) return false;
   if (filters.own === "missing" && owns(c)) return false;

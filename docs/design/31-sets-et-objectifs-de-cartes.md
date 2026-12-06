@@ -32,3 +32,10 @@ Les cartes de test qui entrent dans un archétype restent. Les 14 qui n'entraien
 
 ## Volume par archétype (Romain, 2026-12-06)
 Les Samouraïs, les Démons et les Squelettes sont des decks « nombreux » : ils ont le plus de cartes. Les autres archétypes peuvent en avoir un peu moins, de 3 à 10 cartes de moins (pas davantage).
+
+## Cartes dans deux archétypes (Romain, 2026-12-06)
+Une carte peut appartenir à deux archétypes. Première application : **toute carte de personnalité Assassin du même set (Himiko's protector) compte aussi comme un Ninja** (`alsoPersonalities` dans `src/data/sets.ts`, fonction `archetypesOf`). Elle reste dans son archétype d'origine et apparaît dans les deux filtres du deck builder. Cinq cartes sont concernées aujourd'hui : Lancier ashigaru, Saitō Hajime, Okada Izō, Kawakami Gensai, Takechi Hanpeita.
+Plus tard, quand les archétypes majeurs seront finis : cartes « pont » (bridge) avec plusieurs tags pour tous les archétypes.
+
+## Objectif Ninjas (archétype mineur, Romain 2026-12-06)
+Environ 60 cartes, assassins des autres archétypes compris : 2 à 3 S, 5 à 8 A, 10 à 12 B, ~15 C, ~20 D. Situation (24 cartes) : 14/6/3/1/0.

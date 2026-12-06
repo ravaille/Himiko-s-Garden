@@ -1,6 +1,6 @@
 import { TIER_LABEL, pointsPerEnergy, tierIndex, tierOf } from "../core/tiers";
 import type { CardDef } from "../core/types";
-import { archetypeOf } from "../data/sets";
+import { archetypeOf, archetypesOf } from "../data/sets";
 import { PERSONALITY, RACE, RANK, effectLines, keywordLabels } from "./labels";
 
 /** Searching, classifying and sorting cards for the card viewer (no DOM: testable). */
@@ -31,7 +31,7 @@ export function searchText(def: CardDef): string {
     kindOf(def) === "unit" ? PERSONALITY[def.personality].label : "",
     def.race ? RACE[def.race] : "",
     ...(def.types ?? []).map((t) => `[${t}] ${t}`),
-    arch ? `${arch.label} ${arch.set}` : "",
+    arch ? `${archetypesOf(def).map((a) => a.label).join(" ")} ${arch.set}` : "",
     TIER_LABEL[tierOf(def)],
     ...keywordLabels(def.keywords),
     ...effectLines(def),
