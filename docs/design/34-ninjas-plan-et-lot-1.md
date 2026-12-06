@@ -61,3 +61,15 @@ Corrections de Romain : Garrot passe en **A** (3 énergie, détruit une carte) ;
 | A | **Garrot** (sort) | - | 3 | - | - | Détruit une carte ennemie |
 
 Moteur : filtre `personality` dans `CardFilter` (viser les assassins). Hanzō touche aussi les assassins des Samouraïs et des Ronins.
+
+## Lot 3 : 5 cartes A (🟡 proposition du 2026-12-06 ; les S viendront après)
+
+Départ : 2 A (Garrot, Takechi Hanpeita). Avec ce lot : 7 A, dont 4 gradés et 3 non gradés (objectif 5 à 8).
+
+| # | Carte | Grade | Coût | ATQ/PV | Pts | Personnalité | Effet |
+|---|---|---|---|---|---|---|---|
+| 1 | **Jiraiya, le maître des mille outils** | Général | 5 | 36/90 | 25 | Aucune | Début de tour : crée un Kunai et un Shuriken en main |
+| 2 | **La Veuve noire** | Colonel | 4 | 30/50 | 20 | Brave | Poison 6. Quand elle blesse une carte : cette carte perd 10 ATQ |
+| 3 | **Sarutobi Sasuke, le singe de l'ombre** | Lieutenant | 2 | 34/28 | 31 | Brave | Célérité. Esquive la première attaque de chaque tour |
+| 4 | **Alchimiste des mille poudres** | - | 3 | 40/36 | 25 | Fidèle | Chaque fois que tu lances un sort : 8 dégâts à la carte ennemie en face |
+| 5 | **Tempête de lames** (sort) | - | 4 | - | - | - | 25 dégâts à toutes les cartes ennemies et 10 au roi ennemi |
