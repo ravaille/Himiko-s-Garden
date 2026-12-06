@@ -12,7 +12,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Himiko's protector | Ninjas | 57 | 20/15/12/5/5 | 20/8/6/2/2 | 0/7/6/3/3 | 10/12/10/5/5 |
 | Earth invader | Squelettes | 77 | 21/22/19/10/5 | 21/11/10/5/3 | 0/11/9/5/2 | 8/22/18/10/5 |
 | Folklore Folks | Vampires | 1 | 1/0/0/0/0 | 1/0/0/0/0 | 0/0/0/0/0 | 1/0/0/0/0 |
-| Earth invader | Démons | 47 | 27/9/10/1/0 | 27/1/5/1/0 | 0/8/5/0/0 | 8/6/7/1/0 |
+| Earth invader | Démons | 54 | 27/9/10/4/4 | 27/1/5/1/0 | 0/8/5/3/4 | 8/6/7/4/4 |
 | Beast and creature | Loups | 16 | 9/4/2/1/0 | 9/1/0/0/0 | 0/3/2/1/0 | 0/0/0/0/0 |
 | Beast and creature | Souris | 5 | 2/2/1/0/0 | 2/0/0/0/0 | 0/2/1/0/0 | 0/0/0/0/0 |
 | Beast and creature | Lapins | 3 | 2/1/0/0/0 | 2/0/0/0/0 | 0/1/0/0/0 | 0/1/0/0/0 |
@@ -25,7 +25,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Modern phantasy | Robots | 2 | 1/1/0/0/0 | 1/0/0/0/0 | 0/1/0/0/0 | 1/1/0/0/0 |
 | Modern phantasy | Modern | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
-|  | **Total** | 414 | 176/104/79/35/20 | 176/44/39/18/10 | 0/60/40/17/10 | 70/75/55/31/20 |
+|  | **Total** | 421 | 176/104/79/38/24 | 176/44/39/18/10 | 0/60/40/20/14 | 70/75/55/34/24 |
 
 ## Samouraïs : liste exhaustive (84 cartes)
 
@@ -260,7 +260,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Izanami, la reine du Yomi | créature | 6 | 40/100 | Général | A | Début de tour : ramène une carte du cimetière ([skeleton]) sur le plateau. | **hors decks** |
 | L'appel d'Enma | sort | 6 | - |  | S | Se joue n'importe où. ramène 7 cartes du cimetière ([skeleton]) sur le plateau, tous les alliés [skeleton] : +10⚔ +10♥. | **hors decks** |
 
-## Démons : liste exhaustive (47 cartes)
+## Démons : liste exhaustive (54 cartes)
 
 | Carte | Type | Coût | ATQ/PV | Grade | Tier | Effet | Decks |
 |---|---|---|---|---|---|---|---|
@@ -302,12 +302,19 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Le Grand Œuvre | créature | 4 | 28/40 | Colonel | C | Début de tour : un allié à PV pleins [demon] : +6⚔ +6♥. | GALL |
 | Sylfur, le démon alchimiste | créature | 4 | 15/40 | Général | B | Depuis le deck · Passif : les cartes [demon] gagnent : À sa mort : 5 dégâts à un ennemi au hasard (Roi inclus), 5 dégâts à l'attaquant. | dépt:Sylfur, le démon alchimiste |
 | Abyssia, la marée d'ombre | créature | 5 | 22/60 | Général | B | Quand un allié est soigné (cartes [demon]) (une fois par tour) : invoque Diablotin. | LEVIA |
+| Bélial, le dormeur | créature | 5 | 25/110 | Général | A | Début de tour : tous les ennemis : perd 20 % de son attaque. | **hors decks** |
 | Héliodor, l'astronome alchimiste | créature | 5 | 38/105 | Général | B | Passif : tous les alliés [demon] à PV pleins : +10⚔, tous les alliés [demon] : +5♥. | GALL |
+| Mammon, le trésorier | créature | 5 | 30/90 | Général | A | Quand un allié meurt (cartes [demon]) : +1⚡ ce tour. | **hors decks** |
 | Mika, le kamikaze | créature | 5 | 40/20 | Lieutenant | C | À sa mort : 10 dégâts à tous les ennemis. Quand elle tue une carte au combat : déclenche l'effet de mort de elle-même. | **hors decks** |
 | Apocalypse | sort | 6 | - |  | A | Se joue n'importe où. détruit tous les ennemis, détruit tous les alliés. | **hors decks** |
+| Belzébuth, le seigneur des mouches | créature | 6 | 40/90 | Général | S | Début de tour : dévore ses voisins alliés (ajoute leurs stats aux siennes). | **hors decks** |
 | Colosse éclaté | créature | 6 | 25/50 |  | D | À sa mort : invoque 4 Rejeton démon. | **hors decks** |
 | Démon | créature | 6 | 72/48 |  | D |  | **hors decks** |
 | Démon invocateur dément | créature | 6 | 17/50 |  | D | Début de tour : invoque Chien démon. | dépt:Sylfur, le démon alchimiste, GALL, LEVIA, LILI |
+| Kikth, la dévoreuse de cartes | créature | 6 | 40/90 | Général | S | Depuis le deck · Début de tour : l'adversaire défausse 1 carte(s) au hasard. Quand l'adversaire défausse une carte : 8 dégâts à le Roi adverse. | **hors decks** |
+| Léviathan, le serpent jaloux | créature | 6 | 40/100 | Général | A | Quand un ennemi meurt : elle-même : +8⚔ +8♥. | **hors decks** |
+| Satan, l'incendie | créature | 6 | 60/80 | Général | S | Quand ton Roi est touché : elle-même : +10⚔, tous les alliés [demon] : +10⚔, attaque une seconde fois. | **hors decks** |
 | Seigneur démon | créature | 6 | 64/46 |  | D | Quand ton Roi est touché : elle-même : +10⚔. | **hors decks** |
 | Asmodée, le vide | créature | 7 | 60/80 | Général | B | Depuis le deck · Quand ta pioche est vide (au lieu de perdre 10 PV) : tu gagnes la partie. | **hors decks** |
 | Belphégor, la faim | créature | 7 | 60/80 | Général | B | Depuis le deck · Quand ta pioche est vide (au lieu de perdre 10 PV) : 10 dégâts à le Roi adverse. | **hors decks** |
+| Lucifer, l'étoile déchue | créature | 7 | 60/120 | Général | S | Depuis le deck · Passif (si % de PV de ton Roi > 75) : tous les alliés [demon] : +15⚔. Depuis le deck · Passif : ton Roi ne peut plus être soigné. | **hors decks** |

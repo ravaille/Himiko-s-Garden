@@ -91,6 +91,8 @@ function matches(state: GameState, e: Effect, c: Ctx, ev: GameEvent): boolean {
       return ev.type === "died" && ev.side !== c.side;
     case "kingHit":
       return ev.type === "kingHit" && ev.side === c.side;
+    case "enemyDiscard":
+      return ev.type === "discarded" && ev.side !== c.side;
     case "draw":
       return ev.type === "draw" && !ev.failed && ev.side === c.side;
     case "sacrifice":
@@ -369,6 +371,7 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
         const a = action.amount;
         const maxHp = r.kind === "unit" ? r.unit.maxHp : r.kind === "building" ? r.building.maxHp : 0;
         const amt = typeof a === "object" && "pct" in a && a.of === "targetMaxHp" ? Math.floor((maxHp * a.pct) / 100) : n(a);
+        if (r.kind === "king" && kingHealBlocked(state, r.side)) continue;
         projectile(state, c, r, "heal", targets.length > 1);
         if (r.kind === "king") state.players[r.side].kingHp += amt;
         else if (r.kind === "building") r.building.hp = Math.min(r.building.maxHp, r.building.hp + amt);
@@ -531,6 +534,18 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       }
       return;
     }
+    case "discard": {
+      const side = action.of === "own" ? c.side : c.side === 0 ? 1 : 0;
+      const p = state.players[side];
+      for (let i = 0, count = n(action.count); i < count && p.hand.length && state.winner === null; i++) {
+        const [card] = p.hand.splice(Math.floor(nextRandom(state) * p.hand.length), 1);
+        p.graveyard.push(card);
+        emit(state, { type: "discarded", side, card });
+      }
+      return;
+    }
+    case "noKingHeal":
+      return; // passive only: see kingHealBlocked
     case "grantLifestealTurn":
       for (const r of resolve(state, c, action.to, ev, false, action.where)) if (r.kind === "unit" && unitMatches(r.unit, action.where)) r.unit.lifestealTurn = state.turn;
       return;
@@ -615,6 +630,11 @@ export function fatigueReplaced(state: GameState, side: 0 | 1): boolean {
   return carriersOf(state, null).some(
     (c) => c.side === side && (c.def.effects ?? []).some((e) => e.replaces === "fatigue" && e.on === "drawFailed" && zoneOk(c, e) && holds(state, c, e.if)),
   );
+}
+
+/** Does a passive "noKingHeal" (e.g. Lucifer, from the deck) stop the side's king from being healed? */
+export function kingHealBlocked(state: GameState, side: 0 | 1): boolean {
+  return carriersOf(state, null).some((c) => c.side === side && (c.def.effects ?? []).some((e) => e.on === "passive" && zoneOk(c, e) && holds(state, c, e.if) && e.do.some((a) => a.kind === "noKingHeal")));
 }
 
 /** Every card and building that carries effects, in resolution order (active player first, left to right). */

@@ -23,21 +23,29 @@ D 27 (déjà atteint) · C 28 (14 / 14) · B 20 (10 / 10) · A 10 (5 / 5) · S 5
 | S | 5 | 0 | **5** (dont 3 Généraux-péchés) |
 | **Total** | **90** | 47 | **43** |
 
-## 4. Les sept péchés capitaux : sept Généraux (A et S)
-Demande de Romain : des Généraux de fin de jeu, entre A et S, dont l'effet fait référence au péché. Propositions (🟡) :
+## 4. Les sept péchés capitaux : Généraux (✅ validés par Romain, codés dans `src/data/demons.ts`)
+Généraux de fin de jeu (A et S), dont l'effet fait référence au péché. **Lilith est remplacée par Kikth** (voir §4 bis) ; la luxure reste portée par **Asmodée** (déjà en collection, B).
 
 | Péché | Général | Tier | Coût | ATQ/PV | Personnalité | Effet |
 |---|---|---|---|---|---|---|
-| Orgueil | **Lucifer, l'étoile déchue** | S | 7 | 60/120 | Brave | Depuis le deck : tant que ton roi a plus de 75 % de ses PV, tes démons gagnent +15 ATQ ; il refuse tout soin du roi (« l'orgueil ne se soigne pas ») |
-| Colère | **Satan, l'incendie** | S | 6 | 60/80 | Berserk | Chaque fois que ton roi est touché : tous tes démons gagnent +10 ATQ pour de bon et Satan attaque une seconde fois |
-| Gourmandise | **Belzébuth, le seigneur des mouches** | S | 6 | 40/90 | Brave | Début de tour : dévore ses voisins alliés (ajoute leurs stats aux siennes) |
-| Avarice | **Mammon, le trésorier** | A | 5 | 30/90 | Stratège | Chaque fois qu'un démon allié meurt : gagne 1 énergie pour ce tour |
+| Orgueil | **Lucifer, l'étoile déchue** | S | 7 | 60/120 | Brave | Depuis le deck : tant que ton roi a plus de 75 % de ses PV, tes démons gagnent +15 ATQ ; ton roi ne peut plus être soigné (« l'orgueil ne se soigne pas ») |
+| Colère | **Satan, l'incendie** | S | 6 | 60/80 | Berserk | Chaque fois que ton roi est touché : lui et tes autres démons gagnent +10 ATQ pour de bon, et il attaque une seconde fois |
+| Gourmandise | **Belzébuth, le seigneur des mouches** | S | 6 | 40/90 | Brave | Début de tour : dévore ses voisins alliés (leurs stats s'ajoutent aux siennes) |
+| Avarice | **Mammon, le trésorier** | A | 5 | 30/90 | Stratège | Chaque fois qu'un démon allié meurt : +1 énergie ce tour |
 | Envie | **Léviathan, le serpent jaloux** | A | 6 | 40/100 | Rancunier | Chaque fois qu'une carte ennemie meurt : +8 ATQ et +8 PV pour de bon |
-| Luxure | **Lilith, la séductrice** | A | 5 | 35/85 | Stratège | Quand une carte ennemie est posée en face d'elle : elle est détruite et tu pioches 1 |
 | Paresse | **Bélial, le dormeur** | A | 5 | 25/110 | Passif | Début de tour : toutes les cartes ennemies perdent 20 % de leur attaque |
+| Luxure | *Asmodée, le vide* (existant) | B | 7 | 60/80 | Passif | Pioche vide : tu gagnes la partie (à monter peut-être en A plus tard) |
 
-Question ouverte : **Asmodée** (luxure) et **Belphégor** (paresse) sont déjà des Généraux B de pioche vide. Je propose de les garder tels quels (ils servent d'autres decks) et de donner la luxure et la paresse à de nouveaux noms (Lilith, Bélial), pour ne pas casser leurs cartes ; à toi de trancher (les remplacer par les versions péché est possible).
+### 4 bis. La défausse adverse (idée de Romain)
+Nouvel axe des Démons : **faire défausser l'adversaire**. Moteur ajouté : action `discard` (l'adversaire, ou soi, défausse N cartes de sa main au hasard, elles vont à son cimetière), action passive `noKingHeal`, déclencheur `enemyDiscard` (« quand l'adversaire défausse une carte »).
+| Général | Tier | Coût | ATQ/PV | Personnalité | Effet |
+|---|---|---|---|---|---|
+| **Kikth, la dévoreuse de cartes** | S | 6 | 40/90 | Assassin | Depuis le deck : au début de chacun de tes tours, l'adversaire défausse 1 carte. Sur le plateau : chaque fois que l'adversaire défausse, 8 dégâts à son Roi |
 
 ## 5. Comment je compte compléter les autres rangs
 Axes : **sacrifice** (détruire ses démons pour un effet), **effets de mort** (doublés, déclenchés, ramassés), **énergie** (sacrifice → énergie, comme Mammon), **bâtiments démoniaques**, **soin / cimetière** (les démons ne se soignent pas facilement), **cartes liées aux péchés** pour les rangs bas (jetons de péché, sorts).
 Lots : 1 = C (19 cartes), 2 = B (10), 3 = A et S non Généraux (7).
+
+## 6. Avancement
+- ✅ Lot « péchés » : 6 Généraux + Kikth (7 cartes, tests dans `src/core/demon-batch.test.ts`). Total Démons : 54. Tiers D/C/B/A/S = 27/9/10/3/4.
+- 🟡 Lot C (19 cartes) : proposé à Romain, à valider.

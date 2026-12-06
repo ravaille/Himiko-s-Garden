@@ -71,6 +71,7 @@ export type Trigger =
   | "allyDamaged" // when one of its owner's cards (itself included) is hit; narrow it with `subject`
   | "allyHealed" // when one of its owner's cards (itself included) is healed; narrow it with `subject`
   | "drawFailed" // when its owner has to draw from an empty deck
+  | "enemyDiscard" // when the opponent discards a card
   | "passive"; // always on: recomputed continuously (auras), never "fires"
 
 /** Who an action applies to, relative to the card carrying the effect. */
@@ -230,6 +231,10 @@ export type Action =
   | { kind: "reviveFromGraveyard"; filter?: CardFilter; count?: Amount }
   /** The selected cards have Lifesteal until the end of this turn. */
   | { kind: "grantLifestealTurn"; to: Selector; where?: CardFilter }
+  /** The opponent (default) or the owner discards `count` random cards from the hand, which go to their graveyard. */
+  | { kind: "discard"; count: Amount; of?: "enemy" | "own" }
+  /** Passive only: the owner's king cannot be healed. */
+  | { kind: "noKingHeal" }
   /** Fires the "death" effects of the targets as if they had just died (they stay on the board). */
   | { kind: "triggerDeath"; to: Selector }
   /** The carrying card absorbs the stats of its adjacent friendly cards and destroys them. */
@@ -441,6 +446,8 @@ export type GameEvent =
   | { type: "healed"; side: 0 | 1; slot: number; uid: number; amount: number }
   /** The king of `side` took damage. */
   | { type: "kingHit"; side: 0 | 1; amount: number }
+  /** `side` discarded `card` from the hand. */
+  | { type: "discarded"; side: 0 | 1; card: CardDef }
   /**
    * Visual only: an effect (not combat) sends something from a card, a building or the king (`fromSlot`) to its target.
    * Recorded in the trace right before the damage or healing; nothing reacts to it. `burst`: one of several at once.

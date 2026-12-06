@@ -21,6 +21,13 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "dm-resonance": "B",
   "dm-market": "B",
   "dm-apocalypse": "A",
+  "gen-lucifer": "S",
+  "gen-satan": "S",
+  "gen-belzebuth": "S",
+  "gen-kikth": "S",
+  "gen-mammon": "A",
+  "gen-leviathan": "A",
+  "gen-belial": "A",
   // Samurai (Olga's cards and the ones outside the starter deck)
   "gen-nobunaga": "A",
   "sa-ronin": "C",

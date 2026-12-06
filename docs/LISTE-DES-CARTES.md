@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 414 cartes.
+Total : 421 cartes.
 
 ## Oni (20)
 
@@ -329,7 +329,7 @@ Total : 414 cartes.
 
 - Sabre vampirique (4, 34/36, D)
 
-## Démons (47)
+## Démons (54)
 
 - Sita, l'organisatrice (2, 10/15, C, Lieutenant)
 - Alchimiste du dernier souffle (3, 16/22, C, Lieutenant)
@@ -340,10 +340,17 @@ Total : 414 cartes.
 - Le Grand Œuvre (4, 28/40, C, Colonel)
 - Sylfur, le démon alchimiste (4, 15/40, B, Général)
 - Abyssia, la marée d'ombre (5, 22/60, B, Général)
+- Bélial, le dormeur (5, 25/110, A, Général)
 - Héliodor, l'astronome alchimiste (5, 38/105, B, Général)
+- Mammon, le trésorier (5, 30/90, A, Général)
 - Mika, le kamikaze (5, 40/20, C, Lieutenant)
+- Belzébuth, le seigneur des mouches (6, 40/90, S, Général)
+- Kikth, la dévoreuse de cartes (6, 40/90, S, Général)
+- Léviathan, le serpent jaloux (6, 40/100, A, Général)
+- Satan, l'incendie (6, 60/80, S, Général)
 - Asmodée, le vide (7, 60/80, B, Général)
 - Belphégor, la faim (7, 60/80, B, Général)
+- Lucifer, l'étoile déchue (7, 60/120, S, Général)
 - Apprenti alchimiste (1, 8/9, D)
 - Chien démon (1, 8/6, D)
 - Cultiste fanatique (1, 9/9, D)

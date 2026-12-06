@@ -45,7 +45,8 @@
 | [design/32-samourais-lot-1.md](design/32-samourais-lot-1.md) | Samouraïs : lot 1 de 9 cartes C proposées | ✅ lot 1 implémenté |
 | [design/33-ronins-plan-et-lot-1.md](design/33-ronins-plan-et-lot-1.md) | Ronins : plan de complétion et lot 1 (C) | ✅ lot 1 implémenté |
 | [design/34-ninjas-plan-et-lot-1.md](design/34-ninjas-plan-et-lot-1.md) | Ninjas : plan de complétion et lot 1 (D et C) | ✅ lot 1 implémenté |
-| [design/35-squelettes-plan.md](design/35-squelettes-plan.md) | Squelettes : état des lieux et plan de complétion | 🟡 plan à valider |
+| [design/35-squelettes-plan.md](design/35-squelettes-plan.md) | Squelettes : état des lieux et plan de complétion | ✅ validé (77 cartes) |
+| [design/36-demons-plan.md](design/36-demons-plan.md) | Démons : état des lieux, 7 péchés, défausse (Kikth), plan | 🟡 en cours |
 | [GLOSSARY.md](GLOSSARY.md) | Vocabulaire du jeu (termes FR/EN) | 🟡 à remplir |
 | [decisions/](decisions/) | Décisions structurantes (ADR) | 🟢 |
 
