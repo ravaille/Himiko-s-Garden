@@ -121,6 +121,18 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "ni-sandayu": "B",
   "gen-hanzo": "B",
   "ni-garrote": "A",
+  // skeletons (docs/design/35): non-ranked C, and Ulm Kar in B
+  "sk-acolyte": "C",
+  "sk-battle-mage": "C",
+  "sk-tenacious": "C",
+  "sk-charnel-guard": "C",
+  "sk-martyr": "C",
+  "sk-bone-call": "C",
+  "sk-bone-pact": "C",
+  "sk-bone-storm": "C",
+  "sk-ossuary": "C",
+  "sk-mage-chapel": "C",
+  "sk-ulm-kar": "B",
   "gen-jiraiya": "S", // toad sage: gadgets every turn, a toad per Shuriken, a big toad per Kunai
   "ni-sasuke": "S", // 35/30 at 2 energy with haste and a dodge
   "ni-black-widow": "A",

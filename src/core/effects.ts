@@ -682,7 +682,8 @@ function runEffects(state: GameState, ev: GameEvent): void {
       const alive = c.deck || (c.unit ? p.board[c.slot] === c.unit : p.buildings[c.slot] === c.building);
       if (!alive && e.on !== "death") continue;
       if (!(matches(state, e, c, ev) && holds(state, c, e.if) && subjectOk(state, e, ev))) continue;
-      if (e.every && (!c.unit || (c.unit.age ?? 0) <= 0 || (c.unit.age ?? 0) % e.every !== 0)) continue;
+      const age = c.unit?.age ?? c.building?.age ?? 0;
+      if (e.every && (age <= 0 || age % e.every !== 0)) continue;
       if (e.oncePerTurn && owner) {
         if (owner.fired?.[i] === state.turn) continue;
         (owner.fired ??= {})[i] = state.turn;

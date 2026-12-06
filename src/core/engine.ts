@@ -72,6 +72,7 @@ export function beginTurn(state: GameState): void {
   if (state.current === 1 && p.turnsPlayed === 1) p.energy += 1;
   p.offered = false;
   for (const u of p.board) if (u) u.age = (u.age ?? 0) + 1;
+  for (const b of p.buildings) if (b) b.age = (b.age ?? 0) + 1;
   emit(state, { type: "turnStart", side: state.current });
   for (const u of p.board) if (u && kw(u).regen) healUnit(state, state.current, u, kw(u).regen!);
   for (const u of [...p.board]) {

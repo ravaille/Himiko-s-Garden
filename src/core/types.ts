@@ -333,6 +333,8 @@ export interface Building {
   maxHp: number;
   /** Effects already fired this turn (by effect index -> state.turn). */
   fired?: Record<number, number>;
+  /** Own turns spent on the board (for effects that fire every N turns). */
+  age?: number;
 }
 
 /** A card on the board. */

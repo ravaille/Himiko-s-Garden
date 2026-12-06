@@ -1,6 +1,6 @@
 # Squelettes : état des lieux et plan de complétion
 
-> Même méthode que les Samouraïs ([32](32-samourais-lot-1.md)), les Ronins ([33](33-ronins-plan-et-lot-1.md)) et les Ninjas ([34](34-ninjas-plan-et-lot-1.md)). Identité de l'archétype : [16](16-archetype-squelettes.md). Objectifs : [31](31-sets-et-objectifs-de-cartes.md) (« nombreux » : au niveau des Samouraïs, environ 84 cartes). Statut : ✅ plan validé le 2026-12-06 (80 à 100 cartes, axe « achèvement » retiré) ; lot 1 en proposition.
+> Même méthode que les Samouraïs ([32](32-samourais-lot-1.md)), les Ronins ([33](33-ronins-plan-et-lot-1.md)) et les Ninjas ([34](34-ninjas-plan-et-lot-1.md)). Identité de l'archétype : [16](16-archetype-squelettes.md). Objectifs : [31](31-sets-et-objectifs-de-cartes.md) (« nombreux » : au niveau des Samouraïs, environ 84 cartes). Statut : ✅ plan validé le 2026-12-06 (80 à 100 cartes, axe « achèvement » retiré) ; lot 1 implémenté (`src/data/skeletons.ts`, tests `src/core/skeleton-batch.test.ts`).
 
 ## 1. Ce qui existe (2026-12-06) : 23 cartes
 
@@ -88,7 +88,11 @@ Les cartes restent dans la collection, sans les ajouter au deck de Xol (l'équil
 ## Décisions de Romain (2026-12-06)
 Objectif 80 à 100 cartes ; axe « achèvement » retiré ; moteur : retour du cimetière et vol de vie temporaire acceptés ; les nouveaux mages ont le type squelette (sauf exceptions).
 
-## Lot 1 : 8 D et 22 C (🟡 proposition)
+## Lot 1 : 8 D, 16 C et Ulm Kar en B (✅ validé et implémenté le 2026-12-06)
+
+Retours de Romain : cartes 9, 10, 11 (Légionnaire, Mur de côtes, Géant d'os) supprimées ; 28 et 29 (Nyx Orm, Zar Kul) non faites ; Dor Gul invoque **2** guerriers ; Ulm Kar passe en **B**. Ci-dessous la proposition initiale (les cartes 9 à 11, 28 et 29 ne sont pas codées). Moteur : les bâtiments ont maintenant un âge (effets « tous les N tours »).
+
+_Proposition initiale :_
 Échelle des squelettes : « faibles pour leur coût » (doc 16), donc stats autour de 10 à 16 points par énergie, la force venant du nombre et des effets. Tout est hors decks.
 
 ### 8 cartes D (non gradées)
@@ -134,3 +138,5 @@ Objectif 80 à 100 cartes ; axe « achèvement » retiré ; moteur : retour du c
 | 30 | **Ulm Kar, le premier mage mort** | Colonel | 5 | 30/50 | Stratège | Une fois par tour, quand tu lances un sort : invoque un Squelette mage | mages |
 
 Noms vérifiés contre [LISTE-DES-CARTES.md](../LISTE-DES-CARTES.md) (« Colosse », « Crypte » et « Offrande » existent : j'ai évité ces noms). Résultat si validé : Squelettes 53 cartes, D 21, C 28 (14/14), B 4.
+
+Résultat : 25 cartes ajoutées (8 D, 10 C non gradées, 6 C gradées, 1 B). Squelettes = 48 cartes. Les cartes C supprimées ou non faites laissent des places à reprendre dans les lots suivants (C non gradés : 11 sur 14 visés, C gradés : 11 sur 14).
