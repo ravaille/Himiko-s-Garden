@@ -109,7 +109,7 @@ function actionText(a: Action): string {
     case "aura": {
       const sign = (v: Amount | undefined, icon: string) => (v === undefined ? "" : typeof v === "number" ? `${v > 0 ? "+" : ""}${v}${icon}` : `+${amountText(v)} ${icon}`);
       const parts = [sign(a.attack, "⚔"), sign(a.hp, "♥")].filter(Boolean);
-      const where = a.kind === "aura" && a.where ? ` ${filterText(a.where)}` : "";
+      const where = a.where ? ` ${filterText(a.where)}` : "";
       return `${SELECTOR[a.to]}${where} : ${parts.join(" ")}`;
     }
     case "grantType":

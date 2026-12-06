@@ -3,7 +3,7 @@ import { SK_GUARDIAN, SK_MAGE, SK_WARRIOR } from "../data/archetypes";
 import { COLLECTION } from "../data/collection";
 import { archetypeOf } from "../data/sets";
 import * as S from "../data/skeletons";
-import { actionPhase, beginTurn, endTurn, newGame, playCard, summonUnit } from "./engine";
+import { actionPhase, beginTurn, endTurn, isDeploying, newGame, playCard, summonUnit } from "./engine";
 import { tierOf } from "./tiers";
 import type { CardDef, GameState } from "./types";
 
@@ -24,7 +24,7 @@ const cast = (s: GameState, c: CardDef) => {
 
 describe("skeleton batch 1 (D and C)", () => {
   it("25 new cards, all in the collection and all skeletons; tiers D, C and B", () => {
-    expect(S.SKELETON_EXTRA_CARDS).toHaveLength(39);
+    expect(S.SKELETON_EXTRA_CARDS).toHaveLength(48);
     const d = [S.GRINNING_SKULL, S.SK_FOOTMAN, S.SK_SAPPER, S.SK_LOOTER, S.SK_HALBERDIER, S.RIB_SHARDS, S.GRAVE_DIGGING, S.CHARNEL];
     const c = [S.GRAVEYARD_ACOLYTE, S.BATTLE_MAGE, S.TENACIOUS_SKELETON, S.CHARNEL_GUARD, S.SK_MARTYR, S.BONE_CALL, S.BONE_PACT, S.BONE_STORM, S.OSSUARY, S.MAGE_CHAPEL, S.DOR_GUL, S.MAL_EK, S.TUK_REM, S.VOR_ZAN, S.ASH_UL, S.GOR_TAL];
     for (const x of S.SKELETON_EXTRA_CARDS) expect(archetypeOf(COLLECTION.find((y) => y.id === x.id)!)?.label, x.name).toBe("Squelettes");
@@ -287,5 +287,76 @@ describe("skeleton batch 2 (B)", () => {
     summonUnit(t, 1, plain("b", 1, 5), 4);
     cast(t, S.RIB_SHARDS);
     expect(count(t, SK_WARRIOR.id)).toBe(1);
+  });
+});
+
+describe("skeleton batch 3 (A, and Mara Ul in S)", () => {
+  const tier = (c: CardDef) => tierOf(COLLECTION.find((y) => y.id === c.id)!);
+  it("eight A and Mara Ul in S; Izanami and Zhen Kor are Generals", () => {
+    for (const x of [S.BONE_GRIMOIRE, S.SKELETON_TIDE, S.MASS_NECROMANCY, S.GASHADOKURO, S.BONE_COPYIST, S.IZANAMI, S.ONO_KUR, S.ZHEN_KOR]) expect(tier(x), x.name).toBe("A");
+    expect(tier(S.MARA_UL)).toBe("S");
+    expect([S.IZANAMI.rank, S.ZHEN_KOR.rank, S.ONO_KUR.rank, S.MARA_UL.rank]).toEqual(["general", "general", "lieutenant", "colonel"]);
+  });
+  it("the Grimoire draws on the first spell of each turn; the Tide calls 4 warriors and draws 2; mass necromancy raises 4", () => {
+    const s = game();
+    s.players[0].buildings[0] = { uid: 77, def: S.BONE_GRIMOIRE, hp: 30, maxHp: 30 };
+    const deck = s.players[0].deck.length;
+    cast(s, S.RIB_SHARDS);
+    cast(s, S.RIB_SHARDS);
+    expect(deck - s.players[0].deck.length).toBe(1);
+    const t = game();
+    const deck2 = t.players[0].deck.length;
+    cast(t, S.SKELETON_TIDE);
+    expect(count(t, SK_WARRIOR.id)).toBe(4);
+    expect(deck2 - t.players[0].deck.length).toBe(2);
+    const u = game();
+    u.players[0].graveyard = Array.from({ length: 6 }, () => S.SK_SAPPER);
+    cast(u, S.MASS_NECROMANCY);
+    expect(count(u, S.SK_SAPPER.id)).toBe(4);
+  });
+  it("Gashadokuro pierces and grows +10/+10 when a skeleton of yours dies; the Copyist gains +3/+3 per draw", () => {
+    expect(S.GASHADOKURO.keywords?.piercing).toBe(true);
+    const s = game();
+    const g = summonUnit(s, 0, S.GASHADOKURO, 0)!;
+    summonUnit(s, 0, S.SK_SAPPER, 3);
+    summonUnit(s, 1, plain("killer", 999, 999), 3)!.deployedOn = 1;
+    s.players[1].turnsPlayed = 5;
+    s.current = 1;
+    actionPhase(s);
+    expect([g.attack, g.maxHp]).toEqual([60, 110]);
+    const t = game();
+    const c = summonUnit(t, 0, S.BONE_COPYIST, 0)!;
+    cast(t, S.GRAVE_DIGGING);
+    expect([c.attack, c.maxHp]).toEqual([23, 27]);
+  });
+  it("Izanami raises a skeleton at the start of each turn; Ono Kur deals 5 per card drawn", () => {
+    const s = game();
+    s.players[0].graveyard = [S.SK_SAPPER, S.SK_LOOTER];
+    summonUnit(s, 0, S.IZANAMI, 0);
+    endTurn(s);
+    beginTurn(s);
+    endTurn(s);
+    beginTurn(s);
+    expect(s.players[0].board.filter((u) => u?.def.types?.includes("skeleton")).length).toBeGreaterThanOrEqual(1);
+    const t = game();
+    summonUnit(t, 0, S.ONO_KUR, 0);
+    const king = t.players[1].kingHp;
+    cast(t, S.GRAVE_DIGGING);
+    expect(king - t.players[1].kingHp).toBe(5);
+  });
+  it("Zhen Kor (from the deck): skeletons that cost 2 or less have haste; Mara Ul doubles the spell effects of the mages", () => {
+    const deck = [S.ZHEN_KOR, ...Array.from({ length: 39 }, () => S.SK_SAPPER)];
+    const s = newGame([deck, filler], 5);
+    beginTurn(s);
+    const cheap = summonUnit(s, 0, S.SK_SAPPER, 2)!;
+    const dear = summonUnit(s, 0, S.SK_HALBERDIER, 4)!;
+    expect(isDeploying(s.players[0], cheap)).toBe(false);
+    expect(isDeploying(s.players[0], dear)).toBe(true);
+    const t = game();
+    summonUnit(t, 0, S.MARA_UL, 0);
+    summonUnit(t, 0, SK_MAGE, 1);
+    const king = t.players[1].kingHp;
+    cast(t, S.GRAVE_DIGGING);
+    expect(king - t.players[1].kingHp).toBe(20); // the mage's 10 happens twice
   });
 });

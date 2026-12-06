@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 399 cartes.
+Total : 408 cartes.
 
 ## Oni (20)
 
@@ -245,7 +245,7 @@ Total : 399 cartes.
 - Tempête de shuriken (4, sort, A)
 - Ninja d'ombre (5, 60/40, D)
 
-## Squelettes (62)
+## Squelettes (71)
 
 - Dor Gul, le sergent d'os (2, 20/20, C, Lieutenant)
 - Hek Dor, le maçon d'os (2, 20/28, B, Lieutenant)
@@ -255,6 +255,7 @@ Total : 399 cartes.
 - Mor Kai, le chevalier déchu (3, 10/10, B, Lieutenant)
 - NAB, grand maître assassin (3, 40/20, C, Lieutenant)
 - NIB, le liche mineur (3, 25/35, C, Lieutenant)
+- Ono Kur, le bibliothécaire (3, 30/34, A, Lieutenant)
 - Tuk Rem, le fossoyeur (3, 24/30, C, Lieutenant)
 - Vor Zan, le briseur (3, 30/26, C, Lieutenant)
 - Dak Mol, le maître des cryptes (4, 24/58, B, Colonel)
@@ -263,10 +264,13 @@ Total : 399 cartes.
 - Swot Lok Do, le stratège squelettique (4, 10/20, C, Colonel)
 - Vel Tur, la faucheuse (4, 30/48, B, Colonel)
 - Ixa Mor, la reine des liches (5, 28/60, B, Colonel)
+- Mara Ul, la mère des mages (5, 30/60, S, Colonel)
 - Rok Zul, le roi des os (5, 30/85, B, Général)
 - Ulm Kar, le premier mage mort (5, 30/50, B, Colonel)
 - Ximo le Liche (5, 30/40, C, Colonel)
 - Xol Tol Ok, le nécromancien (5, 30/80, B, Général)
+- Zhen Kor, le grand stratège (5, 30/85, A, Général)
+- Izanami, la reine du Yomi (6, 40/100, A, Général)
 - Acolyte du cimetière (1, 8/10, C)
 - Crâne rieur (1, 10/6, D)
 - Éclair nécrotique (1, sort, B)
@@ -281,6 +285,7 @@ Total : 399 cartes.
 - Archer squelette (2, 23/7, D)
 - Autel d'os (2, bât. 25, B)
 - Charnier (2, bât. 12, D)
+- Copiste des os (2, 20/24, A)
 - Éclats de côtes (2, sort, D)
 - Nécromancien novice (2, 16/24, B)
 - Sacrifice d'os (2, sort, D)
@@ -295,6 +300,7 @@ Total : 399 cartes.
 - Chapelle des mages (3, bât. 15, C)
 - Gardien du charnier (3, 16/28, C)
 - Glanage (3, sort, D)
+- Grimoire des os (3, bât. 30, A)
 - Mage de bataille squelette (3, 22/22, C)
 - Moisson funèbre (3, sort, B)
 - Ossuaire (3, bât. 20, C)
@@ -309,6 +315,9 @@ Total : 399 cartes.
 - Chevalier d'os (4, 36/44, B)
 - Tourbillon d'os (4, sort, B)
 - Linceul d'os (5, sort, B)
+- Marée de squelettes (5, sort, A)
+- Nécromancie de masse (5, sort, A)
+- Gashadokuro, le géant des os (6, 50/100, A)
 
 ## Vampires (1)
 

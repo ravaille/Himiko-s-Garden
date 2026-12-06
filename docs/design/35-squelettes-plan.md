@@ -167,7 +167,10 @@ Départ : 5 B (Xol Tol Ok, Éclair nécrotique, Moisson funèbre, Linceul d'os, 
 
 Résultat : Squelettes = 62 cartes, D/C/B/A/S = 21/22/19/0/0. Banquet des morts : le Mage invoqué reçoit aussi le vol de vie.
 
-## Lot 3 : 10 A (🟡 proposition du 2026-12-06 ; les S viendront après)
+## Lot 3 : 8 A et Mara Ul en S (✅ validé et implémenté le 2026-12-06)
+
+Retours de Romain : Copiste des os **+3 ATQ et +3 PV** ; **Kor Vash supprimé** ; **Zhen Kor devient Général**, avec son effet appliqué à tout le deck (« Depuis le deck ») ; **Mara Ul passe en S**. Tableau initial :
+
 Plusieurs cartes autour de la pioche (demande de Romain). Départ : 0 A. Avec ce lot : 10 A, 5 gradés (dont 1 Général) et 5 non gradés.
 
 | # | Carte | Grade | Coût | ATQ/PV | Personnalité | Effet | Axe |
@@ -182,3 +185,5 @@ Plusieurs cartes autour de la pioche (demande de Romain). Départ : 0 A. Avec ce
 | 8 | **Kor Vash, le sacrificateur** | Lieutenant | 3 | 30/32 | Berserk | Quand un squelette allié meurt : tous tes squelettes gagnent +6 ATQ pour de bon | sacrifice |
 | 9 | **Zhen Kor, le grand stratège** | Colonel | 4 | 28/52 | Stratège | Tes squelettes qui coûtent 2 ou moins ont la célérité | nuée |
 | 10 | **Mara Ul, la mère des mages** | Colonel | 5 | 30/60 | Stratège | Les effets « quand tu lances un sort » de tes mages s'activent 2 fois | mages |
+
+Résultat : Squelettes = 71 cartes, D/C/B/A/S = 21/22/19/8/1. A : 5 non gradés, 3 gradés (Izanami, Zhen Kor, Ono Kur). Liste exhaustive : [INVENTAIRE-CARTES.md](../INVENTAIRE-CARTES.md).

@@ -10,7 +10,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Himiko's protector | Samouraïs | 84 | 21/28/20/10/5 | 21/14/10/5/3 | 0/14/10/5/2 | 2/14/9/7/5 |
 | Himiko's protector | Ronins | 73 | 25/20/14/9/5 | 25/10/8/5/2 | 0/10/6/4/3 | 4/17/10/9/5 |
 | Himiko's protector | Ninjas | 57 | 20/15/12/5/5 | 20/8/6/2/2 | 0/7/6/3/3 | 10/12/10/5/5 |
-| Earth invader | Squelettes | 62 | 21/22/19/0/0 | 21/11/10/0/0 | 0/11/9/0/0 | 8/22/18/0/0 |
+| Earth invader | Squelettes | 71 | 21/22/19/8/1 | 21/11/10/5/0 | 0/11/9/3/1 | 8/22/18/8/1 |
 | Folklore Folks | Vampires | 1 | 1/0/0/0/0 | 1/0/0/0/0 | 0/0/0/0/0 | 1/0/0/0/0 |
 | Earth invader | Démons | 47 | 27/9/10/1/0 | 27/1/5/1/0 | 0/8/5/0/0 | 8/6/7/1/0 |
 | Beast and creature | Loups | 16 | 9/4/2/1/0 | 9/1/0/0/0 | 0/3/2/1/0 | 0/0/0/0/0 |
@@ -25,155 +25,231 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Modern phantasy | Robots | 2 | 1/1/0/0/0 | 1/0/0/0/0 | 0/1/0/0/0 | 1/1/0/0/0 |
 | Modern phantasy | Modern | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
-|  | **Total** | 399 | 176/104/79/25/15 | 176/44/39/13/7 | 0/60/40/12/8 | 70/75/55/21/15 |
+|  | **Total** | 408 | 176/104/79/33/16 | 176/44/39/18/7 | 0/60/40/15/9 | 70/75/55/29/16 |
 
 ## Samouraïs : liste exhaustive (84 cartes)
 
-| Carte | Type | Coût | ATQ/PV | Grade | Tier | Decks |
-|---|---|---|---|---|---|---|
-| Ashigaru | créature | 1 | 9/7 |  | D | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HENRI, HIPPO, LYN, THEO |
-| Ashigaru du shogun | créature | 1 | 15/11 |  | B | Olga |
-| Cérémonie du thé | sort | 1 | - |  | D | CONFU, HIPPO |
-| Entraînement matinal | sort | 1 | - |  | C | **hors decks** |
-| Herbes médicinales | sort | 1 | - |  | D | HIPPO |
-| Messager du clan | créature | 1 | 10/10 |  | C | **hors decks** |
-| Novice du dojo | créature | 1 | 12/16 |  | B | CONFU |
-| Recrue | créature | 1 | 10/10 |  | D | **hors decks** |
-| Saitō Hajime, le loup de Mibu | créature | 1 | 20/10 | Lieutenant | B | **hors decks** |
-| Archer ashigaru | créature | 2 | 22/11 |  | D | dépt:Tomoe Gozen, la juste, HIPPO, LYN |
-| Coup de bambou | sort | 2 | - |  | D | LYN |
-| Dojo | bâtiment | 2 | 0/15 |  | D | Olga, dépt:Tomoe Gozen, la juste, LYN |
-| Élève turbulent | créature | 2 | 16/14 |  | D | LYN |
-| Garde de clan | créature | 2 | 11/23 |  | D | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HENRI, HIPPO, LYN, THEO |
-| Héraut du shogun | créature | 2 | 28/32 |  | A | **hors decks** |
-| Herboriste du dojo | créature | 2 | 24/32 |  | B | HIPPO |
-| Hijikata Toshizō, le vice-commandant démon | créature | 2 | 22/24 | Lieutenant | B | **hors decks** |
-| Lancier ashigaru | créature | 2 | 25/22 |  | C | **hors decks** |
-| Les Entretiens | sort | 2 | - |  | D | CONFU, HIPPO |
-| Maison de thé | bâtiment | 2 | 0/15 |  | D | CONFU, HIPPO |
-| Porte-étendard | créature | 2 | 13/13 |  | D | Olga, dépt:Tomoe Gozen, la juste, ALEX, CONFU, HIPPO, LYN |
-| Samouraï du shogun | créature | 2 | 29/22 |  | B | Olga |
-| Samouraï enragé | créature | 2 | 30/20 |  | C | **hors decks** |
-| Samouraï errant | créature | 2 | 20/14 |  | D | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HIPPO, LYN, THEO |
-| Serment du médecin | sort | 2 | - |  | D | HIPPO |
-| Tour de guet | bâtiment | 2 | 0/25 |  | C | **hors decks** |
-| Vieux maître d'armes | créature | 2 | 24/26 |  | C | CONFU |
-| Yagyū Jūbei, l'œil unique | créature | 2 | 20/40 | Lieutenant | A | **hors decks** |
-| Yan Hui, le disciple modèle | créature | 2 | 20/26 | Lieutenant | C | CONFU |
-| Archer à cheval | créature | 3 | 36/34 |  | C | **hors decks** |
-| Arquebusier | créature | 3 | 40/27 |  | C | dépt:Tomoe Gozen, la juste, LYN |
-| Cavalier | créature | 3 | 31/22 |  | D | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HIPPO, LYN, THEO |
-| Cavalier cuirassé | créature | 3 | 43/36 |  | B | Olga |
-| Cavalier d'élite | créature | 3 | 32/27 |  | D | dépt:Tomoe Gozen, la juste, LYN |
-| Cavalier du shogun | créature | 3 | 44/36 |  | B | Olga |
-| Cri de guerre | sort | 3 | - |  | D | Olga, dépt:Tomoe Gozen, la juste, LYN |
-| Date Masamune | créature | 3 | 40/15 | Lieutenant | C | Olga |
-| Forgeron de sabres | créature | 3 | 25/35 |  | C | **hors decks** |
-| Gardienne du sanctuaire | créature | 3 | 24/46 |  | C | **hors decks** |
-| Grande cérémonie du thé | sort | 3 | - |  | A | **hors decks** |
-| Honda Tadakatsu, la lance jamais blessée | créature | 3 | 26/52 | Lieutenant | B | **hors decks** |
-| Infirmier de campagne | créature | 3 | 24/40 |  | C | HIPPO |
-| Komatsuhime | créature | 3 | 20/30 | Lieutenant | C | Olga |
-| Le Vétéran des mille batailles | créature | 3 | 45/75 |  | S | **hors decks** |
-| Leçon du sensei | sort | 3 | - |  | C | **hors decks** |
-| Moine apothicaire | créature | 3 | 22/36 |  | D | CONFU |
-| Moine guerrier | créature | 3 | 16/36 |  | D | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HENRI, HIPPO, LYN, THEO |
-| Nakano Takeko | créature | 3 | 25/30 | Lieutenant | C | Olga |
-| Ōishi Kuranosuke, chef des quarante-sept | créature | 3 | 30/54 | Colonel | A | **hors decks** |
-| Rassemblement | sort | 3 | - |  | D | dépt:Tomoe Gozen, la juste |
-| Ronin vengeur | créature | 3 | 27/29 |  | C | **hors decks** |
-| Tachibana Ginchiyo | créature | 3 | 35/25 | Lieutenant | C | Olga |
-| Veilleur | créature | 3 | 18/28 |  | D | **hors decks** |
-| Zengzi, gardien des rites | créature | 3 | 24/40 | Lieutenant | C | CONFU |
-| Capitaine | créature | 4 | 40/40 | Colonel | C | **hors decks** |
-| Château | bâtiment | 4 | 0/40 |  | B | **hors decks** |
-| Garde de bannière | créature | 4 | 45/50 |  | B | Olga |
-| Garde du shogun | créature | 4 | 60/60 |  | A | Olga |
-| Hojo Masako | créature | 4 | 15/45 | Colonel | C | **hors decks** |
-| Maître d'armes | créature | 4 | 36/50 |  | C | dépt:Tomoe Gozen, la juste |
-| Maître d'armes du shogun | créature | 4 | 54/49 |  | B | Olga |
-| Mencius, le bon naturel | créature | 4 | 26/48 | Colonel | C | CONFU |
-| Pluie de flèches | sort | 4 | - |  | B | **hors decks** |
-| Saigō Takamori, le dernier samouraï | créature | 4 | 44/64 | Colonel | A | **hors decks** |
-| Sanada Yukimura, le dernier héros | créature | 4 | 25/50 | Colonel | B | **hors decks** |
-| Tokugawa Ieyasu, le patient | créature | 4 | 15/60 | Colonel | C | Olga |
-| Champion de Sekigahara | créature | 5 | 80/75 |  | A | Olga |
-| Charge de Kawanakajima | sort | 5 | - |  | A | **hors decks** |
-| Chasseur de démons | créature | 5 | 55/45 | Lieutenant | C | **hors decks** |
-| Hōjō Tokimune, le vainqueur des Mongols | créature | 5 | 45/90 | Colonel | S | **hors decks** |
-| John, le rouge | créature | 5 | 26/40 | Colonel | C | LYN |
-| Kōshi, le maître des rites | créature | 5 | 34/90 | Général | B | CONFU |
-| Maître Ipokura, le médecin du dojo | créature | 5 | 36/95 | Général | B | HIPPO |
-| Minamoto no Yoritomo, le premier shogun | créature | 5 | 40/90 | Général | A | **hors decks** |
-| Minamoto no Yoshitsune, le prodige | créature | 5 | 48/95 | Colonel | B | **hors decks** |
-| Takeda Shingen, le tigre de Kai | créature | 5 | 25/55 | Colonel | C | **hors decks** |
-| Tomoe Gozen, la juste | créature | 5 | 30/70 | Général | B | dépt:Tomoe Gozen, la juste |
-| Toyotomi Hideyoshi, le charmeur | créature | 5 | 20/60 | Général | B | **hors decks** |
-| Uesugi Kenshin, le dragon d'Echigo | créature | 5 | 40/40 | Colonel | C | Olga |
-| Hachiman, dieu de la guerre | créature | 6 | 120/100 |  | S | **hors decks** |
-| Massacre divin | sort | 6 | - |  | S | **hors decks** |
-| Oda Nobunaga, le shogun | créature | 6 | 40/90 | Général | A | Olga |
-| Shogun Ashikaga | créature | 7 | 60/80 | Général | B | **hors decks** |
-| Taira no Kiyomori, le maître de la mer | créature | 7 | 50/100 | Général | S | **hors decks** |
+| Carte | Type | Coût | ATQ/PV | Grade | Tier | Effet | Decks |
+|---|---|---|---|---|---|---|---|
+| Ashigaru | créature | 1 | 9/7 |  | D |  | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HENRI, HIPPO, LYN, THEO |
+| Ashigaru du shogun | créature | 1 | 15/11 |  | B |  | Olga |
+| Cérémonie du thé | sort | 1 | - |  | D | Cible : un allié. soigne la cible de 15, soigne ton Roi de 12. | CONFU, HIPPO |
+| Entraînement matinal | sort | 1 | - |  | C | Cible : un allié. la cible : +12⚔ +10♥. | **hors decks** |
+| Herbes médicinales | sort | 1 | - |  | D | Cible : un allié. soigne la cible de 12, pioche 1. | HIPPO |
+| Messager du clan | créature | 1 | 10/10 |  | C | À la pose : pioche 1. | **hors decks** |
+| Novice du dojo | créature | 1 | 12/16 |  | B | À sa mort : soigne l'allié le plus blessé de 10. | CONFU |
+| Recrue | créature | 1 | 10/10 |  | D |  | **hors decks** |
+| Saitō Hajime, le loup de Mibu | créature | 1 | 20/10 | Lieutenant | B |  | **hors decks** |
+| Archer ashigaru | créature | 2 | 22/11 |  | D |  | dépt:Tomoe Gozen, la juste, HIPPO, LYN |
+| Coup de bambou | sort | 2 | - |  | D | Cible : un ennemi. 12 dégâts à la cible. | LYN |
+| Dojo | bâtiment | 2 | 0/15 |  | D | Début de tour : la carte sur cette case : +5⚔. | Olga, dépt:Tomoe Gozen, la juste, LYN |
+| Élève turbulent | créature | 2 | 16/14 |  | D |  | LYN |
+| Garde de clan | créature | 2 | 11/23 |  | D |  | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HENRI, HIPPO, LYN, THEO |
+| Héraut du shogun | créature | 2 | 28/32 |  | A | Quand elle est touchée : 15 dégâts à l'attaquant. | **hors decks** |
+| Herboriste du dojo | créature | 2 | 24/32 |  | B | Quand tu lances un sort : soigne elle-même de 4. | HIPPO |
+| Hijikata Toshizō, le vice-commandant démon | créature | 2 | 22/24 | Lieutenant | B | Quand elle tue une carte au combat : attaque une seconde fois. | **hors decks** |
+| Lancier ashigaru | créature | 2 | 25/22 |  | C |  | **hors decks** |
+| Les Entretiens | sort | 2 | - |  | D | Cible : un allié. la cible : +8⚔ +10♥, pioche 2. | CONFU, HIPPO |
+| Maison de thé | bâtiment | 2 | 0/15 |  | D | Début de tour : soigne l'allié le plus blessé de 5. | CONFU, HIPPO |
+| Porte-étendard | créature | 2 | 13/13 |  | D | Passif : les alliés adjacents : +5⚔. | Olga, dépt:Tomoe Gozen, la juste, ALEX, CONFU, HIPPO, LYN |
+| Samouraï du shogun | créature | 2 | 29/22 |  | B |  | Olga |
+| Samouraï enragé | créature | 2 | 30/20 |  | C | Quand elle est touchée : elle-même : +5⚔. | **hors decks** |
+| Samouraï errant | créature | 2 | 20/14 |  | D |  | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HIPPO, LYN, THEO |
+| Serment du médecin | sort | 2 | - |  | D | Se joue n'importe où. soigne tous les alliés de 6. | HIPPO |
+| Tour de guet | bâtiment | 2 | 0/25 |  | C | Quand cette case est attaquée : 10 dégâts à l'attaquant. | **hors decks** |
+| Vieux maître d'armes | créature | 2 | 24/26 |  | C | À sa mort : soigne ton Roi de 25. | CONFU |
+| Yagyū Jūbei, l'œil unique | créature | 2 | 20/40 | Lieutenant | A | À la pose : tous les alliés [samurai] : +10⚔. | **hors decks** |
+| Yan Hui, le disciple modèle | créature | 2 | 20/26 | Lieutenant | C | À sa mort : ton Général : +10♥, soigne ton Général de 50 % de ses PV max. | CONFU |
+| Archer à cheval | créature | 3 | 36/34 |  | C |  | **hors decks** |
+| Arquebusier | créature | 3 | 40/27 |  | C |  | dépt:Tomoe Gozen, la juste, LYN |
+| Cavalier | créature | 3 | 31/22 |  | D |  | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HIPPO, LYN, THEO |
+| Cavalier cuirassé | créature | 3 | 43/36 |  | B |  | Olga |
+| Cavalier d'élite | créature | 3 | 32/27 |  | D |  | dépt:Tomoe Gozen, la juste, LYN |
+| Cavalier du shogun | créature | 3 | 44/36 |  | B |  | Olga |
+| Cri de guerre | sort | 3 | - |  | D | Se joue n'importe où. tous les alliés [samurai] : +5⚔. | Olga, dépt:Tomoe Gozen, la juste, LYN |
+| Date Masamune | créature | 3 | 40/15 | Lieutenant | C |  | Olga |
+| Forgeron de sabres | créature | 3 | 25/35 |  | C | Début de tour : un allié au hasard : +10⚔ +5♥. | **hors decks** |
+| Gardienne du sanctuaire | créature | 3 | 24/46 |  | C | Fin de tour : soigne l'allié le plus blessé de 8. | **hors decks** |
+| Grande cérémonie du thé | sort | 3 | - |  | A | Se joue n'importe où. soigne tous les alliés de 20, tous les alliés : +10♥, pioche 1. | **hors decks** |
+| Honda Tadakatsu, la lance jamais blessée | créature | 3 | 26/52 | Lieutenant | B | Début de tour : soigne elle-même de 12, soigne tous les alliés de 12. | **hors decks** |
+| Infirmier de campagne | créature | 3 | 24/40 |  | C | À sa mort : soigne l'allié le plus blessé de 12. | HIPPO |
+| Komatsuhime | créature | 3 | 20/30 | Lieutenant | C |  | Olga |
+| Le Vétéran des mille batailles | créature | 3 | 45/75 |  | S |  | **hors decks** |
+| Leçon du sensei | sort | 3 | - |  | C | Cible : un ennemi. 28 dégâts à la cible, soigne ton Roi de 12. | **hors decks** |
+| Moine apothicaire | créature | 3 | 22/36 |  | D | À sa mort : soigne tous les alliés de 8. | CONFU |
+| Moine guerrier | créature | 3 | 16/36 |  | D |  | dépt:Tomoe Gozen, la juste, ALEX, CONFU, HENRI, HIPPO, LYN, THEO |
+| Nakano Takeko | créature | 3 | 25/30 | Lieutenant | C | Quand un allié meurt : elle-même : +5⚔ +5♥. | Olga |
+| Ōishi Kuranosuke, chef des quarante-sept | créature | 3 | 30/54 | Colonel | A | Quand un allié meurt (cartes [samurai]) : tous les alliés [samurai] : +20⚔, elle-même : +20⚔. | **hors decks** |
+| Rassemblement | sort | 3 | - |  | D | Se joue n'importe où. pioche 2, soigne ton Roi de 20. | dépt:Tomoe Gozen, la juste |
+| Ronin vengeur | créature | 3 | 27/29 |  | C |  | **hors decks** |
+| Tachibana Ginchiyo | créature | 3 | 35/25 | Lieutenant | C | Passif (si carte alliée adjacente = 0) : elle-même : +20⚔. | Olga |
+| Veilleur | créature | 3 | 18/28 |  | D | Quand un allié meurt : elle-même : +10⚔. | **hors decks** |
+| Zengzi, gardien des rites | créature | 3 | 24/40 | Lieutenant | C | Passif : les alliés adjacents : +5♥. | CONFU |
+| Capitaine | créature | 4 | 40/40 | Colonel | C |  | **hors decks** |
+| Château | bâtiment | 4 | 0/40 |  | B | Début de tour : soigne la carte sur cette case de 15. | **hors decks** |
+| Garde de bannière | créature | 4 | 45/50 |  | B |  | Olga |
+| Garde du shogun | créature | 4 | 60/60 |  | A |  | Olga |
+| Hojo Masako | créature | 4 | 15/45 | Colonel | C | Passif : les alliés adjacents [samurai] gagnent Bushido. | **hors decks** |
+| Maître d'armes | créature | 4 | 36/50 |  | C |  | dépt:Tomoe Gozen, la juste |
+| Maître d'armes du shogun | créature | 4 | 54/49 |  | B |  | Olga |
+| Mencius, le bon naturel | créature | 4 | 26/48 | Colonel | C | Quand un allié est soigné : la carte soignée : +5⚔. | CONFU |
+| Pluie de flèches | sort | 4 | - |  | B | Se joue n'importe où. 10 dégâts à tous les ennemis. | **hors decks** |
+| Saigō Takamori, le dernier samouraï | créature | 4 | 44/64 | Colonel | A | À sa mort : tous les alliés [samurai] : +15⚔ +15♥. | **hors decks** |
+| Sanada Yukimura, le dernier héros | créature | 4 | 25/50 | Colonel | B | Quand un allié est posé (cartes [samurai]) : 10 dégâts à le Roi adverse. | **hors decks** |
+| Tokugawa Ieyasu, le patient | créature | 4 | 15/60 | Colonel | C | Passif : tous les alliés [samurai] : +10♥. | Olga |
+| Champion de Sekigahara | créature | 5 | 80/75 |  | A |  | Olga |
+| Charge de Kawanakajima | sort | 5 | - |  | A | Se joue n'importe où. tous les alliés [samurai] : attaque une seconde fois. | **hors decks** |
+| Chasseur de démons | créature | 5 | 55/45 | Lieutenant | C |  | **hors decks** |
+| Hōjō Tokimune, le vainqueur des Mongols | créature | 5 | 45/90 | Colonel | S | Passif : tous les alliés [samurai] : +10⚔ +10♥. Quand un allié meurt : soigne ton Roi de 20. | **hors decks** |
+| John, le rouge | créature | 5 | 26/40 | Colonel | C | Passif : les alliés adjacents [samurai] : +5⚔. | LYN |
+| Kōshi, le maître des rites | créature | 5 | 34/90 | Général | B | Fin de tour : l'allié le plus faible : +5♥. | CONFU |
+| Maître Ipokura, le médecin du dojo | créature | 5 | 36/95 | Général | B | Quand tu lances un sort : l'allié le plus faible : +4♥. | HIPPO |
+| Minamoto no Yoritomo, le premier shogun | créature | 5 | 40/90 | Général | A | Début de tour : prend une carte [samurai] de ton deck dans ta main. | **hors decks** |
+| Minamoto no Yoshitsune, le prodige | créature | 5 | 48/95 | Colonel | B |  | **hors decks** |
+| Takeda Shingen, le tigre de Kai | créature | 5 | 25/55 | Colonel | C | Passif (si carte alliée [samurai] ≥ 3) : tous les alliés [samurai] : +10⚔. | **hors decks** |
+| Tomoe Gozen, la juste | créature | 5 | 30/70 | Général | B | Quand un allié tue une carte (cartes [samurai]) : soigne celui qui a tué de 10. | dépt:Tomoe Gozen, la juste |
+| Toyotomi Hideyoshi, le charmeur | créature | 5 | 20/60 | Général | B | Quand un allié est posé (cartes [samurai]) : pioche 1. | **hors decks** |
+| Uesugi Kenshin, le dragon d'Echigo | créature | 5 | 40/40 | Colonel | C | Quand elle tue une carte au combat : soigne ton Roi de 20. | Olga |
+| Hachiman, dieu de la guerre | créature | 6 | 120/100 |  | S |  | **hors decks** |
+| Massacre divin | sort | 6 | - |  | S | Se joue n'importe où. détruit tous les ennemis. | **hors decks** |
+| Oda Nobunaga, le shogun | créature | 6 | 40/90 | Général | A | Passif : tous les alliés [samurai] gagnent Célérité (s'ils ont Bushido). | Olga |
+| Shogun Ashikaga | créature | 7 | 60/80 | Général | B | Passif : tous les alliés comptent comme [samurai], elle-même comptent comme [oni], tous les alliés comptent comme [oni]. Passif : tous les alliés [samurai] : +5⚔. Quand une de tes cartes est touchée (cartes [oni]) : 10 % des dégâts reçus dégâts à l'attaquant. | **hors decks** |
+| Taira no Kiyomori, le maître de la mer | créature | 7 | 50/100 | Général | S | Quand un allié meurt : elle-même : +5⚔ +10♥. Quand un ennemi meurt : elle-même : +5⚔ +10♥. | **hors decks** |
 
 ## Ninjas : liste exhaustive (57 cartes)
 
-| Carte | Type | Coût | ATQ/PV | Grade | Tier | Decks |
-|---|---|---|---|---|---|---|
-| Shuriken | sort | 0 | - |  | D | ALEX, HENRI, THEO |
-| Éclaireur | créature | 1 | 12/8 |  | D | **hors decks** |
-| Genin fébrile | créature | 1 | 9/6 |  | D | ALEX, HENRI, THEO |
-| Kunai | sort | 1 | - |  | D | ALEX, HENRI, THEO |
-| Lame de l'aube | créature | 1 | 18/12 |  | B | **hors decks** |
-| Message codé | sort | 1 | - |  | C | **hors decks** |
-| Ninja apprenti | créature | 1 | 8/6 |  | D | ALEX, HENRI, THEO |
-| Poudre aveuglante | sort | 1 | - |  | D | **hors decks** |
-| Réserve secrète | sort | 1 | - |  | B | **hors decks** |
-| Saitō Hajime, le loup de Mibu | créature | 1 | 20/10 | Lieutenant | B | **hors decks** |
-| Dépôt de shurikens | bâtiment | 2 | 0/15 |  | C | **hors decks** |
-| Élève du lancer | créature | 2 | 20/20 |  | C | **hors decks** |
-| Fosse aux pieux | bâtiment | 2 | 0/10 |  | C | **hors decks** |
-| Grappin d'assaut | sort | 2 | - |  | B | **hors decks** |
-| Guetteur des toits | créature | 2 | 10/24 |  | D | **hors decks** |
-| Infiltré | créature | 2 | 14/12 |  | D | ALEX, HENRI, THEO |
-| Ishikawa Goemon, le voleur légendaire | créature | 2 | 24/26 | Lieutenant | B | **hors decks** |
-| Kunoichi | créature | 2 | 22/18 |  | D | **hors decks** |
-| Kunoichi de ruelle | créature | 2 | 20/16 |  | D | **hors decks** |
-| Kunoichi empoisonneuse | créature | 2 | 14/14 |  | D | ALEX, HENRI, THEO |
-| Lanceur de l'ombre | créature | 2 | 13/14 |  | D | ALEX, HENRI, THEO |
-| Lanceuse en danse | créature | 2 | 22/22 |  | B | **hors decks** |
-| Lancier ashigaru | créature | 2 | 25/22 |  | C | **hors decks** |
-| Ninja fou | créature | 2 | 24/14 |  | D | **hors decks** |
-| Nuage de fumée | sort | 2 | - |  | C | **hors decks** |
-| Sarutobi Sasuke, le singe de l'ombre | créature | 2 | 35/30 | Lieutenant | S | **hors decks** |
-| Volée de shurikens | sort | 2 | - |  | D | HENRI |
-| Yoru, l'assassin sans visage | créature | 2 | 40/30 |  | S | **hors decks** |
-| Alchimiste des mille poudres | créature | 3 | 40/36 | Lieutenant | A | **hors decks** |
-| Archer de l'ombre | créature | 3 | 32/24 |  | D | **hors decks** |
-| Armurerie secrète | bâtiment | 3 | 0/25 |  | B | **hors decks** |
-| Artificier | créature | 3 | 20/24 |  | D | **hors decks** |
-| Artificier de fumée | créature | 3 | 16/20 |  | D | HENRI, THEO |
-| Cadet impatient | créature | 3 | 16/12 | Colonel | C | ALEX |
-| Espionne du palais | créature | 3 | 34/28 |  | C | **hors decks** |
-| Fūma Kotarō, le seigneur des ombres | créature | 3 | 28/32 | Lieutenant | C | **hors decks** |
-| Garrot | sort | 3 | - |  | A | **hors decks** |
-| Maître des ricochets | créature | 3 | 30/34 |  | C | **hors decks** |
-| Maître du kunaï | créature | 3 | 18/22 | Lieutenant | C | HENRI, THEO |
-| Okada Izō, le tueur | créature | 3 | 36/26 | Lieutenant | C | **hors decks** |
-| Pluie de kunaïs | sort | 3 | - |  | D | HENRI |
-| Poseur de pièges | créature | 3 | 26/32 |  | B | **hors decks** |
-| Protecteur du village | créature | 3 | 16/40 |  | D | **hors decks** |
-| Assassin tapi dans l'ombre | créature | 4 | 14/30 | Colonel | C | HENRI |
-| Kawakami Gensai, le tueur sans pitié | créature | 4 | 30/46 | Colonel | C | **hors decks** |
-| La nuit des longs couteaux | sort | 4 | - |  | S | **hors decks** |
-| La Veuve noire | créature | 4 | 30/50 | Colonel | A | **hors decks** |
-| Mochizuki Chiyome, la maîtresse des kunoichi | créature | 4 | 32/48 | Colonel | C | **hors decks** |
-| Momochi Sandayū, le double visage | créature | 4 | 30/50 | Colonel | B | **hors decks** |
-| Tempête de shuriken | sort | 4 | - |  | A | **hors decks** |
-| Hattori Hanzō, l'ombre du shogun | créature | 5 | 30/80 | Général | B | **hors decks** |
-| Jiraiya, l'ermite aux crapauds | créature | 5 | 36/90 | Général | S | **hors decks** |
-| Kagemaru, le roi de l'ombre | créature | 5 | 40/90 | Général | S | **hors decks** |
-| Ninja d'ombre | créature | 5 | 60/40 |  | D | **hors decks** |
-| Shinobu, le lanceur discret | créature | 5 | 32/90 | Général | B | THEO |
-| Stagirite, le maître du lancé | créature | 5 | 38/100 | Général | B | HENRI |
-| Takechi Hanpeita, le roi des assassins | créature | 5 | 40/70 | Colonel | A | **hors decks** |
+| Carte | Type | Coût | ATQ/PV | Grade | Tier | Effet | Decks |
+|---|---|---|---|---|---|---|---|
+| Shuriken | sort | 0 | - |  | D | Cible : un ennemi, un bâtiment ou le Roi adverse. 7 dégâts à la cible. | ALEX, HENRI, THEO |
+| Éclaireur | créature | 1 | 12/8 |  | D |  | **hors decks** |
+| Genin fébrile | créature | 1 | 9/6 |  | D |  | ALEX, HENRI, THEO |
+| Kunai | sort | 1 | - |  | D | Cible : un ennemi, un bâtiment ou le Roi adverse. 15 dégâts à la cible. | ALEX, HENRI, THEO |
+| Lame de l'aube | créature | 1 | 18/12 |  | B |  | **hors decks** |
+| Message codé | sort | 1 | - |  | C | Se joue n'importe où. pioche 1, ajoute Shuriken à ta main. | **hors decks** |
+| Ninja apprenti | créature | 1 | 8/6 |  | D | À la pose : ajoute Shuriken à ta main. | ALEX, HENRI, THEO |
+| Poudre aveuglante | sort | 1 | - |  | D | Cible : un ennemi. la cible : -10⚔. | **hors decks** |
+| Réserve secrète | sort | 1 | - |  | B | Se joue n'importe où. ajoute Kunai à ta main, ajoute Kunai à ta main. | **hors decks** |
+| Saitō Hajime, le loup de Mibu | créature | 1 | 20/10 | Lieutenant | B |  | **hors decks** |
+| Dépôt de shurikens | bâtiment | 2 | 0/15 |  | C | Début de tour : ajoute Shuriken à ta main. | **hors decks** |
+| Élève du lancer | créature | 2 | 20/20 |  | C | Quand tu lances un sort : elle-même : +4⚔. | **hors decks** |
+| Fosse aux pieux | bâtiment | 2 | 0/10 |  | C | Quand cette case est attaquée : 20 dégâts à l'attaquant. | **hors decks** |
+| Grappin d'assaut | sort | 2 | - |  | B | Cible : un allié. la cible : +10⚔, attaque une seconde fois. | **hors decks** |
+| Guetteur des toits | créature | 2 | 10/24 |  | D |  | **hors decks** |
+| Infiltré | créature | 2 | 14/12 |  | D | À la pose : 5 dégâts à le Roi adverse. | ALEX, HENRI, THEO |
+| Ishikawa Goemon, le voleur légendaire | créature | 2 | 24/26 | Lieutenant | B | Quand elle blesse une carte : ajoute Kunai à ta main. | **hors decks** |
+| Kunoichi | créature | 2 | 22/18 |  | D |  | **hors decks** |
+| Kunoichi de ruelle | créature | 2 | 20/16 |  | D |  | **hors decks** |
+| Kunoichi empoisonneuse | créature | 2 | 14/14 |  | D |  | ALEX, HENRI, THEO |
+| Lanceur de l'ombre | créature | 2 | 13/14 |  | D | À la pose : ajoute Kunai à ta main. | ALEX, HENRI, THEO |
+| Lanceuse en danse | créature | 2 | 22/22 |  | B | Quand elle attaque : ajoute Shuriken à ta main. | **hors decks** |
+| Lancier ashigaru | créature | 2 | 25/22 |  | C |  | **hors decks** |
+| Ninja fou | créature | 2 | 24/14 |  | D |  | **hors decks** |
+| Nuage de fumée | sort | 2 | - |  | C | Se joue n'importe où. tous les ennemis : perd 30 % de son attaque. | **hors decks** |
+| Sarutobi Sasuke, le singe de l'ombre | créature | 2 | 35/30 | Lieutenant | S | Quand elle est attaquée (une fois par tour) : esquive le coup. | **hors decks** |
+| Volée de shurikens | sort | 2 | - |  | D | Se joue n'importe où. 10 dégâts à tous les ennemis. | HENRI |
+| Yoru, l'assassin sans visage | créature | 2 | 40/30 |  | S | Quand elle attaque : ajoute Kunai à ta main. | **hors decks** |
+| Alchimiste des mille poudres | créature | 3 | 40/36 | Lieutenant | A | Quand tu lances un sort : 12 dégâts à un ennemi au hasard (Roi inclus). | **hors decks** |
+| Archer de l'ombre | créature | 3 | 32/24 |  | D |  | **hors decks** |
+| Armurerie secrète | bâtiment | 3 | 0/25 |  | B | Début de tour : ajoute Kunai à ta main. | **hors decks** |
+| Artificier | créature | 3 | 20/24 |  | D | À la pose : 20 dégâts à l'ennemi en face. | **hors decks** |
+| Artificier de fumée | créature | 3 | 16/20 |  | D | À la pose : 20 dégâts à l'ennemi en face. | HENRI, THEO |
+| Cadet impatient | créature | 3 | 16/12 | Colonel | C | À la pose : ajoute Shuriken à ta main, ajoute Shuriken à ta main. | ALEX |
+| Espionne du palais | créature | 3 | 34/28 |  | C | Quand elle attaque : pioche 1. | **hors decks** |
+| Fūma Kotarō, le seigneur des ombres | créature | 3 | 28/32 | Lieutenant | C | Quand tu lances un sort (une fois par tour) : ajoute Shuriken à ta main. | **hors decks** |
+| Garrot | sort | 3 | - |  | A | Cible : un ennemi. détruit la cible. | **hors decks** |
+| Maître des ricochets | créature | 3 | 30/34 |  | C | Quand tu lances un sort : 5 dégâts à un ennemi au hasard (Roi inclus). | **hors decks** |
+| Maître du kunaï | créature | 3 | 18/22 | Lieutenant | C | Début de tour (tous les 2 tours) : ajoute Kunai à ta main. | HENRI, THEO |
+| Okada Izō, le tueur | créature | 3 | 36/26 | Lieutenant | C | Quand elle attaque (si carte ennemie en face = 0) : pioche 1. Quand elle attaque : 20 dégâts à l'ennemi en face. | **hors decks** |
+| Pluie de kunaïs | sort | 3 | - |  | D | Cible : un ennemi, un bâtiment ou le Roi adverse. 40 dégâts à la cible. | HENRI |
+| Poseur de pièges | créature | 3 | 26/32 |  | B | Début de tour (tous les 2 tours) : ajoute Fosse aux pieux à ta main. | **hors decks** |
+| Protecteur du village | créature | 3 | 16/40 |  | D |  | **hors decks** |
+| Assassin tapi dans l'ombre | créature | 4 | 14/30 | Colonel | C | Début de tour : elle-même : +3⚔. Quand elle est attaquée (une fois par tour) : esquive le coup. | HENRI |
+| Kawakami Gensai, le tueur sans pitié | créature | 4 | 30/46 | Colonel | C | Début de tour : tous les alliés [ronin] : +5⚔. | **hors decks** |
+| La nuit des longs couteaux | sort | 4 | - |  | S | Se joue n'importe où. tous les alliés Assassin : +15⚔, tous les alliés Assassin : attaque une seconde fois. | **hors decks** |
+| La Veuve noire | créature | 4 | 30/50 | Colonel | A | Quand elle blesse une carte : la carte blessée : -10⚔. | **hors decks** |
+| Mochizuki Chiyome, la maîtresse des kunoichi | créature | 4 | 32/48 | Colonel | C | Quand tu lances un sort : pioche 1. | **hors decks** |
+| Momochi Sandayū, le double visage | créature | 4 | 30/50 | Colonel | B | Quand tu lances un sort : tous les alliés [ninja] : +3⚔. | **hors decks** |
+| Tempête de shuriken | sort | 4 | - |  | A | Se joue n'importe où. 25 dégâts à tous les ennemis, 10 dégâts à le Roi adverse. | **hors decks** |
+| Hattori Hanzō, l'ombre du shogun | créature | 5 | 30/80 | Général | B | Depuis le deck · Passif : les cartes Assassin gagnent : Quand elle attaque : 12 dégâts à un ennemi au hasard. | **hors decks** |
+| Jiraiya, l'ermite aux crapauds | créature | 5 | 36/90 | Général | S | Début de tour : ajoute Kunai à ta main, ajoute Shuriken à ta main. Quand tu lances un sort (seulement : Shuriken) : invoque Crapaud. Quand tu lances un sort (seulement : Kunai) : invoque Gros crapaud. | **hors decks** |
+| Kagemaru, le roi de l'ombre | créature | 5 | 40/90 | Général | S | Quand tu lances un sort : se duplique. | **hors decks** |
+| Ninja d'ombre | créature | 5 | 60/40 |  | D |  | **hors decks** |
+| Shinobu, le lanceur discret | créature | 5 | 32/90 | Général | B | Quand tu lances un sort : 5 dégâts à le Roi adverse. | THEO |
+| Stagirite, le maître du lancé | créature | 5 | 38/100 | Général | B | Début de tour : tous les alliés [ninja] : +2⚔. Quand tu lances un sort : 3 dégâts à le Roi adverse. | HENRI |
+| Takechi Hanpeita, le roi des assassins | créature | 5 | 40/70 | Colonel | A | Quand elle attaque : 30 dégâts à le Roi adverse. | **hors decks** |
+
+## Squelettes : liste exhaustive (71 cartes)
+
+| Carte | Type | Coût | ATQ/PV | Grade | Tier | Effet | Decks |
+|---|---|---|---|---|---|---|---|
+| Acolyte du cimetière | créature | 1 | 8/10 |  | C | Quand tu lances un sort : soigne ton Roi de 10. | **hors decks** |
+| Crâne rieur | créature | 1 | 10/6 |  | D |  | **hors decks** |
+| Éclair nécrotique | sort | 1 | - |  | B | Cible : un ennemi, un bâtiment ou le Roi adverse. 5 par carte alliée [skeleton] dégâts à la cible. | **hors decks** |
+| Éclat d'os | sort | 1 | - |  | D | Cible : un ennemi, un bâtiment ou le Roi adverse. 3 par carte alliée [skeleton] dégâts à la cible. | dépt:Xol Tol Ok, le nécromancien |
+| Faux nécrotique | sort | 1 | - |  | D | Cible : un ennemi, un bâtiment ou le Roi adverse. 12 dégâts à la cible. | dépt:Xol Tol Ok, le nécromancien |
+| Fouille des tombes | sort | 1 | - |  | D | Se joue n'importe où. pioche 1. | **hors decks** |
+| Pacte d'os | sort | 1 | - |  | C | Cible : un allié. détruit la cible, pioche 2. | **hors decks** |
+| Rituel d'os | sort | 1 | - |  | C | Cible : n'importe quelle carte. détruit la cible, pioche 3. | **hors decks** |
+| Squelette gardien | créature | 1 | 4/12 |  | D |  | dépt:Xol Tol Ok, le nécromancien |
+| Squelette mage | créature | 1 | 8/4 |  | D | Quand tu lances un sort : 10 dégâts à un ennemi au hasard (Roi inclus). | dépt:Xol Tol Ok, le nécromancien |
+| Squelette martyr | créature | 1 | 12/6 |  | C | À sa mort : 15 dégâts à le Roi adverse. | **hors decks** |
+| Archer squelette | créature | 2 | 23/7 |  | D |  | dépt:Xol Tol Ok, le nécromancien |
+| Autel d'os | bâtiment | 2 | 0/25 |  | B | Quand un allié meurt (cartes [skeleton]) : 10 dégâts à un ennemi au hasard (Roi inclus). | **hors decks** |
+| Charnier | bâtiment | 2 | 0/12 |  | D | Début de tour : soigne ton Roi de 5. | **hors decks** |
+| Copiste des os | créature | 2 | 20/24 |  | A | Quand tu pioches : elle-même : +3⚔ +3♥. | **hors decks** |
+| Dor Gul, le sergent d'os | créature | 2 | 20/20 | Lieutenant | C | À la pose : invoque 2 Squelette guerrier. | **hors decks** |
+| Éclats de côtes | sort | 2 | - |  | D | Se joue n'importe où. 5 dégâts à tous les ennemis. | **hors decks** |
+| Hek Dor, le maçon d'os | créature | 2 | 20/28 | Lieutenant | B | À la pose : ajoute Tour d'os à ta main, ajoute Tour d'os à ta main. | **hors decks** |
+| Mal Ek, l'archiviste de cendres | créature | 2 | 12/24 | Lieutenant | C | Quand tu lances un sort (une fois par tour) : pioche 1. | **hors decks** |
+| Nécromancien novice | créature | 2 | 16/24 |  | B | À la pose : ramène une carte du cimetière ([skeleton] coût ≤ 2) sur le plateau. | **hors decks** |
+| Sacrifice d'os | sort | 2 | - |  | D | Cible : n'importe quelle carte. détruit la cible, pioche 3. | dépt:Xol Tol Ok, le nécromancien |
+| Sil Nor, l'élève de Xol | créature | 2 | 18/26 | Lieutenant | B | Quand tu lances un sort : tous les alliés [mage] : +3⚔. | **hors decks** |
+| Squelette fantassin | créature | 2 | 18/14 |  | D |  | **hors decks** |
+| Squelette guerrier | créature | 2 | 8/12 |  | D |  | dépt:Xol Tol Ok, le nécromancien |
+| Squelette pilleur | créature | 2 | 22/8 |  | D |  | **hors decks** |
+| Squelette sapeur | créature | 2 | 8/22 |  | D |  | **hors decks** |
+| Squelette tenace | créature | 2 | 14/16 |  | C |  | **hors decks** |
+| Tour d'os | bâtiment | 2 | 0/10 |  | D | Début de tour : ajoute Bone Fetch à ta main. | dépt:Xol Tol Ok, le nécromancien |
+| Appel des os | sort | 3 | - |  | C | Se joue n'importe où. invoque 3 Squelette guerrier. | **hors decks** |
+| Ash Ul, le revenant | créature | 3 | 24/30 | Lieutenant | C |  | **hors decks** |
+| Cavalier de la tombe | créature | 3 | 30/35 |  | B |  | **hors decks** |
+| Chapelle des mages | bâtiment | 3 | 0/15 |  | C | Début de tour (si case libre = 1) : invoque Squelette mage. | **hors decks** |
+| Gardien du charnier | créature | 3 | 16/28 |  | C | À sa mort : invoque Squelette gardien. | **hors decks** |
+| Glanage | sort | 3 | - |  | D | Cible : un ennemi. 25 dégâts à la cible, invoque Squelette mage. | dépt:Xol Tol Ok, le nécromancien |
+| Grimoire des os | bâtiment | 3 | 0/30 |  | A | Quand tu lances un sort (une fois par tour) : pioche 1. | **hors decks** |
+| Mage de bataille squelette | créature | 3 | 22/22 |  | C | Quand tu lances un sort : 10 dégâts à l'ennemi en face. | **hors decks** |
+| Moisson funèbre | sort | 3 | - |  | B | Cible : un ennemi. détruit la cible, invoque Squelette mage. | **hors decks** |
+| Mor Kai, le chevalier déchu | créature | 3 | 10/10 | Lieutenant | B | À sa mort : pioche 1. | **hors decks** |
+| NAB, grand maître assassin | créature | 3 | 40/20 | Lieutenant | C | Quand elle tue une carte au combat : 10 dégâts à un ennemi au hasard (Roi inclus). | **hors decks** |
+| NIB, le liche mineur | créature | 3 | 25/35 | Lieutenant | C | Quand elle tue une carte au combat : invoque Squelette mage. | **hors decks** |
+| Ono Kur, le bibliothécaire | créature | 3 | 30/34 | Lieutenant | A | Quand tu pioches : 5 dégâts à un ennemi au hasard (Roi inclus). | **hors decks** |
+| Ossuaire | bâtiment | 3 | 0/20 |  | C | Quand un allié meurt (cartes [skeleton]) (une fois par tour) : pioche 1. | **hors decks** |
+| Rappel des morts | sort | 3 | - |  | B | Se joue n'importe où. ramène 2 cartes du cimetière ([skeleton]) sur le plateau. | **hors decks** |
+| Squelette hallebardier | créature | 3 | 20/24 |  | D |  | **hors decks** |
+| Squelette lancier | créature | 3 | 12/16 |  | D |  | dépt:Xol Tol Ok, le nécromancien |
+| Tempête d'os | sort | 3 | - |  | C | Se joue n'importe où. 12 dégâts à tous les ennemis. | **hors decks** |
+| Tour squelettique | bâtiment | 3 | 0/5 |  | D | Début de tour (si carte sur cette case [skeleton] ≥ 1) : la carte sur cette case : +5⚔ +10♥. Début de tour (si case libre = 1) : invoque Squelette guerrier. | dépt:Xol Tol Ok, le nécromancien |
+| Tuk Rem, le fossoyeur | créature | 3 | 24/30 | Lieutenant | C | Quand un allié meurt (cartes [skeleton]) : elle-même : +5⚔. | **hors decks** |
+| Vor Zan, le briseur | créature | 3 | 30/26 | Lieutenant | C | Quand elle est touchée : invoque Squelette guerrier. | **hors decks** |
+| Armée squelettique | créature | 4 | 28/37 |  | D |  | dépt:Xol Tol Ok, le nécromancien |
+| Banquet des morts | sort | 4 | - |  | B | Se joue n'importe où. invoque Squelette mage, pioche 2, tous les alliés [mage] : vol de vie jusqu'à la fin du tour. | **hors decks** |
+| Brume d'os | sort | 4 | - |  | D | Se joue n'importe où. 10 dégâts à tous les ennemis. | dépt:Xol Tol Ok, le nécromancien |
+| Chevalier d'os | créature | 4 | 36/44 |  | B |  | **hors decks** |
+| Dak Mol, le maître des cryptes | créature | 4 | 24/58 | Colonel | B | Passif : tous les alliés [skeleton] : +10 par bâtiment allié ♥. | **hors decks** |
+| Gor Tal, le seigneur des os | créature | 4 | 24/50 | Colonel | C | Début de tour : invoque Squelette guerrier. | **hors decks** |
+| NOB, le champion squelettique | créature | 4 | 35/45 | Lieutenant | C | Quand elle tue une carte au combat : soigne elle-même de 25. | **hors decks** |
+| Swot Lok Do, le stratège squelettique | créature | 4 | 10/20 | Colonel | C | Passif : tous les alliés [skeleton] : +10⚔ +5♥. | **hors decks** |
+| Tourbillon d'os | sort | 4 | - |  | B | Se joue n'importe où. 20 dégâts à tous les ennemis, pioche 1. | **hors decks** |
+| Vel Tur, la faucheuse | créature | 4 | 30/48 | Colonel | B | Quand un ennemi meurt (une fois par tour) : invoque Squelette guerrier. | **hors decks** |
+| Ixa Mor, la reine des liches | créature | 5 | 28/60 | Colonel | B | Quand tu lances un sort (une fois par tour) : ramène une carte du cimetière ([skeleton]) sur le plateau. | **hors decks** |
+| Linceul d'os | sort | 5 | - |  | B | Se joue n'importe où. 20 dégâts à tous les ennemis. | **hors decks** |
+| Mara Ul, la mère des mages | créature | 5 | 30/60 | Colonel | S | Passif : les effets « Quand tu lances un sort » des cartes [mage] s'activent 2 fois. | **hors decks** |
+| Marée de squelettes | sort | 5 | - |  | A | Se joue n'importe où. invoque 4 Squelette guerrier, pioche 2. | **hors decks** |
+| Nécromancie de masse | sort | 5 | - |  | A | Se joue n'importe où. ramène 4 cartes du cimetière ([skeleton]) sur le plateau. | **hors decks** |
+| Rok Zul, le roi des os | créature | 5 | 30/85 | Général | B | Quand tu pioches : invoque Squelette guerrier. | **hors decks** |
+| Ulm Kar, le premier mage mort | créature | 5 | 30/50 | Colonel | B | Quand tu lances un sort (une fois par tour) : invoque Squelette mage. | **hors decks** |
+| Ximo le Liche | créature | 5 | 30/40 | Colonel | C | À sa mort : invoque Reliquaire. | **hors decks** |
+| Xol Tol Ok, le nécromancien | créature | 5 | 30/80 | Général | B | Passif (si carte alliée [skeleton] ≥ 4) : les effets des cartes [mage] s'activent 2 fois. Début de tour : invoque Squelette mage. | dépt:Xol Tol Ok, le nécromancien |
+| Zhen Kor, le grand stratège | créature | 5 | 30/85 | Général | A | Depuis le deck · Passif : tous les alliés [skeleton] coût ≤ 2 gagnent Célérité. | **hors decks** |
+| Gashadokuro, le géant des os | créature | 6 | 50/100 |  | A | Quand un allié meurt (cartes [skeleton]) : elle-même : +10⚔ +10♥. | **hors decks** |
+| Izanami, la reine du Yomi | créature | 6 | 40/100 | Général | A | Début de tour : ramène une carte du cimetière ([skeleton]) sur le plateau. | **hors decks** |

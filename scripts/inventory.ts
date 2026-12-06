@@ -1,5 +1,6 @@
 // Card inventory by archetype (Romain's overview table). Usage: npx tsx scripts/inventory.ts > docs/INVENTAIRE-CARTES.md
 import type { CardDef, Tier } from "../src/core/types";
+import { effectLines } from "../src/ui/labels";
 import { tierOf, TIER_ORDER } from "../src/core/tiers";
 import { COLLECTION } from "../src/data/collection";
 import * as C from "../src/data/champions";
@@ -57,11 +58,12 @@ const rk = (c: CardDef) => ({ general: "Général", colonel: "Colonel", lieutena
 function detail(label: string): void {
   const cs = cards.filter((c) => ARCHS.find((a) => a.label === label)!.test(c));
   console.log(`\n## ${label} : liste exhaustive (${cs.length} cartes)\n`);
-  console.log("| Carte | Type | Coût | ATQ/PV | Grade | Tier | Decks |\n|---|---|---|---|---|---|---|");
+  console.log("| Carte | Type | Coût | ATQ/PV | Grade | Tier | Effet | Decks |\n|---|---|---|---|---|---|---|---|");
   for (const c of [...cs].sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name))) {
     const d = decksOf(c.id);
-    console.log(`| ${c.name} | ${kind(c)} | ${c.cost} | ${c.kind === "spell" ? "-" : c.kind === "building" ? `0/${c.hp}` : `${c.attack}/${c.hp}`} | ${rk(c)} | ${tierOf(c)} | ${d.length ? d.join(", ") : "**hors decks**"} |`);
+    console.log(`| ${c.name} | ${kind(c)} | ${c.cost} | ${c.kind === "spell" ? "-" : c.kind === "building" ? `0/${c.hp}` : `${c.attack}/${c.hp}`} | ${rk(c)} | ${tierOf(c)} | ${effectLines(c).join(" ").replace(/\|/g, "/")} | ${d.length ? d.join(", ") : "**hors decks**"} |`);
   }
 }
 detail("Samouraïs");
 detail("Ninjas");
+detail("Squelettes");

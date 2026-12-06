@@ -115,10 +115,40 @@ export const VEL_TUR = skel("sk-vel-tur", "Vel Tur, la faucheuse", 4, 30, 48, "v
   effects: [{ on: "enemyDeath", oncePerTurn: true, do: [{ kind: "summon", card: SK_WARRIOR }] }],
 });
 
+// ------------------------------------------------------------------ lot 3: tier A (and Mara Ul in S)
+export const BONE_GRIMOIRE = building("sk-grimoire", "Grimoire des os", 3, 30, [{ on: "spell", oncePerTurn: true, do: [{ kind: "draw", count: 1 }] }]);
+export const SKELETON_TIDE = spell("sk-tide", "Marée de squelettes", 5, { do: [{ kind: "summon", card: SK_WARRIOR, count: 4 }, { kind: "draw", count: 2 }] });
+export const MASS_NECROMANCY = spell("sk-mass-necromancy", "Nécromancie de masse", 5, { do: [{ kind: "reviveFromGraveyard", filter: skeletonFilter, count: 4 }] });
+export const GASHADOKURO = skel("sk-gashadokuro", "Gashadokuro, le géant des os", 6, 50, 100, "brave", {
+  kw: { piercing: true },
+  effects: [{ on: "allyDeath", subject: skeletonFilter, do: [{ kind: "buff", to: "self", attack: 10, hp: 10 }] }],
+});
+export const BONE_COPYIST = skel("sk-copyist", "Copiste des os", 2, 20, 24, "faithful", { effects: [{ on: "draw", do: [{ kind: "buff", to: "self", attack: 3, hp: 3 }] }] });
+export const IZANAMI = skel("gen-izanami", "Izanami, la reine du Yomi", 6, 40, 100, "defensive", {
+  rank: "general",
+  effects: [{ on: "turnStart", do: [{ kind: "reviveFromGraveyard", filter: skeletonFilter }] }],
+});
+export const ONO_KUR = skel("sk-ono-kur", "Ono Kur, le bibliothécaire", 3, 30, 34, "strategist", {
+  rank: "lieutenant",
+  effects: [{ on: "draw", do: [{ kind: "damage", to: "randomEnemyAny", amount: 5 }] }],
+});
+/** General: from the deck, every skeleton that costs 2 or less has Haste. */
+export const ZHEN_KOR = skel("gen-zhen-kor", "Zhen Kor, le grand stratège", 5, 30, 85, "strategist", {
+  rank: "general",
+  effects: [{ on: "passive", zone: "deck", do: [{ kind: "grantKeyword", to: "allies", where: { ...skeletonFilter, maxCost: 2 }, keyword: "haste" }] }],
+});
+/** Rank S (Romain: "very strong"): the "when you cast a spell" effects of her mages happen twice. */
+export const MARA_UL = skel("sk-mara-ul", "Mara Ul, la mère des mages", 5, 30, 60, "strategist", {
+  rank: "colonel",
+  types: SK_MAGE_TYPES,
+  effects: [{ on: "passive", do: [{ kind: "echo", on: "spell", where: { type: "mage" } }] }],
+});
+
 export const SKELETON_EXTRA_CARDS: CardDef[] = [
   GRINNING_SKULL, SK_FOOTMAN, SK_SAPPER, SK_LOOTER, SK_HALBERDIER, RIB_SHARDS, GRAVE_DIGGING, CHARNEL,
   GRAVEYARD_ACOLYTE, BATTLE_MAGE, TENACIOUS_SKELETON, CHARNEL_GUARD, SK_MARTYR, BONE_CALL, BONE_PACT, BONE_STORM, OSSUARY, MAGE_CHAPEL,
   DOR_GUL, MAL_EK, TUK_REM, VOR_ZAN, ASH_UL, GOR_TAL, ULM_KAR,
   RECALL_OF_THE_DEAD, BANQUET_OF_THE_DEAD, BONE_WHIRLWIND, BONE_ALTAR, BONE_KNIGHT, GRAVE_RIDER, NOVICE_NECROMANCER,
   ROK_ZUL, SIL_NOR, MOR_KAI, HEK_DOR, IXA_MOR, DAK_MOL, VEL_TUR,
+  BONE_GRIMOIRE, SKELETON_TIDE, MASS_NECROMANCY, GASHADOKURO, BONE_COPYIST, IZANAMI, ONO_KUR, ZHEN_KOR, MARA_UL,
 ];
