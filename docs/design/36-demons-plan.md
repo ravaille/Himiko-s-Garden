@@ -47,5 +47,12 @@ Axes : **sacrifice** (détruire ses démons pour un effet), **effets de mort** (
 Lots : 1 = C (19 cartes), 2 = B (10), 3 = A et S non Généraux (7).
 
 ## 6. Avancement
-- ✅ Lot « péchés » : 6 Généraux + Kikth (7 cartes, tests dans `src/core/demon-batch.test.ts`). Total Démons : 54. Tiers D/C/B/A/S = 27/9/10/3/4.
+- ✅ Lot « péchés » : 6 Généraux + Kikth (7 cartes, tests dans `src/core/demon-batch.test.ts`). Total Démons : 54. Tiers D/C/B/A/S = 27/9/10/4/4 (Apocalypse + Mammon, Léviathan, Bélial en A ; Lucifer, Satan, Belzébuth, Kikth en S).
 - 🟡 Lot C (19 cartes) : proposé à Romain, à valider.
+
+## 7. Lot C proposé (19 cartes, 🟡 à valider) : défausse, sacrifice, effets de mort
+Chiffres de premier jet. Non gradés (13) puis gradés (6).
+**Défausse adverse (6)** : Voleur de songes (2, 20/18, à la pose : l'adversaire défausse 1) · Lutin pickpocket (1, 12/10, quand il blesse une carte : défausse 1, une fois par tour) · Cerbère des archives (3, 30/34, +5 ATQ pour de bon à chaque défausse adverse) · Main vide (sort 3 : l'adversaire défausse 2, tu pioches 1) · Cauchemar (sort 2 : défausse 1 et 10 dégâts au Roi) · Autel des oublis (bâtiment 3, 14 PV : début de ton tour, l'adversaire défausse 1).
+**Mort / sacrifice (4)** : Possédé (2, 18/16, à sa mort : l'adversaire défausse 1 et 5 dégâts au Roi) · Gargouille (3, 15/40 gardien, à sa mort : 2 diablotins) · Pacte de cendres (sort 2 : détruis un démon allié, pioche 2 et +1 énergie) · Brasero (bâtiment 2 : quand un démon allié meurt, 5 dégâts au Roi ennemi).
+**Énergie / pioche (3)** : Marchand d'âmes (2, 14/18, à la pose : +1 énergie) · Chien de l'enfer (3, 28/20, célérité, vol de vie) · Faim insatiable (sort 3 : pioche 2, tu défausses 1).
+**Gradés (6)** : Morgul, le voleur de mains (lieutenant 2, 20/18 assassin : +5 ATQ à chaque défausse adverse) · Nyx, l'ombre qui murmure (lieutenant 3, 26/30 : début de tour, défausse 1 si l'adversaire a 4 cartes ou plus) · Ose, le trompeur (lieutenant 2, 22/20 : sacrifice, pioche 1) · Vassago, le pilleur d'âmes (colonel 4, 30/50 : quand un démon allié meurt, pioche 1, une fois par tour) · Gaap, le seigneur des vœux (colonel 4, 32/46 : à la pose, l'adversaire défausse 2) · Furfur, le collecteur (colonel 4, 28/52 : quand l'adversaire défausse, +1 énergie ce tour).
