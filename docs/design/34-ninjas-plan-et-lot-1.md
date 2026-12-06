@@ -62,14 +62,18 @@ Corrections de Romain : Garrot passe en **A** (3 énergie, détruit une carte) ;
 
 Moteur : filtre `personality` dans `CardFilter` (viser les assassins). Hanzō touche aussi les assassins des Samouraïs et des Ronins.
 
-## Lot 3 : 5 cartes A (🟡 proposition du 2026-12-06 ; les S viendront après)
+## Lot 3 : 3 cartes A et 2 cartes S (✅ validé et implémenté le 2026-12-06)
 
-Départ : 2 A (Garrot, Takechi Hanpeita). Avec ce lot : 7 A, dont 4 gradés et 3 non gradés (objectif 5 à 8).
+Corrections de Romain : Jiraiya passe en **S** (« l'ermite aux crapauds » : un Shuriken lancé invoque un crapaud, un Kunai un gros crapaud) ; Sasuke passe en **S** avec 35 ATQ / 30 PV (célérité trop forte pour un A) ; l'Alchimiste devient **lieutenant** (12 dégâts au hasard) pour remplacer Sasuke ; le sort devient « Tempête de shuriken ».
 
-| # | Carte | Grade | Coût | ATQ/PV | Pts | Personnalité | Effet |
-|---|---|---|---|---|---|---|---|
-| 1 | **Jiraiya, le maître des mille outils** | Général | 5 | 36/90 | 25 | Aucune | Début de tour : crée un Kunai et un Shuriken en main |
-| 2 | **La Veuve noire** | Colonel | 4 | 30/50 | 20 | Brave | Poison 6. Quand elle blesse une carte : cette carte perd 10 ATQ |
-| 3 | **Sarutobi Sasuke, le singe de l'ombre** | Lieutenant | 2 | 34/28 | 31 | Brave | Célérité. Esquive la première attaque de chaque tour |
-| 4 | **Alchimiste des mille poudres** | - | 3 | 40/36 | 25 | Fidèle | Chaque fois que tu lances un sort : 8 dégâts à la carte ennemie en face |
-| 5 | **Tempête de lames** (sort) | - | 4 | - | - | - | 25 dégâts à toutes les cartes ennemies et 10 au roi ennemi |
+| Tier | Carte | Grade | Coût | ATQ/PV | Personnalité | Effet |
+|---|---|---|---|---|---|---|
+| S | **Jiraiya, l'ermite aux crapauds** | Général | 5 | 36/90 | Aucune | Début de tour : crée un Kunai et un Shuriken en main. Quand tu lances un Shuriken : invoque un Crapaud (16/20) ; un Kunai : un Gros crapaud (34/60, Gardien) |
+| S | **Sarutobi Sasuke, le singe de l'ombre** | Lieutenant | 2 | 35/30 | Brave | Célérité. Esquive la première attaque de chaque tour |
+| A | **La Veuve noire** | Colonel | 4 | 30/50 | Brave | Poison 6. Quand elle blesse une carte : cette carte perd 10 ATQ |
+| A | **Alchimiste des mille poudres** | Lieutenant | 3 | 40/36 | Fidèle | Chaque fois que tu lances un sort : 12 dégâts à une carte ennemie ou au roi ennemi au hasard |
+| A | **Tempête de shuriken** (sort) | - | 4 | - | - | 25 dégâts à toutes les cartes ennemies et 10 au roi ennemi |
+
+Moteur : champ `spellId` d'un effet (ne réagit qu'à un sort précis). Interprétation : Jiraiya garde sa création de gadgets en début de tour (à retirer si trop fort) ; crapauds = jetons de race Bête, hors collection ; ils n'apparaissent que s'il reste une case libre.
+
+Résultat : Ninjas A = 5 (Garrot, Takechi, Veuve, Alchimiste, Tempête), S = 2 (Jiraiya, Sasuke). Il reste de la place pour 1 S (un assassin ?).

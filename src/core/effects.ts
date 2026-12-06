@@ -96,9 +96,9 @@ function matches(state: GameState, e: Effect, c: Ctx, ev: GameEvent): boolean {
     case "sacrifice":
       return ev.type === "sacrificed" && ev.side === c.side;
     case "spell":
-      return ev.type === "spell" && ev.side === c.side;
+      return ev.type === "spell" && ev.side === c.side && (!e.spellId || ev.card.id === e.spellId);
     case "anySpell":
-      return ev.type === "spell";
+      return ev.type === "spell" && (!e.spellId || ev.card.id === e.spellId);
     case "slotAttacked":
       return !!c.building && ev.type === "attack" && ev.side !== c.side && ev.target === c.slot;
   }

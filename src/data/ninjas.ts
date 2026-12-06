@@ -79,8 +79,43 @@ export const HANZO = ninja("gen-hanzo", "Hattori Hanzō, l'ombre du shogun", 5, 
   ],
 });
 
+// ------------------------------------------------------------------ lot 3: tier A and S
+const toad = (id: string, name: string, attack: number, hp: number, personality: Personality): CardDef => ({ id, name, cost: 0, attack, hp, personality, race: "beast", types: ["toad"] });
+/** Tokens summoned by Jiraiya (not in the collection). */
+export const TOAD = toad("ni-toad", "Crapaud", 16, 20, "brave");
+export const BIG_TOAD = toad("ni-big-toad", "Gros crapaud", 34, 60, "guardian");
+/** Tier S General: the toad sage. Still makes a Kunai and a Shuriken each turn; each Shuriken cast calls a toad, each Kunai a big toad. */
+export const JIRAIYA = ninja("gen-jiraiya", "Jiraiya, l'ermite aux crapauds", 5, 36, 90, "none", {
+  rank: "general",
+  effects: [
+    { on: "turnStart", do: [giveKunai, giveShuriken] },
+    { on: "spell", spellId: SHURIKEN.id, do: [{ kind: "summon", card: TOAD }] },
+    { on: "spell", spellId: KUNAI.id, do: [{ kind: "summon", card: BIG_TOAD }] },
+  ],
+});
+export const BLACK_WIDOW = ninja("ni-black-widow", "La Veuve noire", 4, 30, 50, "brave", {
+  rank: "colonel",
+  kw: { poison: 6 },
+  effects: [{ on: "hit", do: [{ kind: "buff", to: "damaged", attack: -10 }] }],
+});
+/** Tier S: 2 energy, 35/30, haste and dodges the first attack aimed at it each turn. */
+export const SASUKE = ninja("ni-sasuke", "Sarutobi Sasuke, le singe de l'ombre", 2, 35, 30, "brave", {
+  rank: "lieutenant",
+  kw: { haste: true },
+  effects: [{ on: "attacked", oncePerTurn: true, do: [{ kind: "evade" }] }],
+});
+/** Tier A lieutenant: every spell sends 12 damage at a random enemy card or the enemy king. */
+export const ALCHEMIST = ninja("ni-alchemist", "Alchimiste des mille poudres", 3, 40, 36, "faithful", {
+  rank: "lieutenant",
+  effects: [{ on: "spell", do: [{ kind: "damage", to: "randomEnemyAny", amount: 12 }] }],
+});
+export const SHURIKEN_STORM = spell("ni-shuriken-storm", "Tempête de shuriken", 4, {
+  do: [{ kind: "damage", to: "enemies", amount: 25 }, { kind: "damage", to: "enemyKing", amount: 10 }],
+});
+
 export const NINJA_CARDS: CardDef[] = [
   ALLEY_KUNOICHI, ROOF_WATCHER, MAD_NINJA, SHADOW_ARCHER, VILLAGE_GUARD, BLINDING_POWDER,
   CODED_MESSAGE, SMOKE_CLOUD, SHURIKEN_DEPOT, SPIKE_PIT, THROWING_PUPIL, RICOCHET_MASTER, PALACE_SPY, FUMA, CHIYOME,
   DAWN_BLADE, SECRET_STOCK, GARROTE, DANCING_THROWER, TRAPPER, SECRET_ARMORY, GRAPPLING_HOOK, GOEMON, SANDAYU, HANZO,
+  JIRAIYA, BLACK_WIDOW, SASUKE, ALCHEMIST, SHURIKEN_STORM,
 ];

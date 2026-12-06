@@ -121,6 +121,11 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "ni-sandayu": "B",
   "gen-hanzo": "B",
   "ni-garrote": "A",
+  "gen-jiraiya": "S", // toad sage: gadgets every turn, a toad per Shuriken, a big toad per Kunai
+  "ni-sasuke": "S", // 35/30 at 2 energy with haste and a dodge
+  "ni-black-widow": "A",
+  "ni-alchemist": "A",
+  "ni-shuriken-storm": "A",
   "ro-nameless": "S",
   "ro-only-one": "S",
   "ro-yamada": "S", // destroys the card in front (and its building) for 3 energy

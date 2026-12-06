@@ -273,6 +273,8 @@ export interface Effect {
   every?: number;
   /** Fires at most once per turn (turn = state.turn). */
   oncePerTurn?: boolean;
+  /** "spell" / "anySpell" only: fires only when the spell cast has this card id (e.g. only a Shuriken). */
+  spellId?: string;
   do: Action[];
 }
 

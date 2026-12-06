@@ -172,6 +172,9 @@ function actionText(a: Action): string {
   }
 }
 
+/** Names of the spells an effect can single out with `spellId`. */
+const SPELL_NAMES: Record<string, string> = { "ni-shuriken": "Shuriken", "ni-kunai": "Kunai" };
+
 /** Rules text generated from the effect data, so the card text can never disagree with what it does. */
 export function effectLines(def: CardDef): string[] {
   const lines: string[] = [];
@@ -187,7 +190,7 @@ export function effectLines(def: CardDef): string[] {
     const first = def.spell.target ? who[def.spell.target] : "Se joue n'importe où.";
     lines.push(`${first} ${def.spell.do.map(actionText).join(", ")}.`);
   }
-  return lines.concat((def.effects ?? []).map((e: Effect) => `${e.zone === "deck" ? "Depuis le deck · " : ""}${TRIGGER[e.on]}${e.subject ? ` (cartes ${filterText(e.subject)})` : ""}${e.replaces === "fatigue" ? " (au lieu de perdre 10 PV)" : ""}${e.every ? ` (tous les ${e.every} tours)` : ""}${e.oncePerTurn ? " (une fois par tour)" : ""}${e.if?.length ? ` (si ${e.if.map(conditionText).join(" et ")})` : ""} : ${e.do.map(actionText).join(", ")}.`));
+  return lines.concat((def.effects ?? []).map((e: Effect) => `${e.zone === "deck" ? "Depuis le deck · " : ""}${TRIGGER[e.on]}${e.subject ? ` (cartes ${filterText(e.subject)})` : ""}${e.replaces === "fatigue" ? " (au lieu de perdre 10 PV)" : ""}${e.every ? ` (tous les ${e.every} tours)` : ""}${e.oncePerTurn ? " (une fois par tour)" : ""}${e.spellId ? ` (seulement : ${SPELL_NAMES[e.spellId] ?? e.spellId})` : ""}${e.if?.length ? ` (si ${e.if.map(conditionText).join(" et ")})` : ""} : ${e.do.map(actionText).join(", ")}.`));
 }
 
 /** Display text of the keywords a card has. */

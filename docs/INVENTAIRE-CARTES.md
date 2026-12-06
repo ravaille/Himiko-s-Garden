@@ -9,7 +9,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Folklore Folks | Oni | 20 | 19/0/1/0/0 | 19/0/0/0/0 | 0/0/1/0/0 | 19/0/1/0/0 |
 | Himiko's protector | Samouraïs | 84 | 21/28/20/10/5 | 21/14/10/5/3 | 0/14/10/5/2 | 2/14/9/7/5 |
 | Himiko's protector | Ronins | 73 | 25/20/14/9/5 | 25/10/8/5/2 | 0/10/6/4/3 | 4/17/10/9/5 |
-| Himiko's protector | Ninjas | 49 | 20/15/12/2/0 | 20/8/6/1/0 | 0/7/6/1/0 | 10/12/10/2/0 |
+| Himiko's protector | Ninjas | 54 | 20/15/12/5/2 | 20/8/6/2/0 | 0/7/6/3/2 | 10/12/10/5/2 |
 | Earth invader | Squelettes | 23 | 13/6/4/0/0 | 13/1/3/0/0 | 0/5/1/0/0 | 0/6/3/0/0 |
 | Folklore Folks | Vampires | 1 | 1/0/0/0/0 | 1/0/0/0/0 | 0/0/0/0/0 | 1/0/0/0/0 |
 | Earth invader | Démons | 47 | 27/9/10/1/0 | 27/1/5/1/0 | 0/8/5/0/0 | 8/6/7/1/0 |
@@ -25,7 +25,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Modern phantasy | Robots | 2 | 1/1/0/0/0 | 1/0/0/0/0 | 0/1/0/0/0 | 1/1/0/0/0 |
 | Modern phantasy | Modern | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
-|  | **Total** | 352 | 168/88/64/22/10 | 168/34/32/12/5 | 0/54/32/10/5 | 62/59/40/18/10 |
+|  | **Total** | 357 | 168/88/64/25/12 | 168/34/32/13/5 | 0/54/32/12/7 | 62/59/40/21/12 |
 
 ## Samouraïs : liste exhaustive (84 cartes)
 
@@ -116,7 +116,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Shogun Ashikaga | créature | 7 | 60/80 | Général | B | **hors decks** |
 | Taira no Kiyomori, le maître de la mer | créature | 7 | 50/100 | Général | S | **hors decks** |
 
-## Ninjas : liste exhaustive (49 cartes)
+## Ninjas : liste exhaustive (54 cartes)
 
 | Carte | Type | Coût | ATQ/PV | Grade | Tier | Decks |
 |---|---|---|---|---|---|---|
@@ -145,7 +145,9 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Lancier ashigaru | créature | 2 | 25/22 |  | C | **hors decks** |
 | Ninja fou | créature | 2 | 24/14 |  | D | **hors decks** |
 | Nuage de fumée | sort | 2 | - |  | C | **hors decks** |
+| Sarutobi Sasuke, le singe de l'ombre | créature | 2 | 35/30 | Lieutenant | S | **hors decks** |
 | Volée de shurikens | sort | 2 | - |  | D | HENRI |
+| Alchimiste des mille poudres | créature | 3 | 40/36 | Lieutenant | A | **hors decks** |
 | Archer de l'ombre | créature | 3 | 32/24 |  | D | **hors decks** |
 | Armurerie secrète | bâtiment | 3 | 0/25 |  | B | **hors decks** |
 | Artificier | créature | 3 | 20/24 |  | D | **hors decks** |
@@ -162,9 +164,12 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Protecteur du village | créature | 3 | 16/40 |  | D | **hors decks** |
 | Assassin tapi dans l'ombre | créature | 4 | 14/30 | Colonel | C | HENRI |
 | Kawakami Gensai, le tueur sans pitié | créature | 4 | 30/46 | Colonel | C | **hors decks** |
+| La Veuve noire | créature | 4 | 30/50 | Colonel | A | **hors decks** |
 | Mochizuki Chiyome, la maîtresse des kunoichi | créature | 4 | 32/48 | Colonel | C | **hors decks** |
 | Momochi Sandayū, le double visage | créature | 4 | 30/50 | Colonel | B | **hors decks** |
+| Tempête de shuriken | sort | 4 | - |  | A | **hors decks** |
 | Hattori Hanzō, l'ombre du shogun | créature | 5 | 30/80 | Général | B | **hors decks** |
+| Jiraiya, l'ermite aux crapauds | créature | 5 | 36/90 | Général | S | **hors decks** |
 | Ninja d'ombre | créature | 5 | 60/40 |  | D | **hors decks** |
 | Shinobu, le lanceur discret | créature | 5 | 32/90 | Général | B | THEO |
 | Stagirite, le maître du lancé | créature | 5 | 38/100 | Général | B | HENRI |

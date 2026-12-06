@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 352 cartes.
+Total : 357 cartes.
 
 ## Oni (20)
 
@@ -190,16 +190,20 @@ Total : 352 cartes.
 - Il ne peut en rester qu'un (5, sort, S)
 - Ronin légendaire (5, 37/33, D)
 
-## Ninjas (44)
+## Ninjas (49)
 
 - Ishikawa Goemon, le voleur légendaire (2, 24/26, B, Lieutenant)
+- Sarutobi Sasuke, le singe de l'ombre (2, 35/30, S, Lieutenant)
+- Alchimiste des mille poudres (3, 40/36, A, Lieutenant)
 - Cadet impatient (3, 16/12, C, Colonel)
 - Fūma Kotarō, le seigneur des ombres (3, 28/32, C, Lieutenant)
 - Maître du kunaï (3, 18/22, C, Lieutenant)
 - Assassin tapi dans l'ombre (4, 14/30, C, Colonel)
+- La Veuve noire (4, 30/50, A, Colonel)
 - Mochizuki Chiyome, la maîtresse des kunoichi (4, 32/48, C, Colonel)
 - Momochi Sandayū, le double visage (4, 30/50, B, Colonel)
 - Hattori Hanzō, l'ombre du shogun (5, 30/80, B, Général)
+- Jiraiya, l'ermite aux crapauds (5, 36/90, S, Général)
 - Shinobu, le lanceur discret (5, 32/90, B, Général)
 - Stagirite, le maître du lancé (5, 38/100, B, Général)
 - Shuriken (0, sort, D)
@@ -235,6 +239,7 @@ Total : 352 cartes.
 - Pluie de kunaïs (3, sort, D)
 - Poseur de pièges (3, 26/32, B)
 - Protecteur du village (3, 16/40, D)
+- Tempête de shuriken (4, sort, A)
 - Ninja d'ombre (5, 60/40, D)
 
 ## Squelettes (23)

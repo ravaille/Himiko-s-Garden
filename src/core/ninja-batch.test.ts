@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { KUNAI, SHURIKEN } from "../data/champions";
 import { DANCING_THROWER, DAWN_BLADE, GARROTE, GOEMON, GRAPPLING_HOOK, HANZO, SANDAYU, SECRET_ARMORY, SECRET_STOCK, TRAPPER, ALLEY_KUNOICHI, BLINDING_POWDER, CHIYOME, CODED_MESSAGE, FUMA, MAD_NINJA, PALACE_SPY, RICOCHET_MASTER, ROOF_WATCHER, SHADOW_ARCHER, SHURIKEN_DEPOT, SMOKE_CLOUD, SPIKE_PIT, THROWING_PUPIL, VILLAGE_GUARD } from "../data/ninjas";
+import { ALCHEMIST, BIG_TOAD, BLACK_WIDOW, JIRAIYA, SASUKE, SHURIKEN_STORM, TOAD } from "../data/ninjas";
 import { COLLECTION } from "../data/collection";
 import { archetypesOf } from "../data/sets";
 import { actionPhase, beginTurn, endTurn, newGame, playCard, summonUnit } from "./engine";
@@ -171,5 +172,72 @@ describe("ninja batch 2 (B, and the A garrote)", () => {
     actionPhase(s);
     expect(e.hp).toBe(38);
     expect(king - s.players[1].kingHp).toBe(ALLEY_KUNOICHI.attack);
+  });
+});
+
+describe("ninja batch 3 (A and S)", () => {
+  it("tiers and grades: Jiraiya (General) and Sasuke (lieutenant) are S; Veuve, Alchimiste (lieutenant) and the storm are A", () => {
+    const t = (c: CardDef) => tierOf(COLLECTION.find((y) => y.id === c.id)!);
+    expect([t(JIRAIYA), t(SASUKE), t(BLACK_WIDOW), t(ALCHEMIST), t(SHURIKEN_STORM)]).toEqual(["S", "S", "A", "A", "A"]);
+    expect([JIRAIYA.rank, SASUKE.rank, BLACK_WIDOW.rank, ALCHEMIST.rank]).toEqual(["general", "lieutenant", "colonel", "lieutenant"]);
+    expect([SASUKE.attack, SASUKE.hp, SASUKE.cost]).toEqual([35, 30, 2]);
+    expect(COLLECTION.some((c) => c.id === TOAD.id || c.id === BIG_TOAD.id)).toBe(false);
+  });
+  it("Jiraiya: a Shuriken calls a toad, a Kunai a big toad, and each turn start gives a Kunai and a Shuriken", () => {
+    const s = game();
+    summonUnit(s, 0, JIRAIYA, 0);
+    s.players[0].hand = [SHURIKEN];
+    playCard(s, 0, 0, { kind: "king", side: 1 });
+    expect(s.players[0].board.filter((u) => u?.def.id === TOAD.id)).toHaveLength(1);
+    expect(s.players[0].board.filter((u) => u?.def.id === BIG_TOAD.id)).toHaveLength(0);
+    s.players[0].hand = [KUNAI];
+    playCard(s, 0, 0, { kind: "king", side: 1 });
+    expect(s.players[0].board.filter((u) => u?.def.id === BIG_TOAD.id)).toHaveLength(1);
+    s.players[0].hand = [GARROTE];
+    summonUnit(s, 1, plain("e", 1, 50), 5);
+    playCard(s, 0, 0, { kind: "unit", side: 1, slot: 5 });
+    expect(s.players[0].board.filter((u) => u?.def.race === "beast")).toHaveLength(2); // other spells call nothing
+    const t = game();
+    summonUnit(t, 0, JIRAIYA, 0);
+    endTurn(t);
+    beginTurn(t);
+    endTurn(t);
+    beginTurn(t);
+    expect(t.players[0].hand.filter((c) => c.id === KUNAI.id)).toHaveLength(1);
+    expect(t.players[0].hand.filter((c) => c.id === SHURIKEN.id)).toHaveLength(1);
+  });
+  it("the Black Widow poisons and takes 10 attack from whoever she wounds", () => {
+    const s = game();
+    const w = summonUnit(s, 0, BLACK_WIDOW, 3)!;
+    w.deployedOn = 1;
+    const e = summonUnit(s, 1, plain("e", 40, 90), 3)!;
+    s.current = 0;
+    actionPhase(s);
+    expect(e.attack).toBe(30);
+    expect(e.hp).toBeLessThan(90 - BLACK_WIDOW.attack + 1);
+  });
+  it("Sasuke dodges the first attack of the turn", () => {
+    const s = game();
+    const sasuke = summonUnit(s, 0, SASUKE, 3)!;
+    summonUnit(s, 1, plain("e", 10, 90), 3)!.deployedOn = 1;
+    s.players[1].turnsPlayed = 5;
+    s.current = 1;
+    actionPhase(s);
+    expect(sasuke.hp).toBe(30);
+  });
+  it("the Alchemist sends 12 at a random enemy card or king on every spell; the storm hits 25 everywhere and 10 on the king", () => {
+    const s = game();
+    summonUnit(s, 0, ALCHEMIST, 3);
+    const king = s.players[1].kingHp;
+    s.players[0].hand = [SHURIKEN];
+    playCard(s, 0, 0, { kind: "king", side: 1 });
+    expect(king - s.players[1].kingHp).toBe(7 + 12);
+    const t = game();
+    const e1 = summonUnit(t, 1, plain("e1", 1, 60), 1)!;
+    const e2 = summonUnit(t, 1, plain("e2", 1, 60), 4)!;
+    const k = t.players[1].kingHp;
+    t.players[0].hand = [SHURIKEN_STORM];
+    playCard(t, 0, 0);
+    expect([e1.hp, e2.hp, k - t.players[1].kingHp]).toEqual([35, 35, 10]);
   });
 });
