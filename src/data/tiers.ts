@@ -126,6 +126,9 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "ni-black-widow": "A",
   "ni-alchemist": "A",
   "ni-shuriken-storm": "A",
+  "gen-kagemaru": "S",
+  "ni-yoru": "S",
+  "ni-long-knives": "S",
   "ro-nameless": "S",
   "ro-only-one": "S",
   "ro-yamada": "S", // destroys the card in front (and its building) for 3 energy

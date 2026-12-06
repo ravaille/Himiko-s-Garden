@@ -77,3 +77,17 @@ Corrections de Romain : Jiraiya passe en **S** (« l'ermite aux crapauds » : un
 Moteur : champ `spellId` d'un effet (ne réagit qu'à un sort précis). Interprétation : Jiraiya garde sa création de gadgets en début de tour (à retirer si trop fort) ; crapauds = jetons de race Bête, hors collection ; ils n'apparaissent que s'il reste une case libre.
 
 Résultat : Ninjas A = 5 (Garrot, Takechi, Veuve, Alchimiste, Tempête), S = 2 (Jiraiya, Sasuke). Il reste de la place pour 1 S (un assassin ?).
+
+## Lot 4 : 3 cartes S (✅ validé et implémenté le 2026-12-06)
+
+Romain : un Général assassin ; l'idée du « roi des ombres » est devenue « il se clone quand un sort est utilisé » (le bonus aux assassins existe déjà avec Hanzō). Les deux S non gradés proposés sont gardés.
+
+| Tier | Carte | Grade | Coût | ATQ/PV | Personnalité | Effet |
+|---|---|---|---|---|---|---|
+| S | **Kagemaru, le roi de l'ombre** | Général | 5 | 40/90 | Assassin | Chaque fois que tu lances un sort : il se clone (sur une case libre) |
+| S | **Yoru, l'assassin sans visage** | - | 2 | 40/30 | Assassin | Célérité. Quand il attaque (donc le roi) : crée un Kunai en main |
+| S | **La nuit des longs couteaux** (sort) | - | 4 | - | - | Tes assassins gagnent +15 ATQ pour de bon et attaquent une seconde fois |
+
+Interprétations : « un sort est utilisé » = un sort lancé par son propriétaire ; les clones sont des copies sans l'effet de clonage (sinon le plateau se remplit en doublant). Moteur : l'action `duplicate` retire de la copie tous les effets qui dupliquent. Si c'est trop fort : une fois par tour.
+
+Résultat : Ninjas 57 cartes, S = 5 (Jiraiya, Sasuke, Kagemaru, Yoru, La nuit des longs couteaux).

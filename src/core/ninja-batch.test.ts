@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { KUNAI, SHURIKEN } from "../data/champions";
 import { DANCING_THROWER, DAWN_BLADE, GARROTE, GOEMON, GRAPPLING_HOOK, HANZO, SANDAYU, SECRET_ARMORY, SECRET_STOCK, TRAPPER, ALLEY_KUNOICHI, BLINDING_POWDER, CHIYOME, CODED_MESSAGE, FUMA, MAD_NINJA, PALACE_SPY, RICOCHET_MASTER, ROOF_WATCHER, SHADOW_ARCHER, SHURIKEN_DEPOT, SMOKE_CLOUD, SPIKE_PIT, THROWING_PUPIL, VILLAGE_GUARD } from "../data/ninjas";
-import { ALCHEMIST, BIG_TOAD, BLACK_WIDOW, JIRAIYA, SASUKE, SHURIKEN_STORM, TOAD } from "../data/ninjas";
+import { KAGEMARU, LONG_KNIVES, YORU, ALCHEMIST, BIG_TOAD, BLACK_WIDOW, JIRAIYA, SASUKE, SHURIKEN_STORM, TOAD } from "../data/ninjas";
 import { COLLECTION } from "../data/collection";
 import { archetypesOf } from "../data/sets";
 import { actionPhase, beginTurn, endTurn, newGame, playCard, summonUnit } from "./engine";
@@ -239,5 +239,43 @@ describe("ninja batch 3 (A and S)", () => {
     t.players[0].hand = [SHURIKEN_STORM];
     playCard(t, 0, 0);
     expect([e1.hp, e2.hp, k - t.players[1].kingHp]).toEqual([35, 35, 10]);
+  });
+});
+
+describe("ninja batch 4 (S: Kagemaru, Yoru, long knives)", () => {
+  it("tiers S; Kagemaru is an assassin General", () => {
+    for (const x of [KAGEMARU, YORU, LONG_KNIVES]) expect(tierOf(COLLECTION.find((y) => y.id === x.id)!), x.name).toBe("S");
+    expect([KAGEMARU.rank, KAGEMARU.personality, YORU.personality]).toEqual(["general", "assassin", "assassin"]);
+  });
+  it("Kagemaru clones himself on each spell; the clone does not clone", () => {
+    const s = game();
+    summonUnit(s, 0, KAGEMARU, 0);
+    s.players[0].hand = [SHURIKEN, SHURIKEN];
+    playCard(s, 0, 0, { kind: "king", side: 1 });
+    const count = () => s.players[0].board.filter((u) => u?.def.name === KAGEMARU.name).length;
+    expect(count()).toBe(2);
+    playCard(s, 0, 0, { kind: "king", side: 1 });
+    expect(count()).toBe(3);
+  });
+  it("Yoru is hasty and gives a Kunai when he hits the king", () => {
+    const s = game();
+    const y = summonUnit(s, 0, YORU, 3)!;
+    s.current = 0;
+    const king = s.players[1].kingHp;
+    actionPhase(s);
+    expect(king - s.players[1].kingHp).toBe(40);
+    expect(s.players[0].hand.filter((c) => c.id === KUNAI.id)).toHaveLength(1);
+    expect(y.hp).toBe(30);
+  });
+  it("the long knives: +15 attack and a second strike for every assassin", () => {
+    const s = game();
+    const a = summonUnit(s, 0, ALLEY_KUNOICHI, 2)!;
+    const b = summonUnit(s, 0, ALLEY_KUNOICHI, 4)!;
+    const n = summonUnit(s, 0, THROWING_PUPIL, 3)!;
+    const king = s.players[1].kingHp;
+    s.players[0].hand = [LONG_KNIVES];
+    playCard(s, 0, 0);
+    expect([a.attack, b.attack, n.attack]).toEqual([35, 35, THROWING_PUPIL.attack + 4]);
+    expect(king - s.players[1].kingHp).toBe(70);
   });
 });

@@ -113,9 +113,25 @@ export const SHURIKEN_STORM = spell("ni-shuriken-storm", "Tempête de shuriken",
   do: [{ kind: "damage", to: "enemies", amount: 25 }, { kind: "damage", to: "enemyKing", amount: 10 }],
 });
 
+/** Tier S assassin General: whenever its owner casts a spell it clones itself (the clone is a plain 40/90 assassin that does not clone). */
+export const KAGEMARU = ninja("gen-kagemaru", "Kagemaru, le roi de l'ombre", 5, 40, 90, "assassin", {
+  rank: "general",
+  effects: [{ on: "spell", do: [{ kind: "duplicate" }] }],
+});
+/** Tier S: 2 energy, hasty assassin; every strike on the king (an assassin always aims at it) gives a Kunai. */
+export const YORU = ninja("ni-yoru", "Yoru, l'assassin sans visage", 2, 40, 30, "assassin", { kw: { haste: true }, effects: [{ on: "attack", do: [giveKunai] }] });
+/** Tier S spell: every assassin gets +15 attack for good and strikes again. */
+export const LONG_KNIVES = spell("ni-long-knives", "La nuit des longs couteaux", 4, {
+  do: [
+    { kind: "buff", to: "allies", where: { personality: "assassin" }, attack: 15 },
+    { kind: "extraAttack", to: "allies", where: { personality: "assassin" } },
+  ],
+});
+
 export const NINJA_CARDS: CardDef[] = [
   ALLEY_KUNOICHI, ROOF_WATCHER, MAD_NINJA, SHADOW_ARCHER, VILLAGE_GUARD, BLINDING_POWDER,
   CODED_MESSAGE, SMOKE_CLOUD, SHURIKEN_DEPOT, SPIKE_PIT, THROWING_PUPIL, RICOCHET_MASTER, PALACE_SPY, FUMA, CHIYOME,
   DAWN_BLADE, SECRET_STOCK, GARROTE, DANCING_THROWER, TRAPPER, SECRET_ARMORY, GRAPPLING_HOOK, GOEMON, SANDAYU, HANZO,
   JIRAIYA, BLACK_WIDOW, SASUKE, ALCHEMIST, SHURIKEN_STORM,
+  KAGEMARU, YORU, LONG_KNIVES,
 ];

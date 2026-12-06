@@ -523,8 +523,8 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
         // `mirror`: the copy appears on the symmetric slot when it is free (better for strategy), else on the first free one.
         const mirror = BOARD_SIZE - 1 - c.slot;
         const free = action.mirror && c.slot >= 0 && !state.players[c.side].board[mirror];
-        // The copy does not duplicate again: its own "duplicate on play" effect is removed.
-        const copy: CardDef = { ...c.def, effects: c.def.effects?.filter((e) => !(e.on === "play" && e.do.some((a) => a.kind === "duplicate"))) };
+        // The copy does not duplicate again: every effect of it that duplicates (on play, on a spell...) is removed.
+        const copy: CardDef = { ...c.def, effects: c.def.effects?.filter((e) => !e.do.some((a) => a.kind === "duplicate")) };
         summonUnit(state, c.side, copy, free ? mirror : undefined);
       }
       return;
