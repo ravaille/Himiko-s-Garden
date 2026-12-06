@@ -35,7 +35,7 @@ Tier C pour toutes. Code : `src/data/ronins.ts`, tests : `src/core/ronin-batch.t
 
 ## Lot 2 : B et A (✅ validé et implémenté le 2026-12-06)
 
-Décisions de Romain : Musashi et Kojiro passent de B à **A** (« les deux grands noms » ; S possible avec des stats boostées, à valider). Loup du col et Tigre du Tōkaidō supprimés (pas originaux, « loup » pour les Bêtes). Takasugi devient non gradé. Katsu reçoit un passif original. Deux sorts A ajoutés.
+Décisions de Romain : Musashi et Kojiro passent de B à **A** puis à **S** (« les deux grands noms ») avec des stats boostées : Musashi 20/100, Kojiro 40/90. Loup du col et Tigre du Tōkaidō supprimés (pas originaux, « loup » pour les Bêtes). Takasugi devient non gradé. Katsu reçoit un passif original. Deux sorts A ajoutés.
 
 | Tier | Carte | Grade | Coût | ATQ/PV | Personnalité | Effet |
 |---|---|---|---|---|---|---|
@@ -55,3 +55,17 @@ Décisions de Romain : Musashi et Kojiro passent de B à **A** (« les deux gran
 
 Moteur : actions `scaleAttack` (pourcentage de l'attaque), `duelChain` (duel contre tous les ennemis) et `preventDeaths` (les PV s'arrêtent à 1 pour le tour en cours ; le roi aussi).
 Interprétations : Seppuku et Dernière bataille ne ciblent que des ronins (comme les autres sorts de l'archétype).
+
+## Lot 3 : 7 cartes A (🟡 proposition du 2026-12-06)
+
+Après la montée de Musashi et Kojiro en S, les Ronins ont 3 A (tous non gradés : Apprenti sans maître, Seppuku, Dernière bataille). Objectif : 10 A, dont 5 gradés et 5 non gradés. À ajouter : **5 gradés et 2 non gradés** (les deux sorts A existent déjà).
+
+| # | Carte | Grade | Coût | ATQ/PV | Personnalité | Effet |
+|---|---|---|---|---|---|---|
+| 1 | **Kiyokawa Hachirō, le chef des rōshi** | Général | 4 | 30/70 | Brave | Depuis le deck : chaque ronin allié gagne +8 ATQ et +8 PV pour de bon quand il tue une carte |
+| 2 | **Diogène, le cynique au tonneau** | Colonel | 3 | 24/50 | Défensif | Début de tour : la carte ennemie en face perd la moitié de son attaque |
+| 3 | **Takechi Hanpeita, le roi des assassins** | Colonel | 5 | 40/70 | Assassin | Quand il attaque : 30 dégâts supplémentaires au roi ennemi |
+| 4 | **Hōzōin Inshun, la lance en croix** | Lieutenant | 2 | 34/30 | Brave | Perforant. Isolé : +10 ATQ |
+| 5 | **Yamada Asaemon, l'exécuteur du shogun** | Lieutenant | 3 | 28/32 | Rancunier | À la pose : détruit la carte ennemie en face |
+| 6 | **Le fantôme de Kyōto** | - | 2 | 28/22 | Brave | Spectral (seules les cartes spectrales et les sorts peuvent le cibler). Isolé : +12 ATQ |
+| 7 | **Les jumeaux de la route** | - | 3 | 24/22 | Lâche | À la pose : se duplique. Isolé : +14 ATQ |

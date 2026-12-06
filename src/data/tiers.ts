@@ -88,8 +88,8 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "ro-ryoma": "C",
   "ro-okada": "C",
   // Ronin batch 2 (docs/design/33): B and A; Musashi and Kojiro, the two great names, move up to A (Romain)
-  "gen-musashi": "A",
-  "gen-kojiro": "A",
+  "gen-musashi": "S", // 20/100, Romain 2026-12-06: the two great ronin names are mythic
+  "gen-kojiro": "S", // 40/90
   "ro-masterless-apprentice": "A",
   "ro-seppuku": "A",
   "ro-last-battle": "A",

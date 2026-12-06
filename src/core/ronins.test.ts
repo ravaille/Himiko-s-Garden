@@ -101,9 +101,9 @@ describe("Kojiro", () => {
     const attacker = summonUnit(s, 0, plain("raider", 10, 60, "brave"), 3)!;
     attacker.deployedOn = -1;
     actionPhase(s);
-    // Kojiro strikes first (25 per blow, two hits in a row do not exist in duels): raider has 60 HP, dies on Kojiro's 3rd blow.
+    // Kojiro strikes first (40 per blow): the raider has 60 HP and dies on Kojiro's 2nd blow, after one blow of its own.
     expect(s.players[0].board[3]).toBeNull();
-    expect(k.hp).toBe(50 - 20); // took 2 blows of 10
+    expect(k.hp).toBe(KOJIRO.hp - 10); // took 1 blow of 10
   });
 });
 

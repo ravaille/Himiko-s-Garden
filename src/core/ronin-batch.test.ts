@@ -120,8 +120,11 @@ const MORNING_SPELL: CardDef = { id: "t-spell", name: "t-spell", cost: 0, attack
 describe("ronin batch 2 (B and A)", () => {
   it("tiers: Musashi and Kojiro are A, the masterless apprentice, Seppuku and Last Battle are A, the rest B", () => {
     const t = (id: string) => tierOf(COLLECTION.find((x) => x.id === id)!);
-    for (const id of ["gen-musashi", "gen-kojiro", "ro-masterless-apprentice", "ro-seppuku", "ro-last-battle"]) expect(t(id), id).toBe("A");
+    for (const id of ["ro-masterless-apprentice", "ro-seppuku", "ro-last-battle"]) expect(t(id), id).toBe("A");
     for (const c of [STORYTELLER, TWO_BLADES, HONOR_DUEL, FLASH_BLADE, DUSK_RONIN, TAKASUGI, SNOW_HERMIT, EXECUTIONER, CHIBA, KATSU]) expect(t(c.id), c.name).toBe("B");
+    expect(tierOf(COLLECTION.find((x) => x.id === "gen-musashi")!)).toBe("S");
+    expect(tierOf(COLLECTION.find((x) => x.id === "gen-kojiro")!)).toBe("S");
+    expect([MUSASHI.attack, MUSASHI.hp, KOJIRO.attack, KOJIRO.hp]).toEqual([20, 100, 40, 90]);
     expect(TWO_BLADES.attack).toBe(20);
     expect(FLASH_BLADE.cost).toBe(3);
     void MUSASHI; void KOJIRO;

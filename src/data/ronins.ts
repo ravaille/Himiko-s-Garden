@@ -25,11 +25,11 @@ const spell = (id: string, name: string, cost: number, spec: CardDef["spell"]): 
 });
 
 // ------------------------------------------------------------------ generals (one per deck; the player picks)
-export const MUSASHI = ronin("gen-musashi", "Miyamoto Musashi, le pragmatique", 5, 12, 60, "berserk", {
+export const MUSASHI = ronin("gen-musashi", "Miyamoto Musashi, le pragmatique", 5, 20, 100, "berserk", {
   rank: "general",
   effects: [{ on: "passive", do: [{ kind: "grantMultihit", to: "self", strikes: { per: 1, of: { of: "ownFreeSlots" } } }] }],
 });
-export const KOJIRO = ronin("gen-kojiro", "Sasaki Kojiro, l'orgueilleux", 5, 25, 50, "vengeful", {
+export const KOJIRO = ronin("gen-kojiro", "Sasaki Kojiro, l'orgueilleux", 5, 40, 90, "vengeful", {
   rank: "general",
   kw: { multihit: 2 },
   effects: [{ on: "attacked", do: [{ kind: "duel", fighter: "self", foe: "source" }] }],
