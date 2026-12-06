@@ -541,11 +541,14 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
     case "discard": {
       const side = action.of === "own" ? c.side : c.side === 0 ? 1 : 0;
       const p = state.players[side];
-      for (let i = 0, count = n(action.count); i < count && p.hand.length && state.winner === null; i++) {
+      let done = 0;
+      for (let i = 0, count = action.count === "all" ? p.hand.length : n(action.count); i < count && p.hand.length && state.winner === null; i++) {
         const [card] = p.hand.splice(Math.floor(nextRandom(state) * p.hand.length), 1);
         p.graveyard.push(card);
+        done++;
         emit(state, { type: "discarded", side, card });
       }
+      if (action.redraw) for (let i = 0; i < done && state.winner === null; i++) drawCard(state, side);
       return;
     }
     case "noKingHeal":

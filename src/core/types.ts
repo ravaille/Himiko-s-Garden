@@ -234,7 +234,7 @@ export type Action =
   /** The selected cards have Lifesteal until the end of this turn. */
   | { kind: "grantLifestealTurn"; to: Selector; where?: CardFilter }
   /** The opponent (default) or the owner discards `count` random cards from the hand, which go to their graveyard. */
-  | { kind: "discard"; count: Amount; of?: "enemy" | "own" }
+  | { kind: "discard"; count: Amount | "all"; of?: "enemy" | "own"; /** The discarding player then draws as many cards as they discarded. */ redraw?: boolean }
   /** Passive only: the owner's king cannot be healed. */
   | { kind: "noKingHeal" }
   /** Fires the "death" effects of the targets as if they had just died (they stay on the board). */

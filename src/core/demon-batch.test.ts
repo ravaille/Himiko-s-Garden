@@ -27,7 +27,7 @@ const round = (s: GameState) => {
 
 describe("demon batch: the sins and Kikth", () => {
   it("7 sin Generals in the collection, demons, tiers A and S", () => {
-    expect(D.DEMON_EXTRA_CARDS).toHaveLength(39);
+    expect(D.DEMON_EXTRA_CARDS).toHaveLength(43);
     const sins = [D.LUCIFER, D.SATAN, D.BELZEBUTH, D.MAMMON, D.LEVIATHAN, D.BELIAL, D.KIKTH];
     for (const x of sins) {
       const c = COLLECTION.find((y) => y.id === x.id)!;
@@ -395,5 +395,54 @@ describe("demon batch: lot A", () => {
     hurtUnit(s, 0, imps[0]!, 99, null, 1);
     hurtUnit(s, 0, imps[1]!, 99, null, 1);
     expect(s.players[1].kingHp).toBe(king - 10);
+  });
+});
+
+describe("demon batch: more S", () => {
+  it("all four are S demons", () => {
+    for (const x of [D.BANKRUPTCY, D.MEPHISTO, D.BEHEMOTH, D.PRINCE_PACT]) {
+      expect(tierOf(x), x.name).toBe("S");
+      expect(archetypeOf(COLLECTION.find((y) => y.id === x.id)!)?.label, x.name).toBe("Démons");
+    }
+    expect(D.BANKRUPTCY.cost).toBe(3);
+  });
+  it("Banqueroute: the opponent discards the whole hand and draws as many cards, each discard counting", () => {
+    const s = game();
+    const c = summonUnit(s, 0, D.ARCHIVE_CERBERUS, 3)!;
+    s.players[1].hand = [plain("a", 1, 1), plain("b", 1, 1), plain("c", 1, 1)];
+    s.players[1].deck = Array.from({ length: 10 }, (_, i) => plain(`n${i}`, 1, 1));
+    s.players[0].hand = [D.BANKRUPTCY];
+    playCard(s, 0, 0);
+    expect(s.players[1].hand).toHaveLength(3);
+    expect(s.players[1].hand.every((x) => x.id.startsWith("n"))).toBe(true);
+    expect(s.players[1].graveyard.filter((x) => ["a", "b", "c"].includes(x.id))).toHaveLength(3);
+    expect(c.attack).toBe(45); // three discards, +5 each
+  });
+  it("Méphisto only draws 2 on a sacrifice", () => {
+    const s = game();
+    summonUnit(s, 0, D.MEPHISTO, 3);
+    s.players[0].hand = [plain("sac", 1, 1)];
+    s.players[0].deck = [plain("x", 1, 1), plain("y", 1, 1), plain("z", 1, 1)];
+    s.players[1].hand = [plain("a", 1, 1)];
+    offer(s, 0);
+    expect(s.players[0].hand).toHaveLength(2);
+    expect(s.players[1].hand).toHaveLength(1);
+  });
+  it("Béhémoth: 30 to every enemy and 2 demons raised when he dies", () => {
+    const s = game();
+    const b = summonUnit(s, 0, D.BEHEMOTH, 3)!;
+    const e = summonUnit(s, 1, plain("e", 1, 100), 3)!;
+    s.players[0].graveyard = [demonCard("a", 1, 1), demonCard("b", 1, 1), demonCard("c", 1, 1)];
+    hurtUnit(s, 0, b, 999, null, 1);
+    expect(e.hp).toBe(70);
+    expect(s.players[0].board.filter((u) => u && ["a", "b", "c"].includes(u.def.id))).toHaveLength(2);
+  });
+  it("Pacte du Prince puts 4 demons from the deck on the board for free", () => {
+    const deck = [...Array.from({ length: 6 }, (_, i) => demonCard(`d${i}`, 1, 1)), ...filler];
+    const s = game(deck);
+    s.players[0].deck = [...deck];
+    s.players[0].hand = [D.PRINCE_PACT];
+    playCard(s, 0, 0);
+    expect(s.players[0].board.filter((u) => u?.def.id.startsWith("d"))).toHaveLength(4);
   });
 });

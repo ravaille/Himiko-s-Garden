@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 453 cartes.
+Total : 457 cartes.
 
 ## Oni (20)
 
@@ -329,7 +329,7 @@ Total : 453 cartes.
 
 - Sabre vampirique (4, 34/36, D)
 
-## Démons (86)
+## Démons (90)
 
 - Dantalion, le lecteur d'esprits (2, 25/25, A, Lieutenant)
 - Ose, le trompeur (2, 22/20, C, Lieutenant)
@@ -345,6 +345,7 @@ Total : 453 cartes.
 - Gardien du cimetière (4, 10/50, C, Colonel)
 - Infirmière des ombres (4, 12/24, C, Colonel)
 - Le Grand Œuvre (4, 28/40, C, Colonel)
+- Méphisto, le marchand de contrats (4, 40/70, S, Colonel)
 - Ronove, le fossoyeur (4, 28/52, B, Colonel)
 - Sylfur, le démon alchimiste (4, 15/40, B, Général)
 - Vassago, le pilleur d'âmes (4, 30/50, C, Colonel)
@@ -393,6 +394,7 @@ Total : 453 cartes.
 - Possédé (2, 18/16, C)
 - Voleur de songes (2, 14/12, C)
 - Autel des oublis (3, bât. 14, A)
+- Banqueroute (3, sort, S)
 - Bûcher des damnés (3, bât. 16, B)
 - Cerbère des archives (3, 30/34, C)
 - Chien de l'enfer (3, 28/20, C)
@@ -410,12 +412,14 @@ Total : 453 cartes.
 - Fournaise (4, sort, D)
 - Rituel de sang (4, sort, A)
 - Seigneur des cendres (4, 24/36, B)
+- Béhémoth, le colosse (5, 70/110, S)
 - Grand Sabbat (5, sort, A)
 - Porte des Enfers (5, bât. 40, S)
 - Apocalypse (6, sort, A)
 - Colosse éclaté (6, 25/50, D)
 - Démon (6, 72/48, D)
 - Démon invocateur dément (6, 17/50, D)
+- Pacte du Prince (6, sort, S)
 - Seigneur démon (6, 64/46, D)
 
 ## Bêtes (43)

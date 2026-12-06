@@ -153,7 +153,7 @@ function actionText(a: Action): string {
     case "reviveFromGraveyard":
       return `ramène ${a.count === undefined ? "une carte" : `${amountText(a.count)} cartes`} du cimetière (${filterText(a.filter) || "toutes"}${a.notSelf ? ", elle-même exclue" : ""}) sur le plateau`;
     case "discard":
-      return a.of === "own" ? `tu défausses ${amountText(a.count)} carte(s) au hasard` : `l'adversaire défausse ${amountText(a.count)} carte(s) au hasard`;
+      return `${a.of === "own" ? "tu défausses" : "l'adversaire défausse"} ${a.count === "all" ? "toute sa main" : `${amountText(a.count)} carte(s) au hasard`}${a.redraw ? ", puis repioche autant de cartes" : ""}`;
     case "noKingHeal":
       return "ton Roi ne peut plus être soigné";
     case "grantLifestealTurn":

@@ -96,5 +96,14 @@ Corrections de Romain : Rituel de sang coûte **4 et passe en A** (à 2 il étai
 | Grand Sabbat | sort | 5 | - | A | Ramène 3 démons du cimetière, puis tes démons gagnent +5/+5 |
 | Porte des Enfers | bâtiment | 5 | 0/40 | **S** | Début de tour : 2 Diablotins et l'adversaire défausse 1 ; quand un démon allié meurt (1×/tour) : 10 dégâts à un ennemi au hasard ; les démons de coût 1 (Diablotins) ont Célérité |
 
-## 10. Avancement
-Démons : 86 cartes. Proposé à Romain : 4 autres S non Généraux (Banqueroute, Méphisto, Béhémoth, Pacte du Prince).
+## 10. Quatre S non Généraux de plus (✅ validés par Romain, codés)
+Corrections : Banqueroute à **coût 3** avec repioche (« l'adversaire repioche autant que ce qu'il a défaussé ») ; Méphisto garde seulement la pioche. Moteur : `discard` accepte `count: "all"` et `redraw: true`.
+| Carte | Type | Coût | ATQ/PV | Tier | Effet |
+|---|---|---|---|---|---|
+| Banqueroute | sort | 3 | - | S | L'adversaire défausse toute sa main, puis repioche autant de cartes (chaque défausse déclenche les effets de défausse) |
+| Méphisto, le marchand de contrats | colonel | 4 | 40/70 stratège | S | Quand tu sacrifies une carte : pioche 2 |
+| Béhémoth, le colosse | créature | 5 | 70/110 brave | S | À sa mort : 30 dégâts à tous les ennemis et ramène 2 démons du cimetière (pas lui) |
+| Pacte du Prince | sort | 6 | - | S | Pose gratuitement 4 démons pris au hasard dans ton deck |
+
+## 11. Avancement
+Démons : 90 cartes. Reste du plan : 1 B et 3 C de remplissage (optionnel), puis les cartes de ce type dans les decks (rien n'est encore ajouté aux decks des champions).

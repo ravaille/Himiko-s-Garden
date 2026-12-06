@@ -12,7 +12,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Himiko's protector | Ninjas | 57 | 20/15/12/5/5 | 20/8/6/2/2 | 0/7/6/3/3 | 10/12/10/5/5 |
 | Earth invader | Squelettes | 77 | 21/22/19/10/5 | 21/11/10/5/3 | 0/11/9/5/2 | 8/22/18/10/5 |
 | Folklore Folks | Vampires | 1 | 1/0/0/0/0 | 1/0/0/0/0 | 0/0/0/0/0 | 1/0/0/0/0 |
-| Earth invader | Démons | 86 | 27/25/19/10/5 | 27/11/9/5/1 | 0/14/10/5/4 | 8/22/16/10/5 |
+| Earth invader | Démons | 90 | 27/25/19/10/9 | 27/11/9/5/4 | 0/14/10/5/5 | 8/22/16/10/9 |
 | Beast and creature | Loups | 16 | 9/4/2/1/0 | 9/1/0/0/0 | 0/3/2/1/0 | 0/0/0/0/0 |
 | Beast and creature | Souris | 5 | 2/2/1/0/0 | 2/0/0/0/0 | 0/2/1/0/0 | 0/0/0/0/0 |
 | Beast and creature | Lapins | 3 | 2/1/0/0/0 | 2/0/0/0/0 | 0/1/0/0/0 | 0/1/0/0/0 |
@@ -25,7 +25,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Modern phantasy | Robots | 2 | 1/1/0/0/0 | 1/0/0/0/0 | 0/1/0/0/0 | 1/1/0/0/0 |
 | Modern phantasy | Modern | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
-|  | **Total** | 453 | 176/120/88/44/25 | 176/54/43/22/11 | 0/66/45/22/14 | 70/91/64/40/25 |
+|  | **Total** | 457 | 176/120/88/44/29 | 176/54/43/22/14 | 0/66/45/22/15 | 70/91/64/40/29 |
 
 ## Samouraïs : liste exhaustive (84 cartes)
 
@@ -260,7 +260,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Izanami, la reine du Yomi | créature | 6 | 40/100 | Général | A | Début de tour : ramène une carte du cimetière ([skeleton]) sur le plateau. | **hors decks** |
 | L'appel d'Enma | sort | 6 | - |  | S | Se joue n'importe où. ramène 7 cartes du cimetière ([skeleton]) sur le plateau, tous les alliés [skeleton] : +10⚔ +10♥. | **hors decks** |
 
-## Démons : liste exhaustive (86 cartes)
+## Démons : liste exhaustive (90 cartes)
 
 | Carte | Type | Coût | ATQ/PV | Grade | Tier | Effet | Decks |
 |---|---|---|---|---|---|---|---|
@@ -298,6 +298,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Zepar, l'affamé | créature | 2 | 20/20 | Lieutenant | B | Passif : elle-même : +2 par carte sacrifiée depuis le début du duel ⚔ +2 par carte sacrifiée depuis le début du duel ♥. | **hors decks** |
 | Alchimiste du dernier souffle | créature | 3 | 16/22 | Lieutenant | C | À sa mort : soigne ton Général de 100 % de ses PV max, soigne tous les alliés de 10. | GALL, LEVIA |
 | Autel des oublis | bâtiment | 3 | 0/14 |  | A | Début de tour : l'adversaire défausse 1 carte(s) au hasard. | **hors decks** |
+| Banqueroute | sort | 3 | - |  | S | Se joue n'importe où. l'adversaire défausse toute sa main, puis repioche autant de cartes. | **hors decks** |
 | Bûcher des damnés | bâtiment | 3 | 0/16 |  | B | Quand tu sacrifies une carte : 15 dégâts à un ennemi au hasard (Roi inclus). | **hors decks** |
 | Cerbère des archives | créature | 3 | 30/34 |  | C | Quand l'adversaire défausse une carte : elle-même : +5⚔ +5♥. | **hors decks** |
 | Chat démon de Sylfur | créature | 3 | 10/10 | Colonel | C |  | **hors decks** |
@@ -322,6 +323,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Gardien du cimetière | créature | 4 | 10/50 | Colonel | C | Passif : les effets « À sa mort » des cartes alliées s'activent 2 fois. | **hors decks** |
 | Infirmière des ombres | créature | 4 | 12/24 | Colonel | C | Début de tour : soigne l'allié le plus blessé de 5. | LILI |
 | Le Grand Œuvre | créature | 4 | 28/40 | Colonel | C | Début de tour : un allié à PV pleins [demon] : +6⚔ +6♥. | GALL |
+| Méphisto, le marchand de contrats | créature | 4 | 40/70 | Colonel | S | Quand tu sacrifies une carte : pioche 2. | **hors decks** |
 | Rituel de sang | sort | 4 | - |  | A | Cible : un allié. 100 % de l'attaque de ta carte choisie dégâts à tous les ennemis, détruit la cible. | **hors decks** |
 | Ronove, le fossoyeur | créature | 4 | 28/52 | Colonel | B | Début de tour : ramène une carte du cimetière ([demon] coût ≤ 3) sur le plateau. | **hors decks** |
 | Seigneur des cendres | créature | 4 | 24/36 |  | B | À sa mort : ramène une carte du cimetière ([demon], elle-même exclue) sur le plateau, 15 dégâts à un ennemi au hasard (Roi inclus). | **hors decks** |
@@ -329,6 +331,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Vassago, le pilleur d'âmes | créature | 4 | 30/50 | Colonel | C | Quand un allié meurt (cartes [demon]) (une fois par tour) : pioche 1. | **hors decks** |
 | Abyssia, la marée d'ombre | créature | 5 | 22/60 | Général | B | Quand un allié est soigné (cartes [demon]) (une fois par tour) : invoque Diablotin. | LEVIA |
 | Baal, le sacrificateur | créature | 5 | 28/70 | Général | B | Depuis le deck · Quand tu sacrifies une carte : invoque 2 Diablotin. | **hors decks** |
+| Béhémoth, le colosse | créature | 5 | 70/110 |  | S | À sa mort : 30 dégâts à tous les ennemis, ramène 2 cartes du cimetière ([demon], elle-même exclue) sur le plateau. | **hors decks** |
 | Bélial, le dormeur | créature | 5 | 25/110 | Général | A | Début de tour : tous les ennemis : perd 20 % de son attaque. | **hors decks** |
 | Grand Sabbat | sort | 5 | - |  | A | Se joue n'importe où. ramène 3 cartes du cimetière ([demon]) sur le plateau, tous les alliés [demon] : +5⚔ +5♥. | **hors decks** |
 | Héliodor, l'astronome alchimiste | créature | 5 | 38/105 | Général | B | Passif : tous les alliés [demon] à PV pleins : +10⚔, tous les alliés [demon] : +5♥. | GALL |
@@ -345,6 +348,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Démon invocateur dément | créature | 6 | 17/50 |  | D | Début de tour : invoque Chien démon. | dépt:Sylfur, le démon alchimiste, GALL, LEVIA, LILI |
 | Kikth, la dévoreuse de cartes | créature | 6 | 40/90 | Général | S | Début de tour : l'adversaire défausse 1 carte(s) au hasard. Depuis le deck · Quand l'adversaire défausse une carte : 8 dégâts à le Roi adverse. | **hors decks** |
 | Léviathan, le serpent jaloux | créature | 6 | 40/100 | Général | A | Quand un ennemi meurt : elle-même : +8⚔ +8♥. | **hors decks** |
+| Pacte du Prince | sort | 6 | - |  | S | Se joue n'importe où. pose gratuitement au hasard une carte de ta pioche ([demon]), pose gratuitement au hasard une carte de ta pioche ([demon]), pose gratuitement au hasard une carte de ta pioche ([demon]), pose gratuitement au hasard une carte de ta pioche ([demon]). | **hors decks** |
 | Satan, l'incendie | créature | 6 | 60/80 | Général | S | Quand ton Roi est touché : elle-même : +10⚔, tous les alliés [demon] : +10⚔, attaque une seconde fois. | **hors decks** |
 | Seigneur démon | créature | 6 | 64/46 |  | D | Quand ton Roi est touché : elle-même : +10⚔. | **hors decks** |
 | Asmodée, le vide | créature | 7 | 60/80 | Général | B | Depuis le deck · Quand ta pioche est vide (au lieu de perdre 10 PV) : tu gagnes la partie. | **hors decks** |

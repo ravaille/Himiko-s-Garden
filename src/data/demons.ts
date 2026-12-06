@@ -142,10 +142,26 @@ export const HELLGATE = building("dm-hellgate", "Porte des Enfers", 5, 40, [
   { on: "passive", do: [{ kind: "grantKeyword", to: "allies", where: { ...demonFilter, maxCost: 1 }, keyword: "haste" }] },
 ]);
 
+// ------------------------------------------------------------------ more S (Romain's picks)
+/** Tier S at cost 3: the opponent throws away the whole hand and draws as many cards back (every discard effect fires for each card). */
+export const BANKRUPTCY = spell("dm-bankruptcy", "Banqueroute", 3, { do: [{ kind: "discard", count: "all", redraw: true }] });
+/** Tier S: only the drawing half of the first idea (Romain: too much discard already). */
+export const MEPHISTO = demon("dm-mephisto", "Méphisto, le marchand de contrats", 4, 40, 70, "strategist", {
+  rank: "colonel",
+  effects: [{ on: "sacrifice", do: [{ kind: "draw", count: 2 }] }],
+});
+export const BEHEMOTH = demon("dm-behemoth", "Béhémoth, le colosse", 5, 70, 110, "brave", {
+  effects: [{ on: "death", do: [{ kind: "damage", to: "enemies", amount: 30 }, { kind: "reviveFromGraveyard", filter: demonFilter, count: 2, notSelf: true }] }],
+});
+export const PRINCE_PACT = spell("dm-prince-pact", "Pacte du Prince", 6, {
+  do: Array.from({ length: 4 }, () => ({ kind: "freePlay" as const, filter: demonFilter })),
+});
+
 export const DEMON_EXTRA_CARDS: CardDef[] = [
   LUCIFER, SATAN, BELZEBUTH, MAMMON, LEVIATHAN, BELIAL, KIKTH,
   DREAM_THIEF, PICKPOCKET, ARCHIVE_CERBERUS, EMPTY_HAND, NIGHTMARE, ALTAR_OF_OBLIVION, POSSESSED, GARGOYLE, ASH_PACT, BRAZIER, SOUL_MERCHANT, HELLHOUND, INSATIABLE_HUNGER,
   MORGUL, NYX, OSE, VASSAGO, GAAP, FURFUR,
   PYRE_OF_THE_DAMNED, BLOOD_RITUAL, ECHO_OF_THE_DAMNED, LORD_OF_ASHES, BAAL, ASTAROTH, MARBAS, RONOVE, ZEPAR,
   MOLOCH, DANTALION, GRAND_SABBAT, HELLGATE,
+  BANKRUPTCY, MEPHISTO, BEHEMOTH, PRINCE_PACT,
 ];
