@@ -44,7 +44,7 @@ export const BONE_CALL = spell("sk-bone-call", "Appel des os", 3, { do: [{ kind:
 export const BONE_PACT = spell("sk-bone-pact", "Pacte d'os", 1, { target: "allyUnit", filter: skeletonFilter, do: [{ kind: "destroy", to: "chosen" }, { kind: "draw", count: 2 }] });
 export const BONE_STORM = spell("sk-bone-storm", "Tempête d'os", 3, { do: [{ kind: "damage", to: "enemies", amount: 12 }] });
 export const OSSUARY = building("sk-ossuary", "Ossuaire", 3, 20, [{ on: "allyDeath", oncePerTurn: true, subject: skeletonFilter, do: [{ kind: "draw", count: 1 }] }]);
-export const MAGE_CHAPEL = building("sk-mage-chapel", "Chapelle des mages", 3, 15, [{ on: "turnStart", every: 2, do: [{ kind: "summon", card: SK_MAGE }] }]);
+export const MAGE_CHAPEL = building("sk-mage-chapel", "Chapelle des mages", 3, 15, [{ on: "turnStart", if: [{ of: { of: "slotFree" }, op: "==", value: 1 }], do: [{ kind: "summon", card: SK_MAGE, onSlot: true }] }]);
 
 // ------------------------------------------------------------------ lot 1: tier C, ranked
 export const DOR_GUL = skel("sk-dor-gul", "Dor Gul, le sergent d'os", 2, 20, 20, "brave", { rank: "lieutenant", effects: [{ on: "play", do: [{ kind: "summon", card: SK_WARRIOR, count: 2 }] }] });

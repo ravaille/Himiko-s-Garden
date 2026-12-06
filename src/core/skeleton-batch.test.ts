@@ -108,7 +108,7 @@ describe("skeleton batch 1 (D and C)", () => {
     expect(count(s, SK_WARRIOR.id)).toBe(2);
     expect(s.players[0].deck.length).toBe(deck - 2);
   });
-  it("the Ossuary draws once per turn when a skeleton of yours dies; the Chapel summons a mage every 2 turns", () => {
+  it("the Ossuary draws once per turn when a skeleton of yours dies; the Chapel summons a mage on its slot each turn when it is empty", () => {
     const s = game();
     s.players[0].buildings[0] = { uid: 71, def: S.OSSUARY, hp: 20, maxHp: 20 };
     summonUnit(s, 0, S.SK_SAPPER, 2);
@@ -121,11 +121,19 @@ describe("skeleton batch 1 (D and C)", () => {
     expect(deck - s.players[0].deck.length).toBe(1);
     const t = game();
     t.players[0].buildings[0] = { uid: 72, def: S.MAGE_CHAPEL, hp: 15, maxHp: 15 };
-    for (let i = 0; i < 4; i++) {
-      endTurn(t);
-      beginTurn(t);
-    }
-    expect(count(t, SK_MAGE.id)).toBe(1); // fires on the building's 2nd own turn only (age 2, 4...)
+    endTurn(t);
+    beginTurn(t);
+    endTurn(t);
+    beginTurn(t);
+    expect(t.players[0].board[0]?.def.id).toBe(SK_MAGE.id); // its slot was empty: a mage appears on it
+    const u = game();
+    u.players[0].buildings[0] = { uid: 73, def: S.MAGE_CHAPEL, hp: 15, maxHp: 15 };
+    summonUnit(u, 0, S.SK_SAPPER, 0);
+    endTurn(u);
+    beginTurn(u);
+    endTurn(u);
+    beginTurn(u);
+    expect(count(u, SK_MAGE.id)).toBe(0); // the slot is taken: nothing
   });
   it("Dor Gul calls two warriors, Gor Tal one each turn, Vor Zan one when hit", () => {
     const s = game();

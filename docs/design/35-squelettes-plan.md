@@ -122,7 +122,7 @@ _Proposition initiale :_
 | 18 | **Pacte d'os** (sort) | 1 | - | - | Détruit un de tes squelettes, pioche 2 | sacrifice |
 | 19 | **Tempête d'os** (sort) | 3 | - | - | 12 dégâts à tous les ennemis | zone |
 | 20 | **Ossuaire** (bâtiment 0/20) | 3 | - | - | Une fois par tour, quand un squelette allié meurt : pioche 1 | sacrifice |
-| 21 | **Chapelle des mages** (bâtiment 0/15) | 3 | - | - | Tous les 2 tours : invoque un Squelette mage | mages |
+| 21 | **Chapelle des mages** (bâtiment 0/15) | 3 | - | - | Chaque tour, si sa case est vide : invoque un Squelette mage dessus (changé par Romain : « tous les 2 tours » remplacé) | mages |
 
 ### 9 cartes C gradées
 | # | Carte | Grade | Coût | ATQ/PV | Personnalité | Effet | Axe |
@@ -140,3 +140,24 @@ _Proposition initiale :_
 Noms vérifiés contre [LISTE-DES-CARTES.md](../LISTE-DES-CARTES.md) (« Colosse », « Crypte » et « Offrande » existent : j'ai évité ces noms). Résultat si validé : Squelettes 53 cartes, D 21, C 28 (14/14), B 4.
 
 Résultat : 25 cartes ajoutées (8 D, 10 C non gradées, 6 C gradées, 1 B). Squelettes = 48 cartes. Les cartes C supprimées ou non faites laissent des places à reprendre dans les lots suivants (C non gradés : 11 sur 14 visés, C gradés : 11 sur 14).
+
+## Lot 2 : 15 B (🟡 proposition du 2026-12-06)
+Départ : 5 B (Xol Tol Ok, Éclair nécrotique, Moisson funèbre, Linceul d'os, Ulm Kar). Avec ce lot : 20 B, 10 gradés et 10 non gradés. Moteur à ajouter : action `reviveFromGraveyard` (ramène des squelettes du cimetière avec tous leurs PV) et vol de vie temporaire pour les mages.
+
+| # | Carte | Grade | Coût | ATQ/PV | Personnalité | Effet | Axe |
+|---|---|---|---|---|---|---|---|
+| 1 | **Rappel des morts** (sort) | - | 3 | - | - | Ramène 2 squelettes du cimetière sur le plateau (au hasard, tous leurs PV) | mort |
+| 2 | **Banquet des morts** (sort) | - | 4 | - | - | Invoque un Squelette mage, pioche 2, tes mages gagnent le vol de vie jusqu'à la fin du tour | mages |
+| 3 | **Tourbillon d'os** (sort) | - | 4 | - | - | 16 dégâts à tous les ennemis, pioche 1 | zone |
+| 4 | **Autel d'os** (bâtiment 0/25) | - | 2 | - | - | Quand un squelette allié meurt : 10 dégâts à une carte ennemie ou au roi ennemi au hasard | sacrifice |
+| 5 | **Chevalier d'os** | - | 4 | 36/44 | Brave | Revient 1 fois avec tous ses PV | mort |
+| 6 | **Cavalier de la tombe** | - | 3 | 38/26 | Brave | Célérité | nuée |
+| 7 | **Nécromancien novice** | - | 2 | 16/24 | Stratège | À la pose : ramène un squelette du cimetière | mort |
+| 8 | **Rok Zul, le roi des os** | Général | 5 | 30/85 | Stratège | Les squelettes alliés gagnent +2 ATQ par autre squelette allié. Début de tour : invoque un Squelette guerrier | nuée |
+| 9 | **Sil Nor, l'élève de Xol** | Lieutenant | 2 | 18/26 | Stratège | Chaque fois que tu lances un sort : tes mages gagnent +3 ATQ pour de bon | mages |
+| 10 | **Mor Kai, le chevalier déchu** | Lieutenant | 3 | 32/38 | Brave | Revient 1 fois. À sa mort : pioche 1 | mort |
+| 11 | **Hek Dor, le maçon d'os** | Lieutenant | 2 | 20/28 | Défensif | À la pose : crée une Tour d'os en main | bâtiments |
+| 12 | **Pol Rak, le chef de meute** | Lieutenant | 2 | 22/24 | Brave | Début de tour : les squelettes voisins gagnent +4 ATQ pour de bon | nuée |
+| 13 | **Ixa Mor, la reine des liches** | Colonel | 5 | 28/60 | Stratège | Une fois par tour, quand tu lances un sort : ramène un squelette du cimetière | mages / mort |
+| 14 | **Dak Mol, le maître des cryptes** | Colonel | 4 | 24/58 | Défensif | Les squelettes alliés gagnent +6 ATQ par bâtiment allié | bâtiments |
+| 15 | **Vel Tur, la faucheuse** | Colonel | 4 | 30/48 | Rancunier | Une fois par tour, quand une carte ennemie meurt : invoque un Squelette guerrier | nuée |
