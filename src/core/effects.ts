@@ -115,6 +115,7 @@ function matchesFilter(def: CardDef, types: string[], f?: CardFilter): boolean {
   if (!f) return true;
   if (f.race && def.race !== f.race) return false;
   if (f.type && !types.includes(f.type)) return false;
+  if (f.types && !f.types.some((t) => types.includes(t))) return false;
   if (f.rank && def.rank !== f.rank) return false;
   if (f.personality && def.personality !== f.personality) return false;
   if (f.minCost !== undefined && def.cost < f.minCost) return false;
@@ -415,7 +416,8 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
           card = action.cycle[(c.unit.cycle ?? 0) % action.cycle.length];
           c.unit.cycle = (c.unit.cycle ?? 0) + 1;
         }
-        summonUnit(state, c.side, card, action.onSlot ? c.slot : undefined);
+        const made = summonUnit(state, c.side, card, action.onSlot ? c.slot : undefined);
+        if (made && made.def === card) made.summoned = true;
       }
       return;
     case "triggerDeath":
@@ -522,7 +524,7 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       const p = state.players[c.side];
       for (let i = 0, count = action.count === undefined ? 1 : n(action.count); i < count && state.winner === null; i++) {
         const free = SUMMON_ORDER.some((s) => !p.board[s]);
-        const options = p.graveyard.flatMap((d, j) => ((!d.kind || d.kind === "creature") && cardMatches(d, action.filter) ? [j] : []));
+        const options = p.graveyard.flatMap((d, j) => ((!d.kind || d.kind === "creature") && !d.token && cardMatches(d, action.filter) ? [j] : []));
         if (!free || !options.length) break;
         const [def] = p.graveyard.splice(options[Math.floor(nextRandom(state) * options.length)], 1);
         summonUnit(state, c.side, def);
@@ -539,7 +541,8 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
         const free = action.mirror && c.slot >= 0 && !state.players[c.side].board[mirror];
         // The copy does not duplicate again: every effect of it that duplicates (on play, on a spell...) is removed.
         const copy: CardDef = { ...c.def, effects: c.def.effects?.filter((e) => !e.do.some((a) => a.kind === "duplicate")) };
-        summonUnit(state, c.side, copy, free ? mirror : undefined);
+        const made = summonUnit(state, c.side, copy, free ? mirror : undefined);
+        if (made && made.def === copy) made.summoned = true;
       }
       return;
     case "echo":

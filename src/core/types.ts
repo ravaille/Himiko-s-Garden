@@ -135,6 +135,8 @@ export interface CardFilter {
   race?: Race;
   /** Counts cards that have this type, including types granted by auras. */
   type?: string;
+  /** Counts cards that have at least one of these types. */
+  types?: string[];
   rank?: Rank;
   /** Only cards of this personality (e.g. the assassins). */
   personality?: Personality;
@@ -379,6 +381,8 @@ export interface Unit {
   cycle?: number;
   /** Revivals left. */
   revives?: number;
+  /** Summoned by an effect (a token): it goes to the graveyard marked as a token and cannot be raised from it. */
+  summoned?: boolean;
   /** Has Lifesteal during this state.turn (see "grantLifestealTurn"). */
   lifestealTurn?: number;
   fired?: Record<number, number>;

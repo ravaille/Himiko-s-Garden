@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SK_GUARDIAN, SK_MAGE, SK_WARRIOR } from "../data/archetypes";
+import { DM_IMP, SK_GUARDIAN, SK_MAGE, SK_WARRIOR } from "../data/archetypes";
 import { COLLECTION } from "../data/collection";
 import { archetypeOf } from "../data/sets";
 import * as S from "../data/skeletons";
@@ -24,7 +24,7 @@ const cast = (s: GameState, c: CardDef) => {
 
 describe("skeleton batch 1 (D and C)", () => {
   it("25 new cards, all in the collection and all skeletons; tiers D, C and B", () => {
-    expect(S.SKELETON_EXTRA_CARDS).toHaveLength(48);
+    expect(S.SKELETON_EXTRA_CARDS).toHaveLength(54);
     const d = [S.GRINNING_SKULL, S.SK_FOOTMAN, S.SK_SAPPER, S.SK_LOOTER, S.SK_HALBERDIER, S.RIB_SHARDS, S.GRAVE_DIGGING, S.CHARNEL];
     const c = [S.GRAVEYARD_ACOLYTE, S.BATTLE_MAGE, S.TENACIOUS_SKELETON, S.CHARNEL_GUARD, S.SK_MARTYR, S.BONE_CALL, S.BONE_PACT, S.BONE_STORM, S.OSSUARY, S.MAGE_CHAPEL, S.DOR_GUL, S.MAL_EK, S.TUK_REM, S.VOR_ZAN, S.ASH_UL, S.GOR_TAL];
     for (const x of S.SKELETON_EXTRA_CARDS) expect(archetypeOf(COLLECTION.find((y) => y.id === x.id)!)?.label, x.name).toBe("Squelettes");
@@ -358,5 +358,85 @@ describe("skeleton batch 3 (A, and Mara Ul in S)", () => {
     const king = t.players[1].kingHp;
     cast(t, S.GRAVE_DIGGING);
     expect(king - t.players[1].kingHp).toBe(20); // the mage's 10 happens twice
+  });
+});
+
+describe("skeleton batch 4 (S, and two A officers)", () => {
+  const tier = (c: CardDef) => tierOf(COLLECTION.find((y) => y.id === c.id)!);
+  it("tiers: four S, two A; Enma is a General", () => {
+    for (const x of [S.ENMA, S.ENMA_CALL, S.RESTLESS_SKELETON, S.BONE_CATHEDRAL]) expect(tier(x), x.name).toBe("S");
+    expect([tier(S.GUI_ROK), tier(S.HOL_ZAN)]).toEqual(["A", "A"]);
+    expect([S.ENMA.rank, S.GUI_ROK.rank, S.HOL_ZAN.rank]).toEqual(["general", "lieutenant", "colonel"]);
+    expect(S.BONE_CATHEDRAL.cost).toBe(4);
+    expect(S.BONE_CATHEDRAL.hp).toBe(35);
+  });
+  it("Enma (from the deck): skeletons and demons send 10 damage and draw when they die", () => {
+    const deck = [S.ENMA, ...Array.from({ length: 39 }, () => S.SK_SAPPER)];
+    const killOn3 = (def: CardDef) => {
+      const s = newGame([deck, filler], 5);
+      beginTurn(s);
+      s.players[0].turnsPlayed = 5;
+      summonUnit(s, 0, def, 3);
+      summonUnit(s, 1, plain("killer", 999, 999), 3)!.deployedOn = 1;
+      const king = s.players[1].kingHp;
+      const cards = s.players[0].deck.length;
+      s.players[1].turnsPlayed = 5;
+      s.current = 1;
+      actionPhase(s);
+      return { dmg: king - s.players[1].kingHp, drawn: cards - s.players[0].deck.length };
+    };
+    expect(killOn3(S.SK_SAPPER)).toEqual({ dmg: 10, drawn: 1 });
+    expect(killOn3(DM_IMP)).toEqual({ dmg: 10, drawn: 1 });
+    expect(killOn3(plain("human", 1, 1))).toEqual({ dmg: 0, drawn: 0 });
+  });
+  it("L'appel d'Enma raises up to 7 skeletons (not the tokens) and gives every skeleton +10/+10", () => {
+    const s = game();
+    const real = { ...S.SK_SAPPER };
+    s.players[0].graveyard = [real, { ...S.SK_LOOTER, token: true }, real];
+    summonUnit(s, 0, S.SK_HALBERDIER, 0);
+    const old = s.players[0].board[0]!;
+    cast(s, S.ENMA_CALL);
+    expect(count(s, S.SK_SAPPER.id)).toBe(2);
+    expect(count(s, S.SK_LOOTER.id)).toBe(0);
+    expect(old.attack).toBe(S.SK_HALBERDIER.attack + 10);
+    const sapper = s.players[0].board.find((u) => u?.def.id === S.SK_SAPPER.id)!;
+    expect(sapper.maxHp).toBe(S.SK_SAPPER.hp + 10);
+  });
+  it("a summoned skeleton goes to the graveyard as a token and cannot be raised", () => {
+    const s = game();
+    cast(s, S.BONE_CALL);
+    for (let i = 0; i < 7; i++) s.players[0].board[i] && ((s.players[0].board[i]!.hp = 1), 0);
+    summonUnit(s, 1, plain("killer", 999, 999), 3)!.deployedOn = 1;
+    s.players[1].turnsPlayed = 5;
+    s.current = 1;
+    actionPhase(s);
+    expect(s.players[0].graveyard.some((d) => d.id === SK_WARRIOR.id && d.token)).toBe(true);
+    s.current = 0;
+    s.players[0].energy = 20;
+    cast(s, S.RECALL_OF_THE_DEAD);
+    expect(count(s, SK_WARRIOR.id)).toBe(2); // only the killed one could come back, and it is a token: the 2 survivors are all there is
+  });
+  it("the restless skeleton comes back 3 times; the Cathedral calls a mage and draws each turn; Gui Rok draws on each enemy death; Hol Zan heals 5 per draw", () => {
+    expect(S.RESTLESS_SKELETON.keywords?.revive).toBe(3);
+    const s = game();
+    s.players[0].buildings[0] = { uid: 78, def: S.BONE_CATHEDRAL, hp: 35, maxHp: 35 };
+    endTurn(s);
+    beginTurn(s);
+    endTurn(s);
+    beginTurn(s);
+    expect(count(s, SK_MAGE.id)).toBeGreaterThanOrEqual(1);
+    const t = game();
+    summonUnit(t, 0, S.GUI_ROK, 0);
+    summonUnit(t, 1, plain("a", 1, 5), 2);
+    summonUnit(t, 1, plain("b", 1, 5), 4);
+    const deck = t.players[0].deck.length;
+    cast(t, S.RIB_SHARDS);
+    expect(deck - t.players[0].deck.length).toBe(2); // no once-per-turn limit
+    const u = game();
+    summonUnit(u, 0, S.HOL_ZAN, 0);
+    u.players[0].kingHp -= 30;
+    const hp = u.players[0].kingHp;
+    cast(u, S.GRAVE_DIGGING);
+    expect(u.players[0].kingHp).toBe(hp + 5);
   });
 });

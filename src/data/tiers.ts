@@ -156,6 +156,12 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "sk-ono-kur": "A",
   "gen-zhen-kor": "A",
   "sk-mara-ul": "S",
+  "gen-enma": "S",
+  "sk-enma-call": "S",
+  "sk-restless": "S",
+  "sk-cathedral": "S",
+  "sk-gui-rok": "A",
+  "sk-hol-zan": "A",
   "gen-jiraiya": "S", // toad sage: gadgets every turn, a toad per Shuriken, a big toad per Kunai
   "ni-sasuke": "S", // 35/30 at 2 energy with haste and a dodge
   "ni-black-widow": "A",

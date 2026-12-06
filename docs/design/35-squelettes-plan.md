@@ -188,14 +188,21 @@ Plusieurs cartes autour de la pioche (demande de Romain). Départ : 0 A. Avec ce
 
 Résultat : Squelettes = 71 cartes, D/C/B/A/S = 21/22/19/8/1. A : 5 non gradés, 3 gradés (Izanami, Zhen Kor, Ono Kur). Liste exhaustive : [INVENTAIRE-CARTES.md](../INVENTAIRE-CARTES.md).
 
-## Lot 4 : 4 S et 2 A gradés (🟡 proposition du 2026-12-06)
+## Lot 4 : 4 S et 2 A gradés (✅ validé et implémenté le 2026-12-06)
+
+Retours de Romain : **Enma** marche aussi avec les **Démons** (les squelettes et les démons du deck) et sera joué par TermingYinator (**pas encore ajouté à son deck**) ; « Le grand réveil » devient **L'appel d'Enma** et **exclut les jetons** ; **Cathédrale d'os** à 4 énergie et 35 PV ; **Gui Rok** sans limite par tour ; Hol Zan validé.
+
+Règle de moteur : une carte invoquée par un effet est un **jeton** : à sa mort elle va au cimetière marquée jeton et aucun effet « ramène du cimetière » ne peut la relever. Filtre `types` (l'un ou l'autre de ces types).
+
 Départ : 1 S (Mara Ul), 8 A. Avec ce lot : 5 S (2 gradés, 3 non gradés) et 10 A (5 gradés, 5 non gradés). Les deux A gradés remplacent Kor Vash (facultatifs).
 
 | Tier | Carte | Grade | Coût | ATQ/PV | Personnalité | Effet |
 |---|---|---|---|---|---|---|
 | S | **Enma, le juge des squelettes** | Général | 6 | 45/110 | Défensif | Depuis le deck : chaque squelette allié, à sa mort, inflige 10 dégâts à une carte ennemie ou au roi ennemi au hasard et te fait piocher 1 |
-| S | **Le grand réveil** (sort) | - | 6 | - | - | Ramène tous les squelettes du cimetière (autant que de cases libres) ; tous tes squelettes gagnent +10 ATQ et +10 PV |
+| S | **L'appel d'Enma** (sort) | - | 6 | - | - | Ramène tous les squelettes du cimetière (autant que de cases libres) ; tous tes squelettes gagnent +10 ATQ et +10 PV |
 | S | **Squelette sans repos** | - | 2 | 32/32 | Brave | Revient 3 fois avec tous ses PV |
-| S | **Cathédrale d'os** (bâtiment 0/50) | - | 5 | - | - | Début de tour : invoque un Squelette mage et pioche 1 |
-| A | **Gui Rok, le chasseur d'âmes** | Lieutenant | 2 | 28/26 | Rancunier | Une fois par tour, quand une carte ennemie meurt : pioche 1 |
+| S | **Cathédrale d'os** (bâtiment 0/35) | - | 4 | - | - | Début de tour : invoque un Squelette mage et pioche 1 |
+| A | **Gui Rok, le chasseur d'âmes** | Lieutenant | 2 | 28/26 | Rancunier | Quand une carte ennemie meurt : pioche 1 |
 | A | **Hol Zan, l'oracle des tombes** | Colonel | 4 | 28/54 | Défensif | Chaque fois que tu pioches : soigne ton roi de 5 |
+
+Résultat : **Squelettes = 77 cartes** (D/C/B/A/S = 21/22/19/10/5), archétype **validé** par Romain (« close enough », on verra avec les retours des testeurs). Idée à reprendre à la fin, avec l'équilibrage : beaucoup d'effets sont cloisonnés à leur archétype ; il faudrait des cartes moins cloisonnées.

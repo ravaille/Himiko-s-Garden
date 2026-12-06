@@ -519,7 +519,7 @@ export function hurtUnit(
     p.board[slot] = null;
     // Revive: only combat or the owner's own effects (a sacrifice) count; the enemy must use effects to kill for good.
     const revives = (unit.revives ?? 0) > 0 && (viaEffect === undefined || viaEffect === side);
-    if (!revives) p.graveyard.push(unit.def);
+    if (!revives) p.graveyard.push(unit.summoned ? { ...unit.def, token: true } : unit.def);
     emit(state, { type: "died", side, slot, uid: unit.uid, card: unit.def, unit, killerUid: viaEffect === undefined ? (source?.uid ?? null) : null });
     if (revives) {
       if (p.board[slot] === null && state.winner === null) {
@@ -528,7 +528,7 @@ export function hurtUnit(
         unit.touchedBy = [];
         unit.lastAttackerUid = null;
         p.board[slot] = unit;
-      } else p.graveyard.push(unit.def);
+      } else p.graveyard.push(unit.summoned ? { ...unit.def, token: true } : unit.def);
     }
   }
   return { before, killed };

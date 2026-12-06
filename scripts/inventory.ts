@@ -67,3 +67,4 @@ function detail(label: string): void {
 detail("Samouraïs");
 detail("Ninjas");
 detail("Squelettes");
+detail("Démons");

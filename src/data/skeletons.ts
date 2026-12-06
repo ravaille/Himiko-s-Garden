@@ -144,6 +144,26 @@ export const MARA_UL = skel("sk-mara-ul", "Mara Ul, la mère des mages", 5, 30, 
   effects: [{ on: "passive", do: [{ kind: "echo", on: "spell", where: { type: "mage" } }] }],
 });
 
+// ------------------------------------------------------------------ lot 4: tier S (and two A officers)
+/** General S, also a Demon card: from the deck, every skeleton or demon of its owner sends 10 damage at a random enemy and draws a card when it dies. */
+export const ENMA = skel("gen-enma", "Enma, le juge des squelettes", 6, 45, 110, "defensive", {
+  rank: "general",
+  effects: [
+    {
+      on: "passive",
+      zone: "deck",
+      do: [{ kind: "grantEffect", where: { types: ["skeleton", "demon"] }, effect: { on: "death", do: [{ kind: "damage", to: "randomEnemyAny", amount: 10 }, { kind: "draw", count: 1 }] } }],
+    },
+  ],
+});
+export const ENMA_CALL = spell("sk-enma-call", "L'appel d'Enma", 6, {
+  do: [{ kind: "reviveFromGraveyard", filter: skeletonFilter, count: 7 }, { kind: "buff", to: "allies", where: skeletonFilter, attack: 10, hp: 10 }],
+});
+export const RESTLESS_SKELETON = skel("sk-restless", "Squelette sans repos", 2, 32, 32, "brave", { kw: { revive: 3 } });
+export const BONE_CATHEDRAL = building("sk-cathedral", "Cathédrale d'os", 4, 35, [{ on: "turnStart", do: [{ kind: "summon", card: SK_MAGE }, { kind: "draw", count: 1 }] }]);
+export const GUI_ROK = skel("sk-gui-rok", "Gui Rok, le chasseur d'âmes", 2, 28, 26, "vengeful", { rank: "lieutenant", effects: [{ on: "enemyDeath", do: [{ kind: "draw", count: 1 }] }] });
+export const HOL_ZAN = skel("sk-hol-zan", "Hol Zan, l'oracle des tombes", 4, 28, 54, "defensive", { rank: "colonel", effects: [{ on: "draw", do: [{ kind: "heal", to: "ownKing", amount: 5 }] }] });
+
 export const SKELETON_EXTRA_CARDS: CardDef[] = [
   GRINNING_SKULL, SK_FOOTMAN, SK_SAPPER, SK_LOOTER, SK_HALBERDIER, RIB_SHARDS, GRAVE_DIGGING, CHARNEL,
   GRAVEYARD_ACOLYTE, BATTLE_MAGE, TENACIOUS_SKELETON, CHARNEL_GUARD, SK_MARTYR, BONE_CALL, BONE_PACT, BONE_STORM, OSSUARY, MAGE_CHAPEL,
@@ -151,4 +171,5 @@ export const SKELETON_EXTRA_CARDS: CardDef[] = [
   RECALL_OF_THE_DEAD, BANQUET_OF_THE_DEAD, BONE_WHIRLWIND, BONE_ALTAR, BONE_KNIGHT, GRAVE_RIDER, NOVICE_NECROMANCER,
   ROK_ZUL, SIL_NOR, MOR_KAI, HEK_DOR, IXA_MOR, DAK_MOL, VEL_TUR,
   BONE_GRIMOIRE, SKELETON_TIDE, MASS_NECROMANCY, GASHADOKURO, BONE_COPYIST, IZANAMI, ONO_KUR, ZHEN_KOR, MARA_UL,
+  ENMA, ENMA_CALL, RESTLESS_SKELETON, BONE_CATHEDRAL, GUI_ROK, HOL_ZAN,
 ];
