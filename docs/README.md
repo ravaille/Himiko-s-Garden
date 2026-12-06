@@ -29,7 +29,7 @@
 | [design/24-tutoriel-premier-duel.md](design/24-tutoriel-premier-duel.md) | Tutoriel guidé du premier duel | ✅ premier jet |
 | [design/25-lisibilite-des-combats.md](design/25-lisibilite-des-combats.md) | Combats lisibles : rejeu synchronisé, flèches « qui frappe qui » | ✅ premier jet |
 | [design/26-storyboard-ligue-et-organisations.md](design/26-storyboard-ligue-et-organisations.md) | Storyboard : 3 organisations, ligue département → monde, chronologie | 📝 décidé, pas codé |
-| [design/27-todo-personnages-et-decks.md](design/27-todo-personnages-et-decks.md) | TODO des personnages, decks et cartes à valider un par un | 🟡 en cours |
+| [design/27-todo-personnages-et-decks.md](design/27-todo-personnages-et-decks.md) | TODO des personnages, decks et cartes à valider un par un | ✅ validé (94 cartes) |
 | [design/28-decks-des-champions.md](design/28-decks-des-champions.md) | Decks des champions validés (Lucius Confu : Kōshi) | ✅ premier champion codé |
 | [design/29-acte-1-experience-de-jeu.md](design/29-acte-1-experience-de-jeu.md) | Acte 1 : maps, quêtes secondaires, transports, pêche (préceptes de Romain) | 📝 idées en vrac, à trier |
 | [design/30-acte-1-plan-de-la-carte.md](design/30-acte-1-plan-de-la-carte.md) | Acte 1 : schéma de la carte, écrans, trams, déroulement | 🟡 proposition de Claude |
@@ -46,7 +46,7 @@
 | [design/33-ronins-plan-et-lot-1.md](design/33-ronins-plan-et-lot-1.md) | Ronins : plan de complétion et lot 1 (C) | ✅ lot 1 implémenté |
 | [design/34-ninjas-plan-et-lot-1.md](design/34-ninjas-plan-et-lot-1.md) | Ninjas : plan de complétion et lot 1 (D et C) | ✅ lot 1 implémenté |
 | [design/35-squelettes-plan.md](design/35-squelettes-plan.md) | Squelettes : état des lieux et plan de complétion | ✅ validé (77 cartes) |
-| [design/36-demons-plan.md](design/36-demons-plan.md) | Démons : état des lieux, 7 péchés, défausse (Kikth), plan | 🟡 en cours |
+| [design/36-demons-plan.md](design/36-demons-plan.md) | Démons : état des lieux, 7 péchés, défausse (Kikth), plan | ✅ validé (94 cartes) |
 | [GLOSSARY.md](GLOSSARY.md) | Vocabulaire du jeu (termes FR/EN) | 🟡 à remplir |
 | [decisions/](decisions/) | Décisions structurantes (ADR) | 🟢 |
 

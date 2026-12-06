@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 457 cartes.
+Total : 461 cartes.
 
 ## Oni (20)
 
@@ -329,7 +329,7 @@ Total : 457 cartes.
 
 - Sabre vampirique (4, 34/36, D)
 
-## Démons (90)
+## Démons (94)
 
 - Dantalion, le lecteur d'esprits (2, 25/25, A, Lieutenant)
 - Ose, le trompeur (2, 22/20, C, Lieutenant)
@@ -384,6 +384,7 @@ Total : 457 cartes.
 - Bouchère du clan (2, 9/9, D)
 - Brasero (2, bât. 12, C)
 - Cauchemar (2, sort, C)
+- Cloche des regrets (2, bât. 12, C)
 - Démon fendu (2, 9/9, D)
 - Démon mineur (2, 17/17, D)
 - Goule (2, 10/14, D)
@@ -392,6 +393,7 @@ Total : 457 cartes.
 - Offrande (2, sort, C)
 - Pierre de mercure (2, sort, D)
 - Possédé (2, 18/16, C)
+- Sablier brisé (2, sort, C)
 - Voleur de songes (2, 14/12, C)
 - Autel des oublis (3, bât. 14, A)
 - Banqueroute (3, sort, S)
@@ -404,12 +406,14 @@ Total : 457 cartes.
 - Four infernal (3, bât. 10, B)
 - Gargouille (3, 15/40, C)
 - Main vide (3, sort, B)
+- Marchande d'oubli (3, 22/26, C)
 - Marché infernal (3, sort, B)
 - Résonance (3, sort, B)
 - Brute fendue (4, 21/37, D)
 - Condamnation (4, sort, D)
 - Écho des damnés (4, sort, B)
 - Fournaise (4, sort, D)
+- Marchand de cauchemars (4, 30/40, B)
 - Rituel de sang (4, sort, A)
 - Seigneur des cendres (4, 24/36, B)
 - Béhémoth, le colosse (5, 70/110, S)

@@ -157,6 +157,14 @@ export const PRINCE_PACT = spell("dm-prince-pact", "Pacte du Prince", 6, {
   do: Array.from({ length: 4 }, () => ({ kind: "freePlay" as const, filter: demonFilter })),
 });
 
+// ------------------------------------------------------------------ last fillers: discard that makes the opponent draw again (to draw their deck out)
+const REROLL = (n: number) => ({ kind: "discard" as const, count: n, redraw: true });
+export const BROKEN_HOURGLASS = spell("dm-hourglass", "Sablier brisé", 2, { do: [REROLL(2)] });
+export const FORGETTING_MERCHANT = demon("dm-forgetting-merchant", "Marchande d'oubli", 3, 22, 26, "defensive", { effects: [{ on: "play", do: [REROLL(2)] }] });
+/** Romain swapped the effects of this building and the Nightmare Merchant: it hits harder, the creature is the slow one. */
+export const BELL_OF_REGRET = building("dm-bell-regret", "Cloche des regrets", 2, 12, [{ on: "play", do: [REROLL(2)] }, { on: "turnStart", do: [REROLL(2)] }]);
+export const NIGHTMARE_MERCHANT = demon("dm-nightmare-merchant", "Marchand de cauchemars", 4, 30, 40, "assassin", { effects: [{ on: "turnStart", do: [REROLL(1)] }] });
+
 export const DEMON_EXTRA_CARDS: CardDef[] = [
   LUCIFER, SATAN, BELZEBUTH, MAMMON, LEVIATHAN, BELIAL, KIKTH,
   DREAM_THIEF, PICKPOCKET, ARCHIVE_CERBERUS, EMPTY_HAND, NIGHTMARE, ALTAR_OF_OBLIVION, POSSESSED, GARGOYLE, ASH_PACT, BRAZIER, SOUL_MERCHANT, HELLHOUND, INSATIABLE_HUNGER,
@@ -164,4 +172,5 @@ export const DEMON_EXTRA_CARDS: CardDef[] = [
   PYRE_OF_THE_DAMNED, BLOOD_RITUAL, ECHO_OF_THE_DAMNED, LORD_OF_ASHES, BAAL, ASTAROTH, MARBAS, RONOVE, ZEPAR,
   MOLOCH, DANTALION, GRAND_SABBAT, HELLGATE,
   BANKRUPTCY, MEPHISTO, BEHEMOTH, PRINCE_PACT,
+  BROKEN_HOURGLASS, FORGETTING_MERCHANT, BELL_OF_REGRET, NIGHTMARE_MERCHANT,
 ];

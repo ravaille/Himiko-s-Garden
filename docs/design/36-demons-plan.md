@@ -105,5 +105,14 @@ Corrections : Banqueroute à **coût 3** avec repioche (« l'adversaire repioche
 | Béhémoth, le colosse | créature | 5 | 70/110 brave | S | À sa mort : 30 dégâts à tous les ennemis et ramène 2 démons du cimetière (pas lui) |
 | Pacte du Prince | sort | 6 | - | S | Pose gratuitement 4 démons pris au hasard dans ton deck |
 
-## 11. Avancement
-Démons : 90 cartes. Reste du plan : 1 B et 3 C de remplissage (optionnel), puis les cartes de ce type dans les decks (rien n'est encore ajouté aux decks des champions).
+## 11. Quatre cartes de remplissage : défausse + repioche (✅ validées par Romain, codées)
+But : faire piocher l'adversaire (vider son deck) tout en perturbant sa main. Romain a **inversé les effets du bâtiment et du Marchand** par rapport à la proposition. Moteur : `discard` avec `redraw: true`.
+| Carte | Type | Coût | ATQ/PV | Tier | Effet |
+|---|---|---|---|---|---|
+| Sablier brisé | sort | 2 | - | C | L'adversaire défausse 2 cartes, puis repioche 2 |
+| Marchande d'oubli | créature | 3 | 22/26 défensive | C | À la pose : l'adversaire défausse 2 cartes, puis repioche 2 |
+| Cloche des regrets | bâtiment | 2 | 0/12 | C | À la pose et au début de chacun de tes tours : l'adversaire défausse 2 cartes, puis repioche 2 |
+| Marchand de cauchemars | créature | 4 | 30/40 assassin | B | Début de chacun de tes tours : l'adversaire défausse 1 carte, puis repioche 1 |
+
+## 12. Bilan : Démons terminés (94 cartes)
+D/C/B/A/S = 27/28/20/10/9. Aucune de ces cartes n'est encore dans un deck de champion (Enma chez TermingYinator reste à faire, sur demande).

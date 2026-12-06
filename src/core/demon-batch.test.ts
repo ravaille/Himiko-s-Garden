@@ -27,7 +27,7 @@ const round = (s: GameState) => {
 
 describe("demon batch: the sins and Kikth", () => {
   it("7 sin Generals in the collection, demons, tiers A and S", () => {
-    expect(D.DEMON_EXTRA_CARDS).toHaveLength(43);
+    expect(D.DEMON_EXTRA_CARDS).toHaveLength(47);
     const sins = [D.LUCIFER, D.SATAN, D.BELZEBUTH, D.MAMMON, D.LEVIATHAN, D.BELIAL, D.KIKTH];
     for (const x of sins) {
       const c = COLLECTION.find((y) => y.id === x.id)!;
@@ -444,5 +444,43 @@ describe("demon batch: more S", () => {
     s.players[0].hand = [D.PRINCE_PACT];
     playCard(s, 0, 0);
     expect(s.players[0].board.filter((u) => u?.def.id.startsWith("d"))).toHaveLength(4);
+  });
+});
+
+describe("demon batch: rerolls", () => {
+  const fill = (s: GameState) => {
+    s.players[1].hand = Array.from({ length: 4 }, (_, i) => plain(`h${i}`, 1, 1));
+    s.players[1].deck = Array.from({ length: 20 }, (_, i) => plain(`n${i}`, 1, 1));
+    s.players[1].graveyard = [];
+  };
+  it("tiers", () => {
+    expect([D.BROKEN_HOURGLASS, D.FORGETTING_MERCHANT, D.BELL_OF_REGRET, D.NIGHTMARE_MERCHANT].map((c) => tierOf(c))).toEqual(["C", "C", "C", "B"]);
+  });
+  it("Sablier brisé and Marchande d'oubli: discard 2, draw 2, same hand size", () => {
+    const s = game();
+    fill(s);
+    s.players[0].hand = [D.BROKEN_HOURGLASS];
+    playCard(s, 0, 0);
+    expect(s.players[1].hand).toHaveLength(4);
+    expect(s.players[1].graveyard).toHaveLength(2);
+    expect(s.players[1].deck).toHaveLength(18);
+    summonUnit(s, 0, D.FORGETTING_MERCHANT, 3);
+    expect(s.players[1].graveyard).toHaveLength(4);
+    expect(s.players[1].deck).toHaveLength(16);
+  });
+  it("Cloche des regrets rerolls 2 on placement and at each of your turns; the Marchand rerolls 1 per turn only", () => {
+    const s = game();
+    fill(s);
+    s.players[0].hand = [D.BELL_OF_REGRET];
+    playCard(s, 0, 0, undefined, undefined);
+    expect(s.players[1].graveyard).toHaveLength(2);
+    round(s);
+    expect(s.players[1].graveyard).toHaveLength(4);
+    const t = game();
+    fill(t);
+    summonUnit(t, 0, D.NIGHTMARE_MERCHANT, 3);
+    expect(t.players[1].graveyard).toHaveLength(0);
+    round(t);
+    expect(t.players[1].graveyard).toHaveLength(1);
   });
 });

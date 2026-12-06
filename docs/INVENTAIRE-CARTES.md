@@ -12,7 +12,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Himiko's protector | Ninjas | 57 | 20/15/12/5/5 | 20/8/6/2/2 | 0/7/6/3/3 | 10/12/10/5/5 |
 | Earth invader | Squelettes | 77 | 21/22/19/10/5 | 21/11/10/5/3 | 0/11/9/5/2 | 8/22/18/10/5 |
 | Folklore Folks | Vampires | 1 | 1/0/0/0/0 | 1/0/0/0/0 | 0/0/0/0/0 | 1/0/0/0/0 |
-| Earth invader | Démons | 90 | 27/25/19/10/9 | 27/11/9/5/4 | 0/14/10/5/5 | 8/22/16/10/9 |
+| Earth invader | Démons | 94 | 27/28/20/10/9 | 27/14/10/5/4 | 0/14/10/5/5 | 8/25/17/10/9 |
 | Beast and creature | Loups | 16 | 9/4/2/1/0 | 9/1/0/0/0 | 0/3/2/1/0 | 0/0/0/0/0 |
 | Beast and creature | Souris | 5 | 2/2/1/0/0 | 2/0/0/0/0 | 0/2/1/0/0 | 0/0/0/0/0 |
 | Beast and creature | Lapins | 3 | 2/1/0/0/0 | 2/0/0/0/0 | 0/1/0/0/0 | 0/1/0/0/0 |
@@ -25,7 +25,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Modern phantasy | Robots | 2 | 1/1/0/0/0 | 1/0/0/0/0 | 0/1/0/0/0 | 1/1/0/0/0 |
 | Modern phantasy | Modern | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
-|  | **Total** | 457 | 176/120/88/44/29 | 176/54/43/22/14 | 0/66/45/22/15 | 70/91/64/40/29 |
+|  | **Total** | 461 | 176/123/89/44/29 | 176/57/44/22/14 | 0/66/45/22/15 | 70/94/65/40/29 |
 
 ## Samouraïs : liste exhaustive (84 cartes)
 
@@ -260,7 +260,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Izanami, la reine du Yomi | créature | 6 | 40/100 | Général | A | Début de tour : ramène une carte du cimetière ([skeleton]) sur le plateau. | **hors decks** |
 | L'appel d'Enma | sort | 6 | - |  | S | Se joue n'importe où. ramène 7 cartes du cimetière ([skeleton]) sur le plateau, tous les alliés [skeleton] : +10⚔ +10♥. | **hors decks** |
 
-## Démons : liste exhaustive (90 cartes)
+## Démons : liste exhaustive (94 cartes)
 
 | Carte | Type | Coût | ATQ/PV | Grade | Tier | Effet | Decks |
 |---|---|---|---|---|---|---|---|
@@ -283,6 +283,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Bouchère du clan | créature | 2 | 9/9 |  | D | À la pose (si carte alliée adjacente ≥ 1) : détruit l'allié adjacent le plus faible, pioche 1. | dépt:Sylfur, le démon alchimiste, LEVIA, LILI |
 | Brasero | bâtiment | 2 | 0/12 |  | C | Quand un allié meurt (cartes [demon]) : 5 dégâts à le Roi adverse. | **hors decks** |
 | Cauchemar | sort | 2 | - |  | C | Se joue n'importe où. l'adversaire défausse 1 carte(s) au hasard, 10 dégâts à le Roi adverse. | **hors decks** |
+| Cloche des regrets | bâtiment | 2 | 0/12 |  | C | À la pose : l'adversaire défausse 2 carte(s) au hasard, puis repioche autant de cartes. Début de tour : l'adversaire défausse 2 carte(s) au hasard, puis repioche autant de cartes. | **hors decks** |
 | Dantalion, le lecteur d'esprits | créature | 2 | 25/25 | Lieutenant | A | Depuis le deck · Quand tu lances un sort : l'adversaire défausse 1 carte(s) au hasard. | **hors decks** |
 | Démon fendu | créature | 2 | 9/9 |  | D | À sa mort : invoque Rejeton démon. | dépt:Sylfur, le démon alchimiste, LEVIA, LILI |
 | Démon mineur | créature | 2 | 17/17 |  | D |  | dépt:Sylfur, le démon alchimiste, GALL, LEVIA, LILI |
@@ -293,6 +294,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Ose, le trompeur | créature | 2 | 22/20 | Lieutenant | C | Quand tu sacrifies une carte : pioche 1. | **hors decks** |
 | Pierre de mercure | sort | 2 | - |  | D | Cible : un allié. la cible : +20♥, soigne la cible de 100 % de ses PV max, pioche 1. | GALL, LEVIA |
 | Possédé | créature | 2 | 18/16 |  | C | À sa mort : l'adversaire défausse 1 carte(s) au hasard, 5 dégâts à le Roi adverse. | **hors decks** |
+| Sablier brisé | sort | 2 | - |  | C | Se joue n'importe où. l'adversaire défausse 2 carte(s) au hasard, puis repioche autant de cartes. | **hors decks** |
 | Sita, l'organisatrice | créature | 2 | 10/15 | Lieutenant | C | À sa mort : pioche 2. | **hors decks** |
 | Voleur de songes | créature | 2 | 14/12 |  | C | À la pose : l'adversaire défausse 1 carte(s) au hasard. | **hors decks** |
 | Zepar, l'affamé | créature | 2 | 20/20 | Lieutenant | B | Passif : elle-même : +2 par carte sacrifiée depuis le début du duel ⚔ +2 par carte sacrifiée depuis le début du duel ♥. | **hors decks** |
@@ -309,6 +311,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Four infernal | bâtiment | 3 | 0/10 |  | B | Quand un allié meurt (cartes [demon]) (une fois par tour) : invoque Diablotin. | **hors decks** |
 | Gargouille | créature | 3 | 15/40 |  | C | À sa mort : invoque 2 Diablotin. | **hors decks** |
 | Main vide | sort | 3 | - |  | B | Se joue n'importe où. l'adversaire défausse 2 carte(s) au hasard, pioche 1. | **hors decks** |
+| Marchande d'oubli | créature | 3 | 22/26 |  | C | À la pose : l'adversaire défausse 2 carte(s) au hasard, puis repioche autant de cartes. | **hors decks** |
 | Marché infernal | sort | 3 | - |  | B | Se joue n'importe où. détruit un allié au hasard, détruit un allié au hasard, pioche 3. | **hors decks** |
 | Morgul, le voleur de mains | créature | 3 | 26/44 | Colonel | C | Quand l'adversaire défausse une carte : pioche 1. | **hors decks** |
 | Nyx, l'ombre qui murmure | créature | 3 | 26/30 | Lieutenant | C | Début de tour (si carte dans la main adverse ≥ 4) : l'adversaire défausse 1 carte(s) au hasard. | **hors decks** |
@@ -323,6 +326,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Gardien du cimetière | créature | 4 | 10/50 | Colonel | C | Passif : les effets « À sa mort » des cartes alliées s'activent 2 fois. | **hors decks** |
 | Infirmière des ombres | créature | 4 | 12/24 | Colonel | C | Début de tour : soigne l'allié le plus blessé de 5. | LILI |
 | Le Grand Œuvre | créature | 4 | 28/40 | Colonel | C | Début de tour : un allié à PV pleins [demon] : +6⚔ +6♥. | GALL |
+| Marchand de cauchemars | créature | 4 | 30/40 |  | B | Début de tour : l'adversaire défausse 1 carte(s) au hasard, puis repioche autant de cartes. | **hors decks** |
 | Méphisto, le marchand de contrats | créature | 4 | 40/70 | Colonel | S | Quand tu sacrifies une carte : pioche 2. | **hors decks** |
 | Rituel de sang | sort | 4 | - |  | A | Cible : un allié. 100 % de l'attaque de ta carte choisie dégâts à tous les ennemis, détruit la cible. | **hors decks** |
 | Ronove, le fossoyeur | créature | 4 | 28/52 | Colonel | B | Début de tour : ramène une carte du cimetière ([demon] coût ≤ 3) sur le plateau. | **hors decks** |
