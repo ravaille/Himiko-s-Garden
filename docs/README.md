@@ -47,6 +47,7 @@
 | [design/34-ninjas-plan-et-lot-1.md](design/34-ninjas-plan-et-lot-1.md) | Ninjas : plan de complétion et lot 1 (D et C) | ✅ lot 1 implémenté |
 | [design/35-squelettes-plan.md](design/35-squelettes-plan.md) | Squelettes : état des lieux et plan de complétion | ✅ validé (77 cartes) |
 | [design/36-demons-plan.md](design/36-demons-plan.md) | Démons : état des lieux, 7 péchés, défausse (Kikth), plan | ✅ validé (94 cartes) |
+| [design/37-betes-plan.md](design/37-betes-plan.md) | Bêtes : répartition des sans-lignée, prédateurs (chaîne alimentaire) | 🟡 plan à valider |
 | [GLOSSARY.md](GLOSSARY.md) | Vocabulaire du jeu (termes FR/EN) | 🟡 à remplir |
 | [decisions/](decisions/) | Décisions structurantes (ADR) | 🟢 |
 

@@ -1,0 +1,43 @@
+# Bêtes : état des lieux, répartition et plan des prédateurs
+
+> Source : demande de Romain (2026-12-07). 🟡 = proposition de Claude à valider.
+
+## 1. Cadre voulu par Romain
+Les Bêtes restent un archétype (set « Beast and creature ») avec **trois petits archétypes de 50 à 60 cartes chacun**, dans l'ordre du tableau : **Loups (prédateurs), Souris (petits, références Disney, un peu Kung Fu Panda), Lapins (herbivores)**. Les bêtes « sans lignée » (19) sont réparties entre les trois.
+- **Herbivores (lapins)** : beaucoup de petites cartes qui remplissent vite le terrain, et des **mastodontes** (éléphant) qui gagnent des PV chaque tour et frappent plus de fois (Multihit) quand il y a des petits. Perk inédit : **1 carte qui coûte 0 mais agit comme si elle coûtait 1** (rang A ou B).
+- **Prédateurs (loups)** : à la pose, l'unité **mange une unité plus faible (qui coûte moins)** pour gagner un effet : absorber totalement ses stats, ou Célérité, voire les deux à haut rang. Il faut une idée de « règne animal ».
+- **Petits (souris)** : références Disney (+ un peu de Kung Fu Panda, en clin d'œil, sans copier les noms).
+
+## 2. Ce qui existe (2026-12-07) : 43 cartes de race Bête
+Loups 16 (9/4/2/1/0 en D/C/B/A/S), Souris 5, Lapins 3, sans lignée 19.
+
+## 3. Répartition des 19 sans-lignée 🟡
+| Ligne | Cartes reçues | Raison |
+|---|---|---|
+| **Prédateurs** (+10) | Panthère, Tigre, Chacal, Ours brun, Sharkonado, Chef de meute, Hurlement, Mise bas, Appel de la meute, Allégorie de la caverne | chasseurs, meute, sorts de louveteaux et de meute |
+| **Herbivores** (+5) | Jeune pousse (grossit chaque tour), Compagnon fidèle, Ruée (sort de charge), Cyclope, Triclope (Multihit : préfigurent les mastodontes) | croissance, charge, coups multiples |
+| **Petits** (+4) | Invasion de souris, Hyène (clin d'œil Le Roi Lion), Renard à deux queues (rusé, Robin des Bois), Dragon (clin d'œil au Guerrier Dragon) | références et ruse |
+
+Types de cartes : on ajoute des types de ligne **`predator`**, **`herbivore`**, **`small`** (les loups gardent `wolf`, les lapins `rabbit`, les souris `mouse`), pour que les effets de ligne marchent sur toutes les cartes de la ligne.
+Total après répartition : prédateurs 26, herbivores 8, petits 9.
+
+## 4. Plan des prédateurs (cible 55 cartes) 🟡
+Cible : D 18 / C 14 / B 12 / A 7 / S 4. Existant après répartition : D 18, C 5, B 2, A 1, S 0 → **à ajouter : C 9, B 10, A 6, S 4 = 29 cartes**.
+
+### Mécanique : la chaîne alimentaire
+Nouvelle action **`eat`** : à la pose, la carte mange une carte **de coût strictement inférieur** et en tire un bénéfice selon son tier.
+- **C** : mange **l'allié le plus faible** de coût inférieur et **absorbe ses stats** (comme le Grand méchant loup, mais une fois, à la pose).
+- **B** : mange et gagne **Célérité** (agit tout de suite), avec ou sans stats.
+- **A / S** : **les deux** (stats + Célérité) ; au sommet, les grands prédateurs peuvent **manger un ennemi** de coût inférieur (il est détruit, ses stats sont absorbées).
+Les proies naturelles sont les jetons et les petites bêtes (Lapereau, Souriceau, Louveteau) : les herbivores et les souris nourrissent les loups, ce qui crée le règne animal. Aucune proie : l'effet ne fait rien.
+
+### Pistes de cartes 🟡 (noms provisoires)
+- **C (9)** : Louve affamée (mange, absorbe), Renard rusé, Lynx, Coyote, Vautour (profite des morts), Hermine, Sanglier, Chasseur de la meute (lieutenant), Éclaireur alpha (colonel).
+- **B (10)** : Lion (mange, Célérité), Ours des cavernes, Léopard, Crocodile, Aigle royal, Chacal de l'aube, Loup polaire, Chef de clan (colonel), Louve mère (colonel), Meute en chasse (sort).
+- **A (6)** : Tigre à dents de sabre, Requin blanc, Orque, Lion d'or (Général ?), Fenrir (Général ?), Chasse royale (sort).
+- **S (4)** : Roi lion (Général), Léviathan des mers (colosse qui mange un ennemi), Faim de la nature (sort), Alpha primordial.
+
+## 5. Questions pour Romain
+1. La proie : **un allié** (jeton, petit) ou **un ennemi** ? Ma proposition : allié par défaut (C et B), **ennemi** pour les grands prédateurs A et S.
+2. Les types `predator` / `herbivore` / `small` te vont-ils ? (les noms de lignée « Loups / Souris / Lapins » restent dans les tableaux)
+3. Le Dragon en « petits » : OK, ou on le supprime (c'était une carte de test) ?
