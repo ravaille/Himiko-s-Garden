@@ -8,6 +8,8 @@ import type { Tier } from "../core/types";
  * 🟡 Proposals by Claude from the design docs, to be corrected by Romain card by card.
  */
 export const TIER_OVERRIDES: Record<string, Tier> = {
+  // Predators, lot C.
+  "pr-hungry-wolf": "C", "pr-fox": "C", "pr-vulture": "C", "pr-lynx": "C", "pr-wolf-trap": "C", "pr-feast": "C",
   // Skeletons: cards kept out of the starter deck (a common, weaker version stands in the deck).
   "sk-bolt": "B",
   "sk-ritual": "C",

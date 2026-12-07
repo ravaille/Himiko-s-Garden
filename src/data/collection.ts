@@ -1,6 +1,7 @@
 import type { CardDef, Effect, Keywords, Personality, Race, Rank, Spell } from "../core/types";
 import { DEMON_CARDS, SKELETON_CARDS } from "./archetypes";
 import { BEAST_CARDS } from "./beasts";
+import { PREDATOR_CARDS } from "./predators";
 import { TIER_OVERRIDES } from "./tiers";
 import { RONIN_CARDS } from "./ronins";
 import { NINJA_CARDS } from "./ninjas";
@@ -236,7 +237,7 @@ const MAGES: CardDef[] = [
   fx("archmage", "Archimage", 4, 20, 60, "passive", "human", [{ on: "spell", do: [{ kind: "draw", count: 1 }] }], { types: ["mage"], rank: "lieutenant" }),
 ];
 
-export const COLLECTION: CardDef[] = [...GENERALS, PROFESSOR, ...DEMON_GENERALS, ...tagged(), ...ONI_CARDS, ...SPIRITS, ...EFFECT_CARDS, ...MAGES, ...SPELLS, ...BUILDINGS, ...DEMOLISHERS, ...SCALING, ...SKELETON_CARDS, ...DEMON_CARDS, ...SAMURAI_CARDS, ...CHAMPION_CARDS, ...RONIN_CARDS, ...NINJA_CARDS, ...SKELETON_EXTRA_CARDS, ...DEMON_EXTRA_CARDS, ...BEAST_CARDS];
+export const COLLECTION: CardDef[] = [...GENERALS, PROFESSOR, ...DEMON_GENERALS, ...tagged(), ...ONI_CARDS, ...SPIRITS, ...EFFECT_CARDS, ...MAGES, ...SPELLS, ...BUILDINGS, ...DEMOLISHERS, ...SCALING, ...SKELETON_CARDS, ...DEMON_CARDS, ...SAMURAI_CARDS, ...CHAMPION_CARDS, ...RONIN_CARDS, ...NINJA_CARDS, ...SKELETON_EXTRA_CARDS, ...DEMON_EXTRA_CARDS, ...BEAST_CARDS, ...PREDATOR_CARDS];
 
 // The tier belongs to the card: the table in data/tiers.ts is applied once, here.
 for (const c of COLLECTION) {

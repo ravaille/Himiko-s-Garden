@@ -241,6 +241,11 @@ export type Action =
   | { kind: "triggerDeath"; to: Selector }
   /** The carrying card absorbs the stats of its adjacent friendly cards and destroys them. */
   | { kind: "devour"; of?: Selector }
+  /**
+   * Predators: the carrying card eats the weakest friendly creature that costs strictly less than itself (nothing if none),
+   * and gains what is listed: "stats" (all its stats), "haste", "multihit" (Multihit 1 + the eaten card's cost).
+   */
+  | { kind: "eat"; gain: ("stats" | "haste" | "multihit")[] }
   /** Passive: effects of friendly cards matching `where` (and firing on `on`) happen twice. */
   | { kind: "echo"; on?: Trigger; where?: CardFilter }
   /** Passive from the deck: friendly cards matching `where` get this effect. */

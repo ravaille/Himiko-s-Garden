@@ -441,6 +441,23 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       for (const u of prey) hurtUnit(state, c.side, u, Math.max(1, u.hp), c.unit, c.side);
       return;
     }
+    case "eat": {
+      const me = c.unit;
+      if (!me) return;
+      const prey = units(state, c.side).filter((u) => u !== me && u.def.cost < me.def.cost).sort((a, b) => a.attack + a.hp - (b.attack + b.hp))[0];
+      if (!prey) return;
+      if (action.gain.includes("stats")) {
+        me.attack += prey.attack;
+        me.maxHp += prey.maxHp;
+        me.hp += prey.maxHp;
+      }
+      const kw = { ...(me.keywords ?? me.def.keywords ?? {}) };
+      if (action.gain.includes("haste")) kw.haste = true;
+      if (action.gain.includes("multihit")) kw.multihit = Math.max(kw.multihit ?? 0, 1 + prey.def.cost);
+      me.keywords = kw;
+      hurtUnit(state, c.side, prey, Math.max(1, prey.hp), me, c.side);
+      return;
+    }
     case "createInHand":
       state.players[c.side].hand.push(action.card);
       return;

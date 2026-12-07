@@ -13,7 +13,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Earth invader | Squelettes | 77 | 21/22/19/10/5 | 21/11/10/5/3 | 0/11/9/5/2 | 8/22/18/10/5 |
 | Folklore Folks | Vampires | 1 | 1/0/0/0/0 | 1/0/0/0/0 | 0/0/0/0/0 | 1/0/0/0/0 |
 | Earth invader | Démons | 94 | 27/28/20/10/9 | 27/14/10/5/4 | 0/14/10/5/5 | 8/25/17/10/9 |
-| Beast and creature | Prédateurs | 26 | 18/5/2/1/0 | 18/1/0/0/0 | 0/4/2/1/0 | 1/1/0/0/0 |
+| Beast and creature | Prédateurs | 35 | 18/14/2/1/0 | 18/7/0/0/0 | 0/7/2/1/0 | 1/10/0/0/0 |
 | Beast and creature | Petits | 8 | 5/2/1/0/0 | 5/0/0/0/0 | 0/2/1/0/0 | 1/0/0/0/0 |
 | Beast and creature | Herbivores | 8 | 5/3/0/0/0 | 5/0/0/0/0 | 0/3/0/0/0 | 2/3/0/0/0 |
 | Beast and creature | Bêtes (sans ligne) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
@@ -25,7 +25,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Modern phantasy | Robots | 2 | 1/1/0/0/0 | 1/0/0/0/0 | 0/1/0/0/0 | 1/1/0/0/0 |
 | Modern phantasy | Modern | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
-|  | **Total** | 460 | 175/123/89/44/29 | 175/57/44/22/14 | 0/66/45/22/15 | 69/94/65/40/29 |
+|  | **Total** | 469 | 175/132/89/44/29 | 175/63/44/22/14 | 0/69/45/22/15 | 69/103/65/40/29 |
 
 ## Samouraïs : liste exhaustive (84 cartes)
 

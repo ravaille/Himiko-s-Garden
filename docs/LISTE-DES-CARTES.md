@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 460 cartes.
+Total : 469 cartes.
 
 ## Oni (20)
 
@@ -426,14 +426,17 @@ Total : 460 cartes.
 - Pacte du Prince (6, sort, S)
 - Seigneur démon (6, 64/46, D)
 
-## Bêtes (42)
+## Bêtes (51)
 
+- Chasseur de la meute (3, 20/22, C, Lieutenant)
 - Cyclope (3, 27/21, C, Lieutenant)
 - Hurleur des cavernes (3, 20/26, C, Lieutenant)
 - Lapin crétin (3, 8/19, C, Colonel)
 - Louvette rouge (3, 18/14, C, Colonel)
 - Rat pestiféré (3, 12/22, C, Lieutenant)
 - Triclope (3, 9/27, C, Lieutenant)
+- Louve des neiges (4, 24/48, C, Colonel)
+- Pisteur des steppes (4, 30/36, C, Colonel)
 - Reine des égouts (4, 16/30, C, Colonel)
 - Vieux loup des cavernes (4, 20/30, C, Colonel)
 - Gronus, l'alpha de la caverne (5, 44/120, A, Général)
@@ -450,6 +453,7 @@ Total : 460 cartes.
 - Souris de laboratoire (1, 5/6, D)
 - Allégorie de la caverne (2, sort, D)
 - Chacal (2, 12/9, D)
+- Festin de la meute (2, sort, C)
 - Hurlement (2, sort, D)
 - Hyène (2, 11/8, D)
 - Invasion de souris (2, sort, D)
@@ -459,11 +463,16 @@ Total : 460 cartes.
 - Loup des cavernes (2, 10/8, D)
 - Loup gris (2, 10/9, D)
 - Loup traqueur (2, 7/6, D)
+- Louve affamée (2, 12/10, C)
 - Mise bas (2, sort, D)
+- Piège à loup (2, bât. 12, C)
 - Renard à deux queues (2, 24/16, D)
+- Renard rusé (2, 14/10, C)
 - Ruée (2, sort, D)
 - Souris des égouts (2, 9/10, D)
+- Vautour (2, 12/12, C)
 - Compagnon fidèle (3, 30/30, D)
+- Lynx (3, 26/16, C)
 - Mama louve (3, 10/12, D)
 - Mère louve (3, 14/16, D)
 - Ours brun (3, 25/25, D)

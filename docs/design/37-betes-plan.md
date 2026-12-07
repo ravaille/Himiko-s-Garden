@@ -42,3 +42,8 @@ Les proies naturelles sont les jetons et les petites bêtes (Lapereau, Souriceau
 2. **Types** : `wolf`, `mouse`, `rabbit` sont **supprimés** au profit de **`predator`, `small`, `herbivore`** (plus explicites). ✅ Migration codée : les loups et les 10 sans-lignée prédateurs sont `predator`, les souris et Hyène, Renard, Invasion de souris sont `small`, les lapins, Cyclope, Triclope, Compagnon fidèle, Jeune pousse, Ruée sont `herbivore`. Les effets de lignée (Gronus, Ombre de loup, Hurleur, éclaireurs, Mama louve, Allégorie) comptent désormais **tous les prédateurs**.
 3. **Dragon supprimé** (carte de test `c6-dragon`).
 4. Les Bêtes ne doivent pas être « que du `eat` » : variété d'effets voulue.
+
+## 6. Prédateurs, lot C codé (9 cartes, `src/data/predators.ts`)
+Validé par Romain, avec ses ajustements : Vautour grandit à **chaque mort, alliée ou ennemie** ; Festin de la meute à **+5** ATQ par carte de coût ≤ 1 ; Louve des neiges soigne **10**. « Éclaireur alpha » (bwof) est **remplacé** par le **Pisteur des steppes** (colonel 4, 30/36 : à la pose, tire un prédateur de la pioche).
+Louve affamée (2, 12/10, mange et absorbe), Renard rusé (2, 14/10 assassin, esquive 1×/tour), Vautour (2, 12/12), Lynx (3, 26/16, Célérité), Piège à loup (bâtiment 2, 12/12 dégâts à l'attaquant), Festin de la meute (sort 2), Chasseur de la meute (lieutenant 3, 20/22, pioche quand un prédateur est posé), Pisteur des steppes, Louve des neiges (colonel 4, 24/48).
+**Moteur** : action `eat {gain: ["stats"|"haste"|"multihit"]}` : mange l'allié le plus faible de coût strictement inférieur ; Multihit = 1 + coût mangé. Prédateurs : 35 cartes (C 14).
