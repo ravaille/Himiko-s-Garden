@@ -38,7 +38,6 @@ export const TEST_POOL: CardDef[] = [
   unit("c5-guardian", "Gardien sacré", 5, 0.35, "guardian"),
   unit("c5-hunter", "Chasseur de démons", 5, 0.55, "faithful"),
   // cost 6
-  unit("c6-dragon", "Dragon", 6, 0.5, "brave"),
   unit("c6-demon", "Démon", 6, 0.6, "berserk"),
   unit("c6-colossus", "Colosse", 6, 0.3, "passive"),
 ];

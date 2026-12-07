@@ -7,7 +7,7 @@ import { validateDeck } from "./deckrules";
 import { refreshAuras } from "./effects";
 import { actionPhase, beginTurn, endTurn, healUnit, hurtUnit, kw, newGame, playCard, summonUnit } from "./engine";
 import { RN_VAGABOND } from "../data/ronins";
-const PUP: CardDef = { id: "t-wolf", name: "t-wolf", cost: 1, attack: 7, hp: 5, personality: "none", types: ["beast", "wolf"] };
+const PUP: CardDef = { id: "t-wolf", name: "t-wolf", cost: 1, attack: 7, hp: 5, personality: "none", types: ["beast", "predator"] };
 import type { CardDef, GameState } from "./types";
 
 const filler: CardDef[] = Array.from({ length: 40 }, (_, i) => ({ id: `f${i}`, name: `f${i}`, cost: 1, attack: 1, hp: 1, personality: "none" as const }));

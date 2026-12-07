@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 461 cartes.
+Total : 460 cartes.
 
 ## Oni (20)
 
@@ -426,7 +426,7 @@ Total : 461 cartes.
 - Pacte du Prince (6, sort, S)
 - Seigneur démon (6, 64/46, D)
 
-## Bêtes (43)
+## Bêtes (42)
 
 - Cyclope (3, 27/21, C, Lieutenant)
 - Hurleur des cavernes (3, 20/26, C, Lieutenant)
@@ -470,7 +470,6 @@ Total : 461 cartes.
 - Panthère (3, 29/19, D)
 - Chef de meute (4, 20/28, D)
 - Tigre (4, 36/31, D)
-- Dragon (6, 60/60, D)
 
 ## Yūrei (3)
 

@@ -37,7 +37,8 @@ Les proies naturelles sont les jetons et les petites bêtes (Lapereau, Souriceau
 - **A (6)** : Tigre à dents de sabre, Requin blanc, Orque, Lion d'or (Général ?), Fenrir (Général ?), Chasse royale (sort).
 - **S (4)** : Roi lion (Général), Léviathan des mers (colosse qui mange un ennemi), Faim de la nature (sort), Alpha primordial.
 
-## 5. Questions pour Romain
-1. La proie : **un allié** (jeton, petit) ou **un ennemi** ? Ma proposition : allié par défaut (C et B), **ennemi** pour les grands prédateurs A et S.
-2. Les types `predator` / `herbivore` / `small` te vont-ils ? (les noms de lignée « Loups / Souris / Lapins » restent dans les tableaux)
-3. Le Dragon en « petits » : OK, ou on le supprime (c'était une carte de test) ?
+## 5. Décisions de Romain (2026-12-07) et migration faite
+1. **Proie** : un allié par défaut ; **le rang A ne mange pas d'ennemi** mais gagne **Multihit (N)**, où **N = 1 + le coût de la carte mangée**. (Le S n'est pas encore tranché.)
+2. **Types** : `wolf`, `mouse`, `rabbit` sont **supprimés** au profit de **`predator`, `small`, `herbivore`** (plus explicites). ✅ Migration codée : les loups et les 10 sans-lignée prédateurs sont `predator`, les souris et Hyène, Renard, Invasion de souris sont `small`, les lapins, Cyclope, Triclope, Compagnon fidèle, Jeune pousse, Ruée sont `herbivore`. Les effets de lignée (Gronus, Ombre de loup, Hurleur, éclaireurs, Mama louve, Allégorie) comptent désormais **tous les prédateurs**.
+3. **Dragon supprimé** (carte de test `c6-dragon`).
+4. Les Bêtes ne doivent pas être « que du `eat` » : variété d'effets voulue.

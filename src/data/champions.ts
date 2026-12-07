@@ -137,11 +137,13 @@ export const SPEECH = roSpell("ro-speech", "Discours enflammé", 2, { do: [{ kin
 
 
 // ------------------------------------------------------------------ Pluto: the wolf pack (Beasts)
-const BE = ["beast"];
-const WO = ["beast", "wolf"];
-const MO = ["beast", "mouse"];
-const wolfPack = { type: "wolf" };
-const mousePack = { type: "mouse" };
+const PR = ["beast", "predator"];
+const SM = ["beast", "small"];
+const HE = ["beast", "herbivore"];
+const WO = ["beast", "predator"];
+const MO = ["beast", "small"];
+const wolfPack = { type: "predator" };
+const mousePack = { type: "small" };
 const beastUnit = (id: string, name: string, cost: number, attack: number, hp: number, personality: Personality, types: string[], extra: Partial<CardDef> & { kw?: Keywords } = {}): CardDef =>
   unit(id, name, cost, attack, hp, personality, { race: "beast", types, ...extra });
 const perWolf = (n: number, others = false): Amount => ({ per: n, of: { of: "allyUnits", filter: wolfPack, others } });
@@ -167,20 +169,20 @@ export const CAVE_WOLF = beastUnit("be-cave-wolf", "Loup des cavernes", 2, 10, 8
 });
 // Draw engine for a deck of cheap beasts: each wolf calls a bigger one into the hand.
 export const SCOUT_PUP = beastUnit("be-scout-pup", "Louveteau éclaireur", 1, 5, 4, "brave", WO, {
-  effects: [{ on: "play", do: [{ kind: "fetch", filter: { type: "wolf", minCost: 2, maxCost: 2 } }] }],
+  effects: [{ on: "play", do: [{ kind: "fetch", filter: { type: "predator", minCost: 2, maxCost: 2 } }] }],
 });
 export const TRACKER_WOLF = beastUnit("be-tracker-wolf", "Loup traqueur", 2, 7, 6, "brave", WO, {
-  effects: [{ on: "play", do: [{ kind: "fetch", filter: { type: "wolf", minCost: 3, maxCost: 3 } }] }],
+  effects: [{ on: "play", do: [{ kind: "fetch", filter: { type: "predator", minCost: 3, maxCost: 3 } }] }],
 });
 export const MAMA_WOLF = beastUnit("be-mama-wolf", "Mama louve", 3, 10, 12, "brave", WO, {
-  effects: [{ on: "allyPlay", subject: { type: "wolf", maxCost: 1 }, do: [{ kind: "draw", count: 1 }] }],
+  effects: [{ on: "allyPlay", subject: { type: "predator", maxCost: 1 }, do: [{ kind: "draw", count: 1 }] }],
 });
 export const OLD_CAVE_WOLF = beastUnit("be-old-cave-wolf", "Vieux loup des cavernes", 4, 20, 30, "brave", WO, {
   rank: "colonel",
   effects: [{ on: "turnStart", every: 2, do: [{ kind: "summon", card: B.PUP_TOKEN }] }],
 });
-export const PACK_CALL = spellOf("be-pack-call", "Appel de la meute", 1, BE, { do: [{ kind: "summon", card: B.PUP_TOKEN }, { kind: "draw", count: 1 }] });
-export const CAVE_ALLEGORY = spellOf("be-cave-allegory", "Allégorie de la caverne", 2, BE, { do: [{ kind: "buff", to: "allies", where: wolfPack, attack: perWolf(6) }] });
+export const PACK_CALL = spellOf("be-pack-call", "Appel de la meute", 1, PR, { do: [{ kind: "summon", card: B.PUP_TOKEN }, { kind: "draw", count: 1 }] });
+export const CAVE_ALLEGORY = spellOf("be-cave-allegory", "Allégorie de la caverne", 2, PR, { do: [{ kind: "buff", to: "allies", where: wolfPack, attack: perWolf(6) }] });
 
 // Mike's right hand: a human with mouse ears whose deck is mice with poison.
 export const SAURISO = beastUnit("gen-sauriso", "Sauriso, chef de meute", 5, 30, 80, "brave", MO, {
@@ -195,7 +197,7 @@ export const SEWER_QUEEN = beastUnit("be-sewer-queen", "Reine des égouts", 4, 1
   rank: "colonel", kw: { poison: 4 },
   effects: [{ on: "turnStart", every: 2, do: [{ kind: "summon", card: MOUSELING }] }],
 });
-export const INFESTATION = spellOf("be-infestation", "Invasion de souris", 2, BE, { do: [{ kind: "summon", card: MOUSELING, count: 2 }] });
+export const INFESTATION = spellOf("be-infestation", "Invasion de souris", 2, SM, { do: [{ kind: "summon", card: MOUSELING, count: 2 }] });
 export const PLAGUE_RAT = beastUnit("be-plague-rat", "Rat pestiféré", 3, 12, 22, "brave", MO, { rank: "lieutenant", kw: { poison: 6 } });
 
 // Xela's first appearance: fast and aggressive, with a General of her own.
@@ -204,7 +206,7 @@ export const LUPA = beastUnit("gen-lupa", "Lupa, la louve rouge", 5, 30, 75, "br
   effects: [{ on: "passive", do: [{ kind: "grantKeyword", to: "allies", where: { race: "beast", maxCost: 2 }, keyword: "haste" }] }],
 });
 export const RAGING_PUP = beastUnit("be-raging-pup", "Louveteau enragé", 1, 8, 5, "brave", WO, { kw: { haste: true } });
-export const RUSH = spellOf("be-rush", "Ruée", 2, BE, { target: "allyUnit", do: [{ kind: "buff", to: "chosen", attack: 4 }, { kind: "extraAttack" }] });
+export const RUSH = spellOf("be-rush", "Ruée", 2, HE, { target: "allyUnit", do: [{ kind: "buff", to: "chosen", attack: 4 }, { kind: "extraAttack" }] });
 export const YOUNG_FANG = beastUnit("be-young-fang", "Jeune croc", 2, 14, 9, "brave", WO);
 export const RED_PUP = beastUnit("be-red-pup", "Louvette rouge", 3, 18, 14, "brave", WO, {
   rank: "colonel", kw: { haste: true },

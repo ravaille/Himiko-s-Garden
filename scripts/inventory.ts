@@ -21,14 +21,11 @@ const setOf = (label: string) => ARCHETYPES.find((a) => a.label === label)!.set;
 const ARCHS: Arch[] = [];
 for (const a of ARCHETYPES) {
   if (a.label === "Bêtes") {
-    const wolf = (c: CardDef) => has(c, "wolf");
-    const mouse = (c: CardDef) => has(c, "mouse");
-    const rabbit = (c: CardDef) => has(c, "rabbit") || ["be-bunny", "be-rabbit", "be-doe"].includes(c.id);
     const beast = inArch("Bêtes");
-    ARCHS.push({ label: "Loups", set: a.set, test: (c) => beast(c) && wolf(c) });
-    ARCHS.push({ label: "Souris", set: a.set, test: (c) => beast(c) && mouse(c) });
-    ARCHS.push({ label: "Lapins", set: a.set, test: (c) => beast(c) && rabbit(c) });
-    ARCHS.push({ label: "Bêtes (autres, sans lignée)", set: a.set, test: (c) => beast(c) && !wolf(c) && !mouse(c) && !rabbit(c) });
+    ARCHS.push({ label: "Prédateurs", set: a.set, test: (c) => beast(c) && has(c, "predator") });
+    ARCHS.push({ label: "Petits", set: a.set, test: (c) => beast(c) && has(c, "small") });
+    ARCHS.push({ label: "Herbivores", set: a.set, test: (c) => beast(c) && has(c, "herbivore") });
+    ARCHS.push({ label: "Bêtes (sans ligne)", set: a.set, test: (c) => beast(c) && !has(c, "predator", "small", "herbivore") });
   } else ARCHS.push({ label: a.label, set: a.set, test: inArch(a.label) });
 }
 ARCHS.push({ label: "Sans archétype (reste de test)", set: "-", test: (c) => !archetypeOf(c) });

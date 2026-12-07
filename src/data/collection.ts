@@ -23,7 +23,7 @@ const TAGS: Record<string, { race: Race; types?: string[]; rank?: Rank }> = {
   "c2-avenger": { race: "human", types: ["ronin"] },
   "c2-kunoichi": { race: "human", types: ["ninja"] },
   "c3-oni": { race: "oni", types: ["shaman"] },
-  "c3-companion": { race: "beast" },
+  "c3-companion": { race: "beast", types: ["beast", "herbivore"] },
   "c4-captain": { race: "human", types: ["samurai"] },
   "c4-ronin": { race: "human", types: ["ronin"] },
   "c4-tactician": { race: "human", types: ["tutor"], rank: "lieutenant" },
@@ -31,7 +31,6 @@ const TAGS: Record<string, { race: Race; types?: string[]; rank?: Rank }> = {
   "c5-shadow": { race: "human", types: ["ninja"] },
   "c5-guardian": { race: "oni", types: ["guard"] },
   "c5-hunter": { race: "human", types: ["samurai"], rank: "lieutenant" },
-  "c6-dragon": { race: "beast" },
   "c6-demon": { race: "demon", types: ["demon"] },
   "c6-colossus": { race: "robot" },
 };
@@ -153,7 +152,7 @@ const SPIRITS: CardDef[] = [
   { id: "yurei-wisp", name: "Feu follet", cost: 1, attack: 8, hp: 6, personality: "brave", race: "yurei", types: ["spectral"], keywords: { ghostly: true } },
   { id: "yurei-lantern", name: "Lanterne hantée", cost: 2, attack: 14, hp: 10, personality: "passive", race: "yurei", types: ["spectral"], keywords: { ghostly: true, regen: 10 } },
   { id: "yurei-widow", name: "Veuve spectrale", cost: 3, attack: 24, hp: 16, personality: "assassin", race: "yurei", types: ["spectral"], keywords: { ghostly: true } },
-  { id: "beast-fox", name: "Renard à deux queues", cost: 2, attack: 24, hp: 16, personality: "brave", race: "beast", keywords: { multihit: 2 } },
+  { id: "beast-fox", name: "Renard à deux queues", cost: 2, attack: 24, hp: 16, personality: "brave", race: "beast", types: ["beast", "small"], keywords: { multihit: 2 } },
 ];
 
 /** Cards using the effects engine (stats are below the 20/energy budget: effects cost points). */
@@ -175,7 +174,7 @@ const EFFECT_CARDS: CardDef[] = [
   fx("imp", "Imp", 1, 8, 8, "brave", "demon", [{ on: "death", do: [{ kind: "draw", count: 1 }] }], { types: ["demon"] }),
   fx("familiar", "Familier", 1, 6, 10, "passive", "demon", [{ on: "sacrifice", do: [{ kind: "buff", to: "self", attack: 10 }] }], { types: ["demon"] }),
   fx("scribe", "Scribe", 2, 10, 16, "passive", "human", [{ on: "play", do: [{ kind: "draw", count: 1 }] }], { types: ["student"] }),
-  fx("sprout", "Jeune pousse", 2, 12, 14, "brave", "beast", [{ on: "turnStart", do: [{ kind: "buff", to: "self", attack: 5, hp: 5 }] }]),
+  fx("sprout", "Jeune pousse", 2, 12, 14, "brave", "beast", [{ on: "turnStart", do: [{ kind: "buff", to: "self", attack: 5, hp: 5 }] }], { types: ["beast", "herbivore"] }),
   fx("kamikaze", "Oni kamikaze", 2, 26, 8, "berserk", "oni", [{ on: "death", do: [{ kind: "damage", to: "enemies", amount: 10 }] }], { types: ["samurai"] }),
   fx("bomber", "Artificier", 3, 20, 24, "brave", "human", [{ on: "play", do: [{ kind: "damage", to: "facing", amount: 20 }] }], { types: ["ninja"] }),
   fx("watcher", "Veilleur", 3, 18, 28, "defensive", "human", [{ on: "allyDeath", do: [{ kind: "buff", to: "self", attack: 10 }] }], { types: ["samurai"] }),
