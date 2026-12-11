@@ -172,7 +172,7 @@ function actionText(a: Action): string {
     case "summonCopies":
       return `invoque ${amountText(a.count)} copies d'elle-même (leurs effets de pose se déclenchent)`;
     case "shelter":
-      return `cache le Petit de sa case${a.adjacent ? " et ceux des cases voisines" : ""} : chaque coup reçu par lui retire ${a.damage} PV à ce bâtiment à la place`;
+      return `cache ${a.all ? "tous tes Petits" : `le Petit de sa case${a.adjacent ? " et ceux des cases voisines" : ""}`} : chaque coup reçu par lui retire ${a.damage} PV à ce bâtiment à la place`;
     case "evolve":
       return a.all ? `chacune de tes cartes${a.filter ? ` ${filterText(a.filter)}` : ""} devient une carte de coût +1 et de même tier` : `si 3 de tes cartes (autres qu'elle) ont le même coût, l'une d'elles, au hasard, devient une carte${a.filter ? ` ${filterText(a.filter)}` : ""} de coût +1 et de même tier`;
     case "poison":

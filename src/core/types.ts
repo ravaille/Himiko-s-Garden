@@ -252,7 +252,7 @@ export type Action =
   /** The carrying card puts `count` copies of itself on free slots (tokens; the copies do not swarm again, but their play effects fire). */
   | { kind: "summonCopies"; count: Amount }
   /** Passive (buildings): a "small" creature on this building's slot cannot be hurt; the building loses `damage` HP per blow instead (the owner's own effects are not absorbed). */
-  | { kind: "shelter"; damage: number; /** Also shelters the small creatures on the two neighbouring slots. */ adjacent?: boolean; /** Damage dealt back to the attacker each time a blow is absorbed (thorns). */ thorns?: number }
+  | { kind: "shelter"; damage: number; /** Also shelters the small creatures on the two neighbouring slots. */ adjacent?: boolean; /** Shelters the small creatures of every slot. */ all?: boolean; /** Damage dealt back to the attacker each time a blow is absorbed (thorns). */ thorns?: number }
   /** If 3 or more of the owner's creatures (this one excepted) share the same cost, one of them, at random, becomes a random creature matching `filter` that costs 1 more and has the same tier. */
   | { kind: "evolve"; filter?: CardFilter; /** Every matching creature of the owner evolves at once (no trio needed). */ all?: boolean }
   /** The selected cards are poisoned: they lose `amount` HP at the start of each of their owner's next `turns` (default 3) turns. */

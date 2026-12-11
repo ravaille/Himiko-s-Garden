@@ -515,10 +515,10 @@ export function hurtUnit(
   let shelter: Building | null = null;
   let absorb: Extract<Action, { kind: "shelter" }> | undefined;
   if (viaEffect !== side && amount > 0 && unit.def.types?.includes("small")) {
-    for (const s of [slot, slot - 1, slot + 1]) {
+    for (const s of [slot, slot - 1, slot + 1, ...p.buildings.keys()]) {
       const b = p.buildings[s];
       const a = b?.def.effects?.flatMap((e) => e.do).find((x): x is Extract<Action, { kind: "shelter" }> => x.kind === "shelter");
-      if (b && a && (s === slot || a.adjacent)) {
+      if (b && a && (s === slot || a.all || (a.adjacent && Math.abs(s - slot) === 1))) {
         shelter = b;
         absorb = a;
         break;

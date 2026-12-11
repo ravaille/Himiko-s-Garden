@@ -1,6 +1,6 @@
 # Les Petits (bêtes) : cadre et lots D / C
 
-> Archétype « Petits » (type `small`, anciennes souris + clins d'œil Disney et Kung Fu Panda, sans copier les noms). Cible : 50 à 60 cartes. Statut : lots D et C codés (2026-12-09), B / A / S à venir. Source des décisions : Romain.
+> Archétype « Petits » (type `small`, anciennes souris + clins d'œil Disney et Kung Fu Panda, sans copier les noms). Cible : 50 à 60 cartes. Statut : terminé, 55 cartes (D 19, C 14, B 11, A 7, S 4). Source des décisions : Romain.
 
 ## 1. Cadre voulu
 Beaucoup de cartes à **0, 1 et 2 PA** (plus que les autres archétypes), fragiles seules, fortes en nombre. Les piliers :
@@ -77,3 +77,12 @@ Moteur : sélecteur `ownBuildings`, `shelter.adjacent`. Test d'évolution : les 
 | Colibri | créature | 2 | 14/24 | Célérité, Multihit 3 |
 | **Grande migration** | sort **S** | 4 | - | chacun de tes Petits évolue (coût +1, même tier) ; action `evolve` avec `all` |
 Choix à confirmer : la génération de Fourmi se fait **sur le plateau** seulement (depuis le deck, ce serait une main infinie gratuite) ; seule l'aura marche depuis le deck.
+
+## 7. Lot S codé (3 cartes) : les Petits sont terminés (55 cartes)
+Validé par Romain. Rappel : un S vaut 35+ points par PA (Multihit compté coup par coup).
+| Carte | Type / grade | Coût | ATQ/PV | Effet |
+|---|---|---|---|---|
+| **Le Joueur de flûte** | **Général S** (rat) | 6 | 60/150 | **depuis le deck** : les effets de pose des rats se déclenchent 2 fois (`echo`) |
+| Ver des sables | créature | 6 | 45/125 | Spectral (ciblable seulement par des cartes spectrales), Multihit 2 : (90 + 125) / 6 = 35,8 |
+| **L'Arbre-monde** | bâtiment | 5 | 0/90 | cachette pour **tous** les Petits (3 PV par coup sur le bâtiment) ; chaque début de tour : Petits +2/+2, il se soigne de 6 |
+Moteur : `shelter.all`. Grande migration (S) est la 4e carte S.

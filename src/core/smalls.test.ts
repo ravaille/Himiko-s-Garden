@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { APPLE_TREE, BEE_QUEEN, CATERPILLAR, CHEF_RAT, DETECTIVE_MOUSE, HEDGEHOG, MANTIS, RED_MASTER, SAGE_TORTOISE, TADPOLE, THORN_BUSH, VOLE, VOLE_TRIPLETS, WORKER_ANT, WORKER_BEE, LADYBUG, SMALL_CARDS, EARTHWORM, GROVE_KEEPER, HIVE_CALL, HOLLOW_OAK, MASTER_PANDA, OPOSSUM, OXPECKER, RAT_KING, RESCUERS, TERMITE_MOUND } from "../data/smalls";
-import { MOTHER_ANT, GIANT_WEB, CRANE_MASTER, CHOSEN_PANDA, GREAT_MIGRATION, HUMMINGBIRD, WEAVER_SPIDER } from "../data/smalls";
+import { PIED_PIPER, SAND_WORM, WORLD_TREE, MOTHER_ANT, GIANT_WEB, CRANE_MASTER, CHOSEN_PANDA, GREAT_MIGRATION, HUMMINGBIRD, WEAVER_SPIDER } from "../data/smalls";
 import { PANTHER, BUNNY } from "../data/beasts";
 import { PLAGUE_RAT } from "../data/champions";
 import { COLLECTION } from "../data/collection";
@@ -278,5 +278,32 @@ describe("small animals lot A and Great Migration", () => {
     s.players[0].hand = [GREAT_MIGRATION];
     playCard(s, 0, 0);
     expect(mine(s).map((u) => u.def.cost).sort()).toEqual([1, 2, 2]);
+  });
+});
+
+describe("small animals lot S", () => {
+  it("Pied Piper (deck): the play effects of rats happen twice", () => {
+    const s = newGame([[PIED_PIPER, ...filler], filler], 5);
+    beginTurn(s);
+    s.players[0].energy = 20;
+    const deck = s.players[0].deck.length;
+    s.players[0].hand = [CHEF_RAT];
+    playCard(s, 0, 3);
+    expect(s.players[0].deck.length).toBe(deck - 2);
+  });
+  it("Sand Worm is ghostly with Multihit 2 and about 36 points per energy", () => {
+    expect(SAND_WORM.keywords).toMatchObject({ ghostly: true, multihit: 2 });
+    expect((SAND_WORM.attack * 2 + SAND_WORM.hp) / SAND_WORM.cost).toBeGreaterThanOrEqual(35);
+  });
+  it("World Tree shelters every small creature (3 HP per blow) and feeds them each turn", () => {
+    const s = game();
+    build(s, WORLD_TREE, 0);
+    const u = summonUnit(s, 0, VOLE, 5)!;
+    hurtUnit(s, 0, u, 20, null);
+    expect(u.hp).toBe(VOLE.hp);
+    expect(s.players[0].buildings[0]!.hp).toBe(WORLD_TREE.hp - 3);
+    round(s);
+    expect(u.attack).toBe(VOLE.attack + 2);
+    expect(s.players[0].buildings[0]!.hp).toBe(WORLD_TREE.hp - 3 + 6 > WORLD_TREE.hp ? WORLD_TREE.hp : WORLD_TREE.hp - 3 + 6);
   });
 });

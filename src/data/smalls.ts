@@ -152,7 +152,20 @@ export const HUMMINGBIRD = small("sm-hummingbird", "Colibri", 2, 14, 24, "coward
 /** Tier S: Romain's call ("excellent, rather S"). */
 export const GREAT_MIGRATION = small("sm-migration", "Grande migration", 4, 0, 0, "none", { kind: "spell", spell: { do: [{ kind: "evolve", filter: { type: "small" }, all: true }] } });
 
+// ------------------------------------------------------------------ tier S (35+ points per energy; Romain validates each one)
+export const PIED_PIPER = small("gen-pied-piper", "Le Joueur de flûte", 6, 60, 150, "none", {
+  rank: "general",
+  types: RAT,
+  effects: [{ on: "passive", zone: "deck", do: [{ kind: "echo", on: "play", where: { type: "rat" } }] }],
+});
+export const SAND_WORM = small("sm-sand-worm", "Ver des sables", 6, 45, 125, "brave", { kw: { ghostly: true, multihit: 2 } });
+export const WORLD_TREE = building("sm-world-tree", "L'Arbre-monde", 5, 90, [
+  { on: "passive", do: [{ kind: "shelter", damage: 3, all: true }] },
+  { on: "turnStart", do: [{ kind: "buff", to: "allies", where: { type: "small" }, attack: 2, hp: 2 }, { kind: "heal", to: "self", amount: 6 }] },
+]);
+
 export const SMALL_CARDS: CardDef[] = [
+  PIED_PIPER, SAND_WORM, WORLD_TREE,
   MOTHER_ANT, GIANT_WEB, WEAVER_SPIDER, CRANE_MASTER, CHOSEN_PANDA, HUMMINGBIRD, GREAT_MIGRATION,
   SAGE_TORTOISE, GROVE_KEEPER, HOLLOW_OAK, TERMITE_MOUND, OPOSSUM, OXPECKER, RESCUERS, EARTHWORM, MASTER_PANDA, RAT_KING, HIVE_CALL,
   WORKER_ANT, MOSQUITO, TADPOLE, VOLE, HAMSTER, SNAIL, SPARROW, CRICKET, LADYBUG, WORKER_BEE, MOLE, TORTOISE, BAT, BADGER,
