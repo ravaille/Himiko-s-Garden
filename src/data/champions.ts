@@ -3,6 +3,7 @@ import * as R from "./ronins";
 import * as A from "./archetypes";
 import * as B from "./beasts";
 import * as S from "./samurai";
+import { RAT_SWARM } from "./smalls";
 
 /**
  * Decks and cards of the league champions (docs/design/26-storyboard-ligue-et-organisations.md, 28-decks-des-champions.md).
@@ -198,7 +199,7 @@ export const SEWER_QUEEN = beastUnit("be-sewer-queen", "Reine des égouts", 4, 1
   effects: [{ on: "turnStart", every: 2, do: [{ kind: "summon", card: MOUSELING }] }],
 });
 export const INFESTATION = spellOf("be-infestation", "Invasion de souris", 2, SM, { do: [{ kind: "summon", card: MOUSELING, count: 2 }] });
-export const PLAGUE_RAT = beastUnit("be-plague-rat", "Rat pestiféré", 3, 12, 22, "brave", MO, { rank: "lieutenant", kw: { poison: 6 } });
+export const PLAGUE_RAT = beastUnit("be-plague-rat", "Rat pestiféré", 3, 12, 22, "brave", ["beast", "small", "rat"], { rank: "lieutenant", kw: { poison: 6 }, effects: [RAT_SWARM] });
 
 // Xela's first appearance: fast and aggressive, with a General of her own.
 export const LUPA = beastUnit("gen-lupa", "Lupa, la louve rouge", 5, 30, 75, "brave", WO, {

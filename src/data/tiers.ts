@@ -14,6 +14,9 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "pr-goat": "B", "pr-carcass": "B", "pr-piranhas": "B", "pr-lion": "B", "pr-orca": "B", "pr-food-chain": "B", "pr-crocodile": "B", "pr-eagle": "B", "pr-chameleon": "A", "pr-mamba": "B",
   // Predators, lot A.
   "pr-sabertooth": "A", "pr-great-white": "A", "gen-fenrir": "A", "pr-anaconda": "A", "pr-waterhole": "A", "pr-hunt": "A",
+  // Small animals: tier C cards (the rest of the D cards and the officers use their default tier) and the General.
+  "sm-apple-tree": "C", "sm-thorn-bush": "C", "sm-caterpillar": "C", "sm-vole-triplets": "C", "sm-panda": "C", "sm-mantis": "C", "sm-chef-rat": "C", "sm-squirrel": "C", "sm-hedgehog": "C",
+  "gen-sage-tortoise": "A",
   // Predators, lot S.
   "gen-lion-king": "S", "pr-leviathan": "S", "pr-hunger": "S", "pr-winter-bear": "S",
   // Skeletons: cards kept out of the starter deck (a common, weaker version stands in the deck).

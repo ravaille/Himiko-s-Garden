@@ -1,6 +1,7 @@
 import { BOARD_SIZE, SUMMON_ORDER, attackAgain, canTarget, duelToDeath, drawCard, healUnit, hurtBuilding, hurtKing, hurtUnit, kw, placeUnit, playFree, playFromDeck, summonUnit } from "./engine";
 import { emit, onEvent, onSettled } from "./events";
 import { nextRandom } from "./rng";
+import { tierOf } from "./tiers";
 import type {
   Action,
   Amount,
@@ -106,6 +107,11 @@ function matches(state: GameState, e: Effect, c: Ctx, ev: GameEvent): boolean {
   }
 }
 
+let evolvePool: CardDef[] = [];
+/** The cards "evolve" may produce (set once by the data layer, so the engine stays free of card data). */
+export const setEvolvePool = (cards: CardDef[]): void => {
+  evolvePool = cards;
+};
 const units = (state: GameState, side: 0 | 1): Unit[] => state.players[side].board.filter((u): u is Unit => u !== null);
 const buildings = (state: GameState, side: 0 | 1): Ref[] =>
   state.players[side].buildings.flatMap((b, slot) => (b ? [{ kind: "building" as const, side, slot, building: b }] : []));
@@ -600,6 +606,35 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
         emit(state, { type: "discarded", side, card });
       }
       if (action.redraw) for (let i = 0; i < done && state.winner === null; i++) drawCard(state, side);
+      return;
+    }
+    case "shelter":
+      return; // passive only: see hurtUnit
+    case "summonCopies": {
+      if (!c.unit) return;
+      const copy: CardDef = { ...c.def, effects: c.def.effects?.filter((e) => !e.do.some((a) => a.kind === "summonCopies")) };
+      for (let i = 0, count = n(action.count); i < count; i++) {
+        const made = summonUnit(state, c.side, copy);
+        if (made && made.def === copy) made.summoned = true;
+      }
+      return;
+    }
+    case "evolve": {
+      const p = state.players[c.side];
+      const groups = new Map<number, Unit[]>();
+      for (const u of units(state, c.side)) if (u !== c.unit) groups.set(u.def.cost, [...(groups.get(u.def.cost) ?? []), u]);
+      const trios = [...groups.values()].filter((g) => g.length >= 3);
+      if (!trios.length) return;
+      const trio = trios[Math.floor(nextRandom(state) * trios.length)];
+      const target = trio[Math.floor(nextRandom(state) * trio.length)];
+      const tier = tierOf(target.def);
+      const options = evolvePool.filter((d) => !d.token && (!d.kind || d.kind === "creature") && d.rank !== "general" && d.cost === target.def.cost + 1 && tierOf(d) === tier && cardMatches(d, action.filter));
+      if (!options.length) return;
+      const next = options[Math.floor(nextRandom(state) * options.length)];
+      const slot = p.board.indexOf(target);
+      if (slot < 0) return;
+      p.board[slot] = null;
+      placeUnit(state, c.side, next, slot);
       return;
     }
     case "noKingHeal":

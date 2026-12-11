@@ -14,7 +14,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Folklore Folks | Vampires | 1 | 1/0/0/0/0 | 1/0/0/0/0 | 0/0/0/0/0 | 1/0/0/0/0 |
 | Earth invader | Démons | 94 | 27/28/20/10/9 | 27/14/10/5/4 | 0/14/10/5/5 | 8/25/17/10/9 |
 | Beast and creature | Prédateurs | 55 | 18/14/11/8/4 | 18/7/7/4/2 | 0/7/4/4/2 | 1/10/9/7/4 |
-| Beast and creature | Petits | 8 | 5/2/1/0/0 | 5/0/0/0/0 | 0/2/1/0/0 | 1/0/0/0/0 |
+| Beast and creature | Petits | 35 | 19/14/1/1/0 | 19/9/0/0/0 | 0/5/1/1/0 | 15/12/0/1/0 |
 | Beast and creature | Herbivores | 8 | 5/3/0/0/0 | 5/0/0/0/0 | 0/3/0/0/0 | 2/3/0/0/0 |
 | Beast and creature | Bêtes (sans ligne) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | Folklore Folks | Yūrei | 3 | 3/0/0/0/0 | 3/0/0/0/0 | 0/0/0/0/0 | 3/0/0/0/0 |
@@ -25,7 +25,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Modern phantasy | Robots | 2 | 1/1/0/0/0 | 1/0/0/0/0 | 0/1/0/0/0 | 1/1/0/0/0 |
 | Modern phantasy | Modern | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
-|  | **Total** | 489 | 175/132/98/51/33 | 175/63/51/26/16 | 0/69/47/25/17 | 69/103/74/47/33 |
+|  | **Total** | 516 | 189/144/98/52/33 | 189/72/51/26/16 | 0/72/47/26/17 | 83/115/74/48/33 |
 
 ## Samouraïs : liste exhaustive (84 cartes)
 
@@ -358,3 +358,43 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Asmodée, le vide | créature | 7 | 60/80 | Général | B | Depuis le deck · Quand ta pioche est vide (au lieu de perdre 10 PV) : tu gagnes la partie. | **hors decks** |
 | Belphégor, la faim | créature | 7 | 60/80 | Général | B | Depuis le deck · Quand ta pioche est vide (au lieu de perdre 10 PV) : 10 dégâts à le Roi adverse. | **hors decks** |
 | Lucifer, l'étoile déchue | créature | 7 | 60/120 | Général | S | Depuis le deck · Passif (si % de PV de ton Roi > 75) : tous les alliés [demon] : +15⚔ +20♥. Depuis le deck · Passif : ton Roi ne peut plus être soigné. | **hors decks** |
+
+## Petits : liste exhaustive (35 cartes)
+
+| Carte | Type | Coût | ATQ/PV | Grade | Tier | Effet | Decks |
+|---|---|---|---|---|---|---|---|
+| Fourmi ouvrière | créature | 0 | 5/5 |  | D | À la pose (si carte alliée [insect] (autres) ≥ 1) : invoque 2 copies d'elle-même (leurs effets de pose se déclenchent). | **hors decks** |
+| Moustique | créature | 0 | 5/5 |  | D | À la pose (si carte alliée [insect] (autres) ≥ 1) : invoque 2 copies d'elle-même (leurs effets de pose se déclenchent). | **hors decks** |
+| Têtard | créature | 0 | 2/5 |  | D | Début de tour : après 2 tours, devient Grenouille (100 % PV). | **hors decks** |
+| Abeille ouvrière | créature | 1 | 8/7 |  | D | À sa mort : 5 dégâts à l'attaquant. À la pose (si carte alliée [insect] (autres) ≥ 1) : invoque 2 copies d'elle-même (leurs effets de pose se déclenchent). | **hors decks** |
+| Buisson d'épines | bâtiment | 1 | 0/18 |  | C | Passif : cache le Petit de sa case : chaque coup reçu par lui retire 5 PV à ce bâtiment à la place. Quand cette case est attaquée : 8 dégâts à l'attaquant. | **hors decks** |
+| Campagnol | créature | 1 | 10/10 |  | D |  | **hors decks** |
+| Chenille | créature | 1 | 8/8 |  | C | Début de tour : après 2 tours, devient Papillon (100 % PV). À la pose (si carte alliée [insect] (autres) ≥ 1) : invoque 2 copies d'elle-même (leurs effets de pose se déclenchent). | **hors decks** |
+| Coccinelle | créature | 1 | 7/8 |  | D | À sa mort : soigne ton Roi de 5. À la pose (si carte alliée [insect] (autres) ≥ 1) : invoque 2 copies d'elle-même (leurs effets de pose se déclenchent). | **hors decks** |
+| Criquet | créature | 1 | 9/6 |  | D | À la pose (si carte alliée [insect] (autres) ≥ 1) : invoque 2 copies d'elle-même (leurs effets de pose se déclenchent). | **hors decks** |
+| Écureuil prévoyant | créature | 1 | 12/10 |  | C | À sa mort : pioche 1. | **hors decks** |
+| Escargot | créature | 1 | 3/17 |  | D |  | **hors decks** |
+| Hamster | créature | 1 | 4/16 |  | D |  | **hors decks** |
+| Moineau | créature | 1 | 13/7 |  | D |  | **hors decks** |
+| Petit chef rat | créature | 1 | 10/10 |  | C | À la pose : pioche 1. À la pose (si carte alliée [rat] (autres) ≥ 2) : invoque 2 copies d'elle-même (leurs effets de pose se déclenchent). | **hors decks** |
+| Souris de laboratoire | créature | 1 | 5/6 |  | D |  | MIKE |
+| Triplés de campagnol | créature | 1 | 7/7 |  | C | À la pose : invoque 2 Triplé de campagnol. | **hors decks** |
+| Chauve-souris | créature | 2 | 18/14 |  | D |  | **hors decks** |
+| Hérisson | créature | 2 | 16/24 |  | C | Quand elle est attaquée : 6 dégâts à l'attaquant. | **hors decks** |
+| Hyène | créature | 2 | 11/8 |  | D | Quand un allié meurt : elle-même : +3⚔ +3♥. | dépt:Le Grand méchant loup, MIKE, PLUTO, XELA |
+| Invasion de souris | sort | 2 | - |  | D | Se joue n'importe où. invoque 2 Souriceau. | MIKE |
+| Mante religieuse | créature | 2 | 22/16 |  | C | Quand elle tue une carte au combat : elle-même : +6⚔. À la pose (si carte alliée [insect] (autres) ≥ 1) : invoque 2 copies d'elle-même (leurs effets de pose se déclenchent). | **hors decks** |
+| Panda gourmand | créature | 2 | 24/22 |  | C |  | **hors decks** |
+| Pommier | bâtiment | 2 | 0/24 |  | C | Passif : cache le Petit de sa case : chaque coup reçu par lui retire 5 PV à ce bâtiment à la place. Début de tour : la carte sur cette case [small] : +3⚔ +3♥. | **hors decks** |
+| Renard à deux queues | créature | 2 | 24/16 |  | D |  | **hors decks** |
+| Souris des égouts | créature | 2 | 9/10 |  | D |  | MIKE |
+| Taupe | créature | 2 | 24/16 |  | D |  | **hors decks** |
+| Tortue | créature | 2 | 6/34 |  | D |  | **hors decks** |
+| Blaireau | créature | 3 | 28/30 |  | D |  | **hors decks** |
+| Petit maître roux | créature | 3 | 28/36 | Lieutenant | C | Passif : tous les alliés [small] coût ≤ 1 : +5⚔. | **hors decks** |
+| Rat pestiféré | créature | 3 | 12/22 | Lieutenant | C | À la pose (si carte alliée [rat] (autres) ≥ 2) : invoque 2 copies d'elle-même (leurs effets de pose se déclenchent). | MIKE |
+| Souris détective | créature | 3 | 26/38 | Colonel | C | Début de tour : prend une carte [small] de ton deck dans ta main. | **hors decks** |
+| Reine des abeilles | créature | 4 | 20/38 | Colonel | C | Début de tour : invoque Abeille. | **hors decks** |
+| Reine des égouts | créature | 4 | 16/30 | Colonel | C | Début de tour (tous les 2 tours) : invoque Souriceau. | MIKE |
+| Sage Tortue millénaire | créature | 4 | 28/70 | Général | A | Début de tour : si 3 de tes cartes (autres qu'elle) ont le même coût, l'une d'elles, au hasard, devient une carte [small] de coût +1 et de même tier. | **hors decks** |
+| Sauriso, chef de meute | créature | 5 | 30/80 | Général | B | Passif : tous les alliés [small] : +2 par carte alliée [small] ⚔. | MIKE |

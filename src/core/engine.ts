@@ -511,6 +511,14 @@ export function hurtUnit(
   const slot = p.board.indexOf(unit);
   if (slot < 0) return { before: 0, killed: false };
   const before = unit.hp;
+  // A sheltering building (tree, bush) takes the blow instead of the small creature on its slot.
+  const shelter = viaEffect !== side && amount > 0 && unit.def.types?.includes("small") ? p.buildings[slot] : null;
+  const absorb = shelter?.def.effects?.flatMap((e) => e.do).find((a) => a.kind === "shelter");
+  if (shelter && absorb && absorb.kind === "shelter") {
+    hurtBuilding(state, side, shelter, absorb.damage);
+    if (absorb.thorns && source && state.players[side === 0 ? 1 : 0].board.includes(source)) hurtUnit(state, side === 0 ? 1 : 0, source, absorb.thorns, null, side);
+    return { before, killed: false };
+  }
   unit.hp -= amount;
   if (unit.hp <= 0 && p.deathWardTurn === state.turn) unit.hp = 1;
   if (source) unit.lastAttackerUid = source.uid;

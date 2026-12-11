@@ -65,3 +65,4 @@ detail("Samouraïs");
 detail("Ninjas");
 detail("Squelettes");
 detail("Démons");
+detail("Petits");

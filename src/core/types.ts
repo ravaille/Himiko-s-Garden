@@ -248,6 +248,12 @@ export type Action =
   | { kind: "eat"; gain: ("stats" | "haste" | "multihit")[]; /** Where the prey comes from (default "ally": the weakest). "enemy" / "any" (S rank) take the strongest eligible enemy first. */ from?: "ally" | "enemy" | "any"; /** Enemy prey must have less HP than the eater's attack. */ hpBelowAttack?: boolean; /** Several predators eat at once (spells): every selected card (matching `where`) eats. */ to?: Selector; where?: CardFilter }
   /** "allyPlay" only: the card just placed devours the strongest enemy creature costing at most `maxCost` whose HP times `ratio` is at most the placed card's attack (it absorbs its stats). */
   | { kind: "devourPlaced"; maxCost: number; ratio: number }
+  /** The carrying card puts `count` copies of itself on free slots (tokens; the copies do not swarm again, but their play effects fire). */
+  | { kind: "summonCopies"; count: Amount }
+  /** Passive (buildings): a "small" creature on this building's slot cannot be hurt; the building loses `damage` HP per blow instead (the owner's own effects are not absorbed). */
+  | { kind: "shelter"; damage: number; /** Damage dealt back to the attacker each time a blow is absorbed (thorns). */ thorns?: number }
+  /** If 3 or more of the owner's creatures (this one excepted) share the same cost, one of them, at random, becomes a random creature matching `filter` that costs 1 more and has the same tier. */
+  | { kind: "evolve"; filter?: CardFilter }
   /** The selected cards are poisoned: they lose `amount` HP at the start of each of their owner's next `turns` (default 3) turns. */
   | { kind: "poison"; to: Selector; amount: Amount; turns?: number }
   /** The carrying card takes the attack and HP of the selected card (e.g. the enemy in front) and keeps them. */

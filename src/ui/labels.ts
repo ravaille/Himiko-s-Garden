@@ -168,6 +168,12 @@ function actionText(a: Action): string {
       return a.of ? `dévore ${SELECTOR[a.of]} (gagne toutes ses stats)` : "dévore ses voisins alliés (ajoute leurs stats aux siennes)";
     case "devourPlaced":
       return `quand un prédateur est posé : si son attaque vaut au moins ${a.ratio} fois les PV d'un ennemi de coût ${a.maxCost} ou moins, il le dévore (absorbe ses stats)`;
+    case "summonCopies":
+      return `invoque ${amountText(a.count)} copies d'elle-même (leurs effets de pose se déclenchent)`;
+    case "shelter":
+      return `cache le Petit de sa case : chaque coup reçu par lui retire ${a.damage} PV à ce bâtiment à la place`;
+    case "evolve":
+      return `si 3 de tes cartes (autres qu'elle) ont le même coût, l'une d'elles, au hasard, devient une carte${a.filter ? ` ${filterText(a.filter)}` : ""} de coût +1 et de même tier`;
     case "poison":
       return `empoisonne ${SELECTOR[a.to]} (${amountText(a.amount)} dégâts par tour pendant ${a.turns ?? 3} tours)`;
     case "mimic":
