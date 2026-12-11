@@ -245,7 +245,9 @@ export type Action =
    * Predators: the carrying card eats the weakest friendly creature that costs strictly less than itself (nothing if none),
    * and gains what is listed: "stats" (all its stats), "haste", "multihit" (Multihit 1 + the eaten card's cost).
    */
-  | { kind: "eat"; gain: ("stats" | "haste" | "multihit")[]; /** Several predators eat at once (spells): every selected card (matching `where`) eats. */ to?: Selector; where?: CardFilter }
+  | { kind: "eat"; gain: ("stats" | "haste" | "multihit")[]; /** Where the prey comes from (default "ally": the weakest). "enemy" / "any" (S rank) take the strongest eligible enemy first. */ from?: "ally" | "enemy" | "any"; /** Enemy prey must have less HP than the eater's attack. */ hpBelowAttack?: boolean; /** Several predators eat at once (spells): every selected card (matching `where`) eats. */ to?: Selector; where?: CardFilter }
+  /** "allyPlay" only: the card just placed devours the strongest enemy creature costing at most `maxCost` whose HP times `ratio` is at most the placed card's attack (it absorbs its stats). */
+  | { kind: "devourPlaced"; maxCost: number; ratio: number }
   /** The selected cards are poisoned: they lose `amount` HP at the start of each of their owner's next `turns` (default 3) turns. */
   | { kind: "poison"; to: Selector; amount: Amount; turns?: number }
   /** The carrying card takes the attack and HP of the selected card (e.g. the enemy in front) and keeps them. */

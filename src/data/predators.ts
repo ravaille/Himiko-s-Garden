@@ -109,6 +109,26 @@ export const HUNTING_PACK = predator("pr-hunt", "Meute en chasse", 3, 0, 0, "non
   spell: { do: [{ kind: "extraAttack", to: "allies", where: { type: "predator" } }] },
 });
 
+// ------------------------------------------------------------------ tier S (the S rank may eat enemies)
+/** Romain: the two passives together were too strong; only the hunt remains (less all-purpose than Haste). */
+export const LION_KING = predator("gen-lion-king", "Roi lion", 7, 70, 110, "brave", {
+  rank: "general",
+  effects: [{ on: "allyPlay", subject: { type: "predator" }, do: [{ kind: "devourPlaced", maxCost: 2, ratio: 2 }] }],
+});
+export const LEVIATHAN_SEA = predator("pr-leviathan", "Léviathan des mers", 8, 90, 130, "brave", {
+  rank: "colonel",
+  effects: [{ on: "turnStart", do: [{ kind: "eat", gain: ["stats"], from: "enemy", hpBelowAttack: true }] }],
+});
+export const NATURE_HUNGER = predator("pr-hunger", "Faim de la nature", 4, 0, 0, "none", {
+  kind: "spell",
+  spell: { do: [{ kind: "eat", to: "allies", where: { type: "predator" }, gain: ["stats", "multihit"], from: "any" }] },
+});
+export const AWAKE_BEAR = predator("pr-awake-bear", "Ours éveillé", 4, 110, 160, "brave", { token: true, keywords: { multihit: 2 } });
+export const WINTER_BEAR = predator("pr-winter-bear", "Ours de l'hiver", 4, 20, 80, "defensive", {
+  effects: [{ on: "turnStart", do: [{ kind: "transform", card: AWAKE_BEAR, afterTurns: 3, hpPct: 100 }] }],
+});
+
 export const PREDATOR_CARDS: CardDef[] = [
+  LION_KING, LEVIATHAN_SEA, NATURE_HUNGER, WINTER_BEAR,
   SABERTOOTH, GREAT_WHITE, FENRIR, ANACONDA, WATERING_HOLE, HUNTING_PACK,
   TETHERED_GOAT, SMOKING_CARCASS, PIRANHA_SHOAL, SAVANNA_LION, ORCA, FOOD_CHAIN, AMBUSH_CROCODILE, GOLDEN_EAGLE, CHAMELEON, BLACK_MAMBA,HUNGRY_SHE_WOLF, CUNNING_FOX, VULTURE, LYNX, WOLF_TRAP, PACK_FEAST, PACK_HUNTER, STEPPE_TRACKER, SNOW_SHE_WOLF];

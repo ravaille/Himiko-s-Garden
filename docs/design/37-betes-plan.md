@@ -60,3 +60,11 @@ Validé par Romain. **Caméléon passe au rang A** (trop fort pour B). **Point d
 - Tigre à dents de sabre (lieutenant 5, 48/40) : mange, stats + Multihit (1 + coût). Requin blanc (5, 52/46, vol de vie, rattaque après une mort). **Fenrir** (Général A, 6, 56/90) : mange chaque début de tour (stats + Multihit), aura +6 ATQ aux prédateurs. Anaconda (colonel 4, 34/44, **brave** : une carte « défensive » n'attaque pas, donc sa constriction −40 % ATQ ne se serait jamais déclenchée). Point d'eau (bâtiment 3, 0/30) : 2 Gazelles (6/6) par tour. Meute en chasse (sort 3) : tous les prédateurs attaquent une fois de plus.
 - À regarder au tri des doublons : Meute en chasse ressemble à un sort des Ronins (plan de Romain : doublons → cartes multi-archétypes).
 Prédateurs : 51 cartes (A 7).
+
+## 9. Prédateurs, lot S codé (4 cartes) : fin des prédateurs (55 cartes)
+**Règle S du `eat`** : un S peut manger un **ennemi** de coût inférieur (le plus fort mangeable d'abord), ce que le A ne peut pas.
+- **Roi lion** (Général S, 7, 70/110) : un seul passif (Romain : Célérité + chasse ensemble, trop fort) : quand un prédateur allié est posé, si son ATQ est au moins le **double des PV** d'un ennemi de coût ≤ 2, il le dévore (absorbe ses stats).
+- **Léviathan des mers** (**colonel** S, 8, 90/130) : chaque début de tour, mange l'ennemi de coût inférieur **dont les PV sont inférieurs à son ATQ**.
+- **Faim de la nature** (sort S, 4) : chaque prédateur mange un ennemi de coût inférieur (sinon un allié) : stats + Multihit.
+- **Ours de l'hiver** (créature S, 4, 20/80) : après 3 de tes tours, devient l'**Ours éveillé** (110/160, Multihit 2, jeton).
+**Moteur** : `eat` accepte `from` (`ally`/`enemy`/`any`) et `hpBelowAttack` ; nouvelle action `devourPlaced`.

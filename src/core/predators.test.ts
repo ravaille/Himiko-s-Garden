@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ANACONDA, FENRIR, GAZELLE_TOKEN, GREAT_WHITE, HUNTING_PACK, SABERTOOTH, WATERING_HOLE, AMBUSH_CROCODILE, BLACK_MAMBA, CHAMELEON, FOOD_CHAIN, GOLDEN_EAGLE, ORCA, PIRANHA_SHOAL, SAVANNA_LION, SMOKING_CARCASS, TETHERED_GOAT, CUNNING_FOX, HUNGRY_SHE_WOLF, LYNX, PACK_FEAST, PACK_HUNTER, SNOW_SHE_WOLF, STEPPE_TRACKER, VULTURE, WOLF_TRAP } from "../data/predators";
+import { LION_KING, LEVIATHAN_SEA, NATURE_HUNGER, WINTER_BEAR, ANACONDA, FENRIR, GAZELLE_TOKEN, GREAT_WHITE, HUNTING_PACK, SABERTOOTH, WATERING_HOLE, AMBUSH_CROCODILE, BLACK_MAMBA, CHAMELEON, FOOD_CHAIN, GOLDEN_EAGLE, ORCA, PIRANHA_SHOAL, SAVANNA_LION, SMOKING_CARCASS, TETHERED_GOAT, CUNNING_FOX, HUNGRY_SHE_WOLF, LYNX, PACK_FEAST, PACK_HUNTER, SNOW_SHE_WOLF, STEPPE_TRACKER, VULTURE, WOLF_TRAP } from "../data/predators";
 import { actionPhase, beginTurn, endTurn, hurtUnit, kw, newGame, playCard, summonUnit } from "./engine";
 import type { CardDef, GameState, Unit } from "./types";
 
@@ -211,5 +211,58 @@ describe("predators lot A", () => {
     s2.players[0].hand = [HUNTING_PACK];
     playCard(s2, 0, 0);
     expect(foe.hp).toBe(100 - lynx.attack);
+  });
+});
+
+describe("predators lot S", () => {
+  it("Lion King: a placed predator devours a cheap enemy whose HP is at most half its attack", () => {
+    const s = game();
+    summonUnit(s, 0, LION_KING, 0);
+    const small = summonUnit(s, 1, plain("small", 2, 5, 10), 1)!;
+    const tough = summonUnit(s, 1, plain("tough", 2, 5, 20), 2)!;
+    const dear = summonUnit(s, 1, plain("dear", 3, 5, 5), 4)!;
+    s.players[0].hand = [{ ...plain("p", 1, 20, 20), types: ["beast", "predator"] }];
+    playCard(s, 0, 6);
+    expect(s.players[1].board.includes(small)).toBe(false);
+    expect(s.players[1].board.includes(tough)).toBe(true);
+    expect(s.players[1].board.includes(dear)).toBe(true);
+    expect(s.players[0].board[6]!.attack).toBe(25);
+  });
+  it("Leviathan eats an enemy that costs less and has fewer HP than its attack", () => {
+    const s = game();
+    const lev = summonUnit(s, 0, LEVIATHAN_SEA, 3)!;
+    const meal = summonUnit(s, 1, plain("meal", 2, 7, 80), 1)!;
+    const toobig = summonUnit(s, 1, plain("big", 2, 70, 100), 5)!;
+    endTurn(s);
+    beginTurn(s);
+    endTurn(s);
+    beginTurn(s);
+    expect(s.players[1].board.includes(meal)).toBe(false);
+    expect(s.players[1].board.includes(toobig)).toBe(true);
+    expect(lev.attack).toBe(LEVIATHAN_SEA.attack + 7);
+  });
+  it("Nature's Hunger: each predator eats a cheaper enemy first, stats and Multihit", () => {
+    const s = game();
+    const p = summonUnit(s, 0, SAVANNA_LION, 3)!;
+    summonUnit(s, 1, plain("e", 2, 5, 5), 3);
+    s.players[0].hand = [NATURE_HUNGER];
+    playCard(s, 0, 0);
+    expect(p.attack).toBe(SAVANNA_LION.attack + 5);
+    expect(kw(p).multihit).toBe(3);
+    expect(s.players[1].board[3]).toBeNull();
+  });
+  it("Winter Bear hibernates 3 turns, then wakes up as a 110/160 Bear with Multihit 2", () => {
+    const s = game();
+    summonUnit(s, 0, WINTER_BEAR, 3);
+    for (let i = 0; i < 3; i++) {
+      endTurn(s);
+      beginTurn(s);
+      endTurn(s);
+      beginTurn(s);
+    }
+    const b = s.players[0].board[3]!;
+    expect(b.def.name).toBe("Ours éveillé");
+    expect(b.attack).toBe(110);
+    expect(kw(b).multihit).toBe(2);
   });
 });

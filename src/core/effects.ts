@@ -445,8 +445,14 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       const eaters = action.to ? resolve(state, c, action.to, ev, false, action.where).flatMap((r) => (r.kind === "unit" && unitMatches(r.unit, action.where) ? [r.unit] : [])) : c.unit ? [c.unit] : [];
       for (const me of eaters) {
         if (!state.players[c.side].board.includes(me)) continue;
-        const prey = units(state, c.side).filter((u) => u !== me && u.def.cost < me.def.cost).sort((a, b) => a.attack + a.hp - (b.attack + b.hp))[0];
+        const from = action.from ?? "ally";
+        const cheaper = (u: Unit) => u !== me && u.def.cost < me.def.cost;
+        const foeSide = c.side === 0 ? 1 : 0;
+        const enemies = from === "ally" ? [] : units(state, foeSide).filter((u) => cheaper(u) && canTarget(me, u) && (!action.hpBelowAttack || u.hp < me.attack)).sort((a, b) => b.attack + b.hp - (a.attack + a.hp));
+        const allies = from === "enemy" ? [] : units(state, c.side).filter(cheaper).sort((a, b) => a.attack + a.hp - (b.attack + b.hp));
+        const prey = enemies[0] ?? allies[0];
         if (!prey) continue;
+        const preySide = enemies[0] ? foeSide : c.side;
         if (action.gain.includes("stats")) {
           me.attack += prey.attack;
           me.maxHp += prey.maxHp;
@@ -456,8 +462,21 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
         if (action.gain.includes("haste")) kwNow.haste = true;
         if (action.gain.includes("multihit")) kwNow.multihit = Math.max(kwNow.multihit ?? 0, 1 + prey.def.cost);
         me.keywords = kwNow;
-        hurtUnit(state, c.side, prey, Math.max(1, prey.hp), me, c.side);
+        hurtUnit(state, preySide, prey, Math.max(1, prey.hp), me, c.side);
       }
+      return;
+    }
+    case "devourPlaced": {
+      const r = ev?.type === "played" ? findByUid(state, ev.uid) : null;
+      if (!r || r.kind !== "unit") return;
+      const me = r.unit;
+      const foeSide = r.side === 0 ? 1 : 0;
+      const prey = units(state, foeSide).filter((u) => u.def.cost <= action.maxCost && u.hp * action.ratio <= me.attack && canTarget(me, u)).sort((a, b) => b.attack + b.hp - (a.attack + a.hp))[0];
+      if (!prey) return;
+      me.attack += prey.attack;
+      me.maxHp += prey.maxHp;
+      me.hp += prey.maxHp;
+      hurtUnit(state, foeSide, prey, Math.max(1, prey.hp), me, r.side);
       return;
     }
     case "poison": {
