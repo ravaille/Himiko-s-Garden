@@ -1,7 +1,7 @@
 import { castSpell, cardMatchesFilter, effectiveTypes, fatigueReplaced, refreshAuras } from "./effects";
 import { emit } from "./events";
 import { nextRandom, shuffle } from "./rng";
-import type { Building, CardDef, Choice, Config, GameState, Keywords, Order, PlayerState, Target, Unit } from "./types";
+import type { Action, Building, CardDef, Choice, Config, GameState, Keywords, Order, PlayerState, Target, Unit } from "./types";
 
 export const BOARD_SIZE = 7;
 export const FATIGUE_DAMAGE = 10;
@@ -512,9 +512,20 @@ export function hurtUnit(
   if (slot < 0) return { before: 0, killed: false };
   const before = unit.hp;
   // A sheltering building (tree, bush) takes the blow instead of the small creature on its slot.
-  const shelter = viaEffect !== side && amount > 0 && unit.def.types?.includes("small") ? p.buildings[slot] : null;
-  const absorb = shelter?.def.effects?.flatMap((e) => e.do).find((a) => a.kind === "shelter");
-  if (shelter && absorb && absorb.kind === "shelter") {
+  let shelter: Building | null = null;
+  let absorb: Extract<Action, { kind: "shelter" }> | undefined;
+  if (viaEffect !== side && amount > 0 && unit.def.types?.includes("small")) {
+    for (const s of [slot, slot - 1, slot + 1]) {
+      const b = p.buildings[s];
+      const a = b?.def.effects?.flatMap((e) => e.do).find((x): x is Extract<Action, { kind: "shelter" }> => x.kind === "shelter");
+      if (b && a && (s === slot || a.adjacent)) {
+        shelter = b;
+        absorb = a;
+        break;
+      }
+    }
+  }
+  if (shelter && absorb) {
     hurtBuilding(state, side, shelter, absorb.damage);
     if (absorb.thorns && source && state.players[side === 0 ? 1 : 0].board.includes(source)) hurtUnit(state, side === 0 ? 1 : 0, source, absorb.thorns, null, side);
     return { before, killed: false };

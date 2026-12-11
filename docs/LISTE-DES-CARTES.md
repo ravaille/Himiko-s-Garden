@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 516 cartes.
+Total : 526 cartes.
 
 ## Oni (20)
 
@@ -426,13 +426,14 @@ Total : 516 cartes.
 - Pacte du Prince (6, sort, S)
 - Seigneur démon (6, 64/46, D)
 
-## Bêtes (98)
+## Bêtes (108)
 
 - Chasseur de la meute (3, 20/22, C, Lieutenant)
 - Cyclope (3, 27/21, C, Lieutenant)
 - Hurleur des cavernes (3, 20/26, C, Lieutenant)
 - Lapin crétin (3, 8/19, C, Colonel)
 - Louvette rouge (3, 18/14, C, Colonel)
+- Maître panda (3, 40/38, B, Lieutenant)
 - Petit maître roux (3, 28/36, C, Lieutenant)
 - Rat pestiféré (3, 12/22, C, Lieutenant)
 - Souris détective (3, 26/38, C, Colonel)
@@ -443,8 +444,10 @@ Total : 516 cartes.
 - Pisteur des steppes (4, 30/36, C, Colonel)
 - Reine des abeilles (4, 20/38, C, Colonel)
 - Reine des égouts (4, 16/30, C, Colonel)
+- Roi des rats (4, 48/56, B, Colonel)
 - Sage Tortue millénaire (4, 28/70, A, Général)
 - Vieux loup des cavernes (4, 20/30, C, Colonel)
+- Gardien du bosquet (5, 40/100, B, Général)
 - Gronus, l'alpha de la caverne (5, 44/120, A, Général)
 - Le Grand méchant loup (5, 32/85, B, Général)
 - Lupa, la louve rouge (5, 30/75, B, Général)
@@ -477,6 +480,7 @@ Total : 516 cartes.
 - Petit chef rat (1, 10/10, C)
 - Souris de laboratoire (1, 5/6, D)
 - Triplés de campagnol (1, 7/7, C)
+- Ver de terre (1, 14/14, B)
 - Allégorie de la caverne (2, sort, D)
 - Banc de piranhas (2, sort, B)
 - Chacal (2, 12/9, D)
@@ -490,14 +494,17 @@ Total : 516 cartes.
 - Jeune croc (2, 14/9, D)
 - Jeune pousse (2, 12/14, D)
 - Lapine mère (2, 7/8, D)
+- Les Sauveteurs (2, 26/26, B)
 - Loup des cavernes (2, 10/8, D)
 - Loup gris (2, 10/9, D)
 - Loup traqueur (2, 7/6, D)
 - Louve affamée (2, 12/10, C)
 - Mante religieuse (2, 22/16, C)
 - Mise bas (2, sort, D)
+- Opossum (2, 24/28, B)
 - Panda gourmand (2, 24/22, C)
 - Piège à loup (2, bât. 12, C)
+- Pique-bœuf (2, 26/26, B)
 - Pommier (2, bât. 24, C)
 - Renard à deux queues (2, 24/16, D)
 - Renard rusé (2, 14/10, C)
@@ -506,10 +513,12 @@ Total : 516 cartes.
 - Taupe (2, 24/16, D)
 - Tortue (2, 6/34, D)
 - Vautour (2, 12/12, C)
+- Appel de la ruche (3, sort, B)
 - Blaireau (3, 28/30, D)
 - Caméléon (3, 10/10, A)
 - Carcasse fumante (3, bât. 20, B)
 - Chaîne alimentaire (3, sort, B)
+- Chêne creux (3, bât. 40, B)
 - Compagnon fidèle (3, 30/30, D)
 - Crocodile embusqué (3, 26/26, B)
 - Lynx (3, 26/16, C)
@@ -520,6 +529,7 @@ Total : 516 cartes.
 - Ours brun (3, 25/25, D)
 - Panthère (3, 29/19, D)
 - Point d'eau (3, bât. 30, A)
+- Termitière (3, bât. 30, B)
 - Aigle royal (4, 30/26, B)
 - Chef de meute (4, 20/28, D)
 - Faim de la nature (4, sort, S)

@@ -92,8 +92,40 @@ export const SAGE_TORTOISE = small("gen-sage-tortoise", "Sage Tortue millénaire
   effects: [{ on: "turnStart", do: [{ kind: "evolve", filter: { type: "small" } }] }],
 });
 
+// ------------------------------------------------------------------ tier B (25 to 30 points per energy, often with a passive)
+export const TERMITE_TOKEN = small("sm-termite-token", "Termite", 1, 7, 7, "none", { token: true, types: INSECT });
+export const PARTNER_TOKEN = small("sm-partner-token", "Partenaire", 2, 12, 12, "brave", { token: true });
+export const WORM_TOKEN = small("sm-worm-token", "Ver", 1, 5, 5, "none", { token: true });
+export const HOLLOW_OAK = building("sm-hollow-oak", "Chêne creux", 3, 40, [{ on: "passive", do: [{ kind: "shelter", damage: 5, adjacent: true }] }]);
+export const TERMITE_MOUND = building("sm-termite-mound", "Termitière", 3, 30, [{ on: "turnStart", do: [{ kind: "summon", card: TERMITE_TOKEN }] }]);
+export const OPOSSUM = small("sm-opossum", "Opossum", 2, 24, 28, "coward", { kw: { revive: 1 } });
+/** Symbiosis: a small animal that lifts the other lines too (predators and herbivores next to it). */
+export const OXPECKER = small("sm-oxpecker", "Pique-bœuf", 2, 26, 26, "brave", {
+  effects: [{ on: "play", do: [{ kind: "buff", to: "adjacent", where: { types: ["predator", "herbivore"] }, attack: 10, hp: 10 }] }],
+});
+export const RESCUERS = small("sm-rescuers", "Les Sauveteurs", 2, 26, 26, "brave", { effects: [{ on: "play", do: [{ kind: "summon", card: PARTNER_TOKEN }] }] });
+export const EARTHWORM = small("sm-earthworm", "Ver de terre", 1, 14, 14, "none", { effects: [{ on: "death", do: [{ kind: "summon", card: WORM_TOKEN, count: 2 }] }] });
+export const MASTER_PANDA = small("sm-master-panda", "Maître panda", 3, 40, 38, "brave", { rank: "lieutenant", kw: { multihit: 3 } });
+export const RAT_KING = small("sm-rat-king", "Roi des rats", 4, 48, 56, "brave", {
+  rank: "colonel",
+  types: RAT,
+  effects: [
+    { on: "passive", do: [{ kind: "aura", to: "allies", where: { type: "rat" }, attack: 8 }] },
+    { on: "allyPlay", subject: { type: "rat" }, oncePerTurn: true, do: [{ kind: "draw", count: 1 }] },
+  ],
+});
+export const HIVE_CALL = small("sm-hive-call", "Appel de la ruche", 3, 0, 0, "none", { kind: "spell", spell: { do: [{ kind: "summon", card: BEE_TOKEN, count: 3 }] } });
+/** The tree general: his buildings are his strength. */
+export const GROVE_KEEPER = small("gen-grove-keeper", "Gardien du bosquet", 5, 40, 100, "none", {
+  rank: "general",
+  effects: [
+    { on: "play", do: [{ kind: "createInHand", card: APPLE_TREE }, { kind: "createInHand", card: THORN_BUSH }] },
+    { on: "turnStart", do: [{ kind: "heal", to: "ownBuildings", amount: 4 }, { kind: "createInHand", card: THORN_BUSH }] },
+  ],
+});
+
 export const SMALL_CARDS: CardDef[] = [
-  SAGE_TORTOISE,
+  SAGE_TORTOISE, GROVE_KEEPER, HOLLOW_OAK, TERMITE_MOUND, OPOSSUM, OXPECKER, RESCUERS, EARTHWORM, MASTER_PANDA, RAT_KING, HIVE_CALL,
   WORKER_ANT, MOSQUITO, TADPOLE, VOLE, HAMSTER, SNAIL, SPARROW, CRICKET, LADYBUG, WORKER_BEE, MOLE, TORTOISE, BAT, BADGER,
   APPLE_TREE, THORN_BUSH, CATERPILLAR, VOLE_TRIPLETS, HUNGRY_PANDA, MANTIS, CHEF_RAT, PROVIDENT_SQUIRREL, HEDGEHOG, RED_MASTER, DETECTIVE_MOUSE, BEE_QUEEN,
 ];

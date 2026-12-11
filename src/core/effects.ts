@@ -247,6 +247,8 @@ function resolve(state: GameState, c: Ctx, sel: Selector, ev: GameEvent | null, 
     case "self":
       if (c.unit) return [{ kind: "unit", side: c.side, unit: c.unit }];
       return c.building ? [{ kind: "building", side: c.side, slot: c.slot, building: c.building }] : [];
+    case "ownBuildings":
+      return mine.buildings.flatMap((b, slot) => (b ? [{ kind: "building" as const, side: c.side, slot, building: b }] : []));
     case "slotUnit": {
       const u = c.unit ?? (c.slot >= 0 ? mine.board[c.slot] : null);
       return u ? asRefs(c.side, [u]) : [];

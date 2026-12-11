@@ -42,6 +42,7 @@ const SELECTOR: Record<Selector, string> = {
   source: "l'attaquant",
   chosen: "la cible",
   slotUnit: "la carte sur cette case",
+  ownBuildings: "tes bâtiments",
   randomEnemyAny: "un ennemi au hasard (Roi inclus)",
   randomAlly: "un allié au hasard",
   adjacentOne: "l'allié adjacent le plus faible",
@@ -171,7 +172,7 @@ function actionText(a: Action): string {
     case "summonCopies":
       return `invoque ${amountText(a.count)} copies d'elle-même (leurs effets de pose se déclenchent)`;
     case "shelter":
-      return `cache le Petit de sa case : chaque coup reçu par lui retire ${a.damage} PV à ce bâtiment à la place`;
+      return `cache le Petit de sa case${a.adjacent ? " et ceux des cases voisines" : ""} : chaque coup reçu par lui retire ${a.damage} PV à ce bâtiment à la place`;
     case "evolve":
       return `si 3 de tes cartes (autres qu'elle) ont le même coût, l'une d'elles, au hasard, devient une carte${a.filter ? ` ${filterText(a.filter)}` : ""} de coût +1 et de même tier`;
     case "poison":

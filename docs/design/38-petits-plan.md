@@ -48,3 +48,19 @@ Beaucoup de cartes à **0, 1 et 2 PA** (plus que les autres archétypes), fragil
 | Souris détective | **colonel** | 3 | 26/38 | chaque début de tour : tire un Petit de la pioche (Romain : à chaque tour, et colonel) |
 | Reine des abeilles | **colonel** | 4 | 20/38 | chaque début de tour : 1 Abeille (jeton 0 PA, 6/3, Célérité, poison 2) |
 | **Sage Tortue millénaire** | **Général A** | 4 | 28/70 | évolution (ci-dessus) |
+
+## 5. Lot B codé (10 cartes)
+Validé par Romain. Correction de méthode : **un B vaut 25 à 30 points (ATQ+PV) par PA, souvent avec un passif** (doc 15) ; mon intro « B plus bas, vers 17-19 » était fausse. Le Gardien du bosquet soigne **4** PV (et non 8). Romain avait aussi précisé : sur la limite basse c'est acceptable, mais pas trop loin de 15 à 20 pour les D.
+| Carte | Type / grade | Coût | ATQ/PV | Effet |
+|---|---|---|---|---|
+| **Gardien du bosquet** | **Général B** | 5 | 40/100 | à la pose : Pommier + Buisson en main ; chaque début de tour : soigne tes bâtiments de 4 et ajoute un Buisson en main |
+| Chêne creux | bâtiment | 3 | 0/40 | cachette pour sa case **et les 2 voisines** (5 PV par coup) |
+| Termitière | bâtiment | 3 | 0/30 | chaque début de tour : 1 Termite (jeton insecte 1 PA, 7/7) |
+| Opossum | créature | 2 | 24/28 | Revive 1 |
+| Pique-bœuf | créature | 2 | 26/26 | symbiose : prédateurs et herbivores voisins +10/+10 |
+| Les Sauveteurs | créature | 2 | 26/26 | invoque le jeton Partenaire (2 PA, 12/12) |
+| Ver de terre | créature | 1 | 14/14 | à la mort : 2 Vers (jeton 1 PA, 5/5) |
+| Maître panda | **lieutenant** | 3 | 40/38 | Multihit 3 |
+| Roi des rats | **colonel** | 4 | 48/56 | aura : rats +8 ATQ ; un rat posé fait piocher 1 (1×/tour) |
+| Appel de la ruche | sort | 3 | - | 3 Abeilles (jetons) |
+Moteur : sélecteur `ownBuildings`, `shelter.adjacent`. Test d'évolution : les culs-de-sac restants sont les cartes de coût 4 (Reine des égouts, Reine des abeilles, Roi des rats).

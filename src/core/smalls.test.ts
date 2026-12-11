@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { APPLE_TREE, BEE_QUEEN, CATERPILLAR, CHEF_RAT, DETECTIVE_MOUSE, HEDGEHOG, MANTIS, RED_MASTER, SAGE_TORTOISE, TADPOLE, THORN_BUSH, VOLE, VOLE_TRIPLETS, WORKER_ANT, WORKER_BEE, LADYBUG, SMALL_CARDS } from "../data/smalls";
+import { APPLE_TREE, BEE_QUEEN, CATERPILLAR, CHEF_RAT, DETECTIVE_MOUSE, HEDGEHOG, MANTIS, RED_MASTER, SAGE_TORTOISE, TADPOLE, THORN_BUSH, VOLE, VOLE_TRIPLETS, WORKER_ANT, WORKER_BEE, LADYBUG, SMALL_CARDS, EARTHWORM, GROVE_KEEPER, HIVE_CALL, HOLLOW_OAK, MASTER_PANDA, OPOSSUM, OXPECKER, RAT_KING, RESCUERS, TERMITE_MOUND } from "../data/smalls";
+import { PANTHER, BUNNY } from "../data/beasts";
 import { PLAGUE_RAT } from "../data/champions";
 import { COLLECTION } from "../data/collection";
 import { actionPhase, beginTurn, endTurn, hurtUnit, kw, newGame, playCard, summonUnit } from "./engine";
@@ -159,5 +160,76 @@ describe("Sage Tortoise: evolution", () => {
     }
     console.log("evolution dead ends:", missing.join(", "));
     expect(SMALL_CARDS.length).toBeGreaterThan(20);
+  });
+});
+
+describe("small animals lot B", () => {
+  it("Hollow Oak shelters the neighbouring slots too", () => {
+    const s = game();
+    build(s, HOLLOW_OAK, 3);
+    const left = summonUnit(s, 0, VOLE, 2)!;
+    const far = summonUnit(s, 0, VOLE, 0)!;
+    hurtUnit(s, 0, left, 10, null);
+    expect(left.hp).toBe(VOLE.hp);
+    expect(s.players[0].buildings[3]!.hp).toBe(HOLLOW_OAK.hp - 5);
+    hurtUnit(s, 0, far, 4, null);
+    expect(far.hp).toBe(VOLE.hp - 4);
+  });
+  it("Termite mound makes a termite per turn; Hive Call makes 3 bees", () => {
+    const s = game();
+    build(s, TERMITE_MOUND, 3);
+    round(s);
+    expect(mine(s).filter((u) => u.def.name === "Termite")).toHaveLength(1);
+    s.players[0].energy = 20;
+    s.players[0].hand = [HIVE_CALL];
+    playCard(s, 0, 0);
+    expect(mine(s).filter((u) => u.def.name === "Abeille")).toHaveLength(3);
+  });
+  it("Oxpecker lifts the neighbouring predators and herbivores only", () => {
+    const s = game();
+    const p = summonUnit(s, 0, PANTHER, 2)!;
+    const b = summonUnit(s, 0, BUNNY, 4)!;
+    const v = summonUnit(s, 0, VOLE, 0)!;
+    s.players[0].hand = [OXPECKER];
+    playCard(s, 0, 3);
+    expect(p.attack).toBe(PANTHER.attack + 10);
+    expect(b.maxHp).toBe(BUNNY.hp + 10);
+    expect(v.attack).toBe(VOLE.attack);
+  });
+  it("Opossum comes back once; Rescuers bring a partner; Earthworm leaves two worms; Master Panda has Multihit 3", () => {
+    const s = game();
+    const o = summonUnit(s, 0, OPOSSUM, 3)!;
+    hurtUnit(s, 0, o, 999, null);
+    expect(s.players[0].board[3]).toBe(o);
+    expect(o.hp).toBe(OPOSSUM.hp);
+    s.players[0].hand = [RESCUERS];
+    playCard(s, 0, 1);
+    expect(mine(s).some((u) => u.def.name === "Partenaire")).toBe(true);
+    const w = summonUnit(s, 0, EARTHWORM, 5)!;
+    hurtUnit(s, 0, w, 999, null);
+    expect(mine(s).filter((u) => u.def.name === "Ver")).toHaveLength(2);
+    expect(MASTER_PANDA.keywords?.multihit).toBe(3);
+  });
+  it("Rat King: rats get +8 attack and a rat placed draws a card", () => {
+    const s = game();
+    summonUnit(s, 0, RAT_KING, 3);
+    const r = summonUnit(s, 0, PLAGUE_RAT, 1)!;
+    refreshAuras(s);
+    expect(r.attack).toBe(PLAGUE_RAT.attack + 8);
+    const deck = s.players[0].deck.length;
+    s.players[0].hand = [CHEF_RAT];
+    playCard(s, 0, 5);
+    expect(s.players[0].deck.length).toBe(deck - 3); // the chef and its 2 copies draw (the swarm: 2 other rats); the king already drew this turn for the Plague Rat
+  });
+  it("Grove Keeper gives shelters, heals buildings by 4 each turn and adds a bush", () => {
+    const s = game();
+    build(s, THORN_BUSH, 1);
+    s.players[0].buildings[1]!.hp = 10;
+    s.players[0].hand = [GROVE_KEEPER];
+    playCard(s, 0, 3);
+    expect(s.players[0].hand.map((c) => c.name).sort()).toEqual(["Buisson d'épines", "Pommier"]);
+    round(s);
+    expect(s.players[0].buildings[1]!.hp).toBe(14);
+    expect(s.players[0].hand.filter((c) => c.name === "Buisson d'épines")).toHaveLength(2);
   });
 });
