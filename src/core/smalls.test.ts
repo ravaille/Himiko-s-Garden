@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { APPLE_TREE, BEE_QUEEN, CATERPILLAR, CHEF_RAT, DETECTIVE_MOUSE, HEDGEHOG, MANTIS, RED_MASTER, SAGE_TORTOISE, TADPOLE, THORN_BUSH, VOLE, VOLE_TRIPLETS, WORKER_ANT, WORKER_BEE, LADYBUG, SMALL_CARDS, EARTHWORM, GROVE_KEEPER, HIVE_CALL, HOLLOW_OAK, MASTER_PANDA, OPOSSUM, OXPECKER, RAT_KING, RESCUERS, TERMITE_MOUND } from "../data/smalls";
+import { MOTHER_ANT, GIANT_WEB, CRANE_MASTER, CHOSEN_PANDA, GREAT_MIGRATION, HUMMINGBIRD, WEAVER_SPIDER } from "../data/smalls";
 import { PANTHER, BUNNY } from "../data/beasts";
 import { PLAGUE_RAT } from "../data/champions";
 import { COLLECTION } from "../data/collection";
@@ -231,5 +232,51 @@ describe("small animals lot B", () => {
     round(s);
     expect(s.players[0].buildings[1]!.hp).toBe(14);
     expect(s.players[0].hand.filter((c) => c.name === "Buisson d'épines")).toHaveLength(2);
+  });
+});
+
+describe("small animals lot A and Great Migration", () => {
+  it("Mother Ant: from the deck insects get +2/+2 per insect; on the board she hands out an Ant each turn", () => {
+    const s = newGame([[MOTHER_ANT, ...filler], filler], 5);
+    beginTurn(s);
+    const a = summonUnit(s, 0, WORKER_ANT, 1)!;
+    summonUnit(s, 0, WORKER_ANT, 5);
+    refreshAuras(s);
+    const insects = mine(s).length; // the second ant swarms: 4 insects in play
+    expect(insects).toBe(4);
+    expect(a.attack).toBe(WORKER_ANT.attack + 2 * insects);
+    expect(a.maxHp).toBe(WORKER_ANT.hp + 2 * insects);
+    const s2 = game();
+    summonUnit(s2, 0, MOTHER_ANT, 3);
+    round(s2);
+    expect(s2.players[0].hand.some((c) => c.id === WORKER_ANT.id)).toBe(true);
+  });
+  it("Giant Web poisons and weakens the card placed in front", () => {
+    const s = game();
+    build(s, GIANT_WEB, 3);
+    s.current = 1;
+    s.players[1].energy = 20;
+    s.players[1].hand = [plain("foe", 1, 40, 60)];
+    playCard(s, 0, 3);
+    const foe = s.players[1].board[3]!;
+    expect(foe.attack).toBe(20);
+    expect(foe.poisoned?.dmg).toBe(10);
+  });
+  it("multihit cards are priced counting every hit (at most about 35 points per energy for A)", () => {
+    for (const [c, max] of [[WEAVER_SPIDER, 36], [CHOSEN_PANDA, 36], [HUMMINGBIRD, 36]] as const) {
+      const hits = c.keywords?.multihit ?? 1;
+      expect((c.attack * hits + c.hp) / c.cost).toBeLessThanOrEqual(max);
+    }
+    expect(CRANE_MASTER.keywords?.haste).toBe(true);
+  });
+  it("Great Migration: every small creature evolves (S tier)", () => {
+    expect(tierOf(GREAT_MIGRATION)).toBe("S");
+    const s = game();
+    summonUnit(s, 0, VOLE, 0);
+    summonUnit(s, 0, VOLE, 1);
+    summonUnit(s, 0, WORKER_ANT, 5);
+    s.players[0].hand = [GREAT_MIGRATION];
+    playCard(s, 0, 0);
+    expect(mine(s).map((u) => u.def.cost).sort()).toEqual([1, 2, 2]);
   });
 });

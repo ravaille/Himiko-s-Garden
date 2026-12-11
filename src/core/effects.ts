@@ -83,7 +83,7 @@ function matches(state: GameState, e: Effect, c: Ctx, ev: GameEvent): boolean {
     case "allyPlay":
       return ev.type === "played" && ev.side === c.side && ev.uid !== uid;
     case "enemyPlayFacing":
-      return ev.type === "played" && ev.side !== c.side && !!c.unit && ev.slot === c.slot;
+      return ev.type === "played" && ev.side !== c.side && (!!c.unit || !!c.building) && ev.slot === c.slot;
     case "attacked":
       return ev.type === "attack" && ev.side !== c.side && !!c.unit && !ev.building && ev.target === c.slot;
     case "allyDeath":
@@ -623,20 +623,25 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
     }
     case "evolve": {
       const p = state.players[c.side];
+      const evolveOne = (target: Unit): void => {
+        const tier = tierOf(target.def);
+        const options = evolvePool.filter((d) => !d.token && (!d.kind || d.kind === "creature") && d.rank !== "general" && d.cost === target.def.cost + 1 && tierOf(d) === tier && cardMatches(d, action.filter));
+        const slot = p.board.indexOf(target);
+        if (!options.length || slot < 0) return;
+        const next = options[Math.floor(nextRandom(state) * options.length)];
+        p.board[slot] = null;
+        placeUnit(state, c.side, next, slot);
+      };
+      if (action.all) {
+        for (const u of units(state, c.side).filter((u) => u !== c.unit && u.def.rank !== "general" && cardMatches(u.def, action.filter))) evolveOne(u);
+        return;
+      }
       const groups = new Map<number, Unit[]>();
       for (const u of units(state, c.side)) if (u !== c.unit) groups.set(u.def.cost, [...(groups.get(u.def.cost) ?? []), u]);
       const trios = [...groups.values()].filter((g) => g.length >= 3);
       if (!trios.length) return;
       const trio = trios[Math.floor(nextRandom(state) * trios.length)];
-      const target = trio[Math.floor(nextRandom(state) * trio.length)];
-      const tier = tierOf(target.def);
-      const options = evolvePool.filter((d) => !d.token && (!d.kind || d.kind === "creature") && d.rank !== "general" && d.cost === target.def.cost + 1 && tierOf(d) === tier && cardMatches(d, action.filter));
-      if (!options.length) return;
-      const next = options[Math.floor(nextRandom(state) * options.length)];
-      const slot = p.board.indexOf(target);
-      if (slot < 0) return;
-      p.board[slot] = null;
-      placeUnit(state, c.side, next, slot);
+      evolveOne(trio[Math.floor(nextRandom(state) * trio.length)]);
       return;
     }
     case "noKingHeal":

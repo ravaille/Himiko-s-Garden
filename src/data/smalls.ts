@@ -66,7 +66,7 @@ export const THORN_BUSH = building("sm-thorn-bush", "Buisson d'épines", 1, 18, 
 ]);
 export const CATERPILLAR = insect("sm-caterpillar", "Chenille", 1, 8, 8, "none", { effects: [{ on: "turnStart", do: [{ kind: "transform", card: BUTTERFLY, afterTurns: 2, hpPct: 100 }] }] });
 export const VOLE_TRIPLETS = small("sm-vole-triplets", "Triplés de campagnol", 1, 7, 7, "brave", { effects: [{ on: "play", do: [{ kind: "summon", card: TRIPLET_TOKEN, count: 2 }] }] });
-export const HUNGRY_PANDA = small("sm-panda", "Panda gourmand", 2, 24, 22, "none", { kw: { multihit: 2 } });
+export const HUNGRY_PANDA = small("sm-panda", "Panda gourmand", 2, 18, 20, "none", { kw: { multihit: 2 } });
 export const MANTIS = insect("sm-mantis", "Mante religieuse", 2, 22, 16, "assassin", { effects: [{ on: "kill", do: [{ kind: "buff", to: "self", attack: 6 }] }] });
 export const CHEF_RAT = small("sm-chef-rat", "Petit chef rat", 1, 10, 10, "none", { types: RAT, effects: [{ on: "play", do: [{ kind: "draw", count: 1 }] }, RAT_SWARM] });
 export const PROVIDENT_SQUIRREL = small("sm-squirrel", "Écureuil prévoyant", 1, 12, 10, "coward", { effects: [{ on: "death", do: [{ kind: "draw", count: 1 }] }] });
@@ -105,7 +105,7 @@ export const OXPECKER = small("sm-oxpecker", "Pique-bœuf", 2, 26, 26, "brave", 
 });
 export const RESCUERS = small("sm-rescuers", "Les Sauveteurs", 2, 26, 26, "brave", { effects: [{ on: "play", do: [{ kind: "summon", card: PARTNER_TOKEN }] }] });
 export const EARTHWORM = small("sm-earthworm", "Ver de terre", 1, 14, 14, "none", { effects: [{ on: "death", do: [{ kind: "summon", card: WORM_TOKEN, count: 2 }] }] });
-export const MASTER_PANDA = small("sm-master-panda", "Maître panda", 3, 40, 38, "brave", { rank: "lieutenant", kw: { multihit: 3 } });
+export const MASTER_PANDA = small("sm-master-panda", "Maître panda", 3, 22, 36, "brave", { rank: "lieutenant", kw: { multihit: 3 } });
 export const RAT_KING = small("sm-rat-king", "Roi des rats", 4, 48, 56, "brave", {
   rank: "colonel",
   types: RAT,
@@ -124,7 +124,36 @@ export const GROVE_KEEPER = small("gen-grove-keeper", "Gardien du bosquet", 5, 4
   ],
 });
 
+// ------------------------------------------------------------------ tier A (about 30 points per energy; multihit cards count every hit, +10-20 % allowed)
+export const MOTHER_ANT = small("gen-mother-ant", "Mère fourmilière", 5, 50, 110, "none", {
+  rank: "general",
+  types: INSECT,
+  effects: [
+    // From the deck: every insect gets +2/+2 per insect in play. On the board: a free Ant in hand each turn (to be sacrificed or played).
+    { on: "passive", zone: "deck", do: [{ kind: "aura", to: "allies", where: { type: "insect" }, attack: { per: 2, of: { of: "allyUnits", filter: { type: "insect" } } }, hp: { per: 2, of: { of: "allyUnits", filter: { type: "insect" } } } }] },
+    { on: "turnStart", do: [{ kind: "createInHand", card: WORKER_ANT }] },
+  ],
+});
+export const GIANT_WEB = building("sm-giant-web", "Toile géante", 3, 40, [
+  { on: "enemyPlayFacing", do: [{ kind: "poison", to: "facing", amount: 10 }, { kind: "scaleAttack", to: "facing", pct: -50 }] },
+]);
+export const WEAVER_SPIDER = small("sm-weaver", "Araignée tisseuse", 4, 34, 62, "assassin", { kw: { poison: 8, multihit: 2 } });
+export const CRANE_MASTER = small("sm-crane-master", "Maître grue", 3, 44, 42, "brave", {
+  rank: "lieutenant",
+  kw: { haste: true },
+  effects: [{ on: "attacked", oncePerTurn: true, do: [{ kind: "evade" }] }],
+});
+export const CHOSEN_PANDA = small("sm-chosen-panda", "Panda élu", 5, 20, 75, "brave", {
+  rank: "colonel",
+  kw: { multihit: 4 },
+  effects: [{ on: "kill", do: [{ kind: "buff", to: "self", attack: 10, hp: 10 }] }],
+});
+export const HUMMINGBIRD = small("sm-hummingbird", "Colibri", 2, 14, 24, "coward", { kw: { haste: true, multihit: 3 } });
+/** Tier S: Romain's call ("excellent, rather S"). */
+export const GREAT_MIGRATION = small("sm-migration", "Grande migration", 4, 0, 0, "none", { kind: "spell", spell: { do: [{ kind: "evolve", filter: { type: "small" }, all: true }] } });
+
 export const SMALL_CARDS: CardDef[] = [
+  MOTHER_ANT, GIANT_WEB, WEAVER_SPIDER, CRANE_MASTER, CHOSEN_PANDA, HUMMINGBIRD, GREAT_MIGRATION,
   SAGE_TORTOISE, GROVE_KEEPER, HOLLOW_OAK, TERMITE_MOUND, OPOSSUM, OXPECKER, RESCUERS, EARTHWORM, MASTER_PANDA, RAT_KING, HIVE_CALL,
   WORKER_ANT, MOSQUITO, TADPOLE, VOLE, HAMSTER, SNAIL, SPARROW, CRICKET, LADYBUG, WORKER_BEE, MOLE, TORTOISE, BAT, BADGER,
   APPLE_TREE, THORN_BUSH, CATERPILLAR, VOLE_TRIPLETS, HUNGRY_PANDA, MANTIS, CHEF_RAT, PROVIDENT_SQUIRREL, HEDGEHOG, RED_MASTER, DETECTIVE_MOUSE, BEE_QUEEN,

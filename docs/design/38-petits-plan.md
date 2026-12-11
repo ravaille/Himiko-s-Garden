@@ -64,3 +64,16 @@ Validé par Romain. Correction de méthode : **un B vaut 25 à 30 points (ATQ+PV
 | Roi des rats | **colonel** | 4 | 48/56 | aura : rats +8 ATQ ; un rat posé fait piocher 1 (1×/tour) |
 | Appel de la ruche | sort | 3 | - | 3 Abeilles (jetons) |
 Moteur : sélecteur `ownBuildings`, `shelter.adjacent`. Test d'évolution : les culs-de-sac restants sont les cartes de coût 4 (Reine des égouts, Reine des abeilles, Roi des rats).
+
+## 6. Lot A codé (6 cartes) + Grande migration (S) et règle Multihit
+**Règle Multihit (Romain)** : on **compte chaque coup** : points = (ATQ × coups + PV) / coût, avec **+10 à +20 %** de marge sur la fourchette du tier. Retouchés : Panda gourmand (C) 18/20, Maître panda (B) 22/36, Renard à deux queues (D) 14/18.
+| Carte | Type / grade | Coût | ATQ/PV | Effet |
+|---|---|---|---|---|
+| **Mère fourmilière** | **Général A** (insecte) | 5 | 50/110 | **depuis le deck** : chaque insecte gagne +2/+2 par insecte en jeu ; **sur le plateau** : chaque début de tour, une Fourmi ouvrière (0 PA) est ajoutée à ta main (à jouer ou à sacrifier) |
+| Toile géante | bâtiment | 3 | 0/40 | l'ennemi posé en face est empoisonné (10 × 3 tours) et perd 50 % d'ATQ (déclencheur `enemyPlayFacing` ouvert aux bâtiments) |
+| Araignée tisseuse | créature | 4 | 34/62 | Poison 8, Multihit 2 |
+| Maître grue | **lieutenant** | 3 | 44/42 | Célérité ; esquive 1 coup par tour |
+| Panda élu | **colonel** | 5 | 20/75 | Multihit 4 ; +10/+10 à chaque mort infligée |
+| Colibri | créature | 2 | 14/24 | Célérité, Multihit 3 |
+| **Grande migration** | sort **S** | 4 | - | chacun de tes Petits évolue (coût +1, même tier) ; action `evolve` avec `all` |
+Choix à confirmer : la génération de Fourmi se fait **sur le plateau** seulement (depuis le deck, ce serait une main infinie gratuite) ; seule l'aura marche depuis le deck.

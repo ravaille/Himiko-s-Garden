@@ -155,7 +155,7 @@ const SPIRITS: CardDef[] = [
   { id: "yurei-wisp", name: "Feu follet", cost: 1, attack: 8, hp: 6, personality: "brave", race: "yurei", types: ["spectral"], keywords: { ghostly: true } },
   { id: "yurei-lantern", name: "Lanterne hantée", cost: 2, attack: 14, hp: 10, personality: "passive", race: "yurei", types: ["spectral"], keywords: { ghostly: true, regen: 10 } },
   { id: "yurei-widow", name: "Veuve spectrale", cost: 3, attack: 24, hp: 16, personality: "assassin", race: "yurei", types: ["spectral"], keywords: { ghostly: true } },
-  { id: "beast-fox", name: "Renard à deux queues", cost: 2, attack: 24, hp: 16, personality: "brave", race: "beast", types: ["beast", "small"], keywords: { multihit: 2 } },
+  { id: "beast-fox", name: "Renard à deux queues", cost: 2, attack: 14, hp: 18, personality: "brave", race: "beast", types: ["beast", "small"], keywords: { multihit: 2 } },
 ];
 
 /** Cards using the effects engine (stats are below the 20/energy budget: effects cost points). */

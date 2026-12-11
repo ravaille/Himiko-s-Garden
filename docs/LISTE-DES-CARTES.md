@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 526 cartes.
+Total : 533 cartes.
 
 ## Oni (20)
 
@@ -426,14 +426,15 @@ Total : 526 cartes.
 - Pacte du Prince (6, sort, S)
 - Seigneur démon (6, 64/46, D)
 
-## Bêtes (108)
+## Bêtes (115)
 
 - Chasseur de la meute (3, 20/22, C, Lieutenant)
 - Cyclope (3, 27/21, C, Lieutenant)
 - Hurleur des cavernes (3, 20/26, C, Lieutenant)
 - Lapin crétin (3, 8/19, C, Colonel)
 - Louvette rouge (3, 18/14, C, Colonel)
-- Maître panda (3, 40/38, B, Lieutenant)
+- Maître grue (3, 44/42, A, Lieutenant)
+- Maître panda (3, 22/36, B, Lieutenant)
 - Petit maître roux (3, 28/36, C, Lieutenant)
 - Rat pestiféré (3, 12/22, C, Lieutenant)
 - Souris détective (3, 26/38, C, Colonel)
@@ -451,7 +452,9 @@ Total : 526 cartes.
 - Gronus, l'alpha de la caverne (5, 44/120, A, Général)
 - Le Grand méchant loup (5, 32/85, B, Général)
 - Lupa, la louve rouge (5, 30/75, B, Général)
+- Mère fourmilière (5, 50/110, A, Général)
 - Orque (5, 36/42, B, Colonel)
+- Panda élu (5, 20/75, A, Colonel)
 - Sauriso, chef de meute (5, 30/80, B, Général)
 - Sharkonado (5, 42/58, C, Colonel)
 - Tigre à dents de sabre (5, 48/40, A, Lieutenant)
@@ -486,6 +489,7 @@ Total : 526 cartes.
 - Chacal (2, 12/9, D)
 - Chauve-souris (2, 18/14, D)
 - Chèvre attachée (2, 6/16, B)
+- Colibri (2, 14/24, A)
 - Festin de la meute (2, sort, C)
 - Hérisson (2, 16/24, C)
 - Hurlement (2, sort, D)
@@ -502,11 +506,11 @@ Total : 526 cartes.
 - Mante religieuse (2, 22/16, C)
 - Mise bas (2, sort, D)
 - Opossum (2, 24/28, B)
-- Panda gourmand (2, 24/22, C)
+- Panda gourmand (2, 18/20, C)
 - Piège à loup (2, bât. 12, C)
 - Pique-bœuf (2, 26/26, B)
 - Pommier (2, bât. 24, C)
-- Renard à deux queues (2, 24/16, D)
+- Renard à deux queues (2, 14/18, D)
 - Renard rusé (2, 14/10, C)
 - Ruée (2, sort, D)
 - Souris des égouts (2, 9/10, D)
@@ -530,9 +534,12 @@ Total : 526 cartes.
 - Panthère (3, 29/19, D)
 - Point d'eau (3, bât. 30, A)
 - Termitière (3, bât. 30, B)
+- Toile géante (3, bât. 40, A)
 - Aigle royal (4, 30/26, B)
+- Araignée tisseuse (4, 34/62, A)
 - Chef de meute (4, 20/28, D)
 - Faim de la nature (4, sort, S)
+- Grande migration (4, sort, S)
 - Ours de l'hiver (4, 20/80, S)
 - Tigre (4, 36/31, D)
 - Requin blanc (5, 52/46, A)

@@ -17,6 +17,8 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   // Small animals: tier C cards (the rest of the D cards and the officers use their default tier) and the General.
   "sm-apple-tree": "C", "sm-thorn-bush": "C", "sm-caterpillar": "C", "sm-vole-triplets": "C", "sm-panda": "C", "sm-mantis": "C", "sm-chef-rat": "C", "sm-squirrel": "C", "sm-hedgehog": "C",
   "gen-sage-tortoise": "A",
+  // Small animals, lot A (+ the S spell).
+  "gen-mother-ant": "A", "sm-giant-web": "A", "sm-weaver": "A", "sm-crane-master": "A", "sm-chosen-panda": "A", "sm-hummingbird": "A", "sm-migration": "S",
   // Small animals, lot B (generals, lieutenants and colonels of B need an override: their default is C).
   "sm-hollow-oak": "B", "sm-termite-mound": "B", "sm-opossum": "B", "sm-oxpecker": "B", "sm-rescuers": "B", "sm-earthworm": "B", "sm-master-panda": "B", "sm-rat-king": "B", "sm-hive-call": "B", "gen-grove-keeper": "B",
   // Predators, lot S.
