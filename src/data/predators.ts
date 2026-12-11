@@ -43,4 +43,41 @@ export const SNOW_SHE_WOLF = predator("pr-snow-wolf", "Louve des neiges", 4, 24,
   effects: [{ on: "turnStart", do: [{ kind: "heal", to: "mostWoundedAlly", amount: 10 }] }],
 });
 
-export const PREDATOR_CARDS: CardDef[] = [HUNGRY_SHE_WOLF, CUNNING_FOX, VULTURE, LYNX, WOLF_TRAP, PACK_FEAST, PACK_HUNTER, STEPPE_TRACKER, SNOW_SHE_WOLF];
+// ------------------------------------------------------------------ tier B
+// Baits: they bring the tokens the predators eat.
+export const KIDLET_TOKEN = predator("pr-kid-token", "Chevreau", 0, 4, 5, "none", { token: true, types: ["beast", "small"] });
+export const CARRION_TOKEN = predator("pr-carrion-token", "Charogne", 0, 5, 5, "none", { token: true, types: ["beast", "small"] });
+export const PIRANHA_TOKEN = predator("pr-piranha-token", "Piranha", 0, 4, 3, "brave", { token: true, keywords: { haste: true } });
+export const TETHERED_GOAT = predator("pr-goat", "Chèvre attachée", 2, 6, 16, "coward", { effects: [{ on: "play", do: [{ kind: "summon", card: KIDLET_TOKEN, count: 3 }] }] });
+export const SMOKING_CARCASS = predator("pr-carcass", "Carcasse fumante", 3, 0, 20, "none", {
+  kind: "building",
+  effects: [
+    { on: "play", do: [{ kind: "summon", card: CARRION_TOKEN, count: 2 }] },
+    { on: "turnStart", do: [{ kind: "summon", card: CARRION_TOKEN }] },
+  ],
+});
+export const PIRANHA_SHOAL = predator("pr-piranhas", "Banc de piranhas", 2, 0, 0, "none", { kind: "spell", spell: { do: [{ kind: "summon", card: PIRANHA_TOKEN, count: 5 }] } });
+// Eaters: the B rank eats for Haste.
+export const SAVANNA_LION = predator("pr-lion", "Lion de la savane", 4, 34, 30, "brave", {
+  rank: "lieutenant",
+  effects: [{ on: "play", do: [{ kind: "eat", gain: ["stats", "haste"] }] }],
+});
+export const ORCA = predator("pr-orca", "Orque", 5, 36, 42, "brave", { rank: "colonel", effects: [{ on: "turnStart", do: [{ kind: "eat", gain: ["stats"] }] }] });
+export const FOOD_CHAIN = predator("pr-food-chain", "Chaîne alimentaire", 3, 0, 0, "none", {
+  kind: "spell",
+  spell: { do: [{ kind: "eat", to: "allies", where: { type: "predator" }, gain: ["stats"] }] },
+});
+// Wild novelties.
+export const AMBUSH_CROCODILE = predator("pr-crocodile", "Crocodile embusqué", 3, 26, 26, "defensive", {
+  effects: [{ on: "enemyPlayFacing", do: [{ kind: "damage", to: "facing", amount: 20 }] }],
+});
+export const GOLDEN_EAGLE = predator("pr-eagle", "Aigle royal", 4, 30, 26, "assassin", {
+  keywords: { haste: true },
+  effects: [{ on: "play", do: [{ kind: "damage", to: "strongestEnemy", amount: 15 }] }],
+});
+export const CHAMELEON = predator("pr-chameleon", "Caméléon", 3, 10, 10, "assassin", { effects: [{ on: "play", do: [{ kind: "mimic", of: "facing" }] }] });
+/** Romain: reversed, everything that attacks it is poisoned. */
+export const BLACK_MAMBA = predator("pr-mamba", "Mamba noir", 3, 20, 18, "assassin", { effects: [{ on: "attacked", do: [{ kind: "poison", to: "source", amount: 8 }] }] });
+
+export const PREDATOR_CARDS: CardDef[] = [
+  TETHERED_GOAT, SMOKING_CARCASS, PIRANHA_SHOAL, SAVANNA_LION, ORCA, FOOD_CHAIN, AMBUSH_CROCODILE, GOLDEN_EAGLE, CHAMELEON, BLACK_MAMBA,HUNGRY_SHE_WOLF, CUNNING_FOX, VULTURE, LYNX, WOLF_TRAP, PACK_FEAST, PACK_HUNTER, STEPPE_TRACKER, SNOW_SHE_WOLF];

@@ -442,20 +442,35 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       return;
     }
     case "eat": {
-      const me = c.unit;
-      if (!me) return;
-      const prey = units(state, c.side).filter((u) => u !== me && u.def.cost < me.def.cost).sort((a, b) => a.attack + a.hp - (b.attack + b.hp))[0];
-      if (!prey) return;
-      if (action.gain.includes("stats")) {
-        me.attack += prey.attack;
-        me.maxHp += prey.maxHp;
-        me.hp += prey.maxHp;
+      const eaters = action.to ? resolve(state, c, action.to, ev, false, action.where).flatMap((r) => (r.kind === "unit" && unitMatches(r.unit, action.where) ? [r.unit] : [])) : c.unit ? [c.unit] : [];
+      for (const me of eaters) {
+        if (!state.players[c.side].board.includes(me)) continue;
+        const prey = units(state, c.side).filter((u) => u !== me && u.def.cost < me.def.cost).sort((a, b) => a.attack + a.hp - (b.attack + b.hp))[0];
+        if (!prey) continue;
+        if (action.gain.includes("stats")) {
+          me.attack += prey.attack;
+          me.maxHp += prey.maxHp;
+          me.hp += prey.maxHp;
+        }
+        const kwNow = { ...(me.keywords ?? me.def.keywords ?? {}) };
+        if (action.gain.includes("haste")) kwNow.haste = true;
+        if (action.gain.includes("multihit")) kwNow.multihit = Math.max(kwNow.multihit ?? 0, 1 + prey.def.cost);
+        me.keywords = kwNow;
+        hurtUnit(state, c.side, prey, Math.max(1, prey.hp), me, c.side);
       }
-      const kw = { ...(me.keywords ?? me.def.keywords ?? {}) };
-      if (action.gain.includes("haste")) kw.haste = true;
-      if (action.gain.includes("multihit")) kw.multihit = Math.max(kw.multihit ?? 0, 1 + prey.def.cost);
-      me.keywords = kw;
-      hurtUnit(state, c.side, prey, Math.max(1, prey.hp), me, c.side);
+      return;
+    }
+    case "poison": {
+      const dmg = n(action.amount);
+      for (const r of resolve(state, c, action.to, ev)) if (r.kind === "unit") r.unit.poisoned = { dmg: Math.max(dmg, r.unit.poisoned?.dmg ?? 0), turns: action.turns ?? 3 };
+      return;
+    }
+    case "mimic": {
+      const t = resolve(state, c, action.of, ev)[0];
+      if (!c.unit || t?.kind !== "unit") return;
+      c.unit.attack = t.unit.attack;
+      c.unit.maxHp = t.unit.maxHp;
+      c.unit.hp = t.unit.maxHp;
       return;
     }
     case "createInHand":

@@ -245,7 +245,11 @@ export type Action =
    * Predators: the carrying card eats the weakest friendly creature that costs strictly less than itself (nothing if none),
    * and gains what is listed: "stats" (all its stats), "haste", "multihit" (Multihit 1 + the eaten card's cost).
    */
-  | { kind: "eat"; gain: ("stats" | "haste" | "multihit")[] }
+  | { kind: "eat"; gain: ("stats" | "haste" | "multihit")[]; /** Several predators eat at once (spells): every selected card (matching `where`) eats. */ to?: Selector; where?: CardFilter }
+  /** The selected cards are poisoned: they lose `amount` HP at the start of each of their owner's next `turns` (default 3) turns. */
+  | { kind: "poison"; to: Selector; amount: Amount; turns?: number }
+  /** The carrying card takes the attack and HP of the selected card (e.g. the enemy in front) and keeps them. */
+  | { kind: "mimic"; of: Selector }
   /** Passive: effects of friendly cards matching `where` (and firing on `on`) happen twice. */
   | { kind: "echo"; on?: Trigger; where?: CardFilter }
   /** Passive from the deck: friendly cards matching `where` get this effect. */

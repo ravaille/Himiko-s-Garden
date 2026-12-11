@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CUNNING_FOX, HUNGRY_SHE_WOLF, LYNX, PACK_FEAST, PACK_HUNTER, SNOW_SHE_WOLF, STEPPE_TRACKER, VULTURE, WOLF_TRAP } from "../data/predators";
+import { AMBUSH_CROCODILE, BLACK_MAMBA, CHAMELEON, FOOD_CHAIN, GOLDEN_EAGLE, ORCA, PIRANHA_SHOAL, SAVANNA_LION, SMOKING_CARCASS, TETHERED_GOAT, CUNNING_FOX, HUNGRY_SHE_WOLF, LYNX, PACK_FEAST, PACK_HUNTER, SNOW_SHE_WOLF, STEPPE_TRACKER, VULTURE, WOLF_TRAP } from "../data/predators";
 import { beginTurn, endTurn, hurtUnit, kw, newGame, playCard, summonUnit } from "./engine";
 import type { CardDef, GameState, Unit } from "./types";
 
@@ -88,5 +88,76 @@ describe("predators lot C", () => {
     beginTurn(s);
     expect(a.hp).toBe(30);
     void kw;
+  });
+});
+
+describe("predators lot B", () => {
+  it("Tethered Goat brings 3 kids; Carcass 2 carrions then 1 per turn; Piranhas have haste", () => {
+    const s = game();
+    s.players[0].hand = [TETHERED_GOAT, SMOKING_CARCASS, PIRANHA_SHOAL];
+    playCard(s, 0, 3);
+    expect(mine(s)).toHaveLength(4);
+    playCard(s, 0, 0);
+    expect(mine(s)).toHaveLength(6);
+    endTurn(s);
+    beginTurn(s);
+    endTurn(s);
+    beginTurn(s);
+    expect(mine(s)).toHaveLength(7);
+    s.players[0].energy = 20;
+    s.players[0].hand = [PIRANHA_SHOAL];
+    s.players[0].board = [null, null, null, null, null, null, null];
+    playCard(s, 0, 0);
+    expect(mine(s)).toHaveLength(5);
+    expect(kw(mine(s)[0]).haste).toBe(true);
+  });
+  it("Lion eats for stats and haste; Orca eats each turn; Food Chain makes every predator eat", () => {
+    const s = game();
+    summonUnit(s, 0, plain("prey", 1, 4, 4), 1);
+    s.players[0].hand = [SAVANNA_LION];
+    playCard(s, 0, 3);
+    const lion = mine(s).find((u) => u.def.id === SAVANNA_LION.id)!;
+    expect(lion.attack).toBe(SAVANNA_LION.attack + 4);
+    expect(kw(lion).haste).toBe(true);
+    const s2 = game();
+    const orca = summonUnit(s2, 0, ORCA, 3)!;
+    summonUnit(s2, 0, plain("a", 1, 2, 2), 1);
+    summonUnit(s2, 0, plain("b", 1, 3, 3), 5);
+    endTurn(s2);
+    beginTurn(s2);
+    endTurn(s2);
+    beginTurn(s2);
+    expect(orca.attack).toBe(ORCA.attack + 2);
+    const s3 = game();
+    const l1 = summonUnit(s3, 0, LYNX, 1)!;
+    const l2 = summonUnit(s3, 0, LYNX, 5)!;
+    summonUnit(s3, 0, plain("x", 1, 2, 2), 0);
+    summonUnit(s3, 0, plain("y", 1, 3, 3), 6);
+    s3.players[0].hand = [FOOD_CHAIN];
+    playCard(s3, 0, 0);
+    expect(l1.attack + l2.attack).toBe(LYNX.attack * 2 + 5);
+  });
+  it("Crocodile ambushes the card placed in front; Eagle stings the strongest enemy", () => {
+    const s2 = game();
+    summonUnit(s2, 0, AMBUSH_CROCODILE, 3);
+    s2.players[1].energy = 20;
+    s2.players[1].hand = [plain("foe", 1, 5, 30)];
+    s2.current = 1;
+    playCard(s2, 0, 3);
+    expect(s2.players[1].board[3]!.hp).toBe(10);
+    const s3 = game();
+    const big = summonUnit(s3, 1, plain("big", 1, 5, 50), 2)!;
+    s3.players[0].hand = [GOLDEN_EAGLE];
+    playCard(s3, 0, 3);
+    expect(big.hp).toBe(35);
+  });
+  it("Chameleon copies the enemy in front; Mamba poisons what attacks it", () => {
+    const s = game();
+    summonUnit(s, 1, plain("e", 1, 22, 33), 3);
+    s.players[0].hand = [CHAMELEON];
+    playCard(s, 0, 3);
+    expect(s.players[0].board[3]!.attack).toBe(22);
+    expect(s.players[0].board[3]!.hp).toBe(33);
+    expect(BLACK_MAMBA.effects?.[0].do[0]).toMatchObject({ kind: "poison", to: "source" });
   });
 });

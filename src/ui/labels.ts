@@ -166,8 +166,12 @@ function actionText(a: Action): string {
       return `déclenche l'effet de mort de ${SELECTOR[a.to]}`;
     case "devour":
       return a.of ? `dévore ${SELECTOR[a.of]} (gagne toutes ses stats)` : "dévore ses voisins alliés (ajoute leurs stats aux siennes)";
+    case "poison":
+      return `empoisonne ${SELECTOR[a.to]} (${amountText(a.amount)} dégâts par tour pendant ${a.turns ?? 3} tours)`;
+    case "mimic":
+      return `copie l'attaque et les PV de ${SELECTOR[a.of]}`;
     case "eat":
-      return `mange l'allié le plus faible qui coûte moins cher : ${a.gain.map((g) => ({ stats: "gagne toutes ses stats", haste: "gagne Célérité", multihit: "gagne Multihit (1 + son coût)" })[g]).join(", ")}`;
+      return `${a.to ? `${SELECTOR[a.to]}${a.where ? ` ${filterText(a.where)}` : ""} : chacun ` : ""}mange l'allié le plus faible qui coûte moins cher : ${a.gain.map((g) => ({ stats: "gagne toutes ses stats", haste: "gagne Célérité", multihit: "gagne Multihit (1 + son coût)" })[g]).join(", ")}`;
     case "echo":
       return `les effets${a.on ? ` « ${TRIGGER[a.on]} »` : ""} des cartes ${filterText(a.where) || "alliées"} s'activent 2 fois`;
     case "grantEffect":

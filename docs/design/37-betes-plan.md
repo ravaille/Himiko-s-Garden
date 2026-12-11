@@ -47,3 +47,10 @@ Les proies naturelles sont les jetons et les petites bêtes (Lapereau, Souriceau
 Validé par Romain, avec ses ajustements : Vautour grandit à **chaque mort, alliée ou ennemie** ; Festin de la meute à **+5** ATQ par carte de coût ≤ 1 ; Louve des neiges soigne **10**. « Éclaireur alpha » (bwof) est **remplacé** par le **Pisteur des steppes** (colonel 4, 30/36 : à la pose, tire un prédateur de la pioche).
 Louve affamée (2, 12/10, mange et absorbe), Renard rusé (2, 14/10 assassin, esquive 1×/tour), Vautour (2, 12/12), Lynx (3, 26/16, Célérité), Piège à loup (bâtiment 2, 12/12 dégâts à l'attaquant), Festin de la meute (sort 2), Chasseur de la meute (lieutenant 3, 20/22, pioche quand un prédateur est posé), Pisteur des steppes, Louve des neiges (colonel 4, 24/48).
 **Moteur** : action `eat {gain: ["stats"|"haste"|"multihit"]}` : mange l'allié le plus faible de coût strictement inférieur ; Multihit = 1 + coût mangé. Prédateurs : 35 cartes (C 14).
+
+## 7. Prédateurs, lot B codé (10 cartes, `src/data/predators.ts`)
+Validé par Romain (fan des appâts, des mangeurs et de l'embuscade). Ajustements : **Caméléon coûte 3** ; **Mamba noir inversé** : tout ce qui l'attaque est empoisonné (8 PV/tour, 3 tours).
+- **Appâts** : Chèvre attachée (2, 6/16, 3 Chevreaux 4/5), Carcasse fumante (bâtiment 3, 0/20 : 2 Charognes 5/5 à la pose, +1 par tour), Banc de piranhas (sort 2 : 5 Piranhas 4/3 Célérité).
+- **Mangeurs (B = Célérité)** : Lion de la savane (lieutenant 4, 34/30 : stats + Célérité), Orque (colonel 5, 36/42 : mange chaque début de tour), Chaîne alimentaire (sort 3 : chaque prédateur mange).
+- **Nouveautés** : Crocodile embusqué (3, 26/26 : 20 dégâts à ce qui est posé en face), Aigle royal (4, 30/26 Célérité, 15 dégâts à la plus forte créature ennemie), Caméléon (3, 10/10 : copie l'ATQ/PV de l'ennemi en face), Mamba noir (3, 20/18).
+**Moteur** : `eat` accepte `to`/`where` (plusieurs mangeurs), nouvelles actions `poison` et `mimic`. Prédateurs : 45 cartes (B 12).
