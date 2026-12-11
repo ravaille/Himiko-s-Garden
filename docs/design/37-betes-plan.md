@@ -54,3 +54,9 @@ Validé par Romain (fan des appâts, des mangeurs et de l'embuscade). Ajustement
 - **Mangeurs (B = Célérité)** : Lion de la savane (lieutenant 4, 34/30 : stats + Célérité), Orque (colonel 5, 36/42 : mange chaque début de tour), Chaîne alimentaire (sort 3 : chaque prédateur mange).
 - **Nouveautés** : Crocodile embusqué (3, 26/26 : 20 dégâts à ce qui est posé en face), Aigle royal (4, 30/26 Célérité, 15 dégâts à la plus forte créature ennemie), Caméléon (3, 10/10 : copie l'ATQ/PV de l'ennemi en face), Mamba noir (3, 20/18).
 **Moteur** : `eat` accepte `to`/`where` (plusieurs mangeurs), nouvelles actions `poison` et `mimic`. Prédateurs : 45 cartes (B 12).
+
+## 8. Prédateurs, lot A codé (6 cartes) et ajustements
+Validé par Romain. **Caméléon passe au rang A** (trop fort pour B). **Point d'eau : coût 3, sans aura.** Le Tigre à dents de sabre est « un peu fort mais ok ».
+- Tigre à dents de sabre (lieutenant 5, 48/40) : mange, stats + Multihit (1 + coût). Requin blanc (5, 52/46, vol de vie, rattaque après une mort). **Fenrir** (Général A, 6, 56/90) : mange chaque début de tour (stats + Multihit), aura +6 ATQ aux prédateurs. Anaconda (colonel 4, 34/44, **brave** : une carte « défensive » n'attaque pas, donc sa constriction −40 % ATQ ne se serait jamais déclenchée). Point d'eau (bâtiment 3, 0/30) : 2 Gazelles (6/6) par tour. Meute en chasse (sort 3) : tous les prédateurs attaquent une fois de plus.
+- À regarder au tri des doublons : Meute en chasse ressemble à un sort des Ronins (plan de Romain : doublons → cartes multi-archétypes).
+Prédateurs : 51 cartes (A 7).

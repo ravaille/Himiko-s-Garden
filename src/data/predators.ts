@@ -79,5 +79,36 @@ export const CHAMELEON = predator("pr-chameleon", "Caméléon", 3, 10, 10, "assa
 /** Romain: reversed, everything that attacks it is poisoned. */
 export const BLACK_MAMBA = predator("pr-mamba", "Mamba noir", 3, 20, 18, "assassin", { effects: [{ on: "attacked", do: [{ kind: "poison", to: "source", amount: 8 }] }] });
 
+// ------------------------------------------------------------------ tier A (no eating of enemies; "eat" gives Multihit = 1 + the eaten cost)
+export const GAZELLE_TOKEN = predator("pr-gazelle-token", "Gazelle", 0, 6, 6, "coward", { token: true, types: ["beast", "herbivore"] });
+export const SABERTOOTH = predator("pr-sabertooth", "Tigre à dents de sabre", 5, 48, 40, "brave", {
+  rank: "lieutenant",
+  effects: [{ on: "play", do: [{ kind: "eat", gain: ["stats", "multihit"] }] }],
+});
+export const GREAT_WHITE = predator("pr-great-white", "Requin blanc", 5, 52, 46, "assassin", {
+  keywords: { lifesteal: true },
+  effects: [{ on: "kill", do: [{ kind: "extraAttack" }] }],
+});
+export const FENRIR = predator("gen-fenrir", "Fenrir", 6, 56, 90, "brave", {
+  rank: "general",
+  effects: [
+    { on: "turnStart", do: [{ kind: "eat", gain: ["stats", "multihit"] }] },
+    { on: "passive", do: [{ kind: "aura", to: "allies", where: { type: "predator" }, attack: 6 }] },
+  ],
+});
+export const ANACONDA = predator("pr-anaconda", "Anaconda", 4, 34, 44, "brave", {
+  rank: "colonel",
+  effects: [{ on: "hit", do: [{ kind: "scaleAttack", to: "damaged", pct: -40 }] }],
+});
+export const WATERING_HOLE = predator("pr-waterhole", "Point d'eau", 3, 0, 30, "none", {
+  kind: "building",
+  effects: [{ on: "turnStart", do: [{ kind: "summon", card: GAZELLE_TOKEN, count: 2 }] }],
+});
+export const HUNTING_PACK = predator("pr-hunt", "Meute en chasse", 3, 0, 0, "none", {
+  kind: "spell",
+  spell: { do: [{ kind: "extraAttack", to: "allies", where: { type: "predator" } }] },
+});
+
 export const PREDATOR_CARDS: CardDef[] = [
+  SABERTOOTH, GREAT_WHITE, FENRIR, ANACONDA, WATERING_HOLE, HUNTING_PACK,
   TETHERED_GOAT, SMOKING_CARCASS, PIRANHA_SHOAL, SAVANNA_LION, ORCA, FOOD_CHAIN, AMBUSH_CROCODILE, GOLDEN_EAGLE, CHAMELEON, BLACK_MAMBA,HUNGRY_SHE_WOLF, CUNNING_FOX, VULTURE, LYNX, WOLF_TRAP, PACK_FEAST, PACK_HUNTER, STEPPE_TRACKER, SNOW_SHE_WOLF];

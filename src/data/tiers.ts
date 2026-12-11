@@ -11,7 +11,9 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   // Predators, lot C.
   "pr-hungry-wolf": "C", "pr-fox": "C", "pr-vulture": "C", "pr-lynx": "C", "pr-wolf-trap": "C", "pr-feast": "C",
   // Predators, lot B.
-  "pr-goat": "B", "pr-carcass": "B", "pr-piranhas": "B", "pr-lion": "B", "pr-orca": "B", "pr-food-chain": "B", "pr-crocodile": "B", "pr-eagle": "B", "pr-chameleon": "B", "pr-mamba": "B",
+  "pr-goat": "B", "pr-carcass": "B", "pr-piranhas": "B", "pr-lion": "B", "pr-orca": "B", "pr-food-chain": "B", "pr-crocodile": "B", "pr-eagle": "B", "pr-chameleon": "A", "pr-mamba": "B",
+  // Predators, lot A.
+  "pr-sabertooth": "A", "pr-great-white": "A", "gen-fenrir": "A", "pr-anaconda": "A", "pr-waterhole": "A", "pr-hunt": "A",
   // Skeletons: cards kept out of the starter deck (a common, weaker version stands in the deck).
   "sk-bolt": "B",
   "sk-ritual": "C",

@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 479 cartes.
+Total : 485 cartes.
 
 ## Oni (20)
 
@@ -426,7 +426,7 @@ Total : 479 cartes.
 - Pacte du Prince (6, sort, S)
 - Seigneur démon (6, 64/46, D)
 
-## Bêtes (61)
+## Bêtes (67)
 
 - Chasseur de la meute (3, 20/22, C, Lieutenant)
 - Cyclope (3, 27/21, C, Lieutenant)
@@ -435,6 +435,7 @@ Total : 479 cartes.
 - Louvette rouge (3, 18/14, C, Colonel)
 - Rat pestiféré (3, 12/22, C, Lieutenant)
 - Triclope (3, 9/27, C, Lieutenant)
+- Anaconda (4, 34/44, A, Colonel)
 - Lion de la savane (4, 34/30, B, Lieutenant)
 - Louve des neiges (4, 24/48, C, Colonel)
 - Pisteur des steppes (4, 30/36, C, Colonel)
@@ -446,6 +447,8 @@ Total : 479 cartes.
 - Orque (5, 36/42, B, Colonel)
 - Sauriso, chef de meute (5, 30/80, B, Général)
 - Sharkonado (5, 42/58, C, Colonel)
+- Tigre à dents de sabre (5, 48/40, A, Lieutenant)
+- Fenrir (6, 56/90, A, Général)
 - Appel de la meute (1, sort, D)
 - Lapereau (1, 6/5, D)
 - Louveteau (1, 7/5, D)
@@ -475,7 +478,7 @@ Total : 479 cartes.
 - Ruée (2, sort, D)
 - Souris des égouts (2, 9/10, D)
 - Vautour (2, 12/12, C)
-- Caméléon (3, 10/10, B)
+- Caméléon (3, 10/10, A)
 - Carcasse fumante (3, bât. 20, B)
 - Chaîne alimentaire (3, sort, B)
 - Compagnon fidèle (3, 30/30, D)
@@ -484,11 +487,14 @@ Total : 479 cartes.
 - Mama louve (3, 10/12, D)
 - Mamba noir (3, 20/18, B)
 - Mère louve (3, 14/16, D)
+- Meute en chasse (3, sort, A)
 - Ours brun (3, 25/25, D)
 - Panthère (3, 29/19, D)
+- Point d'eau (3, bât. 30, A)
 - Aigle royal (4, 30/26, B)
 - Chef de meute (4, 20/28, D)
 - Tigre (4, 36/31, D)
+- Requin blanc (5, 52/46, A)
 
 ## Yūrei (3)
 

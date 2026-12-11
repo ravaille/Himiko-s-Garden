@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { AMBUSH_CROCODILE, BLACK_MAMBA, CHAMELEON, FOOD_CHAIN, GOLDEN_EAGLE, ORCA, PIRANHA_SHOAL, SAVANNA_LION, SMOKING_CARCASS, TETHERED_GOAT, CUNNING_FOX, HUNGRY_SHE_WOLF, LYNX, PACK_FEAST, PACK_HUNTER, SNOW_SHE_WOLF, STEPPE_TRACKER, VULTURE, WOLF_TRAP } from "../data/predators";
-import { beginTurn, endTurn, hurtUnit, kw, newGame, playCard, summonUnit } from "./engine";
+import { ANACONDA, FENRIR, GAZELLE_TOKEN, GREAT_WHITE, HUNTING_PACK, SABERTOOTH, WATERING_HOLE, AMBUSH_CROCODILE, BLACK_MAMBA, CHAMELEON, FOOD_CHAIN, GOLDEN_EAGLE, ORCA, PIRANHA_SHOAL, SAVANNA_LION, SMOKING_CARCASS, TETHERED_GOAT, CUNNING_FOX, HUNGRY_SHE_WOLF, LYNX, PACK_FEAST, PACK_HUNTER, SNOW_SHE_WOLF, STEPPE_TRACKER, VULTURE, WOLF_TRAP } from "../data/predators";
+import { actionPhase, beginTurn, endTurn, hurtUnit, kw, newGame, playCard, summonUnit } from "./engine";
 import type { CardDef, GameState, Unit } from "./types";
 
 const filler: CardDef[] = Array.from({ length: 30 }, (_, i) => ({ id: `f${i}`, name: `f${i}`, cost: 1, attack: 1, hp: 1, personality: "none" as const }));
@@ -159,5 +159,57 @@ describe("predators lot B", () => {
     expect(s.players[0].board[3]!.attack).toBe(22);
     expect(s.players[0].board[3]!.hp).toBe(33);
     expect(BLACK_MAMBA.effects?.[0].do[0]).toMatchObject({ kind: "poison", to: "source" });
+  });
+});
+
+describe("predators lot A", () => {
+  it("Sabertooth eats for stats and Multihit (1 + cost); Fenrir eats each turn and buffs predators", () => {
+    const s = game();
+    summonUnit(s, 0, plain("prey", 2, 4, 4), 1);
+    s.players[0].hand = [SABERTOOTH];
+    playCard(s, 0, 3);
+    const t = s.players[0].board[3]!;
+    expect(kw(t).multihit).toBe(3);
+    expect(t.attack).toBe(SABERTOOTH.attack + 4);
+    const s2 = game();
+    const f = summonUnit(s2, 0, FENRIR, 3)!;
+    const l = summonUnit(s2, 0, LYNX, 1)!;
+    summonUnit(s2, 0, plain("snack", 1, 3, 3), 5);
+    endTurn(s2);
+    beginTurn(s2);
+    endTurn(s2);
+    beginTurn(s2);
+    expect(f.attack).toBe(FENRIR.attack + 3);
+    expect(l.attack).toBe(LYNX.attack + 6);
+    expect(kw(f).multihit).toBe(2);
+  });
+  it("Great White has lifesteal and attacks again after a kill", () => {
+    expect(GREAT_WHITE.keywords?.lifesteal).toBe(true);
+    expect(GREAT_WHITE.effects?.[0]).toMatchObject({ on: "kill" });
+  });
+  it("Anaconda weakens what it hits by 40%", () => {
+    const s = game();
+    const a = summonUnit(s, 0, ANACONDA, 3)!;
+    a.deployedOn = -1;
+    const e = summonUnit(s, 1, plain("e", 1, 50, 500), 3)!;
+    actionPhase(s);
+    expect(e.attack).toBe(30);
+  });
+  it("Watering Hole feeds 2 Gazelles per turn; Hunting Pack makes predators attack again", () => {
+    const s = game();
+    s.players[0].hand = [WATERING_HOLE];
+    playCard(s, 0, 3);
+    endTurn(s);
+    beginTurn(s);
+    endTurn(s);
+    beginTurn(s);
+    expect(mine(s).filter((u) => u.def.id === GAZELLE_TOKEN.id)).toHaveLength(2);
+    const s2 = game();
+    const lynx = summonUnit(s2, 0, { ...plain("pred", 1, 26, 16), types: ["beast", "predator"] }, 3)!;
+    const foe = summonUnit(s2, 1, plain("foe", 1, 1, 100), 3)!;
+    lynx.deployedOn = -1;
+    s2.players[0].hand = [HUNTING_PACK];
+    playCard(s2, 0, 0);
+    expect(foe.hp).toBe(100 - lynx.attack);
   });
 });
