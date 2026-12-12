@@ -532,7 +532,8 @@ function render(): void {
     })
     .join("");
   const canOffer = myTurn && selected !== null && !me.offered;
-  const over = game.winner !== null;
+  // the result (sound, overlay, scene) comes only once the last blow has been shown, the king's fall included
+  const over = game.winner !== null && !shown;
   if (over && !resultHandled) {
     resultHandled = true;
     if (tuto) {
@@ -1089,6 +1090,13 @@ async function replayEvent(ev: GameEvent): Promise<void> {
       el?.classList.add("hit");
       floatText(el, `-${ev.amount}`);
       await wait(480);
+      if (b.players[ev.side].kingHp <= 0) {
+        // the killing blow: the king falls before the result shows
+        el?.classList.add("kingdead");
+        floatText(el, "☠", "#ffffff");
+        sfx("hit");
+        await wait(900);
+      }
       return;
     }
     case "healed": {

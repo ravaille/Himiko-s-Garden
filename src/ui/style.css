@@ -492,3 +492,7 @@ button.tnode:disabled { opacity: .55; cursor: default; }
 /* Messages on the screen (reward, item found) */
 .world .toast { position: absolute; top: 54px; right: 14px; z-index: 7; background: #14121cf2; border: 2px solid #ffd24a; border-radius: 10px; padding: 6px 14px; font-weight: 700; color: #ffe9a0; pointer-events: none; opacity: 0; transform: translateY(-8px); transition: opacity .25s, transform .25s; }
 .world .toast.show { opacity: 1; transform: none; }
+
+/* the king who takes the killing blow: the bar empties, the whole line fades and drops */
+.king.kingdead { animation: kingfall .9s ease-in forwards; }
+@keyframes kingfall { 0% { filter: none; transform: none; } 30% { filter: brightness(2.2); transform: translateX(-4px); } 50% { transform: translateX(4px); } 100% { filter: grayscale(1) brightness(.5); transform: translateY(8px) scale(.98); opacity: .55; } }
