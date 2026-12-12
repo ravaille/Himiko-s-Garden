@@ -545,3 +545,12 @@ button.tnode:disabled { opacity: .55; cursor: default; }
 .artv .mapwrap canvas { display: block; image-rendering: pixelated; }
 .artv .mapwrap #mapgrid { position: absolute; left: 0; top: 0; cursor: crosshair; }
 .artv .loupewrap canvas { display: block; image-rendering: pixelated; margin-top: 6px; border-radius: 4px; }
+
+.artv .hairgrid { display: flex; flex-wrap: wrap; gap: 10px; }
+.artv .hairgrid figure { margin: 0; text-align: center; font-size: .72rem; background: rgba(255,255,255,.04); border-radius: 6px; padding: 6px; }
+.artv .hairgrid .hrow { display: flex; gap: 2px; }
+.artv canvas.hc { display: block; border-radius: 4px; background: #5ea84e; }
+.artv canvas.hc.g1 { background: #cbc7bf; }
+.artv canvas.hc.g2 { background: #e9e4d6; }
+.artv canvas.hc.g3 { background: #2b2a38; }
+.artv canvas.hc.g4 { background: repeating-conic-gradient(#8a8a96 0 25%, #b4b4be 0 50%) 0 0 / 16px 16px; }

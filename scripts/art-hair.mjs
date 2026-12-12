@@ -1,0 +1,14 @@
+import { chromium } from "playwright-core";
+const browser = await chromium.launch({ executablePath: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", headless: true });
+const page = await browser.newPage({ viewport: { width: 1700, height: 1000 } });
+const errs = [];
+page.on("pageerror", (e) => errs.push(e.message));
+await page.goto("http://127.0.0.1:5173/#art");
+await page.waitForTimeout(800);
+await page.selectOption('[data-ctl="show"]', "cute");
+await page.selectOption('[data-ctl="ground"]', "2");
+const g = page.locator(".hairgrid");
+await g.nth(0).screenshot({ path: "scripts/shots/hair-styles.png" });
+await g.nth(1).screenshot({ path: "scripts/shots/hair-colors.png" });
+console.log(errs.join("\n") || "no errors");
+await browser.close();

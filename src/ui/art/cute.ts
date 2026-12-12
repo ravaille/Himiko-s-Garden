@@ -91,29 +91,62 @@ function softOutline(fig: Surface): void {
 // ------------------------------------------------------------------ hair
 
 interface HairStyle {
-  /** Where the fringe ends (y) at column x (front and back views share the cap). */
+  /** Where the fringe ends (y) at column x. */
   fringe: (x: number) => number;
   /** How low the locks at the sides go. */
   sides: number;
   /** Hair falling behind the shoulders (y of its end), 0 for none. */
   longTo: number;
+  /** Extra volume around the head. */
+  vol?: number;
   spikes?: boolean;
+  /** Ponytail at the back. */
   tail?: boolean;
+  /** Two high tails, one on each side. */
+  twin?: boolean;
+  /** A tail high on one side. */
+  sideTail?: boolean;
   bun?: boolean;
+  /** Two buns (odango). */
+  buns2?: boolean;
   curly?: boolean;
+  /** A very big round head of hair. */
+  afro?: boolean;
+  /** A braid over the shoulder. */
+  braid?: boolean;
+  mohawk?: boolean;
+  /** Shaved: a tiny cap. */
+  buzz?: boolean;
+  /** Chin-length, rounded in at the ends. */
+  bob?: boolean;
   /** A little tuft sticking up on top. */
   ahoge?: boolean;
 }
 
+const pointed = (b: number) => (x: number) => b + [0, 1, 2, 1][x % 4];
+const pointed5 = (b: number) => (x: number) => b + [0, 1, 2, 1, 0][x % 5];
+const straight = (b: number) => (x: number) => b + (x % 7 === 3 ? 1 : 0);
+
+/** The 18 hairstyles, in the order of HAIR_NAMES (core/look.ts). */
 const HAIR: HairStyle[] = [
-  { fringe: (x) => 13 + [0, 1, 2, 1][x % 4], sides: 19, longTo: 0, ahoge: true }, // 0 short
+  { fringe: pointed(13), sides: 19, longTo: 0, ahoge: true }, // 0 short
   { fringe: (x) => 13 + ((x >> 1) % 2 ? 2 : 0), sides: 18, longTo: 0, spikes: true }, // 1 spiky
-  { fringe: (x) => 14 + [0, 1, 2, 1, 0][x % 5], sides: 25, longTo: 28 }, // 2 medium
-  { fringe: (x) => 14 + [0, 1, 2, 1, 0][x % 5], sides: 31, longTo: 37 }, // 3 long
-  { fringe: (x) => 13 + [0, 1, 2, 1][x % 4], sides: 20, longTo: 0, tail: true }, // 4 ponytail
-  { fringe: (x) => 13 + [0, 1, 2, 1][x % 4], sides: 20, longTo: 0, bun: true }, // 5 bun
-  { fringe: (x) => 12 + (27 - x) * 0.33, sides: 22, longTo: 0, ahoge: true }, // 6 swoop over the left eye
+  { fringe: pointed5(14), sides: 25, longTo: 28 }, // 2 medium
+  { fringe: pointed5(14), sides: 31, longTo: 37 }, // 3 long
+  { fringe: pointed(13), sides: 20, longTo: 0, tail: true }, // 4 ponytail
+  { fringe: pointed(13), sides: 20, longTo: 0, bun: true }, // 5 bun
+  { fringe: (x) => 12 + (27 - x) * 0.33, sides: 22, longTo: 0, ahoge: true }, // 6 swept fringe
   { fringe: (x) => 15 + ((x * 5) % 7 < 2 ? 1 : 0), sides: 23, longTo: 0, curly: true }, // 7 curly
+  { fringe: straight(15), sides: 27, longTo: 27, bob: true }, // 8 bob
+  { fringe: pointed(13), sides: 21, longTo: 0, twin: true }, // 9 twin tails
+  { fringe: pointed(14), sides: 20, longTo: 0, buns2: true }, // 10 two buns
+  { fringe: pointed5(14), sides: 22, longTo: 0, braid: true }, // 11 braid
+  { fringe: (x) => 9 + (x - 5) * 0.42, sides: 29, longTo: 31 }, // 12 side-swept
+  { fringe: (x) => 14 + ((x * 3) % 5 < 2 ? 1 : 0), sides: 22, longTo: 0, afro: true, vol: 2.5 }, // 13 big round
+  { fringe: () => 12, sides: 0, longTo: 0, mohawk: true }, // 14 mohawk
+  { fringe: straight(16), sides: 35, longTo: 40 }, // 15 hime cut
+  { fringe: pointed(13), sides: 21, longTo: 0, sideTail: true }, // 16 side tail
+  { fringe: () => 11, sides: 0, longTo: 0, buzz: true }, // 17 buzz cut
 ];
 
 interface Hair {
@@ -123,18 +156,77 @@ interface Hair {
   top: Surface;
 }
 
-function hairFront(st: HairStyle): Hair {
-  const big = st.curly ? 1.5 : 0;
-  const back = st.longTo ? clip(ell(mask(), 16, 25, 13, 12), (_x, y) => y >= 16 && y < st.longTo) : mask();
-  if (st.tail) ell(back, 27, 22, 3.5, 8);
-  const cap = clip(ell(mask(), 16, 16, 12 + big, 11.5 + big), (x, y) => y < st.fringe(x) || (y < st.sides && Math.abs(x + 0.5 - 16) > 9));
-  const extras = mask();
-  if (st.bun) ell(extras, 16, 5.5, 4.5, 4);
-  if (st.ahoge) tuft(extras, 15);
-  if (st.spikes) for (const sx of [8, 12, 16, 20, 24]) tri(extras, sx, 8, 5, sx === 16 ? 7 : 5);
-  if (st.curly) for (const [cx, cy] of [[7, 9], [11, 6], [16, 5], [21, 6], [25, 9], [4, 15], [28, 15]]) ell(extras, cx, cy, 3.4, 3.4);
-  return { behind: back, top: merge(cap, extras) };
+type View = "front" | "back" | "side";
+
+/** A column of overlapping lobes (a braid) from (x, y0), n lobes long. */
+function braid(m: Surface, x: number, y0: number, n: number): void {
+  for (let i = 0; i < n; i++) ell(m, x + (i % 2 ? 0.9 : -0.9), y0 + i * 2.8, 2.5, 2.2);
 }
+
+/** The big round head of hair (bumps all around the upper head). */
+function afroBumps(m: Surface, cx: number): void {
+  for (let i = 0; i < 13; i++) {
+    const a = (Math.PI * (i + 0.5)) / 13 + Math.PI * 0.04;
+    ell(m, cx - Math.cos(a) * 12.4, 14.5 - Math.sin(a) * 10.5, 3.4, 3.4);
+  }
+}
+
+function buildHair(st: HairStyle, view: View): Hair {
+  const big = st.vol ?? 0;
+  const behind = mask();
+  const extras = mask();
+  const front = view === "front";
+  const back = view === "back";
+  const side = view === "side";
+  const cx = side ? 15 : 16;
+
+  // ---- hair behind the head and the shoulders
+  if (st.bob) clip(ell(behind, front ? 16 : side ? 20 : 16, 21, front || back ? 13.5 : 8, 8), (_x, y) => y >= 15);
+  else if (st.longTo) clip(ell(behind, side ? 20 : 16, 25, side ? 7.5 : 13, 12), (_x, y) => y >= 16 && y < st.longTo);
+  if (st.tail) ell(behind, front ? 27 : back ? 16 : 25, front ? 22 : back ? 31 : 21, front ? 3.5 : back ? 3 : 3.5, front ? 8 : back ? 7 : 8);
+  if (st.twin) {
+    if (side) ell(behind, 24, 21, 3.4, 9);
+    else for (const tx of [3, 29]) ell(behind, tx, 23, 2.9, 11);
+  }
+  if (st.sideTail) ell(behind, side ? 24 : back ? 25 : 27, 19, 3.5, 9);
+
+  // ---- the cap on the skull
+  const skull = ell(mask(), cx, back ? 16.5 : 16.3, (side ? 11 : 12) + big, 11.5 + big);
+  let cap: Surface;
+  if (st.mohawk) cap = side ? clip(skull, (x, y) => y < 9 && x >= 10 && x <= 21) : clip(skull, (x, y) => Math.abs(x + 0.5 - 16) < 4.5 && y < (back ? 22 : 13));
+  else if (st.buzz) cap = side ? clip(skull, (x, y) => y < 12 || (x >= 14 && y < 18)) : clip(skull, (x, y) => y < (back ? 20 : 11 + (Math.abs(x + 0.5 - 16) > 8 ? 3 : 0)));
+  else if (front) cap = clip(skull, (x, y) => y < st.fringe(x) || (y < st.sides && Math.abs(x + 0.5 - 16) > 9));
+  else if (back) cap = clip(skull, (_x, y) => y < (st.longTo || st.bob || st.sides >= 24 ? 26 : 24));
+  else cap = clip(skull, (x, y) => y < 26 && (x >= (y < 17 ? 12 : 19.5) || y < st.fringe(x + 10)));
+
+  // ---- on top: buns, spikes, curls, tufts, braid
+  if (st.bun) ell(extras, cx + (side ? 4 : 0), 5.5, 4.5, 4);
+  if (st.buns2) {
+    if (side) ell(extras, 18, 6, 4, 3.8);
+    else for (const bx of [6.5, 25.5]) ell(extras, bx, 7, 4, 3.8);
+  }
+  if (st.spikes) for (const sx of side ? [9, 13, 17, 21] : [8, 12, 16, 20, 24]) tri(extras, sx, 8, 5, !side && sx === 16 ? 7 : 5);
+  if (st.mohawk) {
+    if (side) for (const sx of [12, 16, 20]) tri(extras, sx, 9, 6, sx === 16 ? 11 : 8);
+    else tri(extras, 16, 12, 9, 12);
+  }
+  if (st.curly) {
+    const pts = side ? [[8, 9], [13, 6], [18, 6], [23, 10], [24, 17], [22, 23]] : front ? [[7, 9], [11, 6], [16, 5], [21, 6], [25, 9], [4, 15], [28, 15]] : [[7, 9], [11, 6], [16, 5], [21, 6], [25, 9], [4, 16], [28, 16], [6, 23], [26, 23]];
+    for (const [px, py] of pts) ell(extras, px, py, 3.4, 3.4);
+  }
+  if (st.afro) afroBumps(extras, cx);
+  if (st.ahoge) tuft(extras, side ? 13 : 15);
+  if (st.braid) {
+    if (front) braid(extras, 26, 21, 8);
+    else if (back) braid(extras, 16, 25, 7);
+    else braid(behind, 23, 22, 7);
+  }
+  return { behind, top: merge(cap, extras) };
+}
+
+const hairFront = (st: HairStyle): Hair => buildHair(st, "front");
+const hairBack = (st: HairStyle): Hair => buildHair(st, "back");
+const hairSide = (st: HairStyle): Hair => buildHair(st, "side");
 
 /** A small shine on the hair (a lighter curved stroke on the upper left of the head): what makes it look glossy and rounded. */
 function glint(fig: Surface, m: Surface, x0: number, color: string): void {
@@ -158,34 +250,6 @@ function shift(m: Surface, dx: number, dy: number): Surface {
   const out = mask();
   out.blit(m, dx, dy);
   return out;
-}
-
-function hairBack(st: HairStyle): Hair {
-  const big = st.curly ? 1.5 : 0;
-  const back = st.longTo ? clip(ell(mask(), 16, 25, 13, 12), (_x, y) => y >= 16 && y < st.longTo) : mask();
-  if (st.tail) ell(back, 16, 31, 3, 7);
-  const cap = clip(ell(mask(), 16, 16.5, 12 + big, 11.5 + big), (_x, y) => y < (st.longTo || st.sides >= 24 ? 26 : 24));
-  const extras = mask();
-  if (st.bun) ell(extras, 16, 5.5, 4.5, 4);
-  if (st.ahoge) tuft(extras, 15);
-  if (st.spikes) for (const sx of [8, 12, 16, 20, 24]) tri(extras, sx, 8, 5, sx === 16 ? 7 : 5);
-  if (st.curly) for (const [cx, cy] of [[7, 9], [11, 6], [16, 5], [21, 6], [25, 9], [4, 16], [28, 16], [6, 23], [26, 23]]) ell(extras, cx, cy, 3.4, 3.4);
-  return { behind: back, top: merge(cap, extras) };
-}
-
-function hairSide(st: HairStyle): Hair {
-  const big = st.curly ? 1.5 : 0;
-  const back = mask();
-  if (st.longTo) clip(ell(back, 20, 25, 7.5, 12), (_x, y) => y >= 16 && y < st.longTo);
-  if (st.tail) ell(back, 25, 21, 3.5, 8);
-  // the hair covers the top and the back of the head; the ear and the cheek stay free
-  const cap = clip(ell(mask(), 15, 16, 11 + big, 11.5 + big), (x, y) => y < 26 && (x >= (y < 17 ? 12 : 19.5) || y < st.fringe(x + 10)));
-  const extras = mask();
-  if (st.bun) ell(extras, 19, 5.5, 4.5, 4);
-  if (st.ahoge) tuft(extras, 13);
-  if (st.spikes) for (const sx of [9, 13, 17, 21]) tri(extras, sx, 8, 5, 5);
-  if (st.curly) for (const [cx, cy] of [[8, 9], [13, 6], [18, 6], [23, 10], [24, 17], [22, 23]]) ell(extras, cx, cy, 3.4, 3.4);
-  return { behind: back, top: merge(cap, extras) };
 }
 
 // ------------------------------------------------------------------ the character

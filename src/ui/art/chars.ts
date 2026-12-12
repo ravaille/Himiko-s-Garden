@@ -45,6 +45,9 @@ const HAIR: HairParams[] = [
 
 type View = "front" | "back" | "side";
 
+/** The classic drawing knows 8 hairstyles: the other ones (cute drawing) borrow the closest one. */
+const CLASSIC_HAIR = [0, 1, 2, 3, 4, 5, 6, 7, 2, 4, 5, 3, 6, 7, 1, 3, 4, 0];
+
 /** The hair as a flat-coloured shape (shading is added after). */
 function hairShape(p: HairParams, view: View, longBody: boolean): Surface {
   const h = new Surface(NW, NH);
@@ -133,7 +136,7 @@ export function drawCharacter(look: Look, facing: Facing, frame: number): Surfac
   const side = facing === "left";
   const back = facing === "up";
   const swing = frame === 1 ? 1 : frame === 2 ? -1 : 0;
-  const hairParams = HAIR[look.hair % HAIR.length];
+  const hairParams = HAIR[CLASSIC_HAIR[look.hair] ?? 0];
   const bald = p.extras.has("bald");
 
   // ---- legs and shoes

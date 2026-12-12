@@ -144,6 +144,10 @@ export function startArtViewer(root: HTMLElement): void {
         ${showClassic ? charSection("classic", "Actuel", "Dessiné en 16×24 puis doublé (32×48 à l'écran).") : ""}
         ${showCute ? charSection("cute", "Proposition « mignonne »", "Dessiné directement en 32×48 : grosse tête, grands yeux, volumes, contour doux.") : ""}
       </div>
+      <h2>Toutes les coiffures (proposition mignonne, avec les couleurs du personnage choisi)</h2>
+      <div class="hairgrid">${HAIR_NAMES.map((n, i) => `<figure><div class="hrow">${(["down", "up", "left"] as Facing[]).map((f) => `<canvas class="hc g${view.ground}" data-hair="${i}" data-f="${f}"></canvas>`).join("")}</div><figcaption>${i}. ${n}</figcaption></figure>`).join("")}</div>
+      <h2>Toutes les couleurs de cheveux</h2>
+      <div class="hairgrid">${HAIR_COLOR_NAMES.map((n, i) => `<figure><canvas class="hc g${view.ground}" data-color="${i}" data-f="down"></canvas><figcaption>${n}</figcaption></figure>`).join("")}</div>
       <h2>Les villes vues du dessus</h2>
       ${cityControls()}
       <div class="citybody">
@@ -151,7 +155,17 @@ export function startArtViewer(root: HTMLElement): void {
         <div class="panel loupewrap"><div class="note" id="mapinfo">Survole la carte : loupe sur 4×4 blocs ; traits pleins = blocs, pointillés = demi-blocs, fins = pixels du dessin actuel (2 px).</div><canvas id="loupe" width="384" height="384"></canvas></div>
       </div>`;
     drawChars();
+    drawGalleries();
     drawMap();
+  }
+
+  function drawGalleries(): void {
+    for (const cv of root.querySelectorAll<HTMLCanvasElement>("canvas.hc")) {
+      const look = { ...view.look };
+      if (cv.dataset.hair) look.hair = Number(cv.dataset.hair);
+      if (cv.dataset.color) look.hairColor = Number(cv.dataset.color);
+      put(cv, frameOf("cute", look, cv.dataset.f as Facing, 0), 3);
+    }
   }
 
   function drawChars(): void {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BOTTOM_COLORS, HAIR_COLORS, HAIR_STYLES, SKINS, TOP_COLORS, defaultLook, sanitizeLook, type Look } from "../../core/look";
+import { BOTTOM_COLORS, HAIR_BASIC, HAIR_COLORS, HAIR_STYLES, SKINS, TOP_COLORS, defaultLook, sanitizeLook, type Look } from "../../core/look";
 import { TILES } from "../../core/world";
 import { MAPS } from "../../data/world";
 import { CHAR_H, CHAR_W, FACINGS, characterFrame, drawProp, propNames } from "./chars";
@@ -53,15 +53,15 @@ describe("world art", () => {
   it("every choice of the character creator draws something different and valid", () => {
     const pics = new Set<string>();
     const base = defaultLook("f");
-    for (let hair = 0; hair < HAIR_STYLES; hair++) pics.add(characterFrame({ ...base, hair }, "down", 0).data.join());
-    expect(pics.size).toBe(HAIR_STYLES);
+    for (let hair = 0; hair < HAIR_BASIC; hair++) pics.add(characterFrame({ ...base, hair }, "down", 0).data.join());
+    expect(pics.size).toBe(HAIR_BASIC);
     for (let i = 0; i < HAIR_COLORS.length; i++) pics.add(characterFrame({ ...base, hairColor: i }, "down", 0).data.join());
     for (let i = 0; i < SKINS.length; i++) pics.add(characterFrame({ ...base, skin: i }, "down", 0).data.join());
     for (let i = 0; i < TOP_COLORS.length; i++) pics.add(characterFrame({ ...base, top: i }, "down", 0).data.join());
     for (let i = 0; i < BOTTOM_COLORS.length; i++) pics.add(characterFrame({ ...base, bottom: i }, "down", 0).data.join());
     for (const bottomStyle of [0, 1, 2] as const) pics.add(characterFrame({ ...base, bottomStyle }, "down", 0).data.join());
     for (const sex of ["m", "f"] as const) expect(painted(characterFrame(defaultLook(sex), "up", 2))).toBe(true);
-    expect(pics.size).toBeGreaterThan(HAIR_STYLES + 20);
+    expect(pics.size).toBeGreaterThan(HAIR_BASIC + 20);
   });
   it("the cute proposal draws every character in every direction and frame, at the same size", () => {
     for (const look of [...Object.values(NPC_LOOKS), defaultLook("m"), defaultLook("f")]) {
@@ -73,7 +73,12 @@ describe("world art", () => {
         }
       }
     }
-    for (let hair = 0; hair < HAIR_STYLES; hair++) expect(painted(drawCuteCharacter({ ...defaultLook("m"), hair }, "left", 1))).toBe(true);
+    const seen = new Set<string>();
+    for (let hair = 0; hair < HAIR_STYLES; hair++) {
+      for (const f of FACINGS) expect(painted(drawCuteCharacter({ ...defaultLook("m"), hair }, f, 1))).toBe(true);
+      seen.add(drawCuteCharacter({ ...defaultLook("m"), hair }, "down", 0).data.join());
+    }
+    expect(seen.size).toBe(HAIR_STYLES); // every hairstyle looks different
   });
   it("an old or damaged save gets a valid look", () => {
     const look: Look = sanitizeLook({ sex: "x", hair: 99, hairColor: -1, skin: "a", top: 3.5, bottom: 2, bottomStyle: 9 });

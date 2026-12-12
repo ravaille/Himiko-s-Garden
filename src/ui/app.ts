@@ -2,7 +2,7 @@ import { poseAI } from "../core/ai";
 import { BOARD_SIZE, KING_START_HP, actionPhase, beginTurn, canOrder, endTurn, giveOrder, isDeploying, newGame, offer, orderTargets, playCard, playFree, predictTarget, previewTargets, spellSecondTargets, spellTargets } from "../core/engine";
 import type { CardDef, Choice, GameEvent, GameState } from "../core/types";
 import { cardMatchesFilter } from "../core/effects";
-import { BOTTOM_COLORS, BOTTOM_NAMES, HAIR_COLORS, HAIR_COLOR_NAMES, HAIR_NAMES, HAIR_STYLES, SKINS, TOP_COLORS, defaultLook, type BottomStyle, type Look } from "../core/look";
+import { BOTTOM_COLORS, BOTTOM_NAMES, HAIR_COLORS, HAIR_COLOR_NAMES, HAIR_BASIC, HAIR_NAMES, SKINS, TOP_COLORS, defaultLook, type BottomStyle, type Look } from "../core/look";
 import { STARTERS } from "../data/starters";
 import { TUTORIAL_STEPS, type TutoWait } from "./tutorial";
 import { characterFrame } from "./art/chars";
@@ -189,7 +189,7 @@ function nameScreenHtml(): string {
 function editLook(el: HTMLElement): void {
   const key = el.dataset.look as keyof Look;
   if (key === "sex") draft.look = defaultLook(el.dataset.v === "f" ? "f" : "m");
-  else if (key === "hair") draft.look.hair = (draft.look.hair + Number(el.dataset.d) + HAIR_STYLES) % HAIR_STYLES;
+  else if (key === "hair") draft.look.hair = (draft.look.hair + Number(el.dataset.d) + HAIR_BASIC) % HAIR_BASIC;
   else if (key === "bottomStyle") draft.look.bottomStyle = Number(el.dataset.v) as BottomStyle;
   else (draft.look[key] as number) = Number(el.dataset.v);
   render();
