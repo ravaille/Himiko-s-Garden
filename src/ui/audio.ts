@@ -93,39 +93,68 @@ export function sfx(name: Sfx): void {
  * Pitch moves a little with the letter so the line has a melody. `pitch` below 1 is a deep voice.
  */
 let noise: AudioBuffer | null = null;
-export function voiceTick(tone: string, pitch: number, strong: boolean, code: number, vol = 1): void {
+function noiseBuffer(): AudioBuffer {
+  noise ??= (() => {
+    const b = ac!.createBuffer(1, Math.floor(ac!.sampleRate * 0.2), ac!.sampleRate);
+    const d = b.getChannelData(0);
+    for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1;
+    return b;
+  })();
+  return noise;
+}
+/** A burst of filtered noise. */
+function burst(at: number, gain: number, freq: number, type: BiquadFilterType, dur: number): void {
+  if (!ac || !sfxBus) return;
+  const src = ac.createBufferSource();
+  src.buffer = noiseBuffer();
+  const f = ac.createBiquadFilter();
+  f.type = type;
+  f.frequency.value = freq;
+  f.Q.value = 0.8;
+  const env = ac.createGain();
+  env.gain.setValueAtTime(gain, at);
+  env.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  src.connect(f).connect(env).connect(sfxBus);
+  src.start(at);
+  src.stop(at + dur + 0.02);
+}
+/** The hard "TCH": noise and a thump. */
+function tch(at: number, gain: number, pitch: number): void {
+  burst(at, gain, 2400 * pitch, "bandpass", 0.06);
+  tonePublic(95 * pitch, at, 0.08, "square", gain * 0.55, 60 * pitch);
+}
+/** A word landing on the bubble: a deep impact and a short crash. */
+function impact(at: number, gain: number, pitch: number): void {
+  tonePublic(120 * pitch, at, 0.34, "sine", gain, 38 * pitch);
+  tonePublic(62 * pitch, at, 0.3, "triangle", gain * 0.6, 42 * pitch);
+  burst(at, gain * 0.55, 900 * pitch, "lowpass", 0.16);
+}
+
+/**
+ * Sound of the letters of a spoken line. Calm, nervous and solemn: one bip per letter (like calculator keys).
+ * Anger is heard by word: a hard TCH when each word starts. Hype (cheer): light bips, and an insisted word lands with a deep impact.
+ * Any other insisted word starts with a TCH. `pitch` below 1 is a deep voice.
+ */
+export function voiceTick(tone: string, pitch: number, strong: boolean, code: number, vol = 1, wordStart = false): void {
   if (!options.sfx || !ready() || !ac || !sfxBus) return;
   const t = ac.currentTime;
   const step = [0, 2, 4, 7, 9, 12][code % 6];
   const f = (base: number) => base * pitch * Math.pow(2, step / 12);
-  if (strong || tone === "angry") {
-    const g = (strong ? 0.34 : 0.2) * vol;
-    noise ??= (() => {
-      const b = ac!.createBuffer(1, Math.floor(ac!.sampleRate * 0.12), ac!.sampleRate);
-      const d = b.getChannelData(0);
-      for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1;
-      return b;
-    })();
-    const src = ac.createBufferSource();
-    src.buffer = noise;
-    const bp = ac.createBiquadFilter();
-    bp.type = "bandpass";
-    bp.frequency.value = 2400 * pitch;
-    bp.Q.value = 0.8;
-    const env = ac.createGain();
-    env.gain.setValueAtTime(g, t);
-    env.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
-    src.connect(bp).connect(env).connect(sfxBus);
-    src.start(t);
-    src.stop(t + 0.07);
-    tonePublic(95 * pitch, t, 0.07, "square", g * 0.55, 60 * pitch);
+  const V = vol * 2;
+  if (tone === "angry") {
+    if (wordStart) tch(t, (strong ? 0.5 : 0.34) * V, pitch);
     return;
   }
+  if (strong && wordStart) {
+    if (tone === "cheer") impact(t + 0.18, 0.5 * V, pitch);
+    else tch(t, 0.4 * V, pitch);
+  }
+  const q = strong ? 0.6 : 1;
   switch (tone) {
-    case "cheer": tonePublic(f(430), t, 0.05, "square", 0.11 * vol); break;
-    case "nervous": tonePublic(f(720) * (0.9 + Math.random() * 0.2), t, 0.03, "square", 0.09 * vol); break;
-    case "solemn": tonePublic(f(150), t, 0.1, "sine", 0.24 * vol); break;
-    default: tonePublic(f(270), t, 0.06, "triangle", 0.2 * vol);
+    case "cheer": tonePublic(f(430), t, 0.05, "square", 0.11 * V * q); break;
+    case "nervous": tonePublic(f(720) * (0.9 + Math.random() * 0.2), t, 0.03, "square", 0.09 * V * q); break;
+    case "solemn": tonePublic(f(150), t, 0.1, "sine", 0.24 * V * q); break;
+    default: tonePublic(f(270), t, 0.06, "triangle", 0.2 * V * q);
   }
 }
 function tonePublic(freq: number, at: number, dur: number, type: OscillatorType, gain: number, slideTo?: number): void {

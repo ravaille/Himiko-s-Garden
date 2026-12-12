@@ -13,8 +13,8 @@ Demande de Romain (2026-12-12), inspirée de Katana Zero : les dialogues s'affic
 | Ton | Rythme | Son | Mouvement des lettres |
 |---|---|---|---|
 | calme | moyen | bip doux (triangle) | aucun |
-| motivé (`cheer`) | rapide | bip aigu (carré) | vague qui rebondit |
-| colère (`angry`) | moyen, saccadé | **TCH** à chaque lettre | secousse, texte rouge |
+| motivé / hype (`cheer`) | rapide | bips légers ; un mot insisté **tombe sur la bulle** avec un impact grave | oscillation lente haut-bas ; mot insisté plus grand qui se balance |
+| colère (`angry`) | moyen, saccadé | **TCH au début de chaque mot** (pas par lettre) | secousse gauche-droite, texte rouge |
 | nerveux (`nervous`) | très rapide, irrégulier | tic aigu | tremblement |
 | solennel (`solemn`) | lent | boop grave | aucun |
 

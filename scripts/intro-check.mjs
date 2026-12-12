@@ -12,7 +12,7 @@ await wait(1500);
 await page.screenshot({ path: "scripts/shots/intro-1.png" });
 // advance to the commentator line
 for (let i = 0; i < 6; i++) { await page.keyboard.press("Enter"); await wait(150); await page.keyboard.press("Enter"); await wait(500); if ((await page.locator(".cine-text b").textContent()) === "COMMENTATEUR") break; }
-await wait(700); await page.screenshot({ path: "scripts/shots/intro-commentator.png" });
+await wait(450); await page.screenshot({ path: "scripts/shots/intro-commentator.png", clip: { x: 160, y: 440, width: 960, height: 110 } });
 await wait(2500); await page.screenshot({ path: "scripts/shots/intro-commentator-end.png" });
 console.log(errors.join("\n") || "no errors");
 await browser.close();

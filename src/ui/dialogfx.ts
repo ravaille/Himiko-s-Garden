@@ -55,11 +55,13 @@ export function parseLine(raw: string, base: Tone): { tone: Tone; toks: Tok[] } 
   const toks: Tok[] = [];
   let tone = base;
   const plain = (s: string, color?: string, em?: boolean): void => {
-    const re = /H€|[A-ZÀ-ÖØ-Þ]{3,}|[\s\S]/gu;
+    // a word in capitals (with its elisions: C'EST, L'AMOUR) of 3 letters or more is insisted on as a whole
+    const re = /H€|[A-ZÀ-ÖØ-Þ]+(?:['’][A-ZÀ-ÖØ-Þ]+)*|[^]/gu;
     let t: RegExpExecArray | null;
     while ((t = re.exec(s))) {
       if (t[0] === "H€") toks.push({ ch: H_EURO, html: true, color, em, tone });
-      else if (t[0].length >= 3) for (const c of t[0]) toks.push({ ch: c, color, em: true, tone });
+      else if (t[0].replace(/['’]/g, "").length >= 3 && /[A-ZÀ-ÖØ-Þ]/u.test(t[0])) for (const c of t[0]) toks.push({ ch: c, color, em: true, tone });
+      else if (t[0].length > 1) for (const c of t[0]) toks.push({ ch: c, color, em, tone });
       else toks.push({ ch: t[0], color, em, tone });
     }
   };
@@ -122,10 +124,12 @@ export function typeInto(el: HTMLElement, raw: string, voice: Voice, onDone?: ()
     if (tok.color) span.style.color = tok.color;
     span.style.setProperty("--i", String(n++));
     span.style.setProperty("--r", String(Math.random()));
+    if (tok.em && tok.tone === "cheer") word.classList.add("drop");
     word.appendChild(span);
     letters.push({ span, tok });
   }
   let i = 0;
+  let lastWord: HTMLElement | null = null;
   let timer = 0;
   let finished = false;
   if (!voice.silent && !instant) duckMusic(true);
@@ -140,11 +144,15 @@ export function typeInto(el: HTMLElement, raw: string, voice: Voice, onDone?: ()
     if (i >= letters.length) return finish();
     const { span, tok } = letters[i++];
     span.classList.add("on");
+    const wordEl = span.parentElement!;
+    const wordStart = wordEl !== lastWord;
+    lastWord = wordEl;
+    wordEl.classList.add("go"); // an insisted word of a hyped line drops onto the bubble when its first letter shows
     const tone = tok.tone;
     const c = tok.ch;
     const punct = /[.,!?…:;]/.test(c);
-    if (!voice.silent && !punct && !tok.html) voiceTick(tone, voice.pitch, !!tok.em, c.charCodeAt(0), voice.gain ?? 1);
-    else if (!voice.silent && tok.em && punct) voiceTick(tone, voice.pitch, true, 0, voice.gain ?? 1);
+    if (!voice.silent && !punct && !tok.html) voiceTick(tone, voice.pitch, !!tok.em, c.charCodeAt(0), voice.gain ?? 1, wordStart);
+    else if (!voice.silent && tok.em && punct) voiceTick(tone, voice.pitch, true, 0, voice.gain ?? 1, false);
     let ms = BASE_MS[tone] + (tok.em ? 26 : 0);
     ms *= 1 + (Math.random() - 0.5) * (tone === "nervous" ? 0.9 : 0.35);
     if (c === ",") ms += 110;

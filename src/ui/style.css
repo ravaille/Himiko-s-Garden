@@ -459,10 +459,16 @@ button.tnode:disabled { opacity: .55; cursor: default; }
 .vt .ch { display: inline-block; visibility: hidden; }
 .vt .ch.on { visibility: visible; animation: chpop .15s ease-out; }
 .ch.t-angry { color: #ff4040; } .ch.t-nervous { color: #d6ecff; } .ch.t-solemn { color: #f0e0b0; }
-.ch.t-angry.on { animation: chpop .15s ease-out, jit .08s steps(2) infinite .15s; }
-.ch.t-cheer.on { animation: chpop .15s ease-out, hop .7s ease-in-out infinite calc(var(--i) * 45ms + .15s); }
+.ch.t-angry.on { animation: chpop .15s ease-out, shakex .13s steps(2) infinite .15s; }
+.ch.t-cheer.on { animation: chpop .15s ease-out, hop .8s ease-in-out infinite calc(var(--i) * 40ms + .15s); }
 .ch.t-nervous.on { animation: chpop .15s ease-out, trem .07s steps(2) infinite .15s; }
-.vt .ch.em.on { font-size: 1.12em; animation: chpop .15s ease-out, jit .07s steps(2) infinite .15s; }
+.vt .ch.em.on { font-size: 1.12em; animation: chpop .15s ease-out, shakex .13s steps(2) infinite .15s; }
+/* hype: an insisted word swings slowly up and down, and drops onto the bubble when it appears */
+.vt .ch.t-cheer.em.on { font-size: 1.25em; animation: chpop .15s ease-out, bob .6s ease-in-out infinite .2s; }
+.vt .w.drop.go { animation: wdrop .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+@keyframes wdrop { 0% { transform: translateY(-46px) scale(1.35); opacity: 0; } 45% { opacity: 1; } 62% { transform: translateY(5px) scale(1.04, .9); } 80% { transform: translateY(-3px); } 100% { transform: none; } }
+@keyframes bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+@keyframes shakex { 0% { transform: translateX(-1.8px); } 100% { transform: translateX(1.8px); } }
 @keyframes chpop { from { transform: scale(1.7); opacity: .2; } to { transform: none; opacity: 1; } }
 @keyframes jit { 0% { transform: translate(-1.5px, 1px); } 50% { transform: translate(1.5px, -1.5px); } 100% { transform: translate(-1px, -1px); } }
 @keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
