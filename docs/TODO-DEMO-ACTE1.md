@@ -58,8 +58,5 @@
 4. **Fin d'acte et tutoriel** (10, 11).
 5. **Textes et art** quand Romain les écrit (16 à 21).
 
-## Idée à cadrer : minicarte (proposée par Romain le 2026-12-12)
-Une minicarte que le joueur utilise pour naviguer vers une ville déjà visitée. Questions ouvertes avant de coder :
-- Voyage rapide direct (comme le tram du téléphone) ou simple repère de position ?
-- Remplace-t-elle l'app « Transport » (billets 40 H#, gratuit pour les champions) ou s'y ajoute-t-elle ?
-- Où l'ouvrir (touche, bouton, téléphone) ? Villes visibles : seulement celles déjà visitées ?
+## Minicarte du tram (décidé par Romain le 2026-12-12, fait)
+L'appli « Transport » du téléphone est une carte schématique du réseau (pas géographique) : centre-ville, ville thermale, port, campagne en chaîne, ville des néons au sud du centre. Les villes déjà visitées sont allumées et cliquables (voyage immédiat, billet 40 H# ou gratuit si le champion est battu) ; les autres sont grisées (« ??? à découvrir »). La ville où l'on se trouve est marquée « Tu es ici ». Code : `tramMapHtml` dans `src/ui/app.ts`.

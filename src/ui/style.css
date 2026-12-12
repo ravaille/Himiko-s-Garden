@@ -399,3 +399,17 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .dbcard.silhouette .sil-name { font-weight: 700; font-size: 9.5cqw; line-height: 1.15; }
 .dbcard.silhouette .sil-q { font-size: 34cqw; opacity: .5; line-height: 1; }
 .dbcard.silhouette .sil-kind { font-size: 7cqw; opacity: .85; }
+
+/* ---------- Tram map (phone) ---------- */
+.tmap { position: relative; height: 230px; margin: 8px 0; background: #17142200; border: 1px solid #3a3350; border-radius: 10px; background: #151220; }
+.tmap > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tmap line { stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.tmap line.on { stroke: #8a78d6; }
+.tmap line.off { stroke: #3a3550; stroke-dasharray: 4 4; }
+.tnode { position: absolute; transform: translate(-50%, -50%); width: 30%; min-width: 84px; display: flex; flex-direction: column; gap: 2px; align-items: center; text-align: center; padding: 6px 4px; border-radius: 10px; border: 2px solid #8a78d6; background: #231e38; color: var(--ink); font: inherit; }
+.tnode b { font-size: .8rem; line-height: 1.15; }
+.tnode small { font-size: .72rem; color: var(--muted); }
+button.tnode:not(:disabled):hover { background: #33294f; border-color: #c6b8ff; }
+button.tnode:disabled { opacity: .55; cursor: default; }
+.tnode.here { border-color: #ffd93b; }
+.tnode.unseen { border-color: #3a3550; border-style: dashed; background: #1b1829; color: #7c7596; }

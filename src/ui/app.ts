@@ -15,7 +15,7 @@ import { cardHtml } from "./card";
 import { currentDeck, deckbuilderClick, deckbuilderSeen, deckbuilderFilter, deckbuilderHtml, duelBlockers, setDeck } from "./deckbuilder";
 import { playCinematic } from "./cinematic";
 import { markDefeated, mountWorld, placeAt, sceneDuelResult, teleportTo, unmountWorld, worldState } from "./overworld";
-import { CHAMPIONS, CHAMPION_DECKS, duelistName, disciplesOf, STATUS_TEXT, TICKET_PRICE, championStatus, cityOfMap, deriveFlags, inbox, stations, unreadCount } from "../data/league";
+import { CHAMPIONS, CHAMPION_DECKS, duelistName, disciplesOf, STATUS_TEXT, TICKET_PRICE, championStatus, CITIES, cityOfMap, deriveFlags, inbox, stations, unreadCount } from "../data/league";
 import { H_EURO } from "./currency";
 import { playMusic, sfx, type Track } from "./audio";
 import { options, optionsHtml, optionsInput, saveOptions } from "./options";
@@ -118,6 +118,27 @@ export function startGame(el: HTMLElement): void {
     saveStory();
   }
   render(); // opens on the intro the first time, then on the world
+}
+
+/** Schematic map of the tram network (not a geographic one): visited cities are lit and can be travelled to, the others are greyed out. */
+const TRAM_POS: Record<string, [number, number]> = { start: [17, 24], thermal: [50, 24], sea: [83, 24], casino: [17, 76], country: [83, 76] };
+const TRAM_LINKS: [string, string][] = [["start", "thermal"], ["thermal", "sea"], ["sea", "country"], ["start", "casino"]];
+function tramMapHtml(): string {
+  const here = cityOfMap(worldState().map)?.id;
+  const reach = new Map(stations(story.flags, worldState().map).map((s) => [s.city.id, s]));
+  const seen = (id: string) => !!story.flags[`st_${id}`];
+  const lines = TRAM_LINKS.map(([p, q]) => `<line x1="${TRAM_POS[p][0]}" y1="${TRAM_POS[p][1]}" x2="${TRAM_POS[q][0]}" y2="${TRAM_POS[q][1]}" class="${seen(p) && seen(q) ? "on" : "off"}"/>`).join("");
+  const nodes = CITIES.map((c) => {
+    const [x, y] = TRAM_POS[c.id];
+    const pos = `style="left:${x}%;top:${y}%"`;
+    if (!seen(c.id)) return `<div class="tnode unseen" ${pos} title="Pas encore découverte"><b>???</b><small>à découvrir</small></div>`;
+    if (c.id === here) return `<div class="tnode here" ${pos}><b>${c.short}</b><small>📍 Tu es ici</small></div>`;
+    const st = reach.get(c.id);
+    const poor = !!st && !st.free && story.money < TICKET_PRICE;
+    const can = screen === "world" && !!st && !poor;
+    return `<button class="tnode" ${pos} data-act="tram" data-city="${c.id}" ${can ? "" : "disabled"} title="${poor ? "Pas assez d'argent pour le billet." : c.name}"><b>${c.short}</b><small>${st?.free ? "gratuit" : `${TICKET_PRICE}${H_EURO}`}</small></button>`;
+  }).join("");
+  return `<div class="tmap"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>${nodes}</div><p class="muted">Les villes découvertes à pied s'allument. Bats le champion d'une ville : sa ligne devient gratuite.</p>`;
 }
 
 function playIntro(): void {
@@ -288,11 +309,7 @@ function baseMenuHtml(): string {
     const list = inbox(story.flags).slice().reverse();
     body = `<h3>✉ Messages</h3><div class="phone-list">${list.length ? list.map((m) => `<div class="phone-item"><b>${m.from}</b><br>${m.text(story.flags).split("H€").join(H_EURO)}</div>`).join("") : '<p class="muted">Aucun message pour le moment.</p>'}</div>${back}`;
   } else if (phoneApp === "transport") {
-    const here = worldState().map;
-    const list = screen === "world" ? stations(story.flags, here) : [];
-    body = `<h3>🚆 Transport</h3>${screen !== "world" ? '<p class="muted">Le tram ne se prend que dans le monde.</p>' : ""}<div class="phone-list">${list.length
-      ? list.map((st) => `<button data-act="tram" data-city="${st.city.id}" ${!st.free && story.money < TICKET_PRICE ? "disabled" : ""}>${st.city.name} · ${st.free ? "gratuit" : `${TICKET_PRICE}${H_EURO}`}</button>`).join("")
-      : '<p class="muted">Aucune autre station découverte pour le moment : découvre les villes à pied !</p>'}</div>${back}`;
+    body = `<h3>🚆 Transport</h3>${screen !== "world" ? '<p class="muted">Le tram ne se prend que dans le monde.</p>' : ""}${tramMapHtml()}${back}`;
   } else {
     body = `<div class="phone-apps">
       <button data-act="phone-league">🏆 Ligue</button>

@@ -16,6 +16,8 @@ export type CityId = "start" | "thermal" | "casino" | "sea" | "country";
 export interface City {
   id: CityId;
   name: string;
+  /** Short name for the tram map. */
+  short: string;
   /** Maps that belong to the city (reaching one discovers its station). */
   maps: string[];
   /** Where the tram drops the player. */
@@ -23,11 +25,11 @@ export interface City {
 }
 
 export const CITIES: City[] = [
-  { id: "start", name: "Centre-ville (Full Crate)", maps: ["hamlet", "home", "shop", "olga", "route1", "downtown", "fc_tower"], station: { map: "downtown", x: 7, y: 6, dir: "down" } },
-  { id: "thermal", name: "Ville thermale (Lucius Confu)", maps: ["thermal", "spa"], station: { map: "thermal", x: 4, y: 6, dir: "down" } },
-  { id: "casino", name: "Ville des néons (Gall Ill laid)", maps: ["casino_city", "casino"], station: { map: "casino_city", x: 4, y: 6, dir: "down" } },
-  { id: "sea", name: "Port-aux-Fléchettes (Henri tôtes)", maps: ["sea_city", "dart_hall"], station: { map: "sea_city", x: 4, y: 6, dir: "down" } },
-  { id: "country", name: "Campagne (Pluto)", maps: ["countryside", "barn"], station: { map: "countryside", x: 4, y: 6, dir: "down" } },
+  { id: "start", name: "Centre-ville (Full Crate)", short: "Centre-ville", maps: ["hamlet", "home", "shop", "olga", "route1", "downtown", "fc_tower"], station: { map: "downtown", x: 7, y: 6, dir: "down" } },
+  { id: "thermal", name: "Ville thermale (Lucius Confu)", short: "Ville thermale", maps: ["thermal", "spa"], station: { map: "thermal", x: 4, y: 6, dir: "down" } },
+  { id: "casino", name: "Ville des néons (Gall Ill laid)", short: "Ville des néons", maps: ["casino_city", "casino"], station: { map: "casino_city", x: 4, y: 6, dir: "down" } },
+  { id: "sea", name: "Port-aux-Fléchettes (Henri tôtes)", short: "Port-aux-Fléchettes", maps: ["sea_city", "dart_hall"], station: { map: "sea_city", x: 4, y: 6, dir: "down" } },
+  { id: "country", name: "Campagne (Pluto)", short: "Campagne", maps: ["countryside", "barn"], station: { map: "countryside", x: 4, y: 6, dir: "down" } },
 ];
 
 export const cityOfMap = (map: string): City | undefined => CITIES.find((c) => c.maps.includes(map));
