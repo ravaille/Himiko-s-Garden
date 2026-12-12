@@ -13,12 +13,14 @@ const star = (x: number, y: number, s: number): string => `<polygon transform="t
 const chevron = (y: number): string => `<path d="M2 ${y} L10 ${y + 4} L18 ${y}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
 const svg = (h: number, body: string): string => `<svg class="rankic" viewBox="0 0 20 ${h}" aria-hidden="true" fill="currentColor">${body}</svg>`;
 
-/** Grade insignia: General = four stars in a square, Colonel = a star over two chevrons, Lieutenant = two chevrons. */
+/** Grade insignia: General = four stars in a square, Colonel = a star over two chevrons, Lieutenant = two chevrons, plain creature = one chevron. */
 const RANK_ICON = {
   general: svg(20, `${star(0, 0, 1)}${star(10, 0, 1)}${star(0, 10, 1)}${star(10, 10, 1)}`),
   colonel: svg(22, `${star(5, 0, 1)}${chevron(11)}${chevron(16)}`),
   lieutenant: svg(14, `${chevron(2)}${chevron(8)}`),
 };
+/** A creature without a grade: a single chevron, the first step of the same insignia. */
+const CREATURE_ICON = svg(8, chevron(2));
 const RANK_NAME = { general: "Général", colonel: "Colonel", lieutenant: "Lieutenant" };
 
 /** What the type words of a card mean (shown as tooltips, in bold like the keywords). */
@@ -44,7 +46,7 @@ function kindChip(def: CardDef): { icon: string; label: string; art: string } {
     const equip = def.equipment ?? (def.spell?.target === "allyUnit" && def.spell.do.some((a) => a.kind === "buff"));
     return { icon: equip ? "🧰" : "✨", label: equip ? "Équipement" : "Sort", art: equip ? "🧰" : "✨" };
   }
-  return { icon: "🐾", label: "Créature", art: "" };
+  return { icon: CREATURE_ICON, label: "Créature", art: "" };
 }
 
 /**
