@@ -247,6 +247,7 @@ export const KEYWORD_HELP: Record<string, string> = {
   Multihit: "Frappe plusieurs fois (le nombre est indiqué). Si la cible meurt, les coups suivants vont à la cible suivante.",
   Perforant: "Les dégâts en trop passent à la carte suivante, puis au Roi.",
   "Vol de vie": "Se soigne de la moitié des dégâts infligés.",
+  "Régén.": "Se soigne de ce nombre de PV au début de ton tour.",
   Poison: "Une carte blessée (et pas tuée) perd ce nombre de PV au début de chacun de ses 3 prochains tours.",
   "Résurrection": "Revient avec tous ses PV quand elle meurt au combat ou par ses propres effets (un effet ennemi la tue pour de bon).",
 };
