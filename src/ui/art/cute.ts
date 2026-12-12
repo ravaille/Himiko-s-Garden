@@ -235,52 +235,57 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   const hangs = shift(hairShape.behind, sway, 0);
   if (hasHair && !back) paint(fig, hangs, p.hair);
 
-  // ---- legs and shoes
+  // ---- legs and shoes: thin legs, light socks, small dark shoes
+  const SOCK = "#f6f1ea";
+  const skinLegs = look.bottomStyle !== 0;
+  const leg = (x: number, l: number, far: boolean, shoeX: number, shoeW: number): void => {
+    const m = box(mask(), x, 37, 4, 7 - l);
+    const pantsEnd = look.bottomStyle === 1 ? 41 : look.bottomStyle === 2 ? 38 : 44 - l;
+    if (skinLegs) {
+      paint(fig, m, far ? shade(p.skin, 0.85) : p.skin, 1);
+      paint(fig, clip(m, (_x, y) => y >= 41 - l), far ? shade(SOCK, 0.85) : SOCK, 1);
+    }
+    paint(fig, clip(m, (_x, y) => y < pantsEnd), far ? shade(p.bottom, 0.82) : p.bottom, 1);
+    paint(fig, box(mask(), shoeX, 44 - l, shoeW, 3), far ? shade(SHOE, 0.85) : SHOE, 1);
+  };
   if (side) {
     const far = frame === 0 ? 1 : frame === 1 ? 4 : -4;
     const near = frame === 0 ? -1 : frame === 1 ? -4 : 4;
-    for (const [dx, isFar] of [[far, true], [near, false]] as const) {
-      const x = 15 + dx;
-      const col = isFar ? shade(p.bottom, 0.8) : p.bottom;
-      const m = box(mask(), x - 2, 36, 5, 8);
-      const skinLegs = look.bottomStyle !== 0;
-      const pantsEnd = look.bottomStyle === 1 ? 40 : look.bottomStyle === 2 ? 38 : 44;
-      if (skinLegs) paint(fig, m, isFar ? shade(p.skin, 0.85) : p.skin, 1);
-      paint(fig, clip(m, (_x, y) => y < pantsEnd), col, 1);
-      paint(fig, box(mask(), x - (dx < 0 && !isFar ? 3 : 2), 44, dx < 0 && !isFar ? 7 : 6, 3), isFar ? shade(SHOE, 0.85) : SHOE, 1);
-    }
+    leg(14 + far, 0, true, 13 + far, 6);
+    leg(14 + near, 0, false, near < 0 ? 12 + near : 13 + near, near < 0 ? 7 : 6);
   } else {
-    for (const [x, n] of [[11, 1], [17, 2]] as const) {
-      const l = lift(n);
-      const m = box(mask(), x, 36, 5, 8 - l);
-      const skinLegs = look.bottomStyle !== 0;
-      const pantsEnd = look.bottomStyle === 1 ? 40 : look.bottomStyle === 2 ? 38 : 44 - l;
-      if (skinLegs) paint(fig, m, p.skin, 1);
-      paint(fig, clip(m, (_x, y) => y < pantsEnd), p.bottom, 1);
-      paint(fig, box(mask(), x - 1, 44 - l, 7, 3), SHOE, 1);
-    }
+    leg(12, lift(1), false, 11, 5);
+    leg(16, lift(2), false, 16, 5);
   }
 
-  // ---- body: skirt, arms, torso
-  const ty = 27 + bob; // top of the torso
+  // ---- body: a small torso with straight lines, thin sleeves, a skirt or trousers (no round blob)
+  const ty = 28 + bob; // top of the torso
+  const sleeve = (x: number, y: number, h: number, c: string): void => {
+    paint(fig, clip(box(mask(), x, y, 3, h), (xx, yy) => !(yy === y && xx === (x < 16 ? x : x + 2))), c, 1);
+  };
+  const hand = (x: number, y: number): void => paint(fig, box(mask(), x, y, 2, 2), p.skin, 1);
+  const skirt = (half: number): void => {
+    for (let j = 0; j < 6; j++) paint(fig, box(mask(), 16 - half - j, 35 + j, 2 * half + 2 * j, 1), p.bottom, 1);
+  };
   if (side) {
-    // far arm behind the torso, then torso, then near arm
-    const farX = 15 + swing * 3;
-    paint(fig, ell(mask(), farX, 33 + bob, 2.5, 5), shade(p.top, 0.7), 1);
-    paint(fig, clip(ell(mask(), 16, 33 + bob, 6.5, 7.5), (_x, y) => y >= ty), p.top);
-    if (look.bottomStyle === 2) paint(fig, clip(ell(mask(), 16, 38, 8.5, 4), (_x, y) => y >= 36), p.bottom);
-    const nearX = 15 - swing * 3;
-    paint(fig, ell(mask(), nearX, 33 + bob, 3, 5.5), shade(p.top, 1.06));
-    paint(fig, ell(mask(), nearX, 38 + bob, 2.2, 2.2), p.skin, 1);
+    const farX = 14 + swing * 3;
+    sleeve(farX, ty + 1, 7, shade(p.top, 0.72));
+    paint(fig, clip(box(mask(), 12, ty, 8, 9), (x, y) => !(y === ty && (x === 12 || x === 19))), p.top, 1);
+    fig.rect(12, ty + 8, 8, 1, shade(p.top, 0.8));
+    if (look.bottomStyle === 2) skirt(4);
+    const nearX = 14 - swing * 3;
+    sleeve(nearX, ty + 1, 7, shade(p.top, 1.06));
+    hand(nearX + 1, ty + 8);
   } else {
-    if (look.bottomStyle === 2) paint(fig, clip(ell(mask(), 16, 37, 10, 5), (_x, y) => y >= 34 && y < 41), p.bottom);
-    const armL = swing * 1; // the arms swing the other way from the legs
-    const armR = -swing * 1;
-    paint(fig, ell(mask(), 7.5, 33 + bob + armL, 2.8, 5.2), shade(p.top, 0.94));
-    paint(fig, ell(mask(), 24.5, 33 + bob + armR, 2.8, 5.2), shade(p.top, 0.86));
-    paint(fig, ell(mask(), 7.5, 38 + bob + armL, 2.1, 2.1), p.skin, 1);
-    paint(fig, ell(mask(), 24.5, 38 + bob + armR, 2.1, 2.1), p.skin, 1);
-    paint(fig, clip(ell(mask(), 16, 33 + bob, 7.5, 7.5), (_x, y) => y >= ty), p.top);
+    const armL = swing;
+    const armR = -swing;
+    sleeve(7, ty + 1 + armL, 7, shade(p.top, 0.96));
+    sleeve(22, ty + 1 + armR, 7, shade(p.top, 0.86));
+    hand(8, ty + 8 + armL);
+    hand(22, ty + 8 + armR);
+    paint(fig, clip(box(mask(), 10, ty, 12, 10), (x, y) => !(y === ty && (x === 10 || x === 21)) && !(y >= ty + 8 && (x === 10 || x === 21))), p.top, 1);
+    if (look.bottomStyle !== 2) fig.rect(11, ty + 8, 10, 1, shade(p.bottom, 0.92)); // belt
+    if (look.bottomStyle === 2) skirt(5);
   }
   if (!side && !back) {
     // neck and a light collar
@@ -328,39 +333,44 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   // big eye with a coloured iris: dark lash on top, two dark rows, the iris, a pale row, and two glints (Hetalia-like chibi)
   const iris = ["#5a7ad0", "#8a5a34", "#3f9a6a", "#7a5ad0"][(look.skin + look.hair + look.hairColor) % 4];
   const drawEye = (ex: number, ey: number): void => {
-    fig.rect(ex, ey - 1, 3, 1, EYE);
-    fig.rect(ex, ey, 3, 2, shade(iris, 0.62));
-    fig.rect(ex, ey + 2, 3, 1, iris);
-    fig.rect(ex, ey + 3, 3, 1, shade(iris, 1.4));
-    fig.set(ex, ey, WHITE);
-    fig.set(ex + 1, ey, "#ffffffb0");
-    fig.set(ex + 2, ey + 3, "#ffffff");
-    if (look.sex === "f" && !side) fig.set(ex === 10 ? ex - 1 : ex + 3, ey - 1, EYE);
+    fig.rect(ex, ey, 4, 1, EYE);
+    fig.rect(ex, ey + 1, 4, 2, shade(iris, 0.6));
+    fig.rect(ex, ey + 3, 4, 1, iris);
+    fig.rect(ex, ey + 4, 4, 1, shade(iris, 1.4));
+    fig.rect(ex, ey + 1, 2, 2, WHITE);
+    fig.set(ex + 3, ey + 3, "#ffffff");
+    if (look.sex === "f" && !side) fig.set(ex === 9 ? ex - 1 : ex + 4, ey, EYE);
+  };
+  
+  const headShape = (cx: number, rx: number): Surface => {
+    const m = mask();
+    for (let y = Math.floor(hy - 11); y <= Math.ceil(hy + 11); y++) {
+      const t = (y + 0.5 - hy) / 10.6;
+      if (Math.abs(t) > 1) continue;
+      let hw = rx * Math.sqrt(1 - t * t);
+      if (t > 0.2) hw *= 1 - 0.22 * ((t - 0.2) / 0.8); // a small soft chin
+      for (let x = Math.ceil(cx - hw); x < Math.floor(cx + hw); x++) m.set(x, y, WHITE);
+    }
+    return m;
   };
   if (side) {
-    // profile: round head, a small round nose in front, one big eye well inside the face, the ear is drawn after the hair
-    paint(fig, ell(mask(), 15, hy, 10.5, 10.5), p.skin);
-    paint(fig, ell(mask(), 5.4, hy + 3, 1.2, 1.4), p.skin, 1);
-    drawEye(8, hy);
-    fig.rect(8, hy - 3, 3, 1, shade(p.hair, 0.7));
-    fig.rect(9, hy + 6, 2, 1, "#9a4a46");
+    paint(fig, headShape(15, 10.6), p.skin);
+    drawEye(7, hy + 1);
+    fig.rect(7, hy - 1, 4, 1, shade(p.hair, 0.7));
+    fig.rect(9, hy + 8, 2, 1, "#b0605a");
   } else {
-    paint(fig, ell(mask(), 16, hy, 11.6, 10.5), p.skin);
+    paint(fig, headShape(16, 12), p.skin);
     if (!back && !hairSt.tail) {
-      paint(fig, ell(mask(), 5.2, hy + 3, 1.6, 2.2), p.skinShade, 1);
-      paint(fig, ell(mask(), 26.8, hy + 3, 1.6, 2.2), p.skinShade, 1);
+      paint(fig, ell(mask(), 4.8, hy + 3, 1.6, 2.2), p.skinShade, 1);
+      paint(fig, ell(mask(), 27.2, hy + 3, 1.6, 2.2), p.skinShade, 1);
     }
   }
   if (!side && !back) {
-    for (const ex of [10, 19]) {
-      drawEye(ex, hy);
-    }
-    fig.rect(15, hy + 6, 2, 1, "#9a4a46");
-    fig.set(14, hy + 5, "#9a4a46");
-    fig.set(17, hy + 5, "#9a4a46");
-    // eyebrows (little, they give an expression)
-    fig.rect(10, hy - 3, 3, 1, shade(p.hair, 0.7));
-    fig.rect(19, hy - 3, 3, 1, shade(p.hair, 0.7));
+    drawEye(9, hy + 1);
+    drawEye(19, hy + 1);
+    fig.rect(15, hy + 8, 2, 1, "#b0605a");
+    fig.rect(9, hy - 1, 4, 1, shade(p.hair, 0.7));
+    fig.rect(19, hy - 1, 4, 1, shade(p.hair, 0.7));
   }
 
   // ---- hair on top
@@ -399,38 +409,35 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   // ---- things on the face and on the head
   if (!back && A.has("glasses")) {
     const g = "#2a2230";
+    const ring = (x: number): void => {
+      fig.rect(x + 1, hy + 1, 4, 6, "#bfe6ff40");
+      fig.rect(x, hy, 6, 1, g);
+      fig.rect(x, hy + 7, 6, 1, g);
+      fig.rect(x, hy, 1, 8, g);
+      fig.rect(x + 5, hy, 1, 8, g);
+    };
     if (side) {
-      fig.rect(7, hy - 2, 7, 1, g);
-      fig.rect(7, hy + 4, 7, 1, g);
-      fig.rect(7, hy - 2, 1, 7, g);
-      fig.rect(13, hy - 2, 1, 7, g);
-      fig.rect(8, hy - 1, 5, 5, "#bfe6ff40");
-      fig.rect(14, hy - 1, 5, 1, g);
+      ring(6);
+      fig.rect(12, hy + 2, 6, 1, g);
     } else {
-      for (const ex of [8, 17]) {
-        fig.rect(ex, hy - 2, 7, 1, g);
-        fig.rect(ex, hy + 4, 7, 1, g);
-        fig.rect(ex, hy - 2, 1, 7, g);
-        fig.rect(ex + 6, hy - 2, 1, 7, g);
-        fig.rect(ex + 1, hy - 1, 5, 5, "#bfe6ff40");
-      }
-      fig.rect(15, hy, 2, 1, g);
-      for (const ex of [10, 19]) drawEye(ex, hy);
+      ring(8);
+      ring(18);
+      fig.rect(14, hy + 3, 4, 1, g);
     }
   }
   if (!back && A.has("mustache")) {
     const c = "#e4e4ea";
-    if (side) paint(fig, box(mask(), 6, hy + 4, 4, 2), c, 1);
+    if (side) paint(fig, box(mask(), 5, hy + 6, 4, 2), c, 1);
     else {
-      paint(fig, ell(mask(), 13, hy + 5.5, 3.2, 1.6), c, 1);
-      paint(fig, ell(mask(), 19, hy + 5.5, 3.2, 1.6), c, 1);
+      paint(fig, ell(mask(), 13, hy + 7, 3.2, 1.4), c, 1);
+      paint(fig, ell(mask(), 19, hy + 7, 3.2, 1.4), c, 1);
     }
   }
   if (!back && A.has("beard")) {
     const c = "#e4e4ea";
-    if (side) paint(fig, clip(ell(mask(), 11, hy + 7, 5, 4), (_x, y) => y >= hy + 4), c, 1);
-    else paint(fig, clip(ell(mask(), 16, hy + 7, 8.5, 5.5), (_x, y) => y >= hy + 5), c, 1);
-    if (!side) fig.rect(15, hy + 6, 2, 1, "#9a4a46");
+    if (side) paint(fig, clip(ell(mask(), 10.5, hy + 8, 5, 4), (_x, y) => y >= hy + 6), c, 1);
+    else paint(fig, clip(ell(mask(), 16, hy + 8, 8.5, 5.5), (_x, y) => y >= hy + 6), c, 1);
+    if (!side) fig.rect(15, hy + 8, 2, 1, "#9a4a46");
   }
   if (A.has("cap")) {
     const c = A.get("cap") === true ? "#d8453d" : (A.get("cap") as string);
