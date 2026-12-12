@@ -1,4 +1,6 @@
 import { H_EURO } from "./currency";
+import { CHAMPIONS, CITIES } from "../data/league";
+import { championColor, textColor } from "../data/colors";
 import { duckMusic, voiceTick } from "./audio";
 
 /**
@@ -50,16 +52,69 @@ interface Tok {
   em?: boolean;
   /** Letters that swing slowly up and down (no impact, no change of sound). */
   wave?: boolean;
+  /** A silent beat (ms) after this letter (`<pause>`). */
+  pauseAfter?: number;
   tone: Tone;
   /** Speed of the letters: 1 normal, below 1 faster (`<fast>`), above 1 slower (`<slow>`). */
   pace: number;
+}
+
+/** Important characters and their cities are shown in the colour of their archetype wherever they are named (Romain, 2026-12-12). */
+let terms: { term: string; color: string }[] | null = null;
+function highlightTerms(): { term: string; color: string }[] {
+  if (terms) return terms;
+  const list: { term: string; color: string }[] = [];
+  for (const c of CHAMPIONS) {
+    const color = textColor(championColor(c.archetype));
+    list.push({ term: c.name.toLowerCase(), color });
+    const city = CITIES.find((x) => x.id === c.city);
+    if (city && city.short !== "Campagne") list.push({ term: city.short.toLowerCase(), color });
+  }
+  terms = list.sort((a, b) => b.term.length - a.term.length);
+  return terms;
+}
+/** Cuts a plain text into pieces: the names to highlight (with their colour) and the rest. */
+function highlight(s: string): { text: string; color?: string }[] {
+  const low = s.toLowerCase();
+  const out: { text: string; color?: string }[] = [];
+  let from = 0;
+  let i = 0;
+  while (i < s.length) {
+    const hit = (i === 0 || s[i - 1].toLowerCase() === s[i - 1].toUpperCase()) && highlightTerms().find((t) => low.startsWith(t.term, i));
+    if (hit) {
+      if (i > from) out.push({ text: s.slice(from, i) });
+      out.push({ text: s.slice(i, i + hit.term.length), color: hit.color });
+      i += hit.term.length;
+      from = i;
+    } else i++;
+  }
+  if (from < s.length) out.push({ text: s.slice(from) });
+  return out;
+}
+
+/** A mark's code: a colour (letter r y g o c p, or #rrggbb) and/or ! (insist) and/or ~ (wave): {g!|doucement}, {~|Hehe}, {#8a929c|Confu}. */
+function markStyle(spec: string): { color?: string; em?: boolean; wave?: boolean } {
+  let color: string | undefined;
+  let rest = spec;
+  if (spec.startsWith("#")) {
+    color = spec.slice(0, 7);
+    rest = spec.slice(7);
+  } else if (spec[0] in COLORS) {
+    color = COLORS[spec[0]];
+    rest = spec.slice(1);
+  }
+  return { color, em: rest.includes("!") || undefined, wave: rest.includes("~") || undefined };
 }
 
 export function parseLine(raw: string, base: Tone): { tone: Tone; toks: Tok[] } {
   const toks: Tok[] = [];
   let tone = base;
   let pace = 1;
-  const plain = (s: string, color?: string, em?: boolean, wave?: boolean): void => {
+  const plain = (text: string, color?: string, em?: boolean, wave?: boolean): void => {
+    if (color || em || wave) return emit(text, color, em, wave);
+    for (const p of highlight(text)) emit(p.text, p.color, em, wave);
+  };
+  const emit = (s: string, color?: string, em?: boolean, wave?: boolean): void => {
     // a word in capitals (with its elisions: C'EST, L'AMOUR) of 3 letters or more is insisted on as a whole
     const re = /H€|[A-ZÀ-ÖØ-Þ]+(?:['’][A-ZÀ-ÖØ-Þ]+)*|[^]/gu;
     let t: RegExpExecArray | null;
@@ -70,24 +125,28 @@ export function parseLine(raw: string, base: Tone): { tone: Tone; toks: Tok[] } 
       else toks.push({ ch: t[0], color, em, wave, tone, pace });
     }
   };
-  const marks = /\{([rygocp!~])\|([^}]*)\}/g;
+    const marks = new RegExp("[{]([^|}]+)[|]([^}]*)[}]", "g");
   const segment = (s: string): void => {
     let last = 0;
     let k: RegExpExecArray | null;
     marks.lastIndex = 0;
     while ((k = marks.exec(s))) {
       plain(s.slice(last, k.index));
-      plain(k[2], COLORS[k[1]], k[1] === "!" || undefined, k[1] === "~" || undefined);
+      const st = markStyle(k[1]);
+      plain(k[2], st.color, st.em, st.wave);
       last = k.index + k[0].length;
     }
     plain(s.slice(last));
   };
-  const tags = new RegExp("<(calm|cheer|angry|nervous|solemn|fast|slow|/)>", "g");
+  const tags = new RegExp("<(calm|cheer|angry|nervous|solemn|fast|slow|pause|/)>", "g");
   let from = 0;
   let m: RegExpExecArray | null;
   while ((m = tags.exec(raw))) {
     segment(raw.slice(from, m.index));
-    if (m[1] === "/") {
+    if (m[1] === "pause") {
+      const prev = toks[toks.length - 1];
+      if (prev) prev.pauseAfter = (prev.pauseAfter ?? 0) + 300;
+    } else if (m[1] === "/") {
       tone = base;
       pace = 1;
     } else if (m[1] === "fast") pace = 0.6;
@@ -164,7 +223,7 @@ export function typeInto(el: HTMLElement, raw: string, voice: Voice, onDone?: ()
     const punct = /[.,!?…:;]/.test(c);
     const lettersInWordNow = wordEl.children.length;
     const wordEndNow = !letters[i] || letters[i].span.parentElement !== wordEl;
-    if (!voice.silent && !punct && !tok.html) voiceTick(tone, voice.pitch, !!tok.em, c.charCodeAt(0), voice.gain ?? 1, wordStart, !!tok.em && wordEndNow && lettersInWordNow >= 8);
+    if (!voice.silent && !punct && !tok.html) voiceTick(tone, voice.pitch, !!tok.em, c.charCodeAt(0), voice.gain ?? 1, wordStart, !!tok.em && wordEndNow && lettersInWordNow >= 10);
     else if (!voice.silent && tok.em && punct) voiceTick(tone, voice.pitch, true, 0, voice.gain ?? 1, false);
     // an insisted word is slowed down so it lands (hype: twice as slow, stretched letters drawn out, a beat after the word)
     let ms = BASE_MS[tone];
@@ -181,6 +240,7 @@ export function typeInto(el: HTMLElement, raw: string, voice: Voice, onDone?: ()
     if (tok.em && tone === "cheer" && wordEnds) ms += Math.min(220, lettersInWord * 45); // a short word ("vu") needs a shorter beat than a long one
     prevCh = c;
     ms *= tok.pace;
+    ms += tok.pauseAfter ?? 0;
     ms *= 1 + (Math.random() - 0.5) * (tone === "nervous" ? 0.9 : 0.35);
     if (c === ",") ms += 150;
     else if (c === "…") ms += 450;

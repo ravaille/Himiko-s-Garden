@@ -5,7 +5,7 @@
  * pieces ("Hé !") are glued to the next one.
  */
 
-const TAG = new RegExp("^<(calm|cheer|angry|nervous|solemn|fast|slow|/)>");
+const TAG = new RegExp("^<(calm|cheer|angry|nervous|solemn|fast|slow|pause|/)>");
 const TONES = ["calm", "cheer", "angry", "nervous", "solemn"];
 const END = ".!?…";
 const MIN_VISIBLE = 14;
@@ -13,8 +13,8 @@ const MIN_VISIBLE = 14;
 /** The text as the player reads it (no tags, no marks). */
 const visible = (s: string): string =>
   s
-    .replace(new RegExp("<(calm|cheer|angry|nervous|solemn|fast|slow|/)>", "g"), "")
-    .replace(new RegExp("[{][rygocp!~][|]([^}]*)[}]", "g"), "$1");
+    .replace(new RegExp("<(calm|cheer|angry|nervous|solemn|fast|slow|pause|/)>", "g"), "")
+    .replace(new RegExp("[{][^|}]+[|]([^}]*)[}]", "g"), "$1");
 
 function cut(raw: string): string[] {
   const out: string[] = [];
@@ -27,13 +27,13 @@ function cut(raw: string): string[] {
   while (i < raw.length) {
     const ch = raw[i];
     if (ch === "<") {
-      const m = TAG.exec(raw.slice(i, i + 12));
+      const m = TAG.exec(raw.slice(i, i + 14));
       if (m) {
         if (m[1] === "/") {
           tone = "";
           pace = "";
         } else if (TONES.includes(m[1])) tone = m[1];
-        else pace = m[1];
+        else if (m[1] !== "pause") pace = m[1];
         cur += m[0];
         i += m[0].length;
         continue;

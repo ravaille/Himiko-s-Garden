@@ -23,6 +23,8 @@ Sans balise, c'est la **voix du personnage** (`VOICES` : ton + hauteur du son), 
 
 ## Balisage dans les textes
 - `{r|mot}` colore un mot (r rouge, y jaune, g vert, o orange, c cyan, p violet).
+- Un code peut combiner couleur et effet : `{g!|doucement}` (vert + insiste), `{o!|beaucoup}`, `{#8a929c|Lucius}` (couleur libre). `<pause>` ajoute un silence de 0,3 s.
+- **Surlignage automatique** : les noms des champions et de leurs villes (Lucius Confu, ville thermale, Port-aux-Fléchettes…) sont affichés partout dans la couleur de leur archétype (`src/data/colors.ts`), sans rien marquer dans les textes. Les couleurs trop sombres (ninjas) sont éclaircies pour rester lisibles.
 - `{~|mots}` : les lettres ondulent lentement de haut en bas (sans impact ni changement de son).
 - `{!|mot}` insiste sur un mot : plus gros, secoué, TCH.
 - Un mot en MAJUSCULES (3 lettres ou plus) est automatiquement insisté.

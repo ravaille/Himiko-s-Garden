@@ -44,26 +44,26 @@ const afterDuel: Step[] = [
       olga("Hm. Voilà qui me rend... un peu triste, à vrai dire. Je pensais encore avoir de beaux jours devant moi."),
       olga("Mais je suis impressionné, vraiment. Tu as un vrai talent."),
       // DRAFT (docs/design/29): the old man leaves to train, with a knowing wink; his note is on the table
-      olga("Hehehe… Une défaite, ça me donne envie de m'entraîner comme au premier jour. Ne me cherche pas : je file !"),
+      olga("{~|Hehehe…} Une défaite, ça me donne envie de m'entraîner comme au premier jour. Ne me cherche pas : je file !"),
       walk("olga-in", [3, 3], [3, 4], [3, 5], [3, 6], [4, 6], [4, 7]),
       { t: "set", flag: "olgaBeaten" },
       { t: "set", flag: "olgaGone" },
     ],
     else: [
-      olga("Tu as encore beaucoup à apprendre ! Hehehe, ce vieil homme en a encore sous le coude !"),
+      olga("Tu as encore <cheer>{o!|beaucoup}</> à apprendre ! {~|Hehehe,} ce vieil homme en a encore sous le coude !"),
       olga("Mais ne fais pas cette tête. Tout le monde commence quelque part."),
       olga("Ce qui compte, ce n'est pas de gagner son premier duel. C'est d'avoir envie de livrer le suivant."),
       olga("Si tu veux progresser il te faudra voir du monde, voir le monde et rencontrer plus de joueurs !"),
       // DRAFT (docs/design/29): he points the way to Lucius Confu, and to the internet
       olga("Un conseil de vieux crouton : va voir Lucius Confu, dans la ville thermale. Il enseigne bien mieux que moi. Si tu ne me crois pas, cherche-le sur le net !"),
       // DRAFT (Romain's idea): what the player thinks after losing
-      { t: "say", text: "(Ce vieux crouton m'a donné les cartes qu'il ne voulait plus… son deck n'est évidemment pas du même niveau. Un jour, je lui montrerai.)" },
+      { t: "say", text: "(Ce vieux crouton m'a donné les cartes qu'il ne voulait plus… son deck n'est évidemment pas du même niveau. Un jour, <angry>{~|je lui montrerai}</>.)" },
     ],
   },
 ];
 
 const duelOffer = (first: boolean): Step[] => [
-  olga(first ? "Que dirais-tu d'un petit duel ?" : "Alors, une revanche ?"),
+  olga(first ? "Que dirais-tu d'un {g|petit duel} ?" : "Alors, une revanche ?"),
   {
     t: "choice",
     options: [
@@ -71,8 +71,8 @@ const duelOffer = (first: boolean): Step[] => [
         label: "Oui",
         then: [
           ...(first
-            ? [olga("Ne t'inquiète pas, je vais y aller doucement."), olga("Enfin... je vais essayer !")]
-            : [olga("Hehehe ! Voyons si tu as changé.")]),
+            ? [olga("Ne t'inquiète pas, je vais y aller <cheer><fast>{g!|doucement}</>."), olga("{~|Enfin... je vais essayer !}")]
+            : [olga("{~|Hehehe !} Voyons si tu as changé.")]),
           { t: "prompt", kind: "duel", arg: "olga" },
           { t: "add", flag: "olgaDuels", by: 1 },
           ...afterDuel,
@@ -480,7 +480,7 @@ export const SCENES: Record<string, Step[]> = {
     olga("Je dois bien avouer que quelques bras supplémentaires ne seraient pas de refus."),
     { t: "set", flag: "olgaMet" },
     { t: "prompt", kind: "teleport", arg: "olga:4:6:up" },
-    olga("Hehe… Je t'avais prévenu. Allez, au travail !"),
+    olga("{~|Hehe…} Je t'avais prévenu. Allez, <cheer>{!|au} {!|travail}</> !"),
     // the player carries boxes back and forth (no narrator)
     walk("player", [5, 6], [6, 6], [6, 5]),
     wait(500),
@@ -491,7 +491,7 @@ export const SCENES: Record<string, Step[]> = {
     { t: "cut" },
     walk("player", [6, 6], [5, 6], [4, 6]),
     { t: "set", flag: "olgaTidy" },
-    olga("Eh bien ! Voilà qui est déjà beaucoup mieux."),
+    olga("Eh bien !<pause> Voilà qui est déjà <cheer>{!|beaucoup}</> mieux."),
     olga("Merci, jeune homme. Je commençais à me demander si j'allais devoir vivre au milieu de ces cartons jusqu'à la fin de mes jours !"),
     // Olga fetches the box from the shelves himself
     walk("olga-in", [4, 2], [3, 2], [2, 2]),
@@ -499,15 +499,15 @@ export const SCENES: Record<string, Step[]> = {
     wait(900),
     walk("olga-in", [3, 2], [4, 2], [4, 3]),
     face("olga-in", "down"),
-    walk("player", [4, 5], [4, 4]),
     olga("Tiens, approche donc."),
+    walk("player", [4, 5], [4, 4]), // the player comes closer once the line has been read
     olga("Ces cinq cartes m'ont accompagné pendant de nombreuses années."),
     olga("Chacune a une histoire, chacune a sa personnalité."),
     olga("Je ne joue plus vraiment aujourd'hui. Elles seraient probablement mieux entre les mains de quelqu'un qui saura les apprécier."),
     olga("Alors, choisis-en une. Celle qui te plaît le plus."),
     { t: "prompt", kind: "general" },
-    olga("Excellent choix !"),
-    olga("Prends-en soin. Ce n'est pas forcément la carte la plus puissante qui fait le meilleur joueur."),
+    olga("{~|Excellent choix !}"),
+    olga("Prends-en soin. Ce n'est pas forcément la carte la plus {y|puissante} qui fait le {g|meilleur joueur}."),
     ...duelOffer(true),
     { t: "set", flag: "olgaDone" },
     { t: "objective", text: "Retourner voir Maman." },
