@@ -151,7 +151,20 @@ const HAIR: HairStyle[] = [
   { fringe: () => 11, sides: 0, longTo: 0, buzz: true }, // 17 buzz cut
 ];
 
+/** Each row from y0 down moves sideways a little more than the one above (a pendulum): the hair swings but keeps exactly the same number of pixels. */
+function shear(m: Surface, amp: number, y0: number): Surface {
+  if (!amp) return m;
+  const out = mask();
+  for (let y = 0; y < H; y++) {
+    const off = y > y0 ? Math.round((amp * (y - y0)) / 20) : 0;
+    for (let x = 0; x < W; x++) if (m.opaque(x, y)) out.set(x + off, y, WHITE);
+  }
+  return out;
+}
+
 interface Hair {
+  /** A tail seen from the side, drawn whole on top of the hair around it. */
+  tail?: Surface;
   /** Behind the head and the body. */
   behind: Surface;
   /** On top of the head. */
@@ -182,6 +195,7 @@ function buildHair(st: HairStyle, view: View): Hair {
   const big = st.vol ?? 0;
   const behind = mask();
   const extras = mask();
+  let sideTailShape: Surface | undefined;
   const front = view === "front";
   const back = view === "back";
   const side = view === "side";
@@ -196,8 +210,7 @@ function buildHair(st: HairStyle, view: View): Hair {
     const cy = st.minitwin ? 18.5 : 23;
     if (side) {
       // seen from the side the tail sticks out behind the head, tied high
-      ell(extras, 26, cy - 1, st.minitwin ? 2.6 : 3, ry - 1);
-      ell(extras, 23.5, 12, 3, 3);
+      sideTailShape = merge(ell(mask(), 26, cy - 1, st.minitwin ? 2.6 : 3, ry - 1), ell(mask(), 23.5, 12, 3, 3));
     } else for (const tx of [3, 29]) ell(behind, tx, cy, st.minitwin ? 2.6 : 2.9, ry);
   }
   if (st.sideTail) ell(behind, side ? 24 : back ? 25 : 27, 19, 3.5, 9);
@@ -236,7 +249,7 @@ function buildHair(st: HairStyle, view: View): Hair {
     else if (back) braid(extras, 16, 25, 7);
     else braid(behind, 23, 22, 7);
   }
-  return { behind, top: merge(cap, extras, lock) };
+  return { behind, top: merge(cap, extras, lock), tail: sideTailShape };
 }
 
 const hairFront = (st: HairStyle): Hair => buildHair(st, "front");
@@ -310,9 +323,12 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
 
   // ---- hair that falls behind everything
   // the hair moves with the walk: what hangs (long hair, ponytail) sways, the rest follows the bobbing head
-  const sway = frame === 0 ? 0 : side ? frame : frame === 1 ? 1 : -1;
-  const hangs = shift(hairShape.behind, hairSt.twin ? 0 : sway, hairSt.twin ? bob : 0); // twin tails follow the head (no sideways swing)
-  if (hasHair && !back) paint(fig, hangs, p.hair);
+  const swayAmp = hairSt.twin || frame === 0 ? 0 : side ? (frame === 1 ? 2 : 1) : frame === 1 ? 2 : -2;
+  const hangsBase = shear(hairShape.behind, swayAmp, 14); // swings, same pixels
+  const hangs = shift(hangsBase, 0, hairSt.twin ? bob : 0); // twin tails follow the head
+  // seen from the side, long hair lies on the back: it is drawn over the body
+  const hangsOverBody = side && !!(hairSt.longTo || hairSt.bob || hairSt.braid);
+  if (hasHair && !back && !hangsOverBody) paint(fig, hangs, p.hair);
 
   // ---- legs and shoes: thin legs, light socks, small dark shoes
   const SOCK = "#f6f1ea";
@@ -356,6 +372,7 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
     paint(fig, clip(box(mask(), 12, ty, 8, 9), (x, y) => !(y === ty && (x === 12 || x === 19))), p.top, 1);
     fig.rect(12, ty + 8, 8, 1, shade(p.top, 0.8));
     if (look.bottomStyle === 2) skirt(4);
+    if (hasHair && hangsOverBody) paint(fig, hangs, p.hair);
     const nearX = 14 - swing * 3;
     sleeve(nearX, ty + 1, 7, shade(p.top, 1.06));
     hand(nearX + 1, ty + 8);
@@ -461,7 +478,7 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
 
   // ---- hair on top
   if (hasHair) {
-    const top = shift(back ? merge(hairShape.top, hangs) : hairShape.top, 0, bob);
+    const top = shift(back ? merge(hairShape.top, hangsBase) : hairShape.top, 0, bob);
     paint(fig, top, p.hair);
     if (!back) {
       // the edge of the fringe is a little darker, so the locks read one by one
@@ -477,11 +494,21 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
         if (c[3] > 0 && Math.abs(c[0] - parseInt(sk.slice(1, 3), 16)) < 40) fig.set(x, y + 1, sh);
       }
     }
+    if (hairShape.tail) {
+      // the tail is drawn whole, a little darker, with a thin dark rim where it lies on the hair
+      const tl = shift(hairShape.tail, 0, bob);
+      paint(fig, tl, shade(p.hair, 0.94));
+      const rim = mix(shade(p.hair, 0.55), "#4a2048", 0.3);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        if (!tl.opaque(x, y)) continue;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!tl.opaque(x + dx, y + dy) && fig.opaque(x + dx, y + dy)) fig.set(x + dx, y + dy, rim);
+      }
+    }
     glint(fig, top, side ? 9 : back ? 9 : 9, p.hair);
   }
   if (hairSt.twin && hasHair) {
     // the hair ties, a pastel pink band where each tail leaves the head
-    const tie = pastel("#ff7aa8", 0.05);
+    const tie = pastel(A.get("tie") === true || !A.has("tie") ? "#ff7aa8" : (A.get("tie") as string), 0.05);
     const rects: number[][] = side ? [[22, hy - 5, 4, 3]] : [[1, hy - 4, 4, 2], [27, hy - 4, 4, 2]];
     for (const [rx, ry2, rw, rh] of rects) {
       fig.rect(rx, ry2, rw, rh, tie);

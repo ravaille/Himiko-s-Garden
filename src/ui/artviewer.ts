@@ -15,8 +15,8 @@ import { TILE } from "./art/tiles";
 
 const FACING_NAMES: Record<Facing, string> = { down: "Face", up: "Dos", left: "Gauche", right: "Droite" };
 const GROUND_NAMES = ["Herbe", "Trottoir", "Sol clair", "Sombre", "Damier"];
-const EXTRAS = ["bald", "glasses", "mustache", "beard", "cap", "backpack", "cane", "jacket", "coat", "apron"];
-const EXTRA_NAMES: Record<string, string> = { bald: "Chauve", glasses: "Lunettes", mustache: "Moustache", beard: "Barbe", cap: "Casquette", backpack: "Sac à dos", cane: "Canne", jacket: "Veste", coat: "Manteau", apron: "Tablier" };
+const EXTRAS = ["tie", "bow", "bald", "glasses", "mustache", "beard", "cap", "backpack", "cane", "jacket", "coat", "apron"];
+const EXTRA_NAMES: Record<string, string> = { tie: "Élastique (couettes)", bow: "Nœud", bald: "Chauve", glasses: "Lunettes", mustache: "Moustache", beard: "Barbe", cap: "Casquette", backpack: "Sac à dos", cane: "Canne", jacket: "Veste", coat: "Manteau", apron: "Tablier" };
 
 interface View {
   who: string;
@@ -121,6 +121,7 @@ export function startArtViewer(root: HTMLElement): void {
       <label>Bas ${swatches("bottom", BOTTOM_COLORS)}</label>
       <label>Tenue du bas <select data-ctl="bottomStyle">${options(BOTTOM_NAMES.map((n, i) => [String(i), n]), String(l.bottomStyle))}</select></label>
       <div class="extras">${EXTRAS.map((e) => `<label class="chk"><input type="checkbox" data-extra="${e}"${extras.has(e) ? " checked" : ""}> ${EXTRA_NAMES[e]}</label>`).join("")}</div>
+      <div class="row">${["tie", "bow"].filter((k) => extras.has(k)).map((k) => `<label class="chk">${EXTRA_NAMES[k]} <input type="color" data-extracolor="${k}" value="${(l.extras ?? []).find((e) => e.startsWith(k + ":"))?.split(":")[1] ?? "#ff7aa8"}"></label>`).join("")}</div>
       <div class="row"><button data-act="reset">↺ Look d'origine</button><button data-act="copy">📋 Copier le look</button></div>
       <p class="note" id="artnote"></p>
     </div>`;
@@ -257,6 +258,11 @@ export function startArtViewer(root: HTMLElement): void {
   root.addEventListener("change", (e) => {
     const t = e.target as HTMLInputElement | HTMLSelectElement;
     const ctl = t.dataset.ctl;
+    if (t.dataset.extracolor) {
+      const key = t.dataset.extracolor;
+      view.look.extras = [...(view.look.extras ?? []).filter((x) => x.split(":")[0] !== key), `${key}:${t.value}`];
+      return render();
+    }
     if (t.dataset.extra) {
       const key = t.dataset.extra;
       const list = (view.look.extras ?? []).filter((x) => x.split(":")[0] !== key);
