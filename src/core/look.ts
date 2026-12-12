@@ -24,7 +24,7 @@ export interface Look {
   extras?: string[];
 }
 
-export const HAIR_NAMES = ["Court", "Hérissé", "Mi-long", "Long", "Queue de cheval", "Chignon", "Frange", "Bouclé", "Carré", "Couettes", "Deux chignons", "Tresse", "Mèche sur le côté", "Afro", "Crête", "Coupe hime", "Queue sur le côté", "Rasé"];
+export const HAIR_NAMES = ["Court", "Hérissé", "Mi-long", "Long", "Queue de cheval", "Chignon", "Frange", "Bouclé", "Carré", "Couettes", "Deux chignons", "Tresse", "Mèche sur le côté", "Afro", "Crête", "Petites couettes", "Queue sur le côté", "Rasé"];
 /** The first styles are the ones the classic drawing knows (and the character creator offers); the others are for the cute drawing (viewer #art). */
 export const HAIR_BASIC = 8;
 export const HAIR_STYLES = HAIR_NAMES.length;

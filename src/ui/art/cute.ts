@@ -104,6 +104,8 @@ interface HairStyle {
   tail?: boolean;
   /** Two high tails, one on each side. */
   twin?: boolean;
+  /** ... short ones (little pigtails). */
+  minitwin?: boolean;
   /** A tail high on one side. */
   sideTail?: boolean;
   bun?: boolean;
@@ -144,7 +146,7 @@ const HAIR: HairStyle[] = [
   { fringe: (x) => 9 + (x - 5) * 0.42, sides: 29, longTo: 31 }, // 12 side-swept
   { fringe: (x) => 14 + ((x * 3) % 5 < 2 ? 1 : 0), sides: 22, longTo: 0, afro: true, vol: 2.5 }, // 13 big round
   { fringe: () => 12, sides: 0, longTo: 0, mohawk: true }, // 14 mohawk
-  { fringe: straight(16), sides: 35, longTo: 40 }, // 15 hime cut
+  { fringe: pointed(13), sides: 20, longTo: 0, twin: true, minitwin: true }, // 15 little pigtails
   { fringe: pointed(13), sides: 21, longTo: 0, sideTail: true }, // 16 side tail
   { fringe: () => 11, sides: 0, longTo: 0, buzz: true }, // 17 buzz cut
 ];
@@ -190,12 +192,13 @@ function buildHair(st: HairStyle, view: View): Hair {
   else if (st.longTo) clip(ell(behind, side ? 20 : 16, 25, side ? 7.5 : 13, 12), (_x, y) => y >= 16 && y < st.longTo);
   if (st.tail) ell(behind, front ? 27 : back ? 16 : 25, front ? 22 : back ? 31 : 21, front ? 3.5 : back ? 3 : 3.5, front ? 8 : back ? 7 : 8);
   if (st.twin) {
+    const ry = st.minitwin ? 5.5 : 11;
+    const cy = st.minitwin ? 18.5 : 23;
     if (side) {
-      // seen from the side the tail hangs from the back of the head, in front of it (the ear stays visible in front of it)
-      ell(extras, 23.5, 22, 3.6, 10);
-      ell(extras, 21.5, 12, 3.2, 3.2);
-      box(extras, 19, 12, 2, 2); // the tie
-    } else for (const tx of [3, 29]) ell(behind, tx, 23, 2.9, 11);
+      // seen from the side the tail sticks out behind the head, tied high
+      ell(extras, 26, cy - 1, st.minitwin ? 2.6 : 3, ry - 1);
+      ell(extras, 23.5, 12, 3, 3);
+    } else for (const tx of [3, 29]) ell(behind, tx, cy, st.minitwin ? 2.6 : 2.9, ry);
   }
   if (st.sideTail) ell(behind, side ? 24 : back ? 25 : 27, 19, 3.5, 9);
 
@@ -308,7 +311,7 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   // ---- hair that falls behind everything
   // the hair moves with the walk: what hangs (long hair, ponytail) sways, the rest follows the bobbing head
   const sway = frame === 0 ? 0 : side ? frame : frame === 1 ? 1 : -1;
-  const hangs = shift(hairShape.behind, hairSt.twin ? 0 : sway, 0); // twin tails stay attached to the head
+  const hangs = shift(hairShape.behind, hairSt.twin ? 0 : sway, hairSt.twin ? bob : 0); // twin tails follow the head (no sideways swing)
   if (hasHair && !back) paint(fig, hangs, p.hair);
 
   // ---- legs and shoes: thin legs, light socks, small dark shoes
@@ -475,6 +478,15 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
       }
     }
     glint(fig, top, side ? 9 : back ? 9 : 9, p.hair);
+  }
+  if (hairSt.twin && hasHair) {
+    // the hair ties, a pastel pink band where each tail leaves the head
+    const tie = pastel("#ff7aa8", 0.05);
+    const rects: number[][] = side ? [[22, hy - 5, 4, 3]] : [[1, hy - 4, 4, 2], [27, hy - 4, 4, 2]];
+    for (const [rx, ry2, rw, rh] of rects) {
+      fig.rect(rx, ry2, rw, rh, tie);
+      fig.rect(rx, ry2 + rh - 1, rw, 1, shade(tie, 0.8));
+    }
   }
   if (A.has("bow") && hasHair) {
     const c = pastel(A.get("bow") === true ? "#ff7aa8" : (A.get("bow") as string), 0.05);

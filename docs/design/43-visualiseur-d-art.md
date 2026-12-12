@@ -24,5 +24,5 @@ Références : chibis pixel-art type Hetalia (principale) et pastel (secondaire)
 - Si adoptée : affiner les tuiles à 32×32 natif ? Ajuster la taille de la case à l'écran ?
 
 ## Coiffures et couleurs (2026-12-12)
-18 coiffures (`HAIR_NAMES`) et 20 couleurs (`HAIR_COLORS`), toutes dessinées pour la proposition mignonne, dans les 3 vues (face, dos, côté) : court, hérissé, mi-long, long, queue de cheval, chignon, frange, bouclé, carré, couettes, deux chignons, tresse, mèche sur le côté, afro, crête, coupe hime, queue sur le côté, rasé. Le viewer affiche toutes les coiffures et toutes les couleurs sur le personnage choisi.
+18 coiffures (`HAIR_NAMES`) et 20 couleurs (`HAIR_COLORS`), toutes dessinées pour la proposition mignonne, dans les 3 vues (face, dos, côté) : court, hérissé, mi-long, long, queue de cheval, chignon, frange, bouclé, carré, couettes, deux chignons, tresse, mèche sur le côté, afro, crête, petites couettes, queue sur le côté, rasé. Le viewer affiche toutes les coiffures et toutes les couleurs sur le personnage choisi.
 Le dessin **classique** ne connaît que 8 coiffures : les autres empruntent la plus proche, et la création de personnage du jeu n'en propose que 8 (`HAIR_BASIC`) tant que Romain n'a pas choisi son style. Toutes les couleurs sont utilisables partout.
