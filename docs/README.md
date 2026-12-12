@@ -49,7 +49,7 @@
 | [design/36-demons-plan.md](design/36-demons-plan.md) | Démons : état des lieux, 7 péchés, défausse (Kikth), plan | ✅ validé (94 cartes) |
 | [design/37-betes-plan.md](design/37-betes-plan.md) | Bêtes : répartition des sans-lignée, prédateurs (55 cartes, terminés) | ✅ prédateurs codés |
 | [design/38-petits-plan.md](design/38-petits-plan.md) | Petits : essaims d'insectes et de rats, cachettes, métamorphoses, évolution (lots D et C) | ✅ codé (55 cartes) |
-| [design/39-herbivores-plan.md](design/39-herbivores-plan.md) | Herbivores : troupeau, pâture, ferme, mastodontes (lots D et C) | 🔨 en cours (32 cartes sur ~55) |
+| [design/39-herbivores-plan.md](design/39-herbivores-plan.md) | Herbivores : troupeau, pâture, ferme, mastodontes (lots D, C et B) | 🔨 en cours (43 cartes sur ~55) |
 | [GLOSSARY.md](GLOSSARY.md) | Vocabulaire du jeu (termes FR/EN) | 🟡 à remplir |
 | [decisions/](decisions/) | Décisions structurantes (ADR) | 🟢 |
 

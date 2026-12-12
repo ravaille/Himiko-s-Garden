@@ -119,6 +119,9 @@ const buildings = (state: GameState, side: 0 | 1): Ref[] =>
 /** Types a card has right now: its own plus the ones granted by passive effects. */
 export const effectiveTypes = (u: Unit): string[] => [...(u.def.types ?? []), ...(u.auraTypes ?? [])];
 
+/** The cost a card counts as (see CardDef.costAs). */
+const costOf = (d: CardDef): number => d.costAs ?? d.cost;
+
 function matchesFilter(def: CardDef, types: string[], f?: CardFilter): boolean {
   if (!f) return true;
   if (f.race && def.race !== f.race) return false;
@@ -126,8 +129,8 @@ function matchesFilter(def: CardDef, types: string[], f?: CardFilter): boolean {
   if (f.types && !f.types.some((t) => types.includes(t))) return false;
   if (f.rank && def.rank !== f.rank) return false;
   if (f.personality && def.personality !== f.personality) return false;
-  if (f.minCost !== undefined && def.cost < f.minCost) return false;
-  if (f.maxCost !== undefined && def.cost > f.maxCost) return false;
+  if (f.minCost !== undefined && costOf(def) < f.minCost) return false;
+  if (f.maxCost !== undefined && costOf(def) > f.maxCost) return false;
   return true;
 }
 
@@ -435,6 +438,15 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
         if (made && made.def === card) made.summoned = true;
       }
       return;
+    case "placeFromHand": {
+      const p = state.players[c.side];
+      for (const card of [...p.hand]) {
+        if ((card.kind && card.kind !== "creature") || costOf(card) > action.maxCost || !p.board.some((u) => !u)) continue;
+        p.hand.splice(p.hand.indexOf(card), 1);
+        summonUnit(state, c.side, card);
+      }
+      return;
+    }
     case "triggerDeath":
       for (const r of resolve(state, c, action.to, ev)) if (r.kind === "unit") fireDeath(state, r.side, r.unit);
       return;
@@ -454,7 +466,7 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       for (const me of eaters) {
         if (!state.players[c.side].board.includes(me)) continue;
         const from = action.from ?? "ally";
-        const cheaper = (u: Unit) => u !== me && u.def.cost < me.def.cost;
+        const cheaper = (u: Unit) => u !== me && costOf(u.def) < costOf(me.def);
         const foeSide = c.side === 0 ? 1 : 0;
         const enemies = from === "ally" ? [] : units(state, foeSide).filter((u) => cheaper(u) && canTarget(me, u) && (!action.hpBelowAttack || u.hp < me.attack)).sort((a, b) => b.attack + b.hp - (a.attack + a.hp));
         const allies = from === "enemy" ? [] : units(state, c.side).filter(cheaper).sort((a, b) => a.attack + a.hp - (b.attack + b.hp));
@@ -468,7 +480,7 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
         }
         const kwNow = { ...(me.keywords ?? me.def.keywords ?? {}) };
         if (action.gain.includes("haste")) kwNow.haste = true;
-        if (action.gain.includes("multihit")) kwNow.multihit = Math.max(kwNow.multihit ?? 0, 1 + prey.def.cost);
+        if (action.gain.includes("multihit")) kwNow.multihit = Math.max(kwNow.multihit ?? 0, 1 + costOf(prey.def));
         me.keywords = kwNow;
         hurtUnit(state, preySide, prey, Math.max(1, prey.hp), me, c.side);
       }
@@ -479,7 +491,7 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       if (!r || r.kind !== "unit") return;
       const me = r.unit;
       const foeSide = r.side === 0 ? 1 : 0;
-      const prey = units(state, foeSide).filter((u) => u.def.cost <= action.maxCost && u.hp * action.ratio <= me.attack && canTarget(me, u)).sort((a, b) => b.attack + b.hp - (a.attack + a.hp))[0];
+      const prey = units(state, foeSide).filter((u) => costOf(u.def) <= action.maxCost && u.hp * action.ratio <= me.attack && canTarget(me, u)).sort((a, b) => b.attack + b.hp - (a.attack + a.hp))[0];
       if (!prey) return;
       me.attack += prey.attack;
       me.maxHp += prey.maxHp;
@@ -625,7 +637,7 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       const p = state.players[c.side];
       const evolveOne = (target: Unit): void => {
         const tier = tierOf(target.def);
-        const options = evolvePool.filter((d) => !d.token && (!d.kind || d.kind === "creature") && d.rank !== "general" && d.cost === target.def.cost + 1 && tierOf(d) === tier && cardMatches(d, action.filter));
+        const options = evolvePool.filter((d) => !d.token && (!d.kind || d.kind === "creature") && d.rank !== "general" && costOf(d) === costOf(target.def) + 1 && tierOf(d) === tier && cardMatches(d, action.filter));
         const slot = p.board.indexOf(target);
         if (!options.length || slot < 0) return;
         const next = options[Math.floor(nextRandom(state) * options.length)];
@@ -637,7 +649,7 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
         return;
       }
       const groups = new Map<number, Unit[]>();
-      for (const u of units(state, c.side)) if (u !== c.unit) groups.set(u.def.cost, [...(groups.get(u.def.cost) ?? []), u]);
+      for (const u of units(state, c.side)) if (u !== c.unit) groups.set(costOf(u.def), [...(groups.get(costOf(u.def)) ?? []), u]);
       const trios = [...groups.values()].filter((g) => g.length >= 3);
       if (!trios.length) return;
       const trio = trios[Math.floor(nextRandom(state) * trios.length)];

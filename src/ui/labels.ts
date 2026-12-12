@@ -185,6 +185,8 @@ function actionText(a: Action): string {
       return `les effets${a.on ? ` « ${TRIGGER[a.on]} »` : ""} des cartes ${filterText(a.where) || "alliées"} s'activent 2 fois`;
     case "grantEffect":
       return `les cartes ${filterText(a.where)} gagnent : ${TRIGGER[a.effect.on]} : ${a.effect.do.map(actionText).join(", ")}`;
+    case "placeFromHand":
+      return `pose gratuitement les créatures de coût ${a.maxCost} ou moins de ta main`;
     case "createInHand":
       return `ajoute ${a.card.name} à ta main`;
     case "transform":

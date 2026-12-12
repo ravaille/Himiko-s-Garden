@@ -35,5 +35,23 @@ Troisième petit archétype des Bêtes (voir `37-betes-plan.md`). Cible : 50 à 
 
 Points (multihit compté coup par coup) : Éléphanteau 22 à 3 coups, Mastodonte 24 à 3 coups (18 sans petite carte), Cerf alpha 24 plus l'aura. Chameau 18 et Biche 16 : sous la fourchette parce qu'elles piochent.
 
-## 3. Moteur
-`heal` accepte désormais un filtre `where` (la Prairie ne soigne que les herbivores). Le multihit variable utilise `grantMultihit` avec un compteur.
+## 3. Lot B (11 cartes), validé
+| Carte | Type | Grade | Coût | ATQ/PV | Perso | Effet |
+|---|---|---|---|---|---|---|
+| **Faon blanc** (tier A) | créature | - | 0 (compte comme 1) | 12/16 | brave | Pour tous les effets et filtres de coût, vaut 1. Pose : soigne les herbivores de 10. |
+| Gnou meneur | créature | - | 2 | 22/32 | brave | Pose : invoque **2** Gnous. |
+| Kangourou | créature | - | 3 | 32/48 | brave | Pose : invoque un Petit kangourou (0 PA, 12/12). |
+| Yack | créature | - | 3 | 16/60 | défensive | Aura : autres herbivores +8 PV. |
+| Taureau furieux | créature | - | 3 | 40/42 | **berserk** | Célérité. Attaqué : +10 ATQ. |
+| Éléphant | créature | - | 4 | 12/72 | brave | +10 PV max par tour ; multihit +1 par petite carte. |
+| Gorille | créature | - | 4 | 38/72 | **berserk** | Un herbivore allié meurt : +10 ATQ. |
+| Oasis | bâtiment | - | 3 | 0/60 | - | Soigne les herbivores de 12 ; pioche 1 avec 4 herbivores ou plus. |
+| **Transhumance** | sort | - | 4 | - | - | Pioche 6 cartes, puis pose gratuitement les créatures de coût 2 ou moins de la main. |
+| Bœuf musqué | créature | Colonel | 4 | 32/70 | brave | Attaqué : herbivores adjacents +8 PV. |
+| La Matriarche | créature | Général | 5 | 40/100 | brave | Pose : Prairie en main. Début de tour : un Veau (10/10) et +2 PV max aux herbivores, **aussi depuis le deck** pour les PV max. |
+
+Transhumance remplace la Ruée du troupeau (Romain voulait plus de pioche dans l'archétype).
+
+## 4. Moteur
+`CardDef.costAs` : coût compté pour les effets et filtres (Faon blanc : 0 PA, compte comme 1 : petite carte, évolution, proies). `placeFromHand {maxCost}` : pose gratuitement les créatures de la main. 
+Aussi : `heal` accepte désormais un filtre `where` (la Prairie ne soigne que les herbivores). Le multihit variable utilise `grantMultihit` avec un compteur.

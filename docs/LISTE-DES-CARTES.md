@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 560 cartes.
+Total : 571 cartes.
 
 ## Oni (20)
 
@@ -426,7 +426,7 @@ Total : 560 cartes.
 - Pacte du Prince (6, sort, S)
 - Seigneur démon (6, 64/46, D)
 
-## Bêtes (142)
+## Bêtes (153)
 
 - Chasseur de la meute (3, 20/22, C, Lieutenant)
 - Cyclope (3, 27/21, C, Lieutenant)
@@ -441,6 +441,7 @@ Total : 560 cartes.
 - Souris détective (3, 26/38, C, Colonel)
 - Triclope (3, 9/27, C, Lieutenant)
 - Anaconda (4, 34/44, A, Colonel)
+- Bœuf musqué (4, 32/70, B, Colonel)
 - Cerf alpha (4, 34/62, C, Colonel)
 - Lion de la savane (4, 34/30, B, Lieutenant)
 - Louve des neiges (4, 24/48, C, Colonel)
@@ -453,6 +454,7 @@ Total : 560 cartes.
 - Vieux loup des cavernes (4, 20/30, C, Colonel)
 - Gardien du bosquet (5, 40/100, B, Général)
 - Gronus, l'alpha de la caverne (5, 44/120, A, Général)
+- La Matriarche (5, 40/100, B, Général)
 - Le Grand méchant loup (5, 32/85, B, Général)
 - Lupa, la louve rouge (5, 30/75, B, Général)
 - Mère fourmilière (5, 50/110, A, Général)
@@ -467,6 +469,7 @@ Total : 560 cartes.
 - Léviathan des mers (8, 90/130, S, Colonel)
 - Agneau (0, 4/6, D)
 - Faon (0, 5/5, D)
+- Faon blanc (0, 12/16, A)
 - Fourmi ouvrière (0, 5/5, D)
 - Moustique (0, 5/5, D)
 - Têtard (0, 2/5, D)
@@ -506,6 +509,7 @@ Total : 560 cartes.
 - Chèvre des montagnes (2, 20/18, D)
 - Colibri (2, 14/24, A)
 - Festin de la meute (2, sort, C)
+- Gnou meneur (2, 22/32, B)
 - Hérisson (2, 16/24, C)
 - Hurlement (2, sort, D)
 - Hyène (2, 11/8, D)
@@ -548,25 +552,32 @@ Total : 560 cartes.
 - Crocodile embusqué (3, 26/26, B)
 - Girafe (3, 20/40, C)
 - Hippopotame (3, 24/48, C)
+- Kangourou (3, 32/48, B)
 - Lynx (3, 26/16, C)
 - Mama louve (3, 10/12, D)
 - Mamba noir (3, 20/18, B)
 - Mère louve (3, 14/16, D)
 - Meute en chasse (3, sort, A)
 - Migration du troupeau (3, sort, C)
+- Oasis (3, bât. 60, B)
 - Ours brun (3, 25/25, D)
 - Panthère (3, 29/19, D)
 - Point d'eau (3, bât. 30, A)
 - Rhinocéros (3, 38/32, C)
+- Taureau furieux (3, 40/42, B)
 - Termitière (3, bât. 30, B)
 - Toile géante (3, bât. 40, A)
+- Yack (3, 16/60, B)
 - Aigle royal (4, 30/26, B)
 - Araignée tisseuse (4, 34/62, A)
 - Chef de meute (4, 20/28, D)
+- Éléphant (4, 12/72, B)
 - Faim de la nature (4, sort, S)
+- Gorille (4, 38/72, B)
 - Grande migration (4, sort, S)
 - Ours de l'hiver (4, 20/80, S)
 - Tigre (4, 36/31, D)
+- Transhumance (4, sort, B)
 - L'Arbre-monde (5, bât. 90, S)
 - Requin blanc (5, 52/46, A)
 - Ver des sables (6, 45/125, S)

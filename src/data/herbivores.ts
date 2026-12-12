@@ -19,6 +19,8 @@ const mastodonMultihit: Effect = { on: "passive", do: [{ kind: "grantMultihit", 
 // ------------------------------------------------------------------ tokens
 export const GUINEA_PIGLET = herb("he-piglet", "Cochonnet", 0, 3, 3, "none", { token: true });
 export const WILDEBEEST = herb("he-wildebeest", "Gnou", 0, 6, 6, "brave", { token: true });
+export const JOEY = herb("he-joey", "Petit kangourou", 0, 12, 12, "brave", { token: true });
+export const CALF = herb("he-calf", "Veau", 0, 10, 10, "none", { token: true });
 export const MILK = herb("he-milk", "Lait", 0, 0, 0, "none", { token: true, kind: "spell", spell: { target: "allyUnit", do: [{ kind: "heal", to: "chosen", amount: 10 }] } });
 
 // ------------------------------------------------------------------ tier D
@@ -65,7 +67,44 @@ export const ALPHA_STAG = herb("he-alpha-stag", "Cerf alpha", 4, 34, 62, "brave"
   effects: [{ on: "passive", do: [{ kind: "aura", to: "allies", where: { type: "herbivore" }, attack: { per: 3, of: { of: "allyUnits", filter: { type: "herbivore" }, others: true } } }] }],
 });
 
+
+// ------------------------------------------------------------------ tier B (and the white fawn, tier A)
+const herbivoresIn = { of: "allyUnits", filter: { type: "herbivore" } } as const;
+/** Costs 0 energy but counts as cost 1 for every effect and filter (small cards, evolution, prey...). Tier A by Romain's call. */
+export const WHITE_FAWN = herb("he-white-fawn", "Faon blanc", 0, 12, 16, "brave", {
+  costAs: 1,
+  effects: [{ on: "play", do: [{ kind: "heal", to: "allies", where: { type: "herbivore" }, amount: 10 }] }],
+});
+export const WILDEBEEST_LEADER = herb("he-gnu-leader", "Gnou meneur", 2, 22, 32, "brave", { effects: [{ on: "play", do: [{ kind: "summon", card: WILDEBEEST, count: 2 }] }] });
+export const KANGAROO = herb("he-kangaroo", "Kangourou", 3, 32, 48, "brave", { effects: [{ on: "play", do: [{ kind: "summon", card: JOEY }] }] });
+export const YAK = herb("he-yak", "Yack", 3, 16, 60, "defensive", { effects: [{ on: "passive", do: [{ kind: "aura", to: "allies", where: { type: "herbivore" }, hp: 8 }] }] });
+export const RAGING_BULL = herb("he-bull", "Taureau furieux", 3, 40, 42, "berserk", { kw: { haste: true }, effects: [{ on: "attacked", do: [{ kind: "buff", to: "self", attack: 10 }] }] });
+export const ELEPHANT = herb("he-elephant", "Éléphant", 4, 12, 72, "brave", { effects: [{ on: "turnStart", do: [{ kind: "buff", to: "self", hp: 10 }] }, mastodonMultihit] });
+export const GORILLA = herb("he-gorilla", "Gorille", 4, 38, 72, "berserk", { effects: [{ on: "allyDeath", subject: { type: "herbivore" }, do: [{ kind: "buff", to: "self", attack: 10 }] }] });
+export const OASIS: CardDef = {
+  id: "he-oasis", name: "Oasis", cost: 3, attack: 0, hp: 60, personality: "none", kind: "building", race: "beast", types: HE,
+  effects: [
+    { on: "turnStart", do: [{ kind: "heal", to: "allies", where: { type: "herbivore" }, amount: 12 }] },
+    { on: "turnStart", if: [{ of: herbivoresIn, op: ">=", value: 4 }], do: [{ kind: "draw", count: 1 }] },
+  ],
+};
+export const TRANSHUMANCE = herb("he-transhumance", "Transhumance", 4, 0, 0, "none", { kind: "spell", spell: { do: [{ kind: "draw", count: 6 }, { kind: "placeFromHand", maxCost: 2 }] } });
+export const MUSK_OX = herb("he-musk-ox", "Bœuf musqué", 4, 32, 70, "brave", {
+  rank: "colonel",
+  effects: [{ on: "attacked", do: [{ kind: "buff", to: "adjacent", where: { type: "herbivore" }, hp: 8 }] }],
+});
+export const MATRIARCH = herb("gen-matriarch", "La Matriarche", 5, 40, 100, "brave", {
+  rank: "general",
+  effects: [
+    // On the board: a Calf and +2 max HP for the herd each turn, and a Pasture in hand when she lands. From the deck: the +2 max HP still works.
+    { on: "play", do: [{ kind: "createInHand", card: PASTURE }] },
+    { on: "turnStart", do: [{ kind: "summon", card: CALF }, { kind: "buff", to: "allies", where: { type: "herbivore" }, hp: 2 }] },
+    { on: "turnStart", zone: "deck", do: [{ kind: "buff", to: "allies", where: { type: "herbivore" }, hp: 2 }] },
+  ],
+});
+
 export const HERBIVORE_CARDS: CardDef[] = [
+  WHITE_FAWN, WILDEBEEST_LEADER, KANGAROO, YAK, RAGING_BULL, ELEPHANT, GORILLA, OASIS, TRANSHUMANCE, MUSK_OX, MATRIARCH,
   LAMB, FAWN, SHEEP, MARMOT, STUBBORN_KID, GUINEA_PIG, KOALA, DOE_DEER, ZEBRA, ANTELOPE, IBEX, LLAMA, BISON,
   GREAT_HERD, PASTURE, DAIRY_COW, CAMEL, SCAPEGOAT, RHINO, GIRAFFE, HIPPO, BABY_ELEPHANT, WOOLLY_MAMMOTH, ALPHA_STAG,
 ];

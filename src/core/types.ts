@@ -202,6 +202,8 @@ export type Action =
    * from the owner's deck at once (the deck shrinks). `from: "hand"` lets the player pick one in hand during the
    * placement phase (unused picks expire at the end of the turn), or a random one with `random`.
    */
+  /** Puts every creature in the owner's hand whose cost is `maxCost` or less on free slots, for free (their play effects fire). */
+  | { kind: "placeFromHand"; maxCost: number }
   /** Passive: the affected cards have this keyword (only those already having `ifHas`, if given). */
   | { kind: "grantKeyword"; to: Selector; where?: CardFilter; keyword: "haste" | "bushido" | "piercing"; ifHas?: "haste" | "bushido" | "piercing" }
   /** Passive: the affected cards strike `strikes` more times per attack (added to their own Multihit). */
@@ -339,6 +341,8 @@ export interface CardDef {
   /** A spell that buffs a card and counts as equipment worn by it. */
   equipment?: boolean;
   spell?: Spell;
+  /** Cost the card counts as for every effect and filter (energy to play it stays `cost`). E.g. a 0-cost card that counts as 1. */
+  costAs?: number;
   /** Tokens are summoned by effects and never appear in the collection. */
   token?: boolean;
   /** Triggered effects (see core/effects.ts). */
