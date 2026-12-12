@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 571 cartes.
+Total : 579 cartes.
 
 ## Oni (20)
 
@@ -426,7 +426,7 @@ Total : 571 cartes.
 - Pacte du Prince (6, sort, S)
 - Seigneur démon (6, 64/46, D)
 
-## Bêtes (153)
+## Bêtes (161)
 
 - Chasseur de la meute (3, 20/22, C, Lieutenant)
 - Cyclope (3, 27/21, C, Lieutenant)
@@ -440,6 +440,7 @@ Total : 571 cartes.
 - Rat pestiféré (3, 12/22, C, Lieutenant)
 - Souris détective (3, 26/38, C, Colonel)
 - Triclope (3, 9/27, C, Lieutenant)
+- Vache sacrée (3, 34/66, A, Colonel)
 - Anaconda (4, 34/44, A, Colonel)
 - Bœuf musqué (4, 32/70, B, Colonel)
 - Cerf alpha (4, 34/62, C, Colonel)
@@ -452,6 +453,7 @@ Total : 571 cartes.
 - Roi des rats (4, 48/56, B, Colonel)
 - Sage Tortue millénaire (4, 28/70, A, Général)
 - Vieux loup des cavernes (4, 20/30, C, Colonel)
+- Éléphant de guerre (5, 20/100, A, Lieutenant)
 - Gardien du bosquet (5, 40/100, B, Général)
 - Gronus, l'alpha de la caverne (5, 44/120, A, Général)
 - La Matriarche (5, 40/100, B, Général)
@@ -465,6 +467,7 @@ Total : 571 cartes.
 - Tigre à dents de sabre (5, 48/40, A, Lieutenant)
 - Fenrir (6, 56/90, A, Général)
 - Le Joueur de flûte (6, 60/150, S, Général)
+- Le Roi des savanes (6, 50/130, A, Général)
 - Roi lion (7, 70/110, S, Général)
 - Léviathan des mers (8, 90/130, S, Colonel)
 - Agneau (0, 4/6, D)
@@ -500,6 +503,7 @@ Total : 571 cartes.
 - Triplés de campagnol (1, 7/7, C)
 - Ver de terre (1, 14/14, B)
 - Allégorie de la caverne (2, sort, D)
+- Alpaga (2, 15/26, C)
 - Antilope (2, 25/11, D)
 - Banc de piranhas (2, sort, B)
 - Biche (2, 13/19, D)
@@ -527,6 +531,7 @@ Total : 571 cartes.
 - Mise bas (2, sort, D)
 - Opossum (2, 24/28, B)
 - Panda gourmand (2, 18/20, C)
+- Pâturage éternel (2, sort, S)
 - Piège à loup (2, bât. 12, C)
 - Pique-bœuf (2, 26/26, B)
 - Pommier (2, bât. 24, C)
@@ -570,6 +575,8 @@ Total : 571 cartes.
 - Yack (3, 16/60, B)
 - Aigle royal (4, 30/26, B)
 - Araignée tisseuse (4, 34/62, A)
+- Baobab (4, bât. 100, A)
+- Buffle du Cap (4, 56/66, A)
 - Chef de meute (4, 20/28, D)
 - Éléphant (4, 12/72, B)
 - Faim de la nature (4, sort, S)
@@ -579,6 +586,7 @@ Total : 571 cartes.
 - Tigre (4, 36/31, D)
 - Transhumance (4, sort, B)
 - L'Arbre-monde (5, bât. 90, S)
+- Mammouth des steppes (5, 16/100, A)
 - Requin blanc (5, 52/46, A)
 - Ver des sables (6, 45/125, S)
 

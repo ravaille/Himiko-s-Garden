@@ -52,6 +52,20 @@ Points (multihit compté coup par coup) : Éléphanteau 22 à 3 coups, Mastodont
 
 Transhumance remplace la Ruée du troupeau (Romain voulait plus de pioche dans l'archétype).
 
-## 4. Moteur
+## 4. Lot A (6 cartes) + Pâturage éternel (S) + Alpaga (C), validés
+| Carte | Type | Grade | Tier | Coût | ATQ/PV | Perso | Effet |
+|---|---|---|---|---|---|---|---|
+| Le Roi des savanes | créature | Général | A | 6 | 50/130 | brave | Chaque herbivore posé : pioche 1 (sans limite). Pas d'aura d'ATQ (retirée par Romain). |
+| Mammouth des steppes | créature | - | A | 5 | 16/100 | brave | +15 PV max par tour ; multihit +1 par petite carte. |
+| Éléphant de guerre | créature | Lieutenant | A | 5 | 20/100 | brave | Comme le Mammouth (+15 PV max par tour, sans condition), et chaque kill redonne +15 PV max une fois. Un gradé est plus fort qu'un non gradé. |
+| Buffle du Cap | créature | - | A | 4 | 56/66 | berserk | Perforant ; attaqué : +8 ATQ. |
+| Vache sacrée | créature | Colonel | A | 3 | 34/66 | défensive | Un herbivore allié meurt : pioche 1 (une fois par tour). |
+| Baobab | bâtiment | - | A | 4 | 0/100 | - | Aura : herbivores +10 PV ; début de tour : un Gnou. |
+| Pâturage éternel | sort | - | **S** | **2** | - | - | Herbivores : +10 PV max, soin complet ; pioche 2. |
+| Alpaga | créature | - | C | 2 | 15/26 | aucune | Pose : soigne un allié de 10. |
+
+Romain a arrêté les D et C ici : « on a déjà beaucoup de cartes, on va certainement en supprimer à un moment ».
+
+## 5. Moteur
 `CardDef.costAs` : coût compté pour les effets et filtres (Faon blanc : 0 PA, compte comme 1 : petite carte, évolution, proies). `placeFromHand {maxCost}` : pose gratuitement les créatures de la main. 
 Aussi : `heal` accepte désormais un filtre `where` (la Prairie ne soigne que les herbivores). Le multihit variable utilise `grantMultihit` avec un compteur.

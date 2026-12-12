@@ -103,7 +103,44 @@ export const MATRIARCH = herb("gen-matriarch", "La Matriarche", 5, 40, 100, "bra
   ],
 });
 
+
+// ------------------------------------------------------------------ tier A (+ the S spell) and the lone C left over
+export const ALPACA = herb("he-alpaca", "Alpaga", 2, 15, 26, "none", { effects: [{ on: "play", do: [{ kind: "heal", to: "randomAlly", amount: 10 }] }] });
+/** General A: every herbivore placed draws a card (no limit: Romain, "très fort, très bon"). */
+export const SAVANNA_KING = herb("gen-savanna-king", "Le Roi des savanes", 6, 50, 130, "brave", {
+  rank: "general",
+  effects: [{ on: "allyPlay", subject: { type: "herbivore" }, do: [{ kind: "draw", count: 1 }] }],
+});
+export const STEPPE_MAMMOTH = herb("he-steppe-mammoth", "Mammouth des steppes", 5, 16, 100, "brave", { effects: [{ on: "turnStart", do: [{ kind: "buff", to: "self", hp: 15 }] }, mastodonMultihit] });
+/** Lieutenant, so stronger than the Mammoth: same growth, every kill triggers it once more. */
+export const WAR_ELEPHANT = herb("he-war-elephant", "Éléphant de guerre", 5, 20, 100, "brave", {
+  rank: "lieutenant",
+  effects: [
+    { on: "turnStart", do: [{ kind: "buff", to: "self", hp: 15 }] },
+    { on: "kill", do: [{ kind: "buff", to: "self", hp: 15 }] },
+    mastodonMultihit,
+  ],
+});
+export const CAPE_BUFFALO = herb("he-cape-buffalo", "Buffle du Cap", 4, 56, 66, "berserk", { kw: { piercing: true }, effects: [{ on: "attacked", do: [{ kind: "buff", to: "self", attack: 8 }] }] });
+export const SACRED_COW = herb("he-sacred-cow", "Vache sacrée", 3, 34, 66, "defensive", {
+  rank: "colonel",
+  effects: [{ on: "allyDeath", subject: { type: "herbivore" }, oncePerTurn: true, do: [{ kind: "draw", count: 1 }] }],
+});
+export const BAOBAB: CardDef = {
+  id: "he-baobab", name: "Baobab", cost: 4, attack: 0, hp: 100, personality: "none", kind: "building", race: "beast", types: HE,
+  effects: [
+    { on: "passive", do: [{ kind: "aura", to: "allies", where: { type: "herbivore" }, hp: 10 }] },
+    { on: "turnStart", do: [{ kind: "summon", card: WILDEBEEST }] },
+  ],
+};
+/** Tier S by Romain's call, for 2 energy. */
+export const ETERNAL_PASTURE = herb("he-eternal-pasture", "Pâturage éternel", 2, 0, 0, "none", {
+  kind: "spell",
+  spell: { do: [{ kind: "buff", to: "allies", where: { type: "herbivore" }, hp: 10 }, { kind: "heal", to: "allies", where: { type: "herbivore" }, amount: { pct: 100, of: "targetMaxHp" } }, { kind: "draw", count: 2 }] },
+});
+
 export const HERBIVORE_CARDS: CardDef[] = [
+  ALPACA, SAVANNA_KING, STEPPE_MAMMOTH, WAR_ELEPHANT, CAPE_BUFFALO, SACRED_COW, BAOBAB, ETERNAL_PASTURE,
   WHITE_FAWN, WILDEBEEST_LEADER, KANGAROO, YAK, RAGING_BULL, ELEPHANT, GORILLA, OASIS, TRANSHUMANCE, MUSK_OX, MATRIARCH,
   LAMB, FAWN, SHEEP, MARMOT, STUBBORN_KID, GUINEA_PIG, KOALA, DOE_DEER, ZEBRA, ANTELOPE, IBEX, LLAMA, BISON,
   GREAT_HERD, PASTURE, DAIRY_COW, CAMEL, SCAPEGOAT, RHINO, GIRAFFE, HIPPO, BABY_ELEPHANT, WOOLLY_MAMMOTH, ALPHA_STAG,

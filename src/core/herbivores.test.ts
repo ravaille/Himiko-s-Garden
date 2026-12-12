@@ -30,7 +30,7 @@ describe("herbivores", () => {
   it("every card is in the collection with a valid tier", () => {
     for (const c of HERBIVORE_CARDS) {
       expect(COLLECTION.some((x) => x.id === c.id)).toBe(true);
-      expect(["D", "C", "B", "A"]).toContain(tierOf(c));
+      expect(["D", "C", "B", "A", "S"]).toContain(tierOf(c));
     }
   });
 
@@ -156,5 +156,52 @@ describe("herbivores, lot B", () => {
     const before = lamb.maxHp;
     round(s);
     expect(lamb.maxHp).toBe(before + 2);
+  });
+});
+
+describe("herbivores, lot A", () => {
+  it("the Savanna King draws for every herbivore placed; the Cow is a colonel; the War Elephant grows again on a kill", async () => {
+    const h = await import("../data/herbivores");
+    const s = newGame([[h.SAVANNA_KING, ...filler], filler], 5);
+    beginTurn(s);
+    s.players[0].energy = 30;
+    put(s, h.SAVANNA_KING, 0);
+    const deck = s.players[0].deck.length;
+    put(s, h.LAMB, 1);
+    put(s, h.SHEEP, 2);
+    expect(s.players[0].deck.length).toBe(deck - 2);
+    expect(h.SACRED_COW.rank).toBe("colonel");
+    expect(tierOf(h.ETERNAL_PASTURE)).toBe("S");
+    expect(h.ETERNAL_PASTURE.cost).toBe(2);
+    const e = h.WAR_ELEPHANT.effects!;
+    expect(e.some((x) => x.on === "turnStart")).toBe(true);
+    expect(e.some((x) => x.on === "kill")).toBe(true);
+  });
+
+  it("Eternal Pasture adds 10 max HP, heals fully and draws 2", async () => {
+    const h = await import("../data/herbivores");
+    const s = game();
+    put(s, h.LAMB, 1);
+    const lamb = find(s, h.LAMB.id);
+    lamb.hp = 1;
+    s.players[0].energy = 5;
+    const deck = s.players[0].deck.length;
+    s.players[0].hand = [h.ETERNAL_PASTURE];
+    playCard(s, 0, 0);
+    expect(lamb.maxHp).toBe(h.LAMB.hp + 10);
+    expect(lamb.hp).toBe(lamb.maxHp);
+    expect(s.players[0].deck.length).toBe(deck - 2);
+  });
+
+  it("Baobab gives +10 HP to the herd and a Wildebeest each turn; Buffalo gets angrier when hit", async () => {
+    const h = await import("../data/herbivores");
+    const s = game();
+    put(s, h.LAMB, 1);
+    put(s, h.BAOBAB, 2);
+    expect(find(s, h.LAMB.id).maxHp).toBe(h.LAMB.hp + 10);
+    round(s);
+    expect(mine(s).some((u) => u.def.name === "Gnou")).toBe(true);
+    expect(h.CAPE_BUFFALO.keywords?.piercing).toBe(true);
+    expect(h.CAPE_BUFFALO.personality).toBe("berserk");
   });
 });

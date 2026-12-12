@@ -25,6 +25,8 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "he-herd": "C", "he-pasture": "C", "he-cow": "C", "he-camel": "C", "he-scapegoat": "C", "he-rhino": "C", "he-giraffe": "C", "he-hippo": "C", "he-baby-elephant": "C", "he-mammoth": "C", "he-alpha-stag": "C",
   // Herbivores, lot B (the white fawn is A; the general and the colonel need an override).
   "he-white-fawn": "A", "he-gnu-leader": "B", "he-kangaroo": "B", "he-yak": "B", "he-bull": "B", "he-elephant": "B", "he-gorilla": "B", "he-oasis": "B", "he-transhumance": "B", "he-musk-ox": "B", "gen-matriarch": "B",
+  // Herbivores, lot A (+ the S spell, + the Alpaca).
+  "he-alpaca": "C", "gen-savanna-king": "A", "he-steppe-mammoth": "A", "he-war-elephant": "A", "he-cape-buffalo": "A", "he-sacred-cow": "A", "he-baobab": "A", "he-eternal-pasture": "S",
   // Predators, lot S.
   "gen-lion-king": "S", "pr-leviathan": "S", "pr-hunger": "S", "pr-winter-bear": "S",
   // Skeletons: cards kept out of the starter deck (a common, weaker version stands in the deck).
