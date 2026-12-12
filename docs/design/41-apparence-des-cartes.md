@@ -30,6 +30,8 @@ Les valeurs exactes (codes couleur) sont dans `ARCHETYPE_COLOR` ; les ajuster ap
 - **Plusieurs archétypes : parts égales côte à côte** (coupure verticale alignée sur l'image), pas en diagonale.
 - **Mots à infobulle en gras et en or** : mots-clés, grades, type de carte (Général, Colonel, Lieutenant, Créature, Bâtiment, Sort, Équipement) et personnalité. L'infobulle est une boîte flottante (`src/ui/tooltip.ts`), pas l'infobulle du navigateur, qui n'était pas fiable et que les bords de la carte coupaient.
 
+- (2e retour) **Nom** : police calculée selon la longueur (7,9 pour « Vengeur masqué », 6,5 pour « Loup des cavernes ») ; deux lignes seulement au-delà de 22 caractères. **Texte** : police réduite par paliers (7,4 · 6,6 · 5,8 · 5,2 · 4,7) jusqu'à ce que tout tienne. **Rareté** : petite pastille sous le coût en énergie, qui est un peu plus petit. **Ligne de type** : le signe seul (créature, bâtiment, sort, insigne de grade) avec l'infobulle « Nom : explication » ; la personnalité garde son nom.
+
 ## Gabarit
 Nom et coût en haut, pastille de rareté, illustration (environ un tiers), ligne de type (icône de grade ou de type + personnalité), bloc de texte (mots-clés puis une ligne par effet ; la police rétrécit par paliers si le texte est long), stats en bas. Sur une petite carte (moins de 108 px de large, le plateau), le texte et les libellés disparaissent : restent coût, nom, stats et icônes ; le texte complet est dans la fiche et au survol.
 

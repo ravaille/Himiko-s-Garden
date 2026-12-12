@@ -34,6 +34,8 @@ const TYPE_HELP: Record<string, string> = {
 const tip = (text: string): string => text.replace(/"/g, "&quot;");
 /** A highlighted word with its explanation on hover. */
 const word = (label: string, help: string, extra = ""): string => `<span class="kw${extra}" data-tip="${tip(help)}">${label}</span>`;
+/** A sign alone (no word, to keep room on the type line) with the name and the explanation on hover. */
+const sign = (icon: string, label: string): string => `<span class="sign" data-tip="${tip(`${label} : ${TYPE_HELP[label] ?? ""}`)}">${icon}</span>`;
 
 function kindChip(def: CardDef): { icon: string; label: string; art: string } {
   if (def.rank) return { icon: RANK_ICON[def.rank], label: RANK_NAME[def.rank], art: "" };
@@ -45,22 +47,44 @@ function kindChip(def: CardDef): { icon: string; label: string; art: string } {
   return { icon: "⚔️", label: "Créature", art: "" };
 }
 
-/** Rules text: the keywords (hover for what they do) then the effects, one short line each. */
+/**
+ * Rules text: the keywords (hover for what they do) then the effects, one short line each. The font shrinks, step by step,
+ * until the lines fit the block (about 3 lines at the normal size).
+ */
 function textBlock(def: CardDef): { html: string; size: string } {
   const parts: string[] = [];
-  const kws = keywordLabels(def.keywords).map((k) => {
-    return word(k, KEYWORD_HELP[k.split(" (")[0]] ?? "");
-  });
-  if (kws.length) parts.push(`<div class="kwline">${kws.join(" ")}</div>`);
-  for (const l of effectLines(def)) parts.push(`<div class="fx">${l}</div>`);
-  if (def.text) parts.push(`<div class="fx">${def.text}</div>`);
-  if ((def.offering ?? 1) > 1) parts.push(`<div class="fx">Offrande : +${def.offering}⚡</div>`);
-  const plain = parts.join(" ").replace(/<[^>]*>/g, "").length;
-  return { html: parts.join(""), size: plain > 120 ? " t-xs" : plain > 80 ? " t-s" : "" };
+  const kws = keywordLabels(def.keywords).map((k) => word(k, KEYWORD_HELP[k.split(" (")[0]] ?? ""));
+  const lines: string[] = [];
+  if (kws.length) {
+    parts.push(`<div class="kwline">${kws.join(" ")}</div>`);
+    lines.push(keywordLabels(def.keywords).join(" "));
+  }
+  for (const l of effectLines(def)) {
+    parts.push(`<div class="fx">${l}</div>`);
+    lines.push(l);
+  }
+  if (def.text) {
+    parts.push(`<div class="fx">${def.text}</div>`);
+    lines.push(def.text);
+  }
+  if ((def.offering ?? 1) > 1) {
+    parts.push(`<div class="fx">Offrande : +${def.offering}⚡</div>`);
+    lines.push(`Offrande : +${def.offering}`);
+  }
+  const plain = lines.map((l) => l.replace(/<[^>]*>/g, ""));
+  // Sizes in cqw of the card; the block is about 89 wide and 38 high; a character is about 0.52 of the font size wide.
+  const SIZES = [7.4, 6.6, 5.8, 5.2, 4.7];
+  const fits = (s: number): boolean => plain.reduce((n, l) => n + Math.max(1, Math.ceil((l.length * 0.52 * s) / 89)), 0) * 1.22 * s <= 38;
+  const size = SIZES.find(fits) ?? SIZES[SIZES.length - 1];
+  return { html: parts.join(""), size: size === SIZES[0] ? "" : `" style="font-size:${size}cqw` };
 }
 
-/** The name stays on one line: the longer it is, the smaller the font (two lines only when it is really long). */
-const nameSize = (n: string): string => (n.length > 30 ? " n-xxs" : n.length > 22 ? " n-xs" : n.length > 16 ? " n-s" : "");
+/** The name stays on one line: the font shrinks with its length (two lines only when it is really long). Returns the end of the class attribute plus a style. */
+const nameSize = (n: string): string => {
+  if (n.length > 22) return `" style="font-size:6.2cqw;white-space:normal`; // really long: two lines
+  const s = Math.min(9.5, 110 / n.length);
+  return s < 9.5 ? `" style="font-size:${s.toFixed(1)}cqw` : "";
+};
 
 /** Rarity gem (the tier belongs to the card; the player cannot change it). */
 function tierBadge(def: CardDef): string {
@@ -78,14 +102,14 @@ export function cardHtml(def: CardDef, hp: number = def.hp, attack: number = def
   const bg = `style="background:${archetypeBackground(def)}"`;
   const rank = def.rank ? ` rank-${def.rank}` : "";
   const has = text.html ? " has-text" : "";
-  const kindWord = word(kind.label, TYPE_HELP[kind.label] ?? "");
+  const kindSign = sign(kind.icon, kind.label);
   if (def.kind === "spell" || def.kind === "building") {
     const isBuilding = def.kind === "building";
     return `<div class="card kind-${def.kind}${rank}${has}" ${bg}>
       <div class="cost">${def.cost}</div>${tierBadge(def)}
       <div class="name${nameSize(def.name)}">${def.name}</div>
       <div class="art">${kind.art}</div>
-      <div class="pers"><span class="ktype">${kind.icon}${kindWord}</span></div>
+      <div class="pers"><span class="ktype">${kindSign}</span></div>
       <div class="text${text.size}">${text.html}</div>
       <div class="stats solo">${isBuilding ? `<span class="hp">♥ ${hp}</span>` : `<span>${def.spell?.target ? "🎯 cible" : "🌀 libre"}</span>`}</div>
     </div>`;
@@ -98,7 +122,7 @@ export function cardHtml(def: CardDef, hp: number = def.hp, attack: number = def
     <div class="cost">${def.cost}</div>${tierBadge(def)}
     <div class="name${nameSize(def.name)}">${def.name}</div>
     <div class="art">${p.icon}</div>
-    <div class="pers"><span class="ktype">${kind.icon}${kindWord}</span><span class="pchip">${p.icon}${word(p.label, `${p.label} : ${p.help}`)}</span></div>
+    <div class="pers"><span class="ktype">${kindSign}</span><span class="pchip">${p.icon}${word(p.label, `${p.label} : ${p.help}`)}</span></div>
     <div class="text${text.size}">${text.html}</div>
     <div class="stats"><span class="atk${buffedAtk}">⚔ ${attack}</span><span class="hp${damaged}${buffedHp}">♥ ${hp}</span></div>
   </div>`;

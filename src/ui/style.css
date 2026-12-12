@@ -355,18 +355,13 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   grid-template-rows: 14cqw 46cqw 11cqw minmax(0, 1fr) 14cqw; }
 .card.kind-spell, .card.kind-building { border-color: rgba(0,0,0,.65); }
 .card .name, .card .art, .card .pers, .card .text, .card .stats { background: rgba(8,6,16,.62); border: 1px solid rgba(255,255,255,.3); border-radius: 2cqw; min-height: 0; }
-.card .name { color: #fff; font-weight: 700; font-size: 9.5cqw; line-height: 1.1; padding: 0 12cqw 0 19cqw; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+.card .name { color: #fff; font-weight: 700; font-size: 9.5cqw; line-height: 1.1; padding: 0 3cqw 0 17.5cqw; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
 .card:not(.has-text) .text { display: block; } /* an empty text block keeps its place */
-.card .name.n-s { font-size: 8cqw; }
-.card .name.n-xs { font-size: 6.8cqw; }
-.card .name.n-xxs { font-size: 6cqw; white-space: normal; }
 .card .art { background: rgba(0,0,0,.3); font-size: 22cqw; overflow: hidden; display: grid; place-items: center; }
 .card .pers { display: flex; justify-content: space-between; align-items: center; gap: 2cqw; padding: 0 2.5cqw; font-size: 7.2cqw; color: #eee; }
 .card .ktype, .card .pchip { display: inline-flex; align-items: center; gap: 1.5cqw; white-space: nowrap; }
 .card .rankic { width: 7cqw; height: auto; color: #ffd24a; flex: none; }
 .card .text { background: rgba(8,6,16,.74); padding: 1.6cqw 2.4cqw; text-align: left; font-size: 7.4cqw; line-height: 1.22; color: #f4f0ff; overflow: hidden; }
-.card .text.t-s { font-size: 6.6cqw; }
-.card .text.t-xs { font-size: 5.8cqw; }
 .card .kwline { margin-bottom: .6cqw; }
 .card .fx { margin-top: .4cqw; }
 /* The words with a tooltip: bold and coloured, so they are recognised (docs/design/41). */
@@ -374,10 +369,15 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .card .kw + .kw { margin-left: 1.4cqw; }
 .card .stats { background: rgba(8,6,16,.74); padding: 0 4cqw; font-size: 10.5cqw; font-weight: 700; align-items: center; }
 .card .stats.solo { justify-content: center; }
-.card .cost { width: 17cqw; height: 17cqw; font-size: 10.5cqw; border: 1.5px solid rgba(255,255,255,.7); box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+.card .cost { top: 2.5cqw; left: 3cqw; width: 14.5cqw; height: 14.5cqw; font-size: 9.5cqw; border: 1.5px solid rgba(255,255,255,.7); box-shadow: 0 1px 4px rgba(0,0,0,.5); }
 #tip { position: fixed; z-index: 100; display: none; max-width: 260px; background: #0e0b1a; color: #f4f0ff; border: 1px solid #ffd966; border-radius: 6px; padding: 6px 9px; font-size: .8rem; line-height: 1.3; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.6); }
 @container (max-width: 108px) {
   .card { grid-template-rows: 14cqw minmax(0, 1fr) 11cqw 14cqw; }
   .card .text { display: none; }
   .card .pers .kw { display: none; }
 }
+
+/* Rarity gem: small, under the energy cost. */
+.card .tier { top: 19cqw; left: 6cqw; right: auto; width: 8.5cqw; height: 8.5cqw; font-size: 5cqw; }
+.card .sign { display: inline-flex; align-items: center; font-size: 9cqw; cursor: help; }
+.card .sign .rankic { width: 8cqw; }
