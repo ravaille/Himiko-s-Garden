@@ -32,10 +32,17 @@ function ready(): AudioContext | null {
   return ac;
 }
 
+/** While someone talks the music steps back (ducking), so the voices carry. */
+let ducked = false;
+export function duckMusic(on: boolean): void {
+  ducked = on;
+  applyVolumes();
+}
+
 function applyVolumes(): void {
   if (!ac || !master || !musicBus || !sfxBus) return;
   master.gain.setTargetAtTime((options.volume / 100) * 0.5, ac.currentTime, 0.05);
-  musicBus.gain.setTargetAtTime(options.music ? 0.5 : 0, ac.currentTime, 0.2);
+  musicBus.gain.setTargetAtTime(options.music ? (ducked ? 0.18 : 0.5) : 0, ac.currentTime, ducked ? 0.08 : 0.5);
   sfxBus.gain.setTargetAtTime(options.sfx ? 1 : 0, ac.currentTime, 0.05);
 }
 onOptionsChange(applyVolumes);
@@ -92,7 +99,7 @@ export function voiceTick(tone: string, pitch: number, strong: boolean, code: nu
   const step = [0, 2, 4, 7, 9, 12][code % 6];
   const f = (base: number) => base * pitch * Math.pow(2, step / 12);
   if (strong || tone === "angry") {
-    const g = (strong ? 0.2 : 0.11) * vol;
+    const g = (strong ? 0.34 : 0.2) * vol;
     noise ??= (() => {
       const b = ac!.createBuffer(1, Math.floor(ac!.sampleRate * 0.12), ac!.sampleRate);
       const d = b.getChannelData(0);
@@ -115,10 +122,10 @@ export function voiceTick(tone: string, pitch: number, strong: boolean, code: nu
     return;
   }
   switch (tone) {
-    case "cheer": tonePublic(f(430), t, 0.045, "square", 0.05 * vol); break;
-    case "nervous": tonePublic(f(720) * (0.9 + Math.random() * 0.2), t, 0.03, "square", 0.04 * vol); break;
-    case "solemn": tonePublic(f(150), t, 0.1, "sine", 0.11 * vol); break;
-    default: tonePublic(f(270), t, 0.055, "triangle", 0.09 * vol);
+    case "cheer": tonePublic(f(430), t, 0.05, "square", 0.11 * vol); break;
+    case "nervous": tonePublic(f(720) * (0.9 + Math.random() * 0.2), t, 0.03, "square", 0.09 * vol); break;
+    case "solemn": tonePublic(f(150), t, 0.1, "sine", 0.24 * vol); break;
+    default: tonePublic(f(270), t, 0.06, "triangle", 0.2 * vol);
   }
 }
 function tonePublic(freq: number, at: number, dur: number, type: OscillatorType, gain: number, slideTo?: number): void {

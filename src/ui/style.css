@@ -480,3 +480,5 @@ button.tnode:disabled { opacity: .55; cursor: default; }
 .bubble.thought .tail::before { width: 16px; height: 16px; top: 6px; left: 0; }
 .bubble.thought .tail::after { width: 9px; height: 9px; top: 26px; left: -8px; }
 .bubble.thought.below .tail::before { top: auto; bottom: 6px; } .bubble.thought.below .tail::after { top: auto; bottom: 26px; }
+
+.cine-text p.vt { font-family: "Courier New", ui-monospace, monospace; font-weight: 700; letter-spacing: .04em; }

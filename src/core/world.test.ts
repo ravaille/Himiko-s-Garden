@@ -80,11 +80,18 @@ describe("the placeholder world", () => {
     expect(validateMaps(bad, { map: "a", x: 0, y: 0, dir: "down", defeated: [] }).length).toBeGreaterThanOrEqual(2);
   });
   it("can walk from the hamlet to route 1 and back", () => {
-    const s: WorldState = { ...START, defeated: [], flags: { olgaDone: true } };
+    const s: WorldState = { ...START, defeated: [], flags: { olgaDone: true, momGift: true } };
     for (let i = 0; i < 14; i++) move(MAPS, s, "right");
     expect(s.map).toBe("route1");
     for (let i = 0; i < 3; i++) move(MAPS, s, "left");
     expect(s.map).toBe("hamlet");
+  });
+  it("the avenue stays closed after helping Olga, until the mother has paid", () => {
+    const s: WorldState = { ...START, defeated: [], flags: { olgaDone: true } };
+    let blocked: string[] | undefined;
+    for (let i = 0; i < 14; i++) blocked = move(MAPS, s, "right").blocked ?? blocked;
+    expect(s.map).toBe("hamlet");
+    expect(blocked?.[0]).toContain("Maman");
   });
   it("the player refuses to leave the neighbourhood before having helped Olga", () => {
     const s: WorldState = { ...START, defeated: [], flags: {} };

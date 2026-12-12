@@ -1,5 +1,5 @@
 import { H_EURO } from "./currency";
-import { voiceTick } from "./audio";
+import { duckMusic, voiceTick } from "./audio";
 
 /**
  * Living dialogue text (Romain's references: Katana Zero). Letters appear one by one at a rhythm and with a sound that carry the tone
@@ -128,10 +128,12 @@ export function typeInto(el: HTMLElement, raw: string, voice: Voice, onDone?: ()
   let i = 0;
   let timer = 0;
   let finished = false;
+  if (!voice.silent && !instant) duckMusic(true);
   const finish = (): void => {
     if (finished) return;
     finished = true;
     window.clearTimeout(timer);
+    duckMusic(false);
     onDone?.();
   };
   const step = (): void => {
@@ -168,6 +170,7 @@ export function typeInto(el: HTMLElement, raw: string, voice: Voice, onDone?: ()
     stop() {
       finished = true;
       window.clearTimeout(timer);
+      duckMusic(false);
     },
   };
 }

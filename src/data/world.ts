@@ -16,7 +16,9 @@ import { CHAMPION_DECKS } from "./league";
 import { border, grid, house, npc, put, rect, rows, street } from "./mapkit";
 
 // What the player thinks when trying to leave the neighbourhood before helping Olga (DRAFT, to be rewritten by Romain).
-const BLOCKED = ["Si je n'aide pas le vieux crouton, ma mère va me buter…", "Je préfère la vie. Direction la maison au bout du chemin."];
+const BLOCKED = ["(Si je n'aide pas le vieux crouton, ma mère va me buter…)", "(Je préfère la vie. Direction la maison au bout du chemin.)"];
+/** Once Olga is helped, the avenue (and its duelists) stays closed until the mother has paid. */
+const BLOCKED_MOM = ["(Maman m'attend sûrement : je ferais mieux de rentrer d'abord.)"];
 
 // ------------------------------------------------------------------ the neighbourhood (a modern town)
 function hamlet(): WorldMap {
@@ -40,6 +42,7 @@ function hamlet(): WorldMap {
   for (const y of [5, 6, 7, 8]) put(g, 0, y, "T"); // the street ends in the trees on the west side
   const warps: Warp[] = [
     ...[5, 6, 7, 8].map((y) => ({ x: 23, y, to: "route1", tx: 1, ty: y, dir: "right" as Dir, needs: "olgaDone", blocked: BLOCKED })),
+    ...[5, 6, 7, 8].map((y) => ({ x: 23, y, to: "route1", tx: 1, ty: y, dir: "right" as Dir, needs: "momGift", blocked: BLOCKED_MOM })),
     { x: 4, y: 4, to: "home", tx: 5, ty: 6, dir: "up" },
     { x: 15, y: 4, to: "shop", tx: 4, ty: 5, dir: "up" },
     { x: 19, y: 11, to: "olga", tx: 4, ty: 6, dir: "up" },

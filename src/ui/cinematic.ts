@@ -8,6 +8,8 @@
 const W = 384;
 const H = 216;
 
+import { typeInto, voiceOf, type Typing, type Voice } from "./dialogfx";
+
 type Scene = "legend" | "arena" | "tv" | "room";
 type Who = "narrator" | "commentator" | "Maman";
 interface Beat {
@@ -19,12 +21,12 @@ interface Beat {
 }
 
 export const BEATS: Beat[] = [
-  { scene: "legend", who: "narrator", text: "Une légende dit que la princesse Himiko affrontait les Démons pour sauver le monde." },
-  { scene: "legend", who: "narrator", text: "La légende a donné un jeu de cartes, que le monde entier a adopté." },
-  { scene: "arena", who: "narrator", text: "Aujourd'hui, chaque année, les meilleurs joueurs se retrouvent pour un seul titre." },
-  { scene: "arena", who: "commentator", text: "ET C'EST AGLOOOOM ! POUR SON 3E TITRE !" },
-  { scene: "tv", who: "commentator", text: "Dix titres dans une longue carrière… et le seul à en avoir trois consécutifs…" },
-  { scene: "tv", who: "commentator", text: "Du jamais vu !" },
+  { scene: "legend", who: "narrator", text: "<solemn>Une légende dit que la princesse {y|Himiko} affrontait les {r|Démons} pour sauver le monde." },
+  { scene: "legend", who: "narrator", text: "<solemn>La légende a donné un jeu de cartes, que le monde entier a adopté." },
+  { scene: "arena", who: "narrator", text: "<calm>Aujourd'hui, chaque année, les meilleurs joueurs se retrouvent pour un seul {y|titre}." },
+  { scene: "arena", who: "commentator", text: "<cheer>ET C'EST {!|AGLOOOOM} ! POUR SON {!|3E} TITRE !" },
+  { scene: "tv", who: "commentator", text: "<calm>Dix titres dans une longue carrière… et le seul à en avoir {y|trois consécutifs}…" },
+  { scene: "tv", who: "commentator", text: "<cheer>{!|Du jamais vu} !" },
   { scene: "room", who: "Maman", text: "Hé ! Justement, je voulais te voir." },
   { scene: "room", who: "Maman", text: "Tu as sûrement remarqué le nouveau voisin ? Le vieil homme qui vient de s'installer dans la maison au bout du chemin." },
   { scene: "room", who: "Maman", text: "Il a l'air d'avoir pas mal de difficultés à s'installer. Il y a encore des cartons partout et quelques meubles à déplacer." },
@@ -40,7 +42,6 @@ export const BEATS: Beat[] = [
 ];
 
 const ZOOM_MS = 2600;
-const TYPE_MS = 30;
 
 // ------------------------------------------------------------------ pixel toolkit
 type C = CanvasRenderingContext2D;
@@ -430,12 +431,17 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
   let choosing: Beat["choice"] | null = null;
   let afterReply = false;
   let ending = 0;
+  /** The living text of the current line (letters typed one by one, tone by tone). */
+  let typing: Typing | null = null;
+  let started = false;
 
-  const typedAll = (now: number) => now - beatStart >= text.length * TYPE_MS;
+  const typedAll = () => started && !!typing && typing.done();
+  const voiceFor = (w: Who): Voice => (w === "narrator" ? { tone: "solemn", pitch: 0.8 } : w === "commentator" ? { tone: "cheer", pitch: 1.15 } : voiceOf(w));
 
   const finish = () => {
     if (finished) return;
     finished = true;
+    typing?.stop();
     cancelAnimationFrame(raf);
     window.removeEventListener("keydown", onKey, true);
     done();
@@ -452,6 +458,8 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
     text = b.text;
     speaker = b.who;
     beatStart = fromZoomWait(now) ? now + ZOOM_MS : now;
+    typing?.stop();
+    started = false;
   }
   /** The first line of the room waits for the camera to finish pulling back. */
   const fromZoomWait = (now: number) => scene === "room" && zoomStart === now;
@@ -459,8 +467,8 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
   function next(now: number): void {
     if (choosing || ending) return;
     if (now < beatStart) return; // the camera is still moving
-    if (!typedAll(now)) {
-      beatStart = now - text.length * TYPE_MS - 1; // first press completes the line
+    if (!typedAll()) {
+      typing?.skip(); // first press completes the line
       return;
     }
     if (afterReply) {
@@ -504,6 +512,8 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
     if (reply) {
       text = reply[0];
       beatStart = performance.now();
+      typing?.stop();
+      started = false;
       afterReply = true;
     } else ending = performance.now();
   });
@@ -513,12 +523,14 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
     if (finished) return;
     if (!beatStart) beatStart = sceneStart = now;
     const zooming = zoomStart > 0 && now - zoomStart < ZOOM_MS;
-    const typed = Math.max(0, Math.min(text.length, Math.floor((now - beatStart) / TYPE_MS)));
+    if (!started && now >= beatStart && !zooming) {
+      started = true;
+      typing = typeInto(line, text, voiceFor(speaker));
+    }
     who.textContent = speaker === "narrator" ? "" : speaker === "commentator" ? "COMMENTATEUR" : speaker.toUpperCase();
     box_.classList.toggle("shout", speaker === "commentator");
     box_.style.display = zooming ? "none" : "";
-    line.textContent = text.slice(0, typed);
-    arrow.style.visibility = typed >= text.length && !choosing && !ending ? "visible" : "hidden";
+    arrow.style.visibility = typedAll() && !choosing && !ending ? "visible" : "hidden";
     if (ending) {
       fade.style.opacity = String(Math.min(1, (now - ending) / 700));
       if (now - ending > 800) return finish();

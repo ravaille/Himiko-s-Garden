@@ -29,6 +29,7 @@ Dedans : `#` mur · `w` fenêtre · `d` porte · `f` parquet · `k` carrelage ·
 - Maison : un seul salon cohérent (canapé, télé, PC, étagères, tapis, plante) ; le lit devient un **futon roulé** ; plus de frigo ni de cuisine (une maison à plusieurs pièces viendra peut-être).
 - Boutique : enseigne **SHOP** en lettres sur la façade, et **cartes à jouer** visibles dans les vitrines.
 - Tant que le joueur n'a pas aidé Olga, **il refuse de quitter le quartier** (« Si je n'aide pas le vieux crouton, ma mère va me buter… Je préfère la vie. »), via `needs`/`blocked` sur les sorties (`core/world.ts`).
+- **Après Olga, l'avenue (et ses duellistes) reste fermée jusqu'à la récompense de la mère** (Romain, 2026-12-12) : « Maman m'attend sûrement : je ferais mieux de rentrer d'abord. » Ce sont des pensées du joueur (texte entre parenthèses = nuage). Aucun texte d'Olga n'envoie vers les duellistes : c'est la mère puis la pensée du joueur qui ouvrent la suite.
 - Après un duel perdu contre Olga, le joueur **pense** : « Ce vieux crouton m'a donné les cartes qu'il ne voulait plus… Un jour, je lui montrerai. » ; la maman de la cinématique demande d'aider le voisin **demain matin**.
 - Le vendeur dit que la boutique ouvre bientôt et envoie le joueur à la **borne à boosters** (pas encore fonctionnelle : « bientôt disponible »).
 
