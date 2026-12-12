@@ -1,4 +1,5 @@
 import { H_EURO } from "./currency";
+import { syllables } from "../core/syllables";
 import { CHAMPIONS, CITIES } from "../data/league";
 import { championColor, textColor } from "../data/colors";
 import { duckMusic, voiceTick } from "./audio";
@@ -198,6 +199,22 @@ export function typeInto(el: HTMLElement, raw: string, voice: Voice, onDone?: ()
     if (tok.em && tok.tone === "cheer") word.classList.add("drop");
     word.appendChild(span);
     letters.push({ span, tok });
+  }
+  // a swinging word moves syllable by syllable, each one on its own (own phase and own amplitude)
+  const waveWords = new Map<HTMLElement, { span: HTMLElement; tok: Tok }[]>();
+  for (const l of letters) if (l.tok.wave) waveWords.set(l.span.parentElement!, [...(waveWords.get(l.span.parentElement!) ?? []), l]);
+  for (const group of waveWords.values()) {
+    const text = group.map((l) => l.tok.ch).join("");
+    let at = 0;
+    for (const len of syllables(text)) {
+      const phase = Math.random().toFixed(2);
+      const amp = (0.8 + Math.random() * 0.9).toFixed(2);
+      for (const l of group.slice(at, at + len)) {
+        l.span.style.setProperty("--sp", phase);
+        l.span.style.setProperty("--sa", amp);
+      }
+      at += len;
+    }
   }
   let i = 0;
   let lastWord: HTMLElement | null = null;

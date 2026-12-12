@@ -693,7 +693,14 @@ function clearPreview(): void {
 /** Hovering an empty slot with a card selected shows who it would attack. */
 function onHover(e: MouseEvent): void {
   if (screen === "duel") previewFromTarget(e.target as HTMLElement);
-  if (screen === "deck") deckbuilderSeen(e.target as HTMLElement);
+  if (screen === "deck") {
+    deckbuilderSeen(e.target as HTMLElement);
+    // the cards of the deck (right panel) are listed small: hovering one shows it large, to help choose what to remove
+    const row = (e.target as HTMLElement).closest<HTMLElement>(".decklist [data-remove]");
+    const def = row && currentDeck().find((c) => c.id === row.dataset.remove);
+    if (row && def) placePreview(cardHtml(def), row, "side");
+    else hidePreview();
+  }
   clearPreview();
   if (selected === null || busy || game.current !== HUMAN || game.winner !== null) return;
   const slotEl = (e.target as HTMLElement).closest<HTMLElement>('.slot[data-side="0"]');

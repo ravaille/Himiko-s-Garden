@@ -499,8 +499,8 @@ button.tnode:disabled { opacity: .55; cursor: default; }
 
 /* {~|text}: letters that swing slowly up and down, like a wave */
 /* the delay is negative: every letter is already swinging (out of phase) as soon as it appears, whatever its place in the line */
-.vt .ch.wave.on { animation: chpop .15s ease-out, wave 1.1s ease-in-out infinite calc(.15s - var(--i) * 70ms); }
-@keyframes wave { 0%, 100% { transform: translateY(-2.5px); } 50% { transform: translateY(3px); } }
+.vt .ch.wave.on { animation: chpop .15s ease-out, wave .95s ease-in-out infinite calc(.15s - var(--sp, 0) * .95s); }
+@keyframes wave { 0%, 100% { transform: translateY(calc(var(--sa, 1) * -3px)); } 50% { transform: translateY(calc(var(--sa, 1) * 3.5px)); } }
 
 /* highlighted names and coloured words: heavier, with a soft glow of their own colour */
 .vt .ch.hl { font-weight: 900; text-shadow: 0 0 5px currentColor, 0 0 1px currentColor; }
