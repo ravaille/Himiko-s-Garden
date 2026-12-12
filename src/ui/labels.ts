@@ -278,6 +278,6 @@ export const PERSONALITY: Record<Personality, { icon: string; label: string; hel
   defensive: { icon: "🏯", label: "Défensif", help: "N'attaque que s'il est sûr de tuer sa cible." },
   passive: { icon: "🍃", label: "Passif", help: "N'attaque pas." },
   finisher: { icon: "🎯", label: "Achèveur", help: "Vise en priorité l'ennemi qu'il peut tuer d'un coup, sinon agit comme un Brave." },
-  finisherKing: { icon: "🎯", label: "Achèveur-assassin", help: "Vise en priorité l'ennemi qu'il peut tuer d'un coup, sinon le Roi adverse." },
+  finisherKing: { icon: "🏹", label: "Achèveur-assassin", help: "Vise en priorité l'ennemi qu'il peut tuer d'un coup, sinon le Roi adverse." },
   demolisher: { icon: "🔨", label: "Démolisseur", help: "Détruit les bâtiments ennemis (sur case vide, sinon la carte dessus). Sans bâtiment : riposte seulement." },
 };
