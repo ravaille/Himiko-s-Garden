@@ -540,7 +540,21 @@ function render(): void {
     }
     sfx(game.winner === HUMAN ? "win" : "lose");
     defeatNote = "";
-    if (currentTrainer && (currentTrainer === "olga" || CHAMPION_DECKS[currentTrainer] || currentTrainer.startsWith("tourn:"))) sceneDuelResult(game.winner === HUMAN); // scripted duel: the scene goes on (and handles the defeat)
+    if (currentTrainer && (currentTrainer === "olga" || CHAMPION_DECKS[currentTrainer] || currentTrainer.startsWith("tourn:"))) {
+      sceneDuelResult(game.winner === HUMAN); // scripted duel: the scene goes on (and handles the defeat)
+      if (game.winner !== HUMAN) {
+        // After a lost story duel (Olga, champions, tournaments) the game goes straight back to the world.
+        const duel = game;
+        window.setTimeout(() => {
+          if (game === duel && screen !== "world") {
+            screen = "world";
+            menuOpen = false;
+            modal = null;
+            render();
+          }
+        }, 2200);
+      }
+    }
     else if (game.winner === HUMAN && currentTrainer) defeatNote = markDefeated(currentTrainer) ?? "";
     else if (game.winner !== HUMAN && currentTrainer) {
       const lostMoney = Math.ceil(story.money * 0.15);
@@ -579,7 +593,7 @@ function render(): void {
         <div class="pilecard back">📚</div><span>Pioche · ${me.deck.length}</span></div>
     </div>
     ${modal ? modalHtml() : ""}
-    ${over ? `<div class="overlay"><div><h2>${result}</h2>${currentTrainer ? `<p class="muted">${game.winner === HUMAN ? "Tu as battu ce dresseur." : "Tu peux le défier de nouveau."}${defeatNote ? `<br>${defeatNote}` : ""}</p>` : ""}<button data-act="menu-world" class="primary">🗺️ Retour au monde</button> ${currentTrainer ? "" : '<button data-act="again">Rejouer</button> '}<button data-act="menu-deck">🃏 Deck-building</button></div></div>` : ""}
+    ${over ? `<div class="overlay"><div><h2>${result}</h2>${currentTrainer ? `<p class="muted">${game.winner === HUMAN ? "Tu as battu ce dresseur." : "Tu peux le défier de nouveau."}${defeatNote ? `<br>${defeatNote}` : ""}</p>` : ""}<button data-act="menu-world" class="primary">🗺️ Retour au monde</button> ${currentTrainer ? "" : '<button data-act="again">Rejouer</button>'}</div></div>` : ""}
     ${menuHtml()}`;
   applyTutoLight();
   drawPreviewArrows();
