@@ -162,17 +162,23 @@ export function typeInto(el: HTMLElement, raw: string, voice: Voice, onDone?: ()
     const tone = tok.tone;
     const c = tok.ch;
     const punct = /[.,!?…:;]/.test(c);
-    if (!voice.silent && !punct && !tok.html) voiceTick(tone, voice.pitch, !!tok.em, c.charCodeAt(0), voice.gain ?? 1, wordStart);
+    const lettersInWordNow = wordEl.children.length;
+    const wordEndNow = !letters[i] || letters[i].span.parentElement !== wordEl;
+    if (!voice.silent && !punct && !tok.html) voiceTick(tone, voice.pitch, !!tok.em, c.charCodeAt(0), voice.gain ?? 1, wordStart, !!tok.em && wordEndNow && lettersInWordNow >= 8);
     else if (!voice.silent && tok.em && punct) voiceTick(tone, voice.pitch, true, 0, voice.gain ?? 1, false);
     // an insisted word is slowed down so it lands (hype: twice as slow, stretched letters drawn out, a beat after the word)
     let ms = BASE_MS[tone];
     if (tok.em) {
       // the words that matter are clearly slower than the rest (the rest of a hype line is quick)
-      ms = Math.max(ms * 3, tone === "cheer" ? 105 : 85);
+      ms = Math.max(ms * 3, tone === "cheer" ? 92 : 80);
+      if (wordEl.children.length <= 3) ms *= 0.75; // short words ("du", "vu") must not drag
       if (prevCh === c) ms *= 1.45;
+      if (c === "-" || c === "'" || c === "’") ms = BASE_MS[tone]; // a compound (LAI-SHI) is one word: nothing to wait for in the hyphen
     }
     const nxt = letters[i]?.tok;
-    if (tok.em && tone === "cheer" && (!nxt || letters[i].span.parentElement !== span.parentElement)) ms += 220;
+    const lettersInWord = wordEl.children.length;
+    const wordEnds = !nxt || letters[i].span.parentElement !== wordEl;
+    if (tok.em && tone === "cheer" && wordEnds) ms += Math.min(220, lettersInWord * 45); // a short word ("vu") needs a shorter beat than a long one
     prevCh = c;
     ms *= tok.pace;
     ms *= 1 + (Math.random() - 0.5) * (tone === "nervous" ? 0.9 : 0.35);

@@ -140,7 +140,7 @@ function impact(at: number, gain: number, pitch: number): void {
  * Anger is heard by word: a hard TCH when each word starts. Hype (cheer): light bips, and an insisted word lands with a deep impact.
  * Any other insisted word starts with a TCH. `pitch` below 1 is a deep voice.
  */
-export function voiceTick(tone: string, pitch: number, strong: boolean, code: number, vol = 1, wordStart = false): void {
+export function voiceTick(tone: string, pitch: number, strong: boolean, code: number, vol = 1, wordStart = false, wordEnd = false): void {
   if (options.voiceVolume <= 0 || !ready() || !ac || !voiceBus) return;
   const t = ac.currentTime;
   const step = [0, 2, 4, 7, 9, 12][code % 6];
@@ -150,8 +150,9 @@ export function voiceTick(tone: string, pitch: number, strong: boolean, code: nu
     if (wordStart) tch(t, (strong ? 0.5 : 0.34) * V, pitch);
     return;
   }
+  if (strong && wordEnd && tone === "cheer") impact(t + 0.04, 0.4 * V, pitch); // a long word closes with a second, lighter impact
   if (strong && wordStart) {
-    if (tone === "cheer") impact(t + 0.5, 0.55 * V, pitch); // lands with the word (it falls for about half a second)
+    if (tone === "cheer") impact(t + 0.3, 0.55 * V, pitch); // lands with the word (it falls for about 0.3 s)
     else tch(t, 0.4 * V, pitch);
   }
   const q = strong ? 0.6 : 1;
