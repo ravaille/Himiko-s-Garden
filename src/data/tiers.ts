@@ -21,6 +21,8 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "gen-mother-ant": "A", "sm-giant-web": "A", "sm-weaver": "A", "sm-crane-master": "A", "sm-chosen-panda": "A", "sm-hummingbird": "A", "sm-migration": "S", "gen-pied-piper": "S", "sm-sand-worm": "S", "sm-world-tree": "S",
   // Small animals, lot B (generals, lieutenants and colonels of B need an override: their default is C).
   "sm-hollow-oak": "B", "sm-termite-mound": "B", "sm-opossum": "B", "sm-oxpecker": "B", "sm-rescuers": "B", "sm-earthworm": "B", "sm-master-panda": "B", "sm-rat-king": "B", "sm-hive-call": "B", "gen-grove-keeper": "B",
+  // Herbivores, lot C (lieutenant and colonels need an override: their default is C, so only the ones above C are listed here).
+  "he-herd": "C", "he-pasture": "C", "he-cow": "C", "he-camel": "C", "he-scapegoat": "C", "he-rhino": "C", "he-giraffe": "C", "he-hippo": "C", "he-baby-elephant": "C", "he-mammoth": "C", "he-alpha-stag": "C",
   // Predators, lot S.
   "gen-lion-king": "S", "pr-leviathan": "S", "pr-hunger": "S", "pr-winter-bear": "S",
   // Skeletons: cards kept out of the starter deck (a common, weaker version stands in the deck).

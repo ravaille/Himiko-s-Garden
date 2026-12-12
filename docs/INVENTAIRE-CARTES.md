@@ -15,7 +15,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Earth invader | Démons | 94 | 27/28/20/10/9 | 27/14/10/5/4 | 0/14/10/5/5 | 8/25/17/10/9 |
 | Beast and creature | Prédateurs | 55 | 18/14/11/8/4 | 18/7/7/4/2 | 0/7/4/4/2 | 1/10/9/7/4 |
 | Beast and creature | Petits | 55 | 19/14/11/7/4 | 19/9/7/3/3 | 0/5/4/4/1 | 15/12/10/7/4 |
-| Beast and creature | Herbivores | 8 | 5/3/0/0/0 | 5/0/0/0/0 | 0/3/0/0/0 | 2/3/0/0/0 |
+| Beast and creature | Herbivores | 32 | 18/14/0/0/0 | 18/8/0/0/0 | 0/6/0/0/0 | 15/14/0/0/0 |
 | Beast and creature | Bêtes (sans ligne) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | Folklore Folks | Yūrei | 3 | 3/0/0/0/0 | 3/0/0/0/0 | 0/0/0/0/0 | 3/0/0/0/0 |
 | Folklore Folks | Tsukumogami | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
@@ -25,7 +25,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Modern phantasy | Robots | 2 | 1/1/0/0/0 | 1/0/0/0/0 | 0/1/0/0/0 | 1/1/0/0/0 |
 | Modern phantasy | Modern | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
-|  | **Total** | 536 | 189/144/108/58/37 | 189/72/58/29/19 | 0/72/50/29/18 | 83/115/84/54/37 |
+|  | **Total** | 560 | 202/155/108/58/37 | 202/80/58/29/19 | 0/75/50/29/18 | 96/126/84/54/37 |
 
 ## Samouraïs : liste exhaustive (84 cartes)
 
@@ -418,3 +418,40 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Sauriso, chef de meute | créature | 5 | 30/80 | Général | B | Passif : tous les alliés [small] : +2 par carte alliée [small] ⚔. | MIKE |
 | Le Joueur de flûte | créature | 6 | 60/150 | Général | S | Depuis le deck · Passif : les effets « À la pose » des cartes [rat] s'activent 2 fois. | **hors decks** |
 | Ver des sables | créature | 6 | 45/125 |  | S |  | **hors decks** |
+
+## Herbivores : liste exhaustive (32 cartes)
+
+| Carte | Type | Coût | ATQ/PV | Grade | Tier | Effet | Decks |
+|---|---|---|---|---|---|---|---|
+| Agneau | créature | 0 | 4/6 |  | D |  | **hors decks** |
+| Faon | créature | 0 | 5/5 |  | D |  | **hors decks** |
+| Bouc émissaire | créature | 1 | 6/16 |  | C | À sa mort : tous les alliés [herbivore] : +5⚔. | **hors decks** |
+| Chevreau têtu | créature | 1 | 12/8 |  | D |  | **hors decks** |
+| Cochon d'Inde | créature | 1 | 6/6 |  | D | À la pose : invoque Cochonnet. | **hors decks** |
+| Koala | créature | 1 | 5/12 |  | D |  | **hors decks** |
+| Lapereau | créature | 1 | 6/5 |  | D | À la pose : tous les alliés [beast] : 0⚔ +3♥. | dépt:Le Grand méchant loup |
+| Marmotte | créature | 1 | 4/15 |  | D |  | **hors decks** |
+| Mouton | créature | 1 | 7/13 |  | D |  | **hors decks** |
+| Antilope | créature | 2 | 25/11 |  | D |  | **hors decks** |
+| Biche | créature | 2 | 13/19 |  | D | À la pose : pioche 1. | **hors decks** |
+| Chèvre des montagnes | créature | 2 | 20/18 |  | D |  | **hors decks** |
+| Jeune pousse | créature | 2 | 12/14 |  | D | Début de tour : elle-même : +5⚔ +5♥. | **hors decks** |
+| Lama | créature | 2 | 14/18 |  | D | À la pose : 10 dégâts à l'ennemi en face. | **hors decks** |
+| Lapine mère | créature | 2 | 7/8 |  | D | Début de tour (tous les 2 tours) : invoque Lapereau. | dépt:Le Grand méchant loup |
+| Prairie | bâtiment | 2 | 0/30 |  | C | Début de tour : soigne tous les alliés de 10, tous les alliés [herbivore] : +5♥. | **hors decks** |
+| Ruée | sort | 2 | - |  | D | Cible : un allié. la cible : +4⚔, attaque une seconde fois. | XELA |
+| Vache laitière | créature | 2 | 14/24 |  | C | Début de tour : ajoute Lait à ta main. | **hors decks** |
+| Zèbre | créature | 2 | 16/20 |  | D |  | **hors decks** |
+| Bison | créature | 3 | 30/28 |  | D |  | **hors decks** |
+| Chameau | créature | 3 | 18/36 |  | C | Début de tour : pioche 1. | **hors decks** |
+| Compagnon fidèle | créature | 3 | 30/30 |  | D |  | **hors decks** |
+| Cyclope | créature | 3 | 27/21 | Lieutenant | C | Quand un ennemi est posé en face (même pendant son tour) : attaque l'ennemi en face. | **hors decks** |
+| Éléphanteau | créature | 3 | 9/40 | Lieutenant | C | Début de tour : elle-même : +8♥. Passif : elle-même frappent 1 par carte alliée coût ≤ 2 (autres) fois de plus. | **hors decks** |
+| Girafe | créature | 3 | 20/40 |  | C | Passif : tu choisis la cible de tous les alliés [herbivore]. | **hors decks** |
+| Hippopotame | créature | 3 | 24/48 |  | C | Quand elle est attaquée : 12 dégâts à l'attaquant. | **hors decks** |
+| Lapin crétin | créature | 3 | 8/19 | Colonel | C | Début de tour (tous les 2 tours) : se duplique. | **hors decks** |
+| Migration du troupeau | sort | 3 | - |  | C | Se joue n'importe où. invoque 3 Gnou. | **hors decks** |
+| Rhinocéros | créature | 3 | 38/32 |  | C |  | **hors decks** |
+| Triclope | créature | 3 | 9/27 | Lieutenant | C | Quand un allié meurt : elle-même : +2⚔. | **hors decks** |
+| Cerf alpha | créature | 4 | 34/62 | Colonel | C | Passif : tous les alliés [herbivore] : +3 par carte alliée [herbivore] (autres) ⚔. | **hors decks** |
+| Mastodonte laineux | créature | 4 | 12/60 | Colonel | C | Début de tour : elle-même : +10♥. Passif : elle-même frappent 1 par carte alliée coût ≤ 2 (autres) fois de plus. Passif : tous les alliés [herbivore] : +10♥. | **hors decks** |

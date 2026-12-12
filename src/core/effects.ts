@@ -378,7 +378,7 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
       return;
     }
     case "heal": {
-      const targets = resolve(state, c, action.to, ev);
+      const targets = resolve(state, c, action.to, ev, false, action.where).filter((r) => r.kind !== "unit" || unitMatches(r.unit, action.where));
       for (const r of targets) {
         const a = action.amount;
         const maxHp = r.kind === "unit" ? r.unit.maxHp : r.kind === "building" ? r.building.maxHp : 0;

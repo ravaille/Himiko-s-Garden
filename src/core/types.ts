@@ -171,7 +171,7 @@ export interface Condition {
 
 export type Action =
   | { kind: "damage"; to: Selector; amount: Amount }
-  | { kind: "heal"; to: Selector; amount: Amount }
+  | { kind: "heal"; to: Selector; where?: CardFilter; amount: Amount }
   /** Permanent stat change (docs: stat changes are permanent by default). */
   | { kind: "buff"; to: Selector; where?: CardFilter; attack?: Amount; hp?: Amount }
   /** Passive effects only: a stat bonus that lives as long as the effect's conditions hold (recomputed continuously). */

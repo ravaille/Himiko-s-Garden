@@ -66,3 +66,4 @@ detail("Ninjas");
 detail("Squelettes");
 detail("Démons");
 detail("Petits");
+detail("Herbivores");
