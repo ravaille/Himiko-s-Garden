@@ -8,6 +8,9 @@ import { TILE } from "./art/tiles";
 import { drawAlert, paintScene, vignette, type Actor } from "./art/scene";
 import { sfx } from "./audio";
 import { H_EURO } from "./currency";
+
+/** Story texts write "H€"; on screen it is the game's own symbol. */
+const euro = (t: string): string => t.split("H€").join(H_EURO);
 import { saveStory, story } from "./storystore";
 
 /**
@@ -299,13 +302,13 @@ function showDialog(): void {
   dialogEl.classList.remove("hidden");
   if (dialog.choice) {
     const c = dialog.choice;
-    dialogEl.innerHTML = `<p>${dialog.lines[0]}</p><div class="opts">${c.out.options
+    dialogEl.innerHTML = `<p>${euro(dialog.lines[0])}</p><div class="opts">${c.out.options
       .map((o, k) => `<button data-opt="${k}" class="${k === c.sel ? "sel" : ""}">${k + 1}. ${o.label}</button>`)
       .join("")}</div>`;
     return;
   }
   const last = dialog.i === dialog.lines.length - 1;
-  dialogEl.innerHTML = `${dialog.speaker ? `<b>${dialog.speaker}</b>` : ""}<p>${dialog.lines[dialog.i]}</p><i>${last && !dialog.then && !dialog.scripted ? "■" : "▶"}</i>`;
+  dialogEl.innerHTML = `${dialog.speaker ? `<b>${dialog.speaker}</b>` : ""}<p>${euro(dialog.lines[dialog.i])}</p><i>${last && !dialog.then && !dialog.scripted ? "■" : "▶"}</i>`;
 }
 
 function advanceDialog(): void {

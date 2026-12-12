@@ -46,11 +46,11 @@ function hamlet(): WorldMap {
   ];
   return {
     id: "hamlet",
-    name: "Quartier (provisoire)",
+    name: "Hameau",
     rows: rows(g),
     warps,
     npcs: [
-      npc("sign-hamlet", "Panneau", 9, 5, "down", "sign", "sign", ["Quartier (nom provisoire).", "Avenue : vers l'est →"]),
+      npc("sign-hamlet", "Panneau", 9, 5, "down", "sign", "sign", ["Hameau.", "Avenue : vers l'est →"]),
       npc("villager", "Habitant", 11, 8, "right", "talk", "villager", ["Bienvenue ! Ce quartier est un décor provisoire.", "Le vrai monde arrivera quand l'histoire sera écrite."]),
       npc("vending", "Distributeur", 21, 8, "up", "vending", "vending", ["Une borne à boosters."]),
       npc("olga-out", "Olga", 20, 12, "left", "script", "olga", [], { script: "olgaOutside", unless: "olgaMet" }),
@@ -63,7 +63,7 @@ function hamlet(): WorldMap {
 function home(): WorldMap {
   return {
     id: "home",
-    name: "Maison (provisoire)",
+    name: "Maison",
     rows: ["##w#####w##", "#bfhhfvffp#", "#fffffffff#", "#fffuuufff#", "#fffuuufff#", "#fffsssfff#", "#fffffffff#", "#####d#####"],
     warps: [{ x: 5, y: 7, to: "hamlet", tx: 4, ty: 5, dir: "down" }],
     npcs: [
@@ -76,10 +76,10 @@ function home(): WorldMap {
 function shop(): WorldMap {
   return {
     id: "shop",
-    name: "Boutique (provisoire)",
+    name: "Boutique",
     rows: ["##w####w##", "#iiiffiii#", "#ffffffff#", "#fxxxxfff#", "#ffffffff#", "#fffffffp#", "####d#####"],
     warps: [{ x: 4, y: 6, to: "hamlet", tx: 15, ty: 5, dir: "down" }],
-    npcs: [npc("shopkeeper", "Vendeur", 6, 3, "left", "shop", "shopkeeper", ["Bienvenue ! Désolé, la boutique n'ouvre que très bientôt.", "En attendant, tu peux essayer notre borne à boosters, dans la rue, à l'est. Elle vend des boosters pour trois séries."])],
+    npcs: [npc("shopkeeper", "Vendeur", 6, 3, "left", "shop", "shopkeeper", ["Bienvenue ! Voici nos cartes.", "Il y a aussi une borne à boosters dans la rue, à l'est : trois séries pour l'instant."])],
   };
 }
 
@@ -122,7 +122,7 @@ function route1(): WorldMap {
   put(g, 13, 6, "O");
   return {
     id: "route1",
-    name: "Avenue (provisoire)",
+    name: "Avenue",
     rows: rows(g),
     warps: [
       ...[0, 1, 2, 3].map((k) => ({ x: 0, y: 5 + k, to: "hamlet", tx: 22, ty: 5 + k, dir: "left" as Dir })),

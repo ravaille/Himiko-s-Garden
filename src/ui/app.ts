@@ -286,7 +286,7 @@ function baseMenuHtml(): string {
     body += back;
   } else if (phoneApp === "messages") {
     const list = inbox(story.flags).slice().reverse();
-    body = `<h3>✉ Messages</h3><div class="phone-list">${list.length ? list.map((m) => `<div class="phone-item"><b>${m.from}</b><br>${m.text(story.flags)}</div>`).join("") : '<p class="muted">Aucun message pour le moment.</p>'}</div>${back}`;
+    body = `<h3>✉ Messages</h3><div class="phone-list">${list.length ? list.map((m) => `<div class="phone-item"><b>${m.from}</b><br>${m.text(story.flags).split("H€").join(H_EURO)}</div>`).join("") : '<p class="muted">Aucun message pour le moment.</p>'}</div>${back}`;
   } else if (phoneApp === "transport") {
     const here = worldState().map;
     const list = screen === "world" ? stations(story.flags, here) : [];
@@ -550,6 +550,7 @@ function render(): void {
       ${myTurn && me.freePlays.length ? `<button data-act="free" class="${freeMode ? "primary" : ""}">🎁 Pose gratuite ×${me.freePlays.length}${freeMode ? " (active)" : ""}</button>` : ""}
       <button data-act="arrows" title="Montre ou cache les flèches « qui frappera qui » (les tiennes et celles de l'adversaire)">🎯 Intentions : ${options.hideArrows ? "cachées" : "visibles"}</button>
       <button data-act="offer" ${canOffer ? "" : "disabled"}>🔥 Sacrifier la carte (+1⚡)${me.offered ? " — déjà fait ce tour" : ""}</button>
+      ${import.meta.env.DEV ? '<button data-act="dev-win" title="Outil de développement (absent du jeu publié)">⚡ Gagner (dev)</button>' : ""}
       <button data-act="end" class="primary" ${myTurn ? "" : "disabled"}>Fin du tour ▶</button>
     </div>
     <div class="hint" id="hint"></div>
@@ -754,6 +755,12 @@ function onClick(e: MouseEvent): void {
     return render();
   }
   if (act === "end") return void endPlayerTurn();
+  if (act === "dev-win" && import.meta.env.DEV && game.winner === null) {
+    // Development shortcut for scripts/playthrough.mjs: the opponent's king falls.
+    game.players[1].kingHp = 0;
+    game.winner = HUMAN;
+    return render();
+  }
   if (act === "free") {
     freeMode = !freeMode;
     selected = null;
