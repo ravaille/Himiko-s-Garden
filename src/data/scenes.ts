@@ -12,6 +12,7 @@ const walk = (who: string, ...path: [number, number][]): Step => ({ t: "act", ac
 const face = (who: string, dir: Dir): Step => ({ t: "act", act: { k: "face", who, dir } });
 const wait = (ms: number): Step => ({ t: "act", act: { k: "wait", ms } });
 const toast = (text: string): Step => ({ t: "act", act: { k: "toast", text } });
+const place = (x: number, y: number, dir: Dir): Step => ({ t: "act", act: { k: "place", x, y, dir } });
 
 const olga = (text: string): Step => ({ t: "say", who: "Olga", text });
 const mom = (text: string): Step => ({ t: "say", who: "Maman", text });
@@ -488,11 +489,12 @@ export const SCENES: Record<string, Step[]> = {
     wait(500),
     walk("player", [4, 5], [5, 5], [6, 5]),
     wait(500),
-    { t: "cut" },
-    walk("player", [6, 6], [5, 6], [4, 6]),
+    // the ellipsis: when the screen comes back the boxes are gone and the player is back in place
     { t: "set", flag: "olgaTidy" },
+    place(4, 6, "up"),
+    { t: "cut" },
     olga("Eh bien !<pause> Voilà qui est déjà <cheer>{!|beaucoup}</> mieux."),
-    olga("Merci, jeune homme. Je commençais à me demander si j'allais devoir vivre au milieu de ces cartons jusqu'à la fin de mes jours !"),
+    olga("Merci, ⟨jeune homme|jeune femme⟩. Je commençais à me demander si j'allais devoir vivre au milieu de ces cartons jusqu'à la fin de mes jours !"),
     // Olga fetches the box from the shelves himself
     walk("olga-in", [4, 2], [3, 2], [2, 2]),
     face("olga-in", "up"),

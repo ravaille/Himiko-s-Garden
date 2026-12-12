@@ -9,7 +9,7 @@ import { drawAlert, paintScene, vignette, type Actor } from "./art/scene";
 import { sfx } from "./audio";
 import { H_EURO } from "./currency";
 import { sentencesForBubbles } from "../core/sentences";
-import { NARRATION, THOUGHT, typeInto, voiceOf, type Typing } from "./dialogfx";
+import { NARRATION, THOUGHT, setPlayerSex, typeInto, voiceOf, type Typing } from "./dialogfx";
 
 /** Story texts write "H€"; on screen it is the game's own symbol. */
 const euro = (t: string): string => t.split("H€").join(H_EURO);
@@ -336,6 +336,7 @@ function showBubble(at: { x: number; y: number }, text: string, who: string | un
   bubbleEl.classList.toggle("thought", thought);
   bubbleEl.innerHTML = `${who && !thought ? `<div class="bname">${who}</div>` : ""}<div class="btext"></div><i class="next">${arrow}</i><span class="tail"></span>`;
   bubbleAt = at;
+  setPlayerSex(story.look.sex);
   const voice = thought ? THOUGHT : voiceOf(who);
   typing = typeInto(bubbleEl.querySelector<HTMLElement>(".btext")!, thought ? text.trim().slice(1, -1) : text, voice, undefined, instant);
   placeBubble();
@@ -372,6 +373,7 @@ function showDialog(): void {
   bubbleEl.classList.add("hidden");
   dialogEl.classList.remove("hidden");
   dialogEl.innerHTML = `${dialog.speaker ? `<b>${dialog.speaker}</b>` : ""}<p></p><i>${arrow}</i>`;
+  setPlayerSex(story.look.sex);
   typing = typeInto(dialogEl.querySelector<HTMLElement>("p")!, text, dialog.speaker ? voiceOf(dialog.speaker) : NARRATION);
 }
 
@@ -473,6 +475,12 @@ function runAct(a: Act): void {
   switch (a.k) {
     case "toast":
       showToast(a.text);
+      return stepScript();
+    case "place":
+      state.x = a.x;
+      state.y = a.y;
+      state.dir = a.dir;
+      anim = null;
       return stepScript();
     case "wait":
       window.setTimeout(() => script && stepScript(), a.ms);

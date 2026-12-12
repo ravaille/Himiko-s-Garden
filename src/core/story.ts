@@ -26,7 +26,9 @@ export type Act =
   | { k: "face"; who: string; dir: Dir }
   | { k: "wait"; ms: number }
   /** A short message on the screen (reward, item found); the scene goes on at once. */
-  | { k: "toast"; text: string };
+  | { k: "toast"; text: string }
+  /** The player is put back somewhere at once (used just before a black cut: nobody sees the jump). */
+  | { k: "place"; x: number; y: number; dir: Dir };
 
 export type Step =
   | { t: "say"; who?: string; text: string }

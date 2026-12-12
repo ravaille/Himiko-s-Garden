@@ -22,13 +22,15 @@ export interface Voice {
   pitch: number;
   /** No sound (narration). */
   silent?: boolean;
+  /** The swinging words move syllable by syllable (Olga's signature; the others swing as one block). */
+  syllableWave?: boolean;
   /** Volume multiplier (thoughts are quiet). */
   gain?: number;
 }
 
 /** DRAFT voices of the speakers (to be corrected by Romain). */
 const VOICES: Record<string, Voice> = {
-  Olga: { tone: "calm", pitch: 0.8 },
+  Olga: { tone: "calm", pitch: 0.8, syllableWave: true },
   Maman: { tone: "calm", pitch: 1.2 },
   "Réo": { tone: "cheer", pitch: 1.1 },
   "Full Crate": { tone: "solemn", pitch: 0.7 },
@@ -42,6 +44,12 @@ const VOICES: Record<string, Voice> = {
 export const NARRATION: Voice = { tone: "calm", pitch: 0.6, silent: true };
 /** The hero's thoughts: soft, high little pops. */
 export const THOUGHT: Voice = { tone: "calm", pitch: 1.5, gain: 0.45 };
+/** Sex of the player: "⟨jeune homme|jeune femme⟩" in a line is read as the first or the second form. */
+let playerSex: "m" | "f" = "m";
+export const setPlayerSex = (s: "m" | "f"): void => {
+  playerSex = s;
+};
+const agree = (raw: string): string => raw.replace(/⟨([^|⟩]*)|([^⟩]*)⟩/g, (_m, a: string, b: string) => (playerSex === "f" ? b : a));
 export const voiceOf = (speaker?: string): Voice => (speaker && VOICES[speaker]) || { tone: "calm", pitch: 1 };
 
 const COLORS: Record<string, string> = { r: "#ff3b3b", y: "#ffe24a", g: "#5dff6a", o: "#ff9a3c", c: "#4de3ff", p: "#c05cff" };
@@ -172,7 +180,7 @@ const BASE_MS: Record<Tone, number> = { calm: 34, cheer: 20, angry: 27, nervous:
 
 /** Types `raw` into `el` letter by letter. */
 export function typeInto(el: HTMLElement, raw: string, voice: Voice, onDone?: () => void, instant = false): Typing {
-  const { toks } = parseLine(raw, voice.tone);
+  const { toks } = parseLine(agree(raw), voice.tone);
   el.className = "vt";
   el.textContent = "";
   const letters: { span: HTMLElement; tok: Tok }[] = [];
@@ -203,7 +211,7 @@ export function typeInto(el: HTMLElement, raw: string, voice: Voice, onDone?: ()
   // a swinging word moves syllable by syllable, each one on its own (own phase and own amplitude)
   const waveWords = new Map<HTMLElement, { span: HTMLElement; tok: Tok }[]>();
   for (const l of letters) if (l.tok.wave) waveWords.set(l.span.parentElement!, [...(waveWords.get(l.span.parentElement!) ?? []), l]);
-  for (const group of waveWords.values()) {
+  for (const group of voice.syllableWave ? waveWords.values() : []) {
     const text = group.map((l) => l.tok.ch).join("");
     let at = 0;
     for (const len of syllables(text)) {
