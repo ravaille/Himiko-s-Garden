@@ -199,6 +199,9 @@ function buildHair(st: HairStyle, view: View): Hair {
   else if (back) cap = clip(skull, (_x, y) => y < (st.longTo || st.bob || st.sides >= 24 ? 26 : 24));
   else cap = clip(skull, (x, y) => y < 26 && (x >= (y < 17 ? 12 : 19.5) || y < st.fringe(x + 10)));
 
+  // seen from the side, long locks fall over the ear and the cheek
+  const lock = side && st.sides >= 22 && !st.buzz && !st.mohawk ? clip(ell(mask(), 19.5, 19, 7.5, 12.5), (x, y) => x >= 13 && y < st.sides) : mask();
+
   // ---- on top: buns, spikes, curls, tufts, braid
   if (st.bun) ell(extras, cx + (side ? 4 : 0), 5.5, 4.5, 4);
   if (st.buns2) {
@@ -221,7 +224,7 @@ function buildHair(st: HairStyle, view: View): Hair {
     else if (back) braid(extras, 16, 25, 7);
     else braid(behind, 23, 22, 7);
   }
-  return { behind, top: merge(cap, extras) };
+  return { behind, top: merge(cap, extras, lock) };
 }
 
 const hairFront = (st: HairStyle): Hair => buildHair(st, "front");
@@ -306,11 +309,11 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
     const m = box(mask(), x, 37, 4, 7 - l);
     const pantsEnd = look.bottomStyle === 1 ? 41 : look.bottomStyle === 2 ? 38 : 44 - l;
     if (skinLegs) {
-      paint(fig, m, far ? shade(p.skin, 0.85) : p.skin, 1);
+      paint(fig, m, far ? shade(p.skin, 0.72) : p.skin, 1);
       paint(fig, clip(m, (_x, y) => y >= 41 - l), far ? shade(SOCK, 0.85) : SOCK, 1);
     }
-    paint(fig, clip(m, (_x, y) => y < pantsEnd), far ? shade(p.bottom, 0.82) : p.bottom, 1);
-    paint(fig, box(mask(), shoeX, 44 - l, shoeW, 3), far ? shade(SHOE, 0.85) : SHOE, 1);
+    paint(fig, clip(m, (_x, y) => y < pantsEnd), far ? shade(p.bottom, 0.7) : p.bottom, 1);
+    paint(fig, box(mask(), shoeX, 44 - l, shoeW, 3), far ? shade(SHOE, 0.7) : SHOE, 1);
   };
   if (side) {
     // seen from the side: the legs scissor a few pixels, the foot in front points forward (left), the one behind is lifted
@@ -425,7 +428,10 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
     paint(fig, headShape(15, 10.6), p.skin);
     drawEye(7, hy + 1);
     fig.rect(7, hy - 1, 4, 1, shade(p.hair, 0.7));
-    fig.rect(9, hy + 8, 2, 1, "#b0605a");
+    // a very light nose: two pixels under the eye, just in front of the face
+    fig.set(5, hy + 5, p.skin);
+    fig.set(5, hy + 6, p.skin);
+    fig.set(6, hy + 6, p.skinShade);
   } else {
     paint(fig, headShape(16, 12), p.skin);
     if (!back && !hairSt.tail) {
@@ -468,7 +474,7 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
     paint(fig, shift(bow, 0, 0), c, 1);
     paint(fig, box(mask(), bx - 1, hy - 6.5, 2, 3), shade(c, 0.8), 1);
   }
-  if (side) {
+  if (side && !(hasHair && hairSt.sides >= 22 && !hairSt.buzz && !hairSt.mohawk)) {
     paint(fig, ell(mask(), 17, hy + 3, 1.8, 2.8), p.skin, 1);
     fig.set(17, hy + 3, p.skinShade);
     fig.set(17, hy + 4, p.skinShade);
