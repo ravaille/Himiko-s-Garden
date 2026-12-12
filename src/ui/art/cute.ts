@@ -105,12 +105,12 @@ interface HairStyle {
 }
 
 const HAIR: HairStyle[] = [
-  { fringe: (x) => 14 + (x % 4 === 1 ? 1 : 0), sides: 19, longTo: 0 }, // 0 short
+  { fringe: (x) => 13 + [0, 1, 2, 1][x % 4], sides: 19, longTo: 0 }, // 0 short
   { fringe: (x) => 13 + ((x >> 1) % 2 ? 2 : 0), sides: 18, longTo: 0, spikes: true }, // 1 spiky
-  { fringe: (x) => 15 + (x % 5 === 0 ? 1 : 0), sides: 25, longTo: 28 }, // 2 medium
-  { fringe: (x) => 15 + (x % 5 === 0 ? 1 : 0), sides: 31, longTo: 37 }, // 3 long
-  { fringe: (x) => 14 + (x % 4 === 1 ? 1 : 0), sides: 20, longTo: 0, tail: true }, // 4 ponytail
-  { fringe: (x) => 14 + (x % 4 === 1 ? 1 : 0), sides: 20, longTo: 0, bun: true }, // 5 bun
+  { fringe: (x) => 14 + [0, 1, 2, 1, 0][x % 5], sides: 25, longTo: 28 }, // 2 medium
+  { fringe: (x) => 14 + [0, 1, 2, 1, 0][x % 5], sides: 31, longTo: 37 }, // 3 long
+  { fringe: (x) => 13 + [0, 1, 2, 1][x % 4], sides: 20, longTo: 0, tail: true }, // 4 ponytail
+  { fringe: (x) => 13 + [0, 1, 2, 1][x % 4], sides: 20, longTo: 0, bun: true }, // 5 bun
   { fringe: (x) => 12 + (27 - x) * 0.33, sides: 22, longTo: 0 }, // 6 swoop over the left eye
   { fringe: (x) => 15 + ((x * 5) % 7 < 2 ? 1 : 0), sides: 23, longTo: 0, curly: true }, // 7 curly
 ];
@@ -134,17 +134,13 @@ function hairFront(st: HairStyle): Hair {
   return { behind: back, top: merge(cap, extras) };
 }
 
-/** Thin darker lines inside a hair shape: strands, the whorl at the back of the head, the parting. Each line is [x0, y0, x1, y1]. */
-function strands(fig: Surface, m: Surface, color: string, ls: number[][]): void {
-  const c = shade(color, 0.78);
-  for (const [x0, y0, x1, y1] of ls) {
-    const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
-    for (let i = 0; i <= n; i++) {
-      const x = Math.round(x0 + ((x1 - x0) * i) / n);
-      const y = Math.round(y0 + ((y1 - y0) * i) / n);
-      if (m.opaque(x, y) && m.opaque(x, y - 1) && m.opaque(x, y + 1)) fig.set(x, y, c);
-    }
-  }
+/** A small shine on the hair (a lighter curved stroke on the upper left of the head): what makes it look glossy and rounded. */
+function glint(fig: Surface, m: Surface, x0: number, color: string): void {
+  let r = -1;
+  for (let y = 0; y < H && r < 0; y++) if (m.opaque(x0 + 2, y)) r = y;
+  if (r < 0) return;
+  const c = shade(color, 1.38);
+  for (const [dx, dy] of [[0, 3], [1, 2], [2, 2], [3, 2], [4, 3]]) if (m.opaque(x0 + dx, r + dy)) fig.set(x0 + dx, r + dy, c);
 }
 
 /** The mask moved by (dx, dy). */
@@ -311,14 +307,14 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   if (side) {
     // profile: round head, a small round nose in front, one big eye well inside the face, the ear is drawn after the hair
     paint(fig, ell(mask(), 15, hy, 10, 10), p.skin);
-    paint(fig, ell(mask(), 4.6, hy + 3.4, 1.7, 1.7), p.skin, 1);
+    paint(fig, ell(mask(), 5.4, hy + 3, 1.2, 1.4), p.skin, 1);
     fig.rect(8, hy - 1, 3, 5, EYE);
     fig.rect(8, hy + 2, 3, 2, EYE_LOW);
     fig.set(8, hy - 1, WHITE);
     fig.set(9, hy - 1, "#ffffff90");
     fig.set(10, hy + 3, "#ffffffb0");
     fig.rect(8, hy - 3, 3, 1, shade(p.hair, 0.7));
-    fig.rect(6, hy + 7, 2, 1, "#9a4a46");
+    fig.rect(9, hy + 6, 2, 1, "#9a4a46");
   } else {
     paint(fig, ell(mask(), 16, hy, 11, 10), p.skin);
     if (!back) {
@@ -346,9 +342,7 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   if (hasHair) {
     const top = shift(back ? merge(hairShape.top, hangs) : hairShape.top, 0, bob);
     paint(fig, top, p.hair);
-    const ls = side ? [[9, 6, 15, 21], [12, 5, 18, 22], [15, 5, 21, 22], [18, 6, 23, 20]] : back ? [[16, 7, 16, 25], [16, 7, 10, 24], [16, 7, 22, 24], [16, 7, 6, 19], [16, 7, 26, 19], [16, 7, 12, 11], [16, 7, 20, 11]] : [[10, 5, 9, 13], [16, 4, 15, 12], [22, 5, 23, 13]];
-    if (back && hairSt.longTo) ls.push([11, 26, 10 + sway, hairSt.longTo - 2], [16, 26, 16 + sway, hairSt.longTo - 1], [21, 26, 22 + sway, hairSt.longTo - 2]);
-    strands(fig, top, p.hair, ls);
+    glint(fig, top, side ? 9 : back ? 9 : 9, p.hair);
   }
   if (side) {
     paint(fig, ell(mask(), 17, hy + 3, 1.8, 2.8), p.skin, 1);
@@ -383,7 +377,7 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   }
   if (!back && A.has("mustache")) {
     const c = "#e4e4ea";
-    if (side) paint(fig, box(mask(), 3, hy + 5, 5, 2), c, 1);
+    if (side) paint(fig, box(mask(), 6, hy + 4, 4, 2), c, 1);
     else {
       paint(fig, ell(mask(), 13, hy + 5.5, 3.2, 1.6), c, 1);
       paint(fig, ell(mask(), 19, hy + 5.5, 3.2, 1.6), c, 1);
@@ -391,7 +385,7 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   }
   if (!back && A.has("beard")) {
     const c = "#e4e4ea";
-    if (side) paint(fig, clip(ell(mask(), 9.5, hy + 8, 5.5, 4.5), (_x, y) => y >= hy + 4), c, 1);
+    if (side) paint(fig, clip(ell(mask(), 11, hy + 7, 5, 4), (_x, y) => y >= hy + 4), c, 1);
     else paint(fig, clip(ell(mask(), 16, hy + 7, 8.5, 5.5), (_x, y) => y >= hy + 5), c, 1);
     if (!side) fig.rect(15, hy + 6, 2, 1, "#9a4a46");
   }
