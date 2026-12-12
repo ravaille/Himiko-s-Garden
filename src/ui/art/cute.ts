@@ -190,8 +190,12 @@ function buildHair(st: HairStyle, view: View): Hair {
   else if (st.longTo) clip(ell(behind, side ? 20 : 16, 25, side ? 7.5 : 13, 12), (_x, y) => y >= 16 && y < st.longTo);
   if (st.tail) ell(behind, front ? 27 : back ? 16 : 25, front ? 22 : back ? 31 : 21, front ? 3.5 : back ? 3 : 3.5, front ? 8 : back ? 7 : 8);
   if (st.twin) {
-    if (side) ell(behind, 24, 21, 3.4, 9);
-    else for (const tx of [3, 29]) ell(behind, tx, 23, 2.9, 11);
+    if (side) {
+      // seen from the side the tail hangs from the back of the head, in front of it (the ear stays visible in front of it)
+      ell(extras, 23.5, 22, 3.6, 10);
+      ell(extras, 21.5, 12, 3.2, 3.2);
+      box(extras, 19, 12, 2, 2); // the tie
+    } else for (const tx of [3, 29]) ell(behind, tx, 23, 2.9, 11);
   }
   if (st.sideTail) ell(behind, side ? 24 : back ? 25 : 27, 19, 3.5, 9);
 
@@ -304,7 +308,7 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   // ---- hair that falls behind everything
   // the hair moves with the walk: what hangs (long hair, ponytail) sways, the rest follows the bobbing head
   const sway = frame === 0 ? 0 : side ? frame : frame === 1 ? 1 : -1;
-  const hangs = shift(hairShape.behind, sway, 0);
+  const hangs = shift(hairShape.behind, hairSt.twin ? 0 : sway, 0); // twin tails stay attached to the head
   if (hasHair && !back) paint(fig, hangs, p.hair);
 
   // ---- legs and shoes: thin legs, light socks, small dark shoes
