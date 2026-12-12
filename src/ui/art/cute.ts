@@ -210,7 +210,7 @@ function buildHair(st: HairStyle, view: View): Hair {
     const cy = st.minitwin ? 18.5 : 23;
     if (side) {
       // seen from the side the tail sticks out behind the head, tied high
-      sideTailShape = merge(ell(mask(), 26, cy - 1, st.minitwin ? 2.6 : 3, ry - 1), ell(mask(), 23.5, 12, 3, 3));
+      sideTailShape = ell(mask(), 26, cy, st.minitwin ? 2.6 : 3, ry);
     } else for (const tx of [3, 29]) ell(behind, tx, cy, st.minitwin ? 2.6 : 2.9, ry);
   }
   if (st.sideTail) ell(behind, side ? 24 : back ? 25 : 27, 19, 3.5, 9);
@@ -372,10 +372,11 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
     paint(fig, clip(box(mask(), 12, ty, 8, 9), (x, y) => !(y === ty && (x === 12 || x === 19))), p.top, 1);
     fig.rect(12, ty + 8, 8, 1, shade(p.top, 0.8));
     if (look.bottomStyle === 2) skirt(4);
-    if (hasHair && hangsOverBody) paint(fig, hangs, p.hair);
     const nearX = 14 - swing * 3;
     sleeve(nearX, ty + 1, 7, shade(p.top, 1.06));
     hand(nearX + 1, ty + 8);
+    // long hair lies on the back, in front of the body and the arm, but only behind the shoulder line
+    if (hasHair && hangsOverBody) paint(fig, clip(hangs, (x) => x >= 17), p.hair);
   } else {
     const armL = swing;
     const armR = -swing;
@@ -509,7 +510,15 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   if (hairSt.twin && hasHair) {
     // the hair ties, a pastel pink band where each tail leaves the head
     const tie = pastel(A.get("tie") === true || !A.has("tie") ? "#ff7aa8" : (A.get("tie") as string), 0.05);
-    const rects: number[][] = side ? [[22, hy - 5, 4, 3]] : [[1, hy - 4, 4, 2], [27, hy - 4, 4, 2]];
+    const rects: number[][] = side ? [] : [[1, hy - 4, 4, 2], [27, hy - 4, 4, 2]];
+    if (side) {
+      // a diagonal band around the top of the tail, across the way it leaves the head
+      for (let i = 0; i < 5; i++) {
+        fig.set(23 + i, hy - 3 - i, tie);
+        fig.set(23 + i, hy - 2 - i, tie);
+        fig.set(23 + i, hy - 1 - i, shade(tie, 0.8));
+      }
+    }
     for (const [rx, ry2, rw, rh] of rects) {
       fig.rect(rx, ry2, rw, rh, tie);
       fig.rect(rx, ry2 + rh - 1, rw, 1, shade(tie, 0.8));
