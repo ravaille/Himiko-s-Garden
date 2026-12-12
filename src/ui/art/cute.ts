@@ -171,6 +171,11 @@ function afroBumps(m: Surface, cx: number): void {
   }
 }
 
+/** Side view: where the hair starts, going diagonally from the top of the forehead to the back (short hair stops above the ear). */
+function hairline(st: HairStyle, y: number): number {
+  return st.sides >= 22 ? 7 + Math.max(0, y - 11) * 0.6 : Math.min(19.5, 7 + Math.max(0, y - 11) * 1.4);
+}
+
 function buildHair(st: HairStyle, view: View): Hair {
   const big = st.vol ?? 0;
   const behind = mask();
@@ -197,10 +202,10 @@ function buildHair(st: HairStyle, view: View): Hair {
   else if (st.buzz) cap = side ? clip(skull, (x, y) => y < 12 || (x >= 14 && y < 18)) : clip(skull, (x, y) => y < (back ? 20 : 11 + (Math.abs(x + 0.5 - 16) > 8 ? 3 : 0)));
   else if (front) cap = clip(skull, (x, y) => y < st.fringe(x) || (y < st.sides && Math.abs(x + 0.5 - 16) > 9));
   else if (back) cap = clip(skull, (_x, y) => y < (st.longTo || st.bob || st.sides >= 24 ? 26 : 24));
-  else cap = clip(skull, (x, y) => y < 26 && (x >= (y < 17 ? 12 : 19.5) || y < st.fringe(x + 10)));
+  else cap = clip(skull, (x, y) => y < 26 && (x >= hairline(st, y) || y < st.fringe(x + 10)));
 
   // seen from the side, long locks fall over the ear and the cheek
-  const lock = side && st.sides >= 22 && !st.buzz && !st.mohawk ? clip(ell(mask(), 19.5, 19, 7.5, 12.5), (x, y) => x >= 13 && y < st.sides) : mask();
+  const lock = side && st.sides >= 22 && !st.buzz && !st.mohawk ? clip(ell(mask(), 17.5, 19, 9.5, 12.5), (x, y) => x >= hairline(st, y) && y < st.sides) : mask();
 
   // ---- on top: buns, spikes, curls, tufts, braid
   if (st.bun) ell(extras, cx + (side ? 4 : 0), 5.5, 4.5, 4);
@@ -425,13 +430,13 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
     return m;
   };
   if (side) {
-    paint(fig, headShape(15, 10.6), p.skin);
+    // the face front is a straight plane with a small triangular nose (gentle slope underneath), not the round outline of the head
+    const face = mask();
+    const front: Record<number, number> = { [-3]: 5, [-2]: 5, [-1]: 5, 0: 5, 1: 5, 2: 5, 3: 5, 4: 5, 5: 4, 6: 4, 7: 5, 8: 6, 9: 8 };
+    for (const [dy, x0] of Object.entries(front)) box(face, x0, hy + Number(dy), 12 - x0, 1);
+    paint(fig, merge(headShape(15, 10.6), face), p.skin);
     drawEye(7, hy + 1);
     fig.rect(7, hy - 1, 4, 1, shade(p.hair, 0.7));
-    // a very light nose: two pixels under the eye, just in front of the face
-    fig.set(5, hy + 5, p.skin);
-    fig.set(5, hy + 6, p.skin);
-    fig.set(6, hy + 6, p.skinShade);
   } else {
     paint(fig, headShape(16, 12), p.skin);
     if (!back && !hairSt.tail) {
