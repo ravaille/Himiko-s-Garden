@@ -1,0 +1,33 @@
+# Dialogues vivants (bulles et texte animé)
+
+Demande de Romain (2026-12-12), inspirée de Katana Zero : les dialogues s'affichent en **bulle noire ancrée au personnage qui parle**, et le texte est **vivant** : il apparaît lettre par lettre, bouge, et le rythme et le son d'apparition laissent « entendre » l'intonation. Pas de voix lue : des bips et des boops, comme des touches de calculatrice ; un **TCH** (appui fort) quand il y a colère ou un mot sur lequel insister.
+
+## Comportement
+- Un personnage qui parle (PNJ visible sur la carte, ou le joueur) : bulle au-dessus de lui, queue pointée sur sa tête (sous lui s'il n'y a pas de place). Plusieurs PNJ du même nom : le plus proche du joueur.
+- Narration, pensées du joueur, personnage hors écran (ex. Réo dans le salon) : boîte en bas, texte tapé en silence.
+- Les choix (Oui/Non…) gardent la boîte du bas.
+- Entrée / clic pendant la frappe : la ligne s'affiche en entier ; une seconde pression passe à la suivante.
+
+## Les tons (`src/ui/dialogfx.ts`)
+| Ton | Rythme | Son | Mouvement des lettres |
+|---|---|---|---|
+| calme | moyen | bip doux (triangle) | aucun |
+| motivé (`cheer`) | rapide | bip aigu (carré) | vague qui rebondit |
+| colère (`angry`) | moyen, saccadé | **TCH** à chaque lettre | secousse, texte rouge |
+| nerveux (`nervous`) | très rapide, irrégulier | tic aigu | tremblement |
+| solennel (`solemn`) | lent | boop grave | aucun |
+
+Le ton d'une réplique vient, par ordre de priorité : du préfixe `<angry>` en début de ligne, puis de la **voix du personnage** (`VOICES` : ton + hauteur du son), puis « calme ».
+
+## Balisage dans les textes
+- `{r|mot}` colore un mot (r rouge, y jaune, g vert, o orange, c cyan, p violet).
+- `{!|mot}` insiste sur un mot : plus gros, secoué, TCH.
+- Un mot en MAJUSCULES (3 lettres ou plus) est automatiquement insisté.
+- `H€` s'affiche avec le symbole du jeu.
+
+## Voix (brouillon, à corriger par Romain)
+Olga : calme, grave. Maman : calme, plus aigu. Réo : motivé. Full Crate : solennel, très grave. Lucius Confu, Henri tôtes, Pluto : calmes. Gall Ill laid, Xela : motivés, aigus. Le fermier : nerveux.
+
+## À faire
+- Marquer dans les scènes les répliques en colère ou à mots insistés (balisage) : texte à reprendre par Romain.
+- Affiner les sons à l'oreille (je ne peux pas les écouter).

@@ -81,6 +81,50 @@ export function sfx(name: Sfx): void {
   }
 }
 
+/**
+ * One letter of a spoken line: bips and boops like calculator keys; anger (and any word to insist on) is a hard "TCH" (a burst of noise and a thump).
+ * Pitch moves a little with the letter so the line has a melody. `pitch` below 1 is a deep voice.
+ */
+let noise: AudioBuffer | null = null;
+export function voiceTick(tone: string, pitch: number, strong: boolean, code: number): void {
+  if (!options.sfx || !ready() || !ac || !sfxBus) return;
+  const t = ac.currentTime;
+  const step = [0, 2, 4, 7, 9, 12][code % 6];
+  const f = (base: number) => base * pitch * Math.pow(2, step / 12);
+  if (strong || tone === "angry") {
+    const g = strong ? 0.2 : 0.11;
+    noise ??= (() => {
+      const b = ac!.createBuffer(1, Math.floor(ac!.sampleRate * 0.12), ac!.sampleRate);
+      const d = b.getChannelData(0);
+      for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1;
+      return b;
+    })();
+    const src = ac.createBufferSource();
+    src.buffer = noise;
+    const bp = ac.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 2400 * pitch;
+    bp.Q.value = 0.8;
+    const env = ac.createGain();
+    env.gain.setValueAtTime(g, t);
+    env.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+    src.connect(bp).connect(env).connect(sfxBus);
+    src.start(t);
+    src.stop(t + 0.07);
+    tonePublic(95 * pitch, t, 0.07, "square", g * 0.55, 60 * pitch);
+    return;
+  }
+  switch (tone) {
+    case "cheer": tonePublic(f(430), t, 0.045, "square", 0.05); break;
+    case "nervous": tonePublic(f(720) * (0.9 + Math.random() * 0.2), t, 0.03, "square", 0.04); break;
+    case "solemn": tonePublic(f(150), t, 0.1, "sine", 0.11); break;
+    default: tonePublic(f(270), t, 0.055, "triangle", 0.09);
+  }
+}
+function tonePublic(freq: number, at: number, dur: number, type: OscillatorType, gain: number, slideTo?: number): void {
+  if (sfxBus) tone(freq, at, dur, type, gain, sfxBus, slideTo);
+}
+
 // ------------------------------------------------------------------ music
 /** In-sen scale degrees (semitones above the root): D, Eb, G, A, Bb. */
 const SCALE = [0, 1, 5, 7, 8];

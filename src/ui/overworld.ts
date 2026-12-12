@@ -8,6 +8,7 @@ import { TILE } from "./art/tiles";
 import { drawAlert, paintScene, vignette, type Actor } from "./art/scene";
 import { sfx } from "./audio";
 import { H_EURO } from "./currency";
+import { NARRATION, typeInto, voiceOf, type Typing } from "./dialogfx";
 
 /** Story texts write "H€"; on screen it is the game's own symbol. */
 const euro = (t: string): string => t.split("H€").join(H_EURO);
@@ -126,6 +127,11 @@ let hooks: WorldHooks;
 let canvas: HTMLCanvasElement;
 let ctx: CanvasRenderingContext2D;
 let dialogEl: HTMLElement;
+let bubbleEl: HTMLElement;
+/** The line being typed, and the map tile of the character whose bubble shows it. */
+let typing: Typing | null = null;
+let bubbleAt: { x: number; y: number } | null = null;
+let lastCam = { cx: 0, cy: 0 };
 let titleEl: HTMLElement;
 let raf = 0;
 let mounted = false;
@@ -162,6 +168,7 @@ export function mountWorld(stage: HTMLElement, h: WorldHooks): void {
     <div class="hud"></div>
     <div class="cut hidden"></div>
     <div class="dlg hidden"></div>
+    <div class="bubble hidden"></div>
     <div class="pad">
       <div class="dpad">
         <button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="right">▶</button><button data-dir="down">▼</button>
@@ -175,6 +182,8 @@ export function mountWorld(stage: HTMLElement, h: WorldHooks): void {
   surface = new Surface(canvas.width, canvas.height);
   image = ctx.createImageData(canvas.width, canvas.height);
   dialogEl = stage.querySelector(".dlg")!;
+  bubbleEl = stage.querySelector(".bubble")!;
+  bubbleEl.addEventListener("click", () => action());
   titleEl = stage.querySelector(".maptitle")!;
   hudEl = stage.querySelector(".hud")!;
   lastHud = "";
@@ -252,6 +261,8 @@ export function mountWorld(stage: HTMLElement, h: WorldHooks): void {
 
 export function unmountWorld(): void {
   mounted = false;
+  typing?.stop();
+  typing = null;
   cancelAnimationFrame(raf);
   for (const fn of cleanup) fn();
   cleanup = [];
@@ -294,25 +305,77 @@ function runEvent(ev: WorldEvent): void {
   }
 }
 
+/** Where a character's speech bubble points: the tile of the NPC with that name, or of the player. Null: no one on screen (narration box). */
+function anchorFor(speaker?: string): { x: number; y: number } | null {
+  if (!speaker) return null;
+  if (speaker === story.name) return { x: state.x, y: state.y };
+  // several characters can share a name ("Employé"): the closest one to the player is the one who is talking
+  const dist = (o: { x: number; y: number }) => Math.abs(o.x - state.x) + Math.abs(o.y - state.y);
+  const n = visibleNpcs(MAPS[state.map], story.flags)
+    .filter((o) => o.name === speaker && o.kind !== "sign")
+    .sort((p, q) => dist(p) - dist(q))[0];
+  return n ? { x: n.x, y: n.y } : null;
+}
+
 function showDialog(): void {
+  typing?.stop();
+  typing = null;
+  bubbleAt = null;
   if (!dialog) {
     dialogEl.classList.add("hidden");
+    bubbleEl.classList.add("hidden");
     return;
   }
-  dialogEl.classList.remove("hidden");
   if (dialog.choice) {
     const c = dialog.choice;
+    bubbleEl.classList.add("hidden");
+    dialogEl.classList.remove("hidden");
     dialogEl.innerHTML = `<p>${euro(dialog.lines[0])}</p><div class="opts">${c.out.options
       .map((o, k) => `<button data-opt="${k}" class="${k === c.sel ? "sel" : ""}">${k + 1}. ${o.label}</button>`)
       .join("")}</div>`;
     return;
   }
   const last = dialog.i === dialog.lines.length - 1;
-  dialogEl.innerHTML = `${dialog.speaker ? `<b>${dialog.speaker}</b>` : ""}<p>${euro(dialog.lines[dialog.i])}</p><i>${last && !dialog.then && !dialog.scripted ? "■" : "▶"}</i>`;
+  const arrow = last && !dialog.then && !dialog.scripted ? "■" : "▶";
+  const text = dialog.lines[dialog.i];
+  const at = anchorFor(dialog.speaker);
+  if (at) {
+    // a character talks: comic-style bubble above them, living text
+    dialogEl.classList.add("hidden");
+    bubbleEl.classList.remove("hidden");
+    bubbleEl.innerHTML = `<div class="bname">${dialog.speaker}</div><div class="btext"></div><i class="next">${arrow}</i><span class="tail"></span>`;
+    bubbleAt = at;
+    typing = typeInto(bubbleEl.querySelector<HTMLElement>(".btext")!, text, voiceOf(dialog.speaker));
+    placeBubble();
+    return;
+  }
+  // narration (or a voice from off screen): the box at the bottom
+  bubbleEl.classList.add("hidden");
+  dialogEl.classList.remove("hidden");
+  dialogEl.innerHTML = `${dialog.speaker ? `<b>${dialog.speaker}</b>` : ""}<p></p><i>${arrow}</i>`;
+  typing = typeInto(dialogEl.querySelector<HTMLElement>("p")!, text, dialog.speaker ? voiceOf(dialog.speaker) : NARRATION);
+}
+
+/** Puts the bubble above the character it belongs to (below if there is no room), following the camera. */
+function placeBubble(): void {
+  if (!bubbleAt || bubbleEl.classList.contains("hidden")) return;
+  const sc = canvas.clientWidth / canvas.width;
+  const tx = canvas.offsetLeft + (bubbleAt.x - lastCam.cx + 0.5) * TILE * sc;
+  const ty = canvas.offsetTop + (bubbleAt.y - lastCam.cy) * TILE * sc;
+  const stageW = canvas.offsetLeft * 2 + canvas.clientWidth;
+  const w = bubbleEl.offsetWidth;
+  const h = bubbleEl.offsetHeight;
+  const left = Math.min(Math.max(tx, w / 2 + 8), stageW - w / 2 - 8);
+  const above = ty - h - 16 > canvas.offsetTop + 4;
+  bubbleEl.style.left = `${left}px`;
+  bubbleEl.style.top = `${above ? ty - h - 14 : ty + TILE * sc + 14}px`;
+  bubbleEl.classList.toggle("below", !above);
+  bubbleEl.style.setProperty("--tail", `${Math.min(Math.max(tx - left + w / 2, 18), w - 18)}px`);
 }
 
 function advanceDialog(): void {
   if (!dialog) return;
+  if (typing && !typing.done()) return typing.skip(); // first press: the whole line; the next one: the next line
   sfx("blip");
   if (dialog.i < dialog.lines.length - 1) {
     dialog.i++;
@@ -474,6 +537,7 @@ function draw(now: number): void {
   const cam = (p: number, view: number, size: number) => (size <= view ? (size - view) / 2 : Math.max(0, Math.min(size - view, p + 0.5 - view / 2)));
   const cx = cam(px, VIEW_W, w);
   const cy = cam(py, VIEW_H, h);
+  lastCam = { cx, cy };
 
   const indoors = /#/.test(m.rows[0] ?? "");
   surface.data.fill(0);
@@ -493,6 +557,7 @@ function draw(now: number): void {
     lastHud = hud;
     hudEl.innerHTML = hud;
   }
+  placeBubble();
   titleEl.textContent = m.name;
   titleEl.classList.toggle("show", now < titleUntil);
 }
