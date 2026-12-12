@@ -4,8 +4,9 @@ Demande de Romain (2026-12-12), inspirée de Katana Zero : les dialogues s'affic
 
 ## Comportement
 - Un personnage qui parle (PNJ visible sur la carte, ou le joueur) : bulle au-dessus de lui, queue pointée sur sa tête (sous lui s'il n'y a pas de place). Plusieurs PNJ du même nom : le plus proche du joueur.
-- Narration, pensées du joueur, personnage hors écran (ex. Réo dans le salon) : boîte en bas, texte tapé en silence.
-- Les choix (Oui/Non…) gardent la boîte du bas.
+- **Pensées du joueur** : texte écrit entre parenthèses « (comme ceci) » → bulle blanche en nuage au-dessus du joueur, même texte vivant (sons doux et aigus).
+- Narration (descriptions, gains d'argent…) et personnage hors écran (ex. Réo dans le salon) : boîte en bas, texte tapé en silence.
+- Les choix (Oui/Non…) : la question reste dans sa bulle (déjà affichée, sans refrappe) ; seules les options sont dans la boîte du bas.
 - Entrée / clic pendant la frappe : la ligne s'affiche en entier ; une seconde pression passe à la suivante.
 
 ## Les tons (`src/ui/dialogfx.ts`)
@@ -17,7 +18,8 @@ Demande de Romain (2026-12-12), inspirée de Katana Zero : les dialogues s'affic
 | nerveux (`nervous`) | très rapide, irrégulier | tic aigu | tremblement |
 | solennel (`solemn`) | lent | boop grave | aucun |
 
-Le ton d'une réplique vient, par ordre de priorité : du préfixe `<angry>` en début de ligne, puis de la **voix du personnage** (`VOICES` : ton + hauteur du son), puis « calme ».
+**Les émotions se mélangent dans une même réplique** : `<angry>` (ou `<cheer>`, `<calm>`, `<nervous>`, `<solemn>`) change le ton à partir de cet endroit, `</>` revient au ton du personnage. Exemple : `<calm>Entre donc. <angry>Pas avec les chaussures sales ! <cheer>Je plaisante.`
+Sans balise, c'est la **voix du personnage** (`VOICES` : ton + hauteur du son), puis « calme ».
 
 ## Balisage dans les textes
 - `{r|mot}` colore un mot (r rouge, y jaune, g vert, o orange, c cyan, p violet).

@@ -86,13 +86,13 @@ export function sfx(name: Sfx): void {
  * Pitch moves a little with the letter so the line has a melody. `pitch` below 1 is a deep voice.
  */
 let noise: AudioBuffer | null = null;
-export function voiceTick(tone: string, pitch: number, strong: boolean, code: number): void {
+export function voiceTick(tone: string, pitch: number, strong: boolean, code: number, vol = 1): void {
   if (!options.sfx || !ready() || !ac || !sfxBus) return;
   const t = ac.currentTime;
   const step = [0, 2, 4, 7, 9, 12][code % 6];
   const f = (base: number) => base * pitch * Math.pow(2, step / 12);
   if (strong || tone === "angry") {
-    const g = strong ? 0.2 : 0.11;
+    const g = (strong ? 0.2 : 0.11) * vol;
     noise ??= (() => {
       const b = ac!.createBuffer(1, Math.floor(ac!.sampleRate * 0.12), ac!.sampleRate);
       const d = b.getChannelData(0);
@@ -115,10 +115,10 @@ export function voiceTick(tone: string, pitch: number, strong: boolean, code: nu
     return;
   }
   switch (tone) {
-    case "cheer": tonePublic(f(430), t, 0.045, "square", 0.05); break;
-    case "nervous": tonePublic(f(720) * (0.9 + Math.random() * 0.2), t, 0.03, "square", 0.04); break;
-    case "solemn": tonePublic(f(150), t, 0.1, "sine", 0.11); break;
-    default: tonePublic(f(270), t, 0.055, "triangle", 0.09);
+    case "cheer": tonePublic(f(430), t, 0.045, "square", 0.05 * vol); break;
+    case "nervous": tonePublic(f(720) * (0.9 + Math.random() * 0.2), t, 0.03, "square", 0.04 * vol); break;
+    case "solemn": tonePublic(f(150), t, 0.1, "sine", 0.11 * vol); break;
+    default: tonePublic(f(270), t, 0.055, "triangle", 0.09 * vol);
   }
 }
 function tonePublic(freq: number, at: number, dur: number, type: OscillatorType, gain: number, slideTo?: number): void {

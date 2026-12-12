@@ -8,7 +8,7 @@ import { TILE } from "./art/tiles";
 import { drawAlert, paintScene, vignette, type Actor } from "./art/scene";
 import { sfx } from "./audio";
 import { H_EURO } from "./currency";
-import { NARRATION, typeInto, voiceOf, type Typing } from "./dialogfx";
+import { NARRATION, THOUGHT, typeInto, voiceOf, type Typing } from "./dialogfx";
 
 /** Story texts write "H€"; on screen it is the game's own symbol. */
 const euro = (t: string): string => t.split("H€").join(H_EURO);
@@ -122,6 +122,7 @@ interface Dialog {
 let script: { runner: Runner; waitingDuel: boolean } | null = null;
 /** The line shown above the options of a choice: the last thing said. */
 let lastSaid = "";
+let lastSaidWho: string | undefined;
 
 let hooks: WorldHooks;
 let canvas: HTMLCanvasElement;
@@ -317,6 +318,21 @@ function anchorFor(speaker?: string): { x: number; y: number } | null {
   return n ? { x: n.x, y: n.y } : null;
 }
 
+/** A thought of the hero is written "(like this)": it gets a white cloud above the player. */
+const isThought = (speaker: string | undefined, text: string): boolean => !speaker && /^\(.*\)$/s.test(text.trim());
+
+/** Shows a line in a bubble above `at` (a speech bubble, or a thought cloud). */
+function showBubble(at: { x: number; y: number }, text: string, who: string | undefined, arrow: string, thought: boolean, instant = false): void {
+  dialogEl.classList.add("hidden");
+  bubbleEl.classList.remove("hidden");
+  bubbleEl.classList.toggle("thought", thought);
+  bubbleEl.innerHTML = `${who && !thought ? `<div class="bname">${who}</div>` : ""}<div class="btext"></div><i class="next">${arrow}</i><span class="tail"></span>`;
+  bubbleAt = at;
+  const voice = thought ? THOUGHT : voiceOf(who);
+  typing = typeInto(bubbleEl.querySelector<HTMLElement>(".btext")!, thought ? text.trim().slice(1, -1) : text, voice, undefined, instant);
+  placeBubble();
+}
+
 function showDialog(): void {
   typing?.stop();
   typing = null;
@@ -327,10 +343,14 @@ function showDialog(): void {
     return;
   }
   if (dialog.choice) {
+    // the question stays in its bubble (already typed: shown at once); only the options sit in the box at the bottom
     const c = dialog.choice;
-    bubbleEl.classList.add("hidden");
+    const q = dialog.lines[0];
+    const at = thoughtOrSpeechAnchor(lastSaidWho, q);
+    if (at) showBubble(at.at, q, lastSaidWho, "", at.thought, true);
+    else bubbleEl.classList.add("hidden");
     dialogEl.classList.remove("hidden");
-    dialogEl.innerHTML = `<p>${euro(dialog.lines[0])}</p><div class="opts">${c.out.options
+    dialogEl.innerHTML = `${at ? "" : `<p>${euro(q)}</p>`}<div class="opts">${c.out.options
       .map((o, k) => `<button data-opt="${k}" class="${k === c.sel ? "sel" : ""}">${k + 1}. ${o.label}</button>`)
       .join("")}</div>`;
     return;
@@ -338,22 +358,19 @@ function showDialog(): void {
   const last = dialog.i === dialog.lines.length - 1;
   const arrow = last && !dialog.then && !dialog.scripted ? "■" : "▶";
   const text = dialog.lines[dialog.i];
-  const at = anchorFor(dialog.speaker);
-  if (at) {
-    // a character talks: comic-style bubble above them, living text
-    dialogEl.classList.add("hidden");
-    bubbleEl.classList.remove("hidden");
-    bubbleEl.innerHTML = `<div class="bname">${dialog.speaker}</div><div class="btext"></div><i class="next">${arrow}</i><span class="tail"></span>`;
-    bubbleAt = at;
-    typing = typeInto(bubbleEl.querySelector<HTMLElement>(".btext")!, text, voiceOf(dialog.speaker));
-    placeBubble();
-    return;
-  }
+  const at = thoughtOrSpeechAnchor(dialog.speaker, text);
+  if (at) return showBubble(at.at, text, dialog.speaker, arrow, at.thought);
   // narration (or a voice from off screen): the box at the bottom
   bubbleEl.classList.add("hidden");
   dialogEl.classList.remove("hidden");
   dialogEl.innerHTML = `${dialog.speaker ? `<b>${dialog.speaker}</b>` : ""}<p></p><i>${arrow}</i>`;
   typing = typeInto(dialogEl.querySelector<HTMLElement>("p")!, text, dialog.speaker ? voiceOf(dialog.speaker) : NARRATION);
+}
+
+function thoughtOrSpeechAnchor(speaker: string | undefined, text: string): { at: { x: number; y: number }; thought: boolean } | null {
+  if (isThought(speaker, text)) return { at: { x: state.x, y: state.y }, thought: true };
+  const at = anchorFor(speaker);
+  return at ? { at, thought: false } : null;
 }
 
 /** Puts the bubble above the character it belongs to (below if there is no room), following the camera. */
@@ -418,6 +435,7 @@ function stepScript(): void {
   switch (out.t) {
     case "say":
       lastSaid = fill(out.text, story);
+      lastSaidWho = out.who;
       dialog = { speaker: out.who, lines: [lastSaid], i: 0, scripted: true };
       return showDialog();
     case "choice":
