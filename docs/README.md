@@ -50,6 +50,7 @@
 | [design/37-betes-plan.md](design/37-betes-plan.md) | Bêtes : répartition des sans-lignée, prédateurs (55 cartes, terminés) | ✅ prédateurs codés |
 | [design/38-petits-plan.md](design/38-petits-plan.md) | Petits : essaims d'insectes et de rats, cachettes, métamorphoses, évolution (lots D et C) | ✅ codé (55 cartes) |
 | [design/39-herbivores-plan.md](design/39-herbivores-plan.md) | Herbivores : troupeau, pâture, ferme, mastodontes (lots D à A) | ✅ codé (54 cartes (D, C, B, A, 4 S)) |
+| [TODO-DEMO-ACTE1.md](TODO-DEMO-ACTE1.md) | Tout ce qui n'est pas prêt pour la démo de l'acte 1 (audit du 2026-12-12) | 🔨 liste de travail |
 | [GLOSSARY.md](GLOSSARY.md) | Vocabulaire du jeu (termes FR/EN) | 🟡 à remplir |
 | [decisions/](decisions/) | Décisions structurantes (ADR) | 🟢 |
 
