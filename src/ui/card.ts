@@ -44,7 +44,7 @@ function kindChip(def: CardDef): { icon: string; label: string; art: string } {
     const equip = def.equipment ?? (def.spell?.target === "allyUnit" && def.spell.do.some((a) => a.kind === "buff"));
     return { icon: equip ? "🗡️" : "✨", label: equip ? "Équipement" : "Sort", art: equip ? "🗡️" : "✨" };
   }
-  return { icon: "⚔️", label: "Créature", art: "" };
+  return { icon: "🐱", label: "Créature", art: "" };
 }
 
 /**
