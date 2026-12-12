@@ -21,6 +21,7 @@ import { playMusic, sfx, type Track } from "./audio";
 import { options, optionsHtml, optionsInput, saveOptions } from "./options";
 import { NEW_GAME_FLAG, exportSave, hasSave, importSave, startNewGame } from "./savefile";
 import { saveStory, story } from "./storystore";
+import { openMachine, openShop, packsOpen } from "./packs";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -435,7 +436,9 @@ function renderWorld(): void {
         screen = "deck";
         render();
       },
-      paused: () => menuOpen || !!chooser,
+      openMachine: () => openMachine(),
+      openShop: (id) => openShop(id),
+      paused: () => menuOpen || !!chooser || packsOpen(),
       prompt(kind, arg, resume) {
         if (kind === "general") {
           chooser = { resume };

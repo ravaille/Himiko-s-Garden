@@ -24,6 +24,10 @@ export interface WorldHooks {
   /** A trainer's duel starts. Returns an error message when it cannot (e.g. the deck is not valid). */
   duel(npcId: string): string | null;
   openDeck(): void;
+  /** The vending machine of packs (free pack and packs by set). */
+  openMachine(): void;
+  /** A shop (stock of the 20-minute slot, selling). */
+  openShop(shopId: string): void;
   /** True while a menu covers the world: input is ignored. */
   paused(): boolean;
   /** A scene needs the game to do something (card choice, scripted duel...). Call `resume` when it is over; for a duel, the world is left and the scene resumes when it is mounted again. Returns an error message when it cannot. */
@@ -276,10 +280,10 @@ function runEvent(ev: WorldEvent): void {
       hooks.openDeck();
       return;
     case "shop":
-      return; // the shop is not open yet: the shopkeeper only talks
+      hooks.openShop(state.map);
+      return;
     case "vending":
-      // Not working yet (planned: 100 H# per booster, one per set, see docs/ROADMAP.md).
-      runEvent({ type: "dialog", lines: ["L'écran affiche : « Bientôt disponible : boosters Himiko's protector, Earth invader et Beast and creature. »"] });
+      hooks.openMachine();
       return;
   }
 }

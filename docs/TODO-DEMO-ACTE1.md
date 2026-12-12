@@ -8,7 +8,7 @@
 | # | Sujet | État | Source |
 |---|---|---|---|
 | 1 | **Rien n'a jamais été lancé dans un navigateur** : seulement tests et build. Des bugs d'affichage ou de parcours sont probables (cartes nouvelles : coût affiché 0 pour le Faon blanc qui compte comme 1, enchantement Rituel de la Tortue, sorts de pioche, jetons). | à faire en premier | ROADMAP étape 11 |
-| 2 | **Boutique** (vendeur de 12 cartes : 1 B et 2 C garanties, achat et revente au quart du prix) | **non codée** : le cas « shop » ne fait rien, le vendeur parle seulement | vérifié : `overworld.ts` ligne 278 |
+| 2 | **Boutique** (🔨 codée le 2026-12-12, voir design/40, pas encore vue dans un navigateur) (vendeur de 12 cartes : 1 B et 2 C garanties, achat et revente au quart du prix) | **non codée** : le cas « shop » ne fait rien, le vendeur parle seulement | vérifié : `overworld.ts` ligne 278 |
 | 3 | **Machine à boosters** (100 H#, 5 cartes, un booster par set, 1 gradé garanti, 3 fois les chances du shop) | **non codée** : l'écran affiche « Bientôt disponible » | vérifié : `overworld.ts` ligne 281 |
 | 4 | **Booster gratuit** (toutes les 20 min, remis à zéro à une défaite) | non codé | design/30 |
 | 5 | **Récompenses en cartes** : duels, tournois et quêtes ne donnent que des Heuros | non codé | vérifié : `reward` ne sert qu'à l'argent |

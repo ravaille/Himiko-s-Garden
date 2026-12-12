@@ -84,6 +84,7 @@ export function advance(r: Runner, s: StoryState): Output | null {
         break;
       case "penalty":
         s.money = Math.max(0, s.money - Math.ceil(s.money * 0.15));
+        s.flags.freePackAt = 0; // a defeat gives the free pack back at once (docs/design/40)
         break;
       case "if": {
         const branch = holds(s, st) ? st.then : st.else;

@@ -36,6 +36,14 @@ export function grantCards(cards: CardDef[]): void {
   save();
 }
 
+/** Takes one copy away (a sale). */
+export function removeCard(id: string): void {
+  if (!stored || !stored[id]) return;
+  stored[id] -= 1;
+  if (stored[id] <= 0) delete stored[id];
+  save();
+}
+
 /** Old saves had every card unlocked: the inventory becomes what their decks already use. */
 export function initFromDecks(decks: string[][]): void {
   if (stored) return;
