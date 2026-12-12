@@ -1,7 +1,7 @@
 import { BOTTOM_COLORS, BOTTOM_NAMES, HAIR_COLORS, HAIR_COLOR_NAMES, HAIR_NAMES, SKINS, TOP_COLORS, defaultLook, type Look } from "../core/look";
 import { TILES } from "../core/world";
 import { MAPS } from "../data/world";
-import { FACINGS, characterFrame, setCharStyle, type CharStyle, type Facing } from "./art/chars";
+import { FACINGS, characterFrame, getCharStyle, setCharStyle, type CharStyle, type Facing } from "./art/chars";
 import { NPC_LOOKS } from "./art/looks";
 import { paintScene, type Actor } from "./art/scene";
 import { Surface } from "./art/surface";
@@ -74,16 +74,17 @@ function lines(ctx: CanvasRenderingContext2D, w: number, h: number, step: number
 }
 
 function frameOf(style: CharStyle, look: Look, facing: Facing, frame: number): Surface {
+  const prev = getCharStyle();
   setCharStyle(style);
   const s = characterFrame(look, facing, frame);
-  setCharStyle("classic");
+  setCharStyle(prev);
   return s;
 }
 
 export function startArtViewer(root: HTMLElement): void {
   root.className = "artv";
   const names = peopleNames();
-  const view: View = { who: "player-m", look: lookOf("player-m"), zoom: 4, ground: 0, pixelGrid: false, mapId: "hamlet", mapZoom: 1, mapStyle: "classic", tileGrid: true, halfGrid: false, placed: {}, show: "both" };
+  const view: View = { who: "player-m", look: lookOf("player-m"), zoom: 4, ground: 0, pixelGrid: false, mapId: "hamlet", mapZoom: 1, mapStyle: "cute", tileGrid: true, halfGrid: false, placed: {}, show: "both" };
   let mapSurf: Surface | null = null;
   let tick = 0;
 
@@ -108,7 +109,7 @@ export function startArtViewer(root: HTMLElement): void {
       .map((id): [string, string] => [id, names[id] ? `${names[id]} (${id})` : id]);
     return `<div class="panel ctrls">
       <label>Personnage <select data-ctl="who">${options([["player-m", "Joueur (garçon)"], ["player-f", "Joueuse (fille)"], ...people], view.who)}</select></label>
-      <label>Affichage <select data-ctl="show">${options([["both", "Les deux côte à côte"], ["classic", "Actuel seulement"], ["cute", "Proposition seulement"]], view.show)}</select></label>
+      <label>Affichage <select data-ctl="show">${options([["both", "Les deux côte à côte"], ["classic", "Ancien style seulement"], ["cute", "Style du jeu seulement"]], view.show)}</select></label>
       <label>Zoom <select data-ctl="zoom">${options([3, 4, 6, 8, 10].map((z) => [String(z), `×${z}`]), String(view.zoom))}</select></label>
       <label>Fond <select data-ctl="ground">${options(GROUND_NAMES.map((n, i) => [String(i), n]), String(view.ground))}</select></label>
       <label class="chk"><input type="checkbox" data-ctl="pixelGrid"${view.pixelGrid ? " checked" : ""}> Grille de pixels</label>
@@ -131,7 +132,7 @@ export function startArtViewer(root: HTMLElement): void {
     return `<div class="panel ctrls row">
       <label>Lieu <select data-ctl="mapId">${options(Object.values(MAPS).map((m): [string, string] => [m.id, `${m.name} (${m.rows[0]?.length}×${m.rows.length})`]), view.mapId)}</select></label>
       <label>Zoom <select data-ctl="mapZoom">${options([["1", "×1"], ["1.5", "×1,5"], ["2", "×2"]], String(view.mapZoom))}</select></label>
-      <label>Personnages <select data-ctl="mapStyle">${options([["classic", "Actuel"], ["cute", "Proposition"]], view.mapStyle)}</select></label>
+      <label>Personnages <select data-ctl="mapStyle">${options([["cute", "Style du jeu"], ["classic", "Ancien style"]], view.mapStyle)}</select></label>
       <label class="chk"><input type="checkbox" data-ctl="tileGrid"${view.tileGrid ? " checked" : ""}> Blocs (32 px)</label>
       <label class="chk"><input type="checkbox" data-ctl="halfGrid"${view.halfGrid ? " checked" : ""}> Demi-blocs</label>
     </div>`;
@@ -142,10 +143,10 @@ export function startArtViewer(root: HTMLElement): void {
     const showCute = view.show !== "classic";
     root.innerHTML = `<header><a href="./">← Le jeu</a><h1>Visualiseur d'art</h1><span class="note">Persos : ${Object.keys(NPC_LOOKS).length} · cliquer sur la carte pose le personnage choisi</span></header>
       <div class="top">${controls()}
-        ${showClassic ? charSection("classic", "Actuel", "Dessiné en 16×24 puis doublé (32×48 à l'écran).") : ""}
-        ${showCute ? charSection("cute", "Proposition « mignonne »", "Dessiné directement en 32×48 : grosse tête, grands yeux, volumes, contour doux.") : ""}
+        ${showClassic ? charSection("classic", "Ancien style", "Dessiné en 16×24 puis doublé (32×48 à l'écran). N'est plus utilisé dans le jeu.") : ""}
+        ${showCute ? charSection("cute", "Style du jeu (mignon)", "Dessiné directement en 32×48 : grosse tête, grands yeux, volumes, contour doux.") : ""}
       </div>
-      <h2>Toutes les coiffures (proposition mignonne, avec les couleurs du personnage choisi)</h2>
+      <h2>Toutes les coiffures (avec les couleurs du personnage choisi)</h2>
       <div class="hairgrid">${HAIR_NAMES.map((n, i) => `<figure><div class="hrow">${(["down", "up", "left"] as Facing[]).map((f) => `<canvas class="hc g${view.ground}" data-hair="${i}" data-f="${f}"></canvas>`).join("")}</div><figcaption>${i}. ${n}</figcaption></figure>`).join("")}</div>
       <h2>Toutes les couleurs de cheveux</h2>
       <div class="hairgrid">${HAIR_COLOR_NAMES.map((n, i) => `<figure><canvas class="hc g${view.ground}" data-color="${i}" data-f="down"></canvas><figcaption>${n}</figcaption></figure>`).join("")}</div>
@@ -207,9 +208,10 @@ export function startArtViewer(root: HTMLElement): void {
     const gv = root.querySelector<HTMLCanvasElement>("#mapgrid");
     if (!cv || !gv) return;
     const s = new Surface(m.rows[0].length * TILE, m.rows.length * TILE);
+    const prev = getCharStyle();
     setCharStyle(view.mapStyle);
     paintScene(s, m.rows, mapActors(), 0, 0, 0);
-    setCharStyle("classic");
+    setCharStyle(prev);
     mapSurf = s;
     put(cv, s, view.mapZoom);
     gv.width = cv.width;

@@ -36,6 +36,19 @@ export const TOP_COLORS = ["#e8e4d6", "#d8453d", "#e8913a", "#e8c93a", "#4fae5a"
 export const BOTTOM_COLORS = ["#3a4a78", "#2a2a34", "#6b4a2e", "#6b7a8a", "#8a3a3a", "#3a6b4a", "#d8d2c0", "#5a3a78"];
 export const BOTTOM_NAMES = ["Pantalon", "Short", "Jupe"];
 
+/** Items the player can wear (character creator); the people of the world have a few more (apron, cane, coat...). */
+export const PLAYER_ITEMS: { key: string; label: string; colored?: boolean }[] = [
+  { key: "glasses", label: "Lunettes" },
+  { key: "cap", label: "Casquette", colored: true },
+  { key: "bow", label: "Nœud", colored: true },
+  { key: "tie", label: "Élastiques (couettes)", colored: true },
+  { key: "backpack", label: "Sac à dos", colored: true },
+  { key: "jacket", label: "Veste" },
+];
+/** Colours offered for the coloured items. */
+export const ACCENT_COLORS = ["#ff7aa8", "#d8453d", "#e8913a", "#e8c93a", "#4fae5a", "#3d8fd8", "#7a5ad0", "#f4efe0", "#3a3a48"];
+const ALL_EXTRAS = ["apron", "glasses", "mustache", "beard", "cap", "backpack", "cane", "jacket", "coat", "bald", "bow", "tie"];
+
 /** The look a new player starts the creator with. */
 export function defaultLook(sex: Sex = "m"): Look {
   return sex === "m"
@@ -57,5 +70,6 @@ export function sanitizeLook(raw: unknown): Look {
     top: clampTo(r.top, TOP_COLORS.length),
     bottom: clampTo(r.bottom, BOTTOM_COLORS.length),
     bottomStyle: ([0, 1, 2] as const).includes(r.bottomStyle as BottomStyle) ? (r.bottomStyle as BottomStyle) : 0,
+    extras: Array.isArray(r.extras) ? r.extras.filter((e): e is string => typeof e === "string" && /^[a-z]+(:#[0-9a-fA-F]{6})?$/.test(e) && ALL_EXTRAS.includes(e.split(":")[0])) : [],
   };
 }

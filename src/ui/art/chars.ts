@@ -405,12 +405,13 @@ export function setCharacterOverride(id: string, facing: Facing, frame: number, 
 
 export const characterOverride = (id: string, facing: Facing, frame: number): Surface | undefined => charOverrides.get(`${id}|${facing}|${frame}`);
 
-/** "classic": the 16x24 drawing doubled (the game today). "cute": the proposal drawn straight on 32x48 (ui/art/cute.ts, viewer #art). */
+/** "cute": drawn straight on 32x48 (ui/art/cute.ts), the style of the game. "classic": the old 16x24 drawing doubled, kept for comparison in the viewer #art. */
 export type CharStyle = "classic" | "cute";
-let charStyle: CharStyle = "classic";
+let charStyle: CharStyle = "cute"; // adopted by Romain (2026-12-13): the whole game uses it
 export const setCharStyle = (s: CharStyle): void => {
   charStyle = s;
 };
+export const getCharStyle = (): CharStyle => charStyle;
 
 /** A character's frame, cached by look. */
 export function characterFrame(look: Look, facing: Facing, frame: number): Surface {

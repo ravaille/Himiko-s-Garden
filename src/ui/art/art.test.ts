@@ -80,6 +80,11 @@ describe("world art", () => {
     }
     expect(seen.size).toBe(HAIR_STYLES); // every hairstyle looks different
   });
+  it("the items of a look survive a save, but junk is dropped", () => {
+    const look = sanitizeLook({ ...defaultLook("f"), extras: ["glasses", "bow:#ff7aa8", "tie:red", "hack:#000000", 42] });
+    expect(look.extras).toEqual(["glasses", "bow:#ff7aa8"]);
+    expect(sanitizeLook({ sex: "m" }).extras).toEqual([]);
+  });
   it("an old or damaged save gets a valid look", () => {
     const look: Look = sanitizeLook({ sex: "x", hair: 99, hairColor: -1, skin: "a", top: 3.5, bottom: 2, bottomStyle: 9 });
     expect(look).toMatchObject({ sex: "m", hair: 0, hairColor: 0, skin: 0, top: 0, bottom: 2, bottomStyle: 0 });

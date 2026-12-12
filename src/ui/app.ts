@@ -2,7 +2,7 @@ import { poseAI } from "../core/ai";
 import { BOARD_SIZE, KING_START_HP, actionPhase, beginTurn, canOrder, endTurn, giveOrder, isDeploying, newGame, offer, orderTargets, playCard, playFree, predictTarget, previewTargets, spellSecondTargets, spellTargets } from "../core/engine";
 import type { CardDef, Choice, GameEvent, GameState } from "../core/types";
 import { cardMatchesFilter } from "../core/effects";
-import { BOTTOM_COLORS, BOTTOM_NAMES, HAIR_COLORS, HAIR_COLOR_NAMES, HAIR_BASIC, HAIR_NAMES, SKINS, TOP_COLORS, defaultLook, type BottomStyle, type Look } from "../core/look";
+import { BOTTOM_COLORS, BOTTOM_NAMES, HAIR_COLORS, HAIR_COLOR_NAMES, ACCENT_COLORS, HAIR_NAMES, HAIR_STYLES, PLAYER_ITEMS, SKINS, TOP_COLORS, defaultLook, type BottomStyle, type Look } from "../core/look";
 import { STARTERS } from "../data/starters";
 import { TUTORIAL_STEPS, type TutoWait } from "./tutorial";
 import { characterFrame } from "./art/chars";
@@ -159,6 +159,7 @@ function playIntro(): void {
 const draft: { name: string; look: Look } = { name: "", look: defaultLook("m") };
 let previewTimer = 0;
 let previewTick = 0;
+let previewFacing = 0;
 
 const swatches = (key: keyof Look, colors: string[], names?: string[]): string =>
   `<div class="swatches">${colors.map((c, i) => `<button class="sw${draft.look[key] === i ? " on" : ""}" style="background:${c}" data-look="${key}" data-v="${i}" title="${names?.[i] ?? ""}"></button>`).join("")}</div>`;
@@ -167,7 +168,7 @@ function nameScreenHtml(): string {
   const l = draft.look;
   return `<div class="namebox creator"><h2>Qui es-tu ?</h2>
     <div class="creator-body">
-      <div class="preview"><canvas id="previewcv" width="32" height="48"></canvas></div>
+      <div class="preview" data-look="turn" title="Clique pour faire tourner ton personnage"><canvas id="previewcv" width="32" height="48"></canvas></div>
       <div class="controls">
         <div class="row"><span>Je suis</span>
           <button class="${l.sex === "m" ? "on" : ""}" data-look="sex" data-v="m">♂ Un garçon</button>
@@ -177,6 +178,8 @@ function nameScreenHtml(): string {
         <div class="row"><span>Cheveux</span>${swatches("hairColor", HAIR_COLORS, HAIR_COLOR_NAMES)}</div>
         <div class="row"><span>Peau</span>${swatches("skin", SKINS)}</div>
         <div class="row"><span>Haut</span>${swatches("top", TOP_COLORS)}</div>
+        <div class="row"><span>Objets</span>${PLAYER_ITEMS.map((i) => `<button class="${hasItem(i.key) ? "on" : ""}" data-look="item" data-v="${i.key}">${i.label}</button>`).join("")}</div>
+        ${PLAYER_ITEMS.some((i) => i.colored && hasItem(i.key)) ? `<div class="row"><span>Couleur</span><div class="swatches">${ACCENT_COLORS.map((c) => `<button class="sw${PLAYER_ITEMS.some((i) => i.colored && itemColor(i.key) === c) ? " on" : ""}" style="background:${c}" data-look="accent" data-v="${c}"></button>`).join("")}</div></div>` : ""}
         <div class="row"><span>Bas</span>${BOTTOM_NAMES.map((n, i) => `<button class="${l.bottomStyle === i ? "on" : ""}" data-look="bottomStyle" data-v="${i}">${n}</button>`).join("")}</div>
         <div class="row"><span></span>${swatches("bottom", BOTTOM_COLORS)}</div>
       </div>
@@ -185,11 +188,31 @@ function nameScreenHtml(): string {
     <button class="primary" data-act="name-ok">Valider</button></div>`;
 }
 
+const itemColor = (key: string): string | undefined => (draft.look.extras ?? []).find((e) => e.startsWith(key + ":"))?.split(":")[1];
+const hasItem = (key: string): boolean => (draft.look.extras ?? []).some((e) => e.split(":")[0] === key);
+
+function toggleItem(key: string): void {
+  const list = (draft.look.extras ?? []).filter((e) => e.split(":")[0] !== key);
+  if (!hasItem(key)) list.push(key);
+  draft.look.extras = list;
+}
+
+/** One colour for the coloured items (cap, bow, elastics, backpack). */
+function setAccent(color: string): void {
+  draft.look.extras = (draft.look.extras ?? []).map((e) => {
+    const k = e.split(":")[0];
+    return PLAYER_ITEMS.some((i) => i.key === k && i.colored) ? `${k}:${color}` : e;
+  });
+}
+
 /** Updates the character being created after a click on one of the creator's buttons. */
 function editLook(el: HTMLElement): void {
   const key = el.dataset.look as keyof Look;
-  if (key === "sex") draft.look = defaultLook(el.dataset.v === "f" ? "f" : "m");
-  else if (key === "hair") draft.look.hair = (draft.look.hair + Number(el.dataset.d) + HAIR_BASIC) % HAIR_BASIC;
+  if (key === ("item" as string)) toggleItem(el.dataset.v ?? "");
+  else if (key === ("accent" as string)) setAccent(el.dataset.v ?? "");
+  else if (key === ("turn" as string)) previewFacing = (previewFacing + 1) % 4;
+  else if (key === "sex") draft.look = { ...defaultLook(el.dataset.v === "f" ? "f" : "m"), extras: draft.look.extras };
+  else if (key === "hair") draft.look.hair = (draft.look.hair + Number(el.dataset.d) + HAIR_STYLES) % HAIR_STYLES;
   else if (key === "bottomStyle") draft.look.bottomStyle = Number(el.dataset.v) as BottomStyle;
   else (draft.look[key] as number) = Number(el.dataset.v);
   render();
@@ -204,7 +227,7 @@ function startPreview(): void {
       previewTimer = 0;
       return;
     }
-    const frame = characterFrame(draft.look, "down", [0, 1, 0, 2][previewTick++ % 4]);
+    const frame = characterFrame(draft.look, (["down", "left", "up", "right"] as const)[previewFacing], [0, 1, 0, 2][previewTick++ % 4]);
     cv.getContext("2d")!.putImageData(new ImageData(new Uint8ClampedArray(frame.data), frame.w, frame.h), 0, 0);
   };
   draw();
@@ -1143,7 +1166,7 @@ async function replayEvent(ev: GameEvent): Promise<void> {
  */
 function drawPreviewArrows(): void {
   clearArrows();
-  if (shown || options.hideArrows || busy || game.current !== HUMAN || game.winner !== null || screen !== "duel") return;
+  if (screen !== "duel" || shown || options.hideArrows || busy || game.current !== HUMAN || game.winner !== null) return;
   for (const side of [HUMAN, 1] as const) {
     for (let slot = 0; slot < BOARD_SIZE; slot++) {
       const { target } = predictTarget(game, side, slot, side !== HUMAN);

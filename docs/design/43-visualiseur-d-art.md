@@ -26,3 +26,9 @@ Références : chibis pixel-art type Hetalia (principale) et pastel (secondaire)
 ## Coiffures et couleurs (2026-12-12)
 18 coiffures (`HAIR_NAMES`) et 20 couleurs (`HAIR_COLORS`), toutes dessinées pour la proposition mignonne, dans les 3 vues (face, dos, côté) : court, hérissé, mi-long, long, queue de cheval, chignon, frange, bouclé, carré, couettes, deux chignons, tresse, mèche sur le côté, afro, crête, petites couettes, queue sur le côté, rasé. Le viewer affiche toutes les coiffures et toutes les couleurs sur le personnage choisi.
 Le dessin **classique** ne connaît que 8 coiffures : les autres empruntent la plus proche, et la création de personnage du jeu n'en propose que 8 (`HAIR_BASIC`) tant que Romain n'a pas choisi son style. Toutes les couleurs sont utilisables partout.
+
+## Adopté (Romain, 2026-12-13)
+Le style mignon est **le style du jeu** : tous les personnages (joueur et PNJ) sont dessinés avec `cute.ts` (`chars.ts` : style par défaut `cute`). L'ancien style reste dans le viewer (`#art`, « Ancien style ») pour comparer.
+- **Création de personnage** : toutes les coiffures (18), toutes les couleurs de cheveux (20), la peau, les couleurs du haut et du bas, la tenue du bas, les **objets** (lunettes, casquette, nœud, élastiques de couettes, sac à dos, veste) avec une couleur d'accent pour la casquette, le nœud, les élastiques et le sac. Un clic sur l'aperçu le fait tourner. Les objets sont gardés par la sauvegarde (`sanitizeLook`).
+- Les PNJ gardent leurs looks provisoires (`ui/art/looks.ts`) ; le viewer permet de les retoucher et de copier le look.
+- Le viewer reste utile pour la suite : dessin des villes par-dessus la grille des blocs (tuiles en 16×16 natifs doublées, un bloc = 32 px).
