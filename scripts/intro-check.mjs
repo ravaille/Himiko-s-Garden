@@ -11,7 +11,7 @@ if (await ok.count()) await ok.first().click().catch(() => {});
 await wait(1500);
 await page.screenshot({ path: "scripts/shots/intro-1.png" });
 // advance to the commentator line
-for (let i = 0; i < 6; i++) { await page.keyboard.press("Enter"); await wait(150); await page.keyboard.press("Enter"); await wait(500); if ((await page.locator(".cine-text b").textContent()) === "COMMENTATEUR") break; }
+for (let i = 0; i < 6; i++) { await page.keyboard.press("Enter"); await wait(150); await page.keyboard.press("Enter"); await wait(500); if ((await page.locator(".cine-text b").textContent()) === "COMMENTATEUR 1") break; }
 await wait(1800); await page.screenshot({ path: "scripts/shots/intro-commentator.png", clip: { x: 160, y: 440, width: 960, height: 110 } });
 for (let k = 0; k < 2; k++) { await page.keyboard.press("Enter"); await wait(200); await page.keyboard.press("Enter"); await wait(300); }
 await wait(2600); await page.screenshot({ path: "scripts/shots/intro-commentator-end.png", clip: { x: 160, y: 440, width: 960, height: 110 } });

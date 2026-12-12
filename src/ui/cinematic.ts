@@ -12,7 +12,8 @@ import { silenceMusic } from "./audio";
 import { typeInto, voiceOf, type Typing, type Voice } from "./dialogfx";
 
 type Scene = "legend" | "arena" | "tv" | "room";
-type Who = "narrator" | "commentator" | "Maman";
+/** The two commentators of the final, like e-sport on TV: 1 plays the hype, 2 explains. */
+type Who = "narrator" | "commentator1" | "commentator2" | "Maman";
 interface Beat {
   scene: Scene;
   who: Who;
@@ -27,12 +28,16 @@ export const BEATS: Beat[] = [
   // the legend keeps its narrator (the only place of the game, Romain 2026-12-12) and the strange music; the world final is silent, then the crowd and the commentator
   { scene: "legend", who: "narrator", text: "<solemn>Une légende dit que la princesse {y|Himiko} affrontait les {r|Démons} pour sauver le monde." },
   { scene: "legend", who: "narrator", text: "<solemn>La légende a donné un jeu de cartes, que le monde entier a adopté." },
-  // the commentator presents the final: calm, then hype on the insisted words (slowed down so they land)
-  { scene: "arena", who: "commentator", text: "<calm>Aujourd'hui s'affrontent les meilleurs joueurs de <cheer>{!|HIMIKOOO'S GARDEEN} !" },
-  { scene: "arena", who: "commentator", text: "<fast><calm>Et aujourd'hui s'affrontent <cheer>{!|LAI-SHIII} !" },
-  { scene: "arena", who: "commentator", text: "<calm>Et face à lui, mesdames et messieurs, c'est <cheer>{!|AGLOOOOOMMM} ! <calm>Il est là, pour son <cheer>{!|3E} {!|TITRE} !" },
-  { scene: "tv", who: "commentator", text: "<calm>Dix titres dans une longue carrière… et le seul à en avoir {y|trois consécutifs}…" },
-  { scene: "tv", who: "commentator", text: "<cheer>{!|Du jamais vu} !" },
+  // the two commentators present the final (e-sport on TV): 1 = hype, 2 = calm explanations. Lines of 2 marked DRAFT are Claude's, to be rewritten.
+  { scene: "arena", who: "commentator1", text: "<calm>Aujourd'hui s'affrontent les meilleurs joueurs de <cheer>{!|HIMIKOOO'S GARDEEN} !" },
+  // DRAFT
+  { scene: "arena", who: "commentator2", text: "<calm>Comme chaque année, la finale du championnat du monde. Un seul titre en jeu." },
+  { scene: "arena", who: "commentator1", text: "<fast><calm>Et aujourd'hui s'affrontent <cheer>{!|LAI-SHIII} !" },
+  // DRAFT
+  { scene: "arena", who: "commentator2", text: "<calm>Deux styles que tout oppose. Ça promet." },
+  { scene: "arena", who: "commentator1", text: "<calm>Et face à lui, mesdames et messieurs, c'est <cheer>{!|AGLOOOOOMMM} ! <calm>Il est là, pour son <cheer>{!|3E} {!|TITRE} !" },
+  { scene: "tv", who: "commentator2", text: "<calm>Dix titres dans une longue carrière… et le seul à en avoir {y|trois consécutifs}…" },
+  { scene: "tv", who: "commentator1", text: "<cheer>{!|Du jamais vu} !" },
   { scene: "room", who: "Maman", text: "Hé ! Justement, je voulais te voir." },
   { scene: "room", who: "Maman", text: "Tu as sûrement remarqué le nouveau voisin ? Le vieil homme qui vient de s'installer dans la maison au bout du chemin." },
   { scene: "room", who: "Maman", text: "Il a l'air d'avoir pas mal de difficultés à s'installer. Il y a encore des cartons partout et quelques meubles à déplacer." },
@@ -444,7 +449,7 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
   let holdUntil = 0;
 
   const typedAll = () => started && (!typing || typing.done());
-  const voiceFor = (w: Who): Voice => (w === "narrator" ? { tone: "solemn", pitch: 0.8 } : w === "commentator" ? { tone: "cheer", pitch: 1.15 } : voiceOf(w));
+  const voiceFor = (w: Who): Voice => (w === "narrator" ? { tone: "solemn", pitch: 0.8 } : w === "commentator1" ? { tone: "cheer", pitch: 1.22 } : w === "commentator2" ? { tone: "calm", pitch: 0.78 } : voiceOf(w));
 
   const finish = () => {
     if (finished) return;
@@ -545,8 +550,8 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
       holdUntil = 0;
       next(now);
     }
-    who.textContent = speaker === "narrator" ? "" : speaker === "commentator" ? "COMMENTATEUR" : speaker.toUpperCase();
-    box_.classList.toggle("shout", speaker === "commentator");
+    who.textContent = speaker === "narrator" ? "" : speaker === "commentator1" ? "COMMENTATEUR 1" : speaker === "commentator2" ? "COMMENTATEUR 2" : speaker.toUpperCase();
+    box_.classList.toggle("shout", speaker === "commentator1" || speaker === "commentator2");
     box_.style.display = zooming || !text ? "none" : "";
     arrow.style.visibility = typedAll() && !!text && !choosing && !ending ? "visible" : "hidden";
     if (ending) {

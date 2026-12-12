@@ -27,6 +27,9 @@ Sans balise, c'est la **voix du personnage** (`VOICES` : ton + hauteur du son), 
 - Un mot en MAJUSCULES (3 lettres ou plus) est automatiquement insisté.
 - `H€` s'affiche avec le symbole du jeu.
 
+## Les deux commentateurs de la finale (Romain, 2026-12-12)
+Comme l'e-sport à la télé : **Commentateur 1** fait la hype (ton motivé, voix aiguë), **Commentateur 2** explique (ton calme, voix grave, plus lente). Ils se répondent. Les répliques du 2 dans l'arène sont des brouillons de Claude (marquées DRAFT dans `src/ui/cinematic.ts`).
+
 ## Voix (brouillon, à corriger par Romain)
 Olga : calme, grave. Maman : calme, plus aigu. Réo : motivé. Full Crate : solennel, très grave. Lucius Confu, Henri tôtes, Pluto : calmes. Gall Ill laid, Xela : motivés, aigus. Le fermier : nerveux.
 
