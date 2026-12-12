@@ -39,10 +39,10 @@ const sign = (icon: string, label: string): string => `<span class="sign" data-t
 
 function kindChip(def: CardDef): { icon: string; label: string; art: string } {
   if (def.rank) return { icon: RANK_ICON[def.rank], label: RANK_NAME[def.rank], art: "" };
-  if (def.kind === "building") return { icon: "🏯", label: "Bâtiment", art: "🏯" };
+  if (def.kind === "building") return { icon: "🏰", label: "Bâtiment", art: "🏰" };
   if (def.kind === "spell") {
     const equip = def.equipment ?? (def.spell?.target === "allyUnit" && def.spell.do.some((a) => a.kind === "buff"));
-    return { icon: equip ? "🗡️" : "✨", label: equip ? "Équipement" : "Sort", art: equip ? "🗡️" : "✨" };
+    return { icon: equip ? "🧰" : "✨", label: equip ? "Équipement" : "Sort", art: equip ? "🧰" : "✨" };
   }
   return { icon: "🐱", label: "Créature", art: "" };
 }
