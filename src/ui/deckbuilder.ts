@@ -9,6 +9,9 @@ import { cardHtml } from "./card";
 import { hasInventory, initFromDecks, inventory } from "./inventorystore";
 import { options } from "./options";
 import { RACE, RANK } from "./labels";
+import { archetypeBackground, archetypeNames } from "./archetypecolors";
+import { isSeen, markSeen } from "./seenstore";
+import { isOpen, type SetName } from "../data/boosters";
 
 /**
  * Deck-building screen (docs/design/10-deckbuilding.md). One deck for now (3-5 later).
@@ -47,7 +50,7 @@ let store: Store = loadStore();
 if (!hasInventory()) initFromDecks(store.ids);
 let deck: CardDef[] = loadDeck();
 /** The viewer's filters: the text search also reads the rules text of the cards (« vol de vie », « pioche »...). */
-const FILTER_DEFAULTS = { text: "", kind: "", rank: "", set: "", archetype: "", tier: "", race: "", cost: "", own: "", sort: "cost" };
+const FILTER_DEFAULTS = { text: "", kind: "", rank: "", set: "", archetype: "", tier: "", race: "", cost: "", own: "owned", sort: "cost" };
 const filters = { ...FILTER_DEFAULTS };
 let notice = "";
 
@@ -97,16 +100,16 @@ function addCheck(c: CardDef): { ok: true } | { ok: false; reason: string } {
 }
 
 function matches(c: CardDef): boolean {
-  if (!has(c)) return false; // a card the player does not own is not shown at all (surprise); admin mode owns everything
-  if (!matchesQuery(c, filters.text)) return false;
+  // A card the player does not own is only a silhouette (name and rarity: its stats stay a surprise); admin mode owns everything.
+  if (!has(c) ? !c.name.toLowerCase().includes(filters.text.trim().toLowerCase()) : !matchesQuery(c, filters.text)) return false;
   if (filters.kind && kindOf(c) !== filters.kind) return false;
   if (filters.rank && (filters.rank === "none" ? !!c.rank : c.rank !== filters.rank)) return false;
-  const arch = archetypeOf(c);
-  if (filters.set && (filters.set === "other" ? !!arch : arch?.set !== filters.set)) return false;
-  if (filters.archetype && (filters.archetype === "other" ? !!arch : !archetypesOf(c).some((a) => a.label === filters.archetype))) return false;
+  if (filters.set && !archetypesOf(c).some((a) => a.set === filters.set)) return false;
+  if (filters.archetype && !archetypeNames(c).includes(filters.archetype)) return false;
   if (filters.tier && tierOf(c) !== filters.tier) return false;
-  if (filters.own === "owned" && !owns(c)) return false;
-  if (filters.own === "missing" && owns(c)) return false;
+  if (filters.own === "owned" && !has(c)) return false;
+  if (filters.own === "missing" && has(c)) return false;
+  if (filters.own === "extra" && ownedCount(inventory(), c.id) <= maxCopies(c.rank)) return false;
   if (filters.race && c.race !== filters.race) return false;
   if (filters.cost && (filters.cost === "6" ? c.cost < 6 : c.cost !== Number(filters.cost))) return false;
   return true;
@@ -116,10 +119,40 @@ function count(id: string): number {
   return deck.filter((c) => c.id === id).length;
 }
 
+/** A card the player does not have yet: its colours, its name and its rarity, nothing else. */
+function silhouette(c: CardDef): string {
+  const t = tierOf(c);
+  return `<div class="handcard dbcard silhouette" title="Pas encore obtenue : ${TIER_LABEL[t]}"><div class="card" style="background:${archetypeBackground(c)}"><div class="sil"><div class="tier tier-${t}">${t}</div><div class="sil-name">${c.name}</div><div class="sil-q">?</div><div class="sil-kind">${TIER_LABEL[t]}</div></div></div></div>`;
+}
+
 function collectionCard(c: CardDef): string {
+  if (!has(c)) return silhouette(c);
   const check = addCheck(c);
   const title = check.ok ? "Ajouter au deck" : check.reason;
-  return `<div class="handcard dbcard${check.ok ? "" : " dim"}" data-add="${c.id}" title="${title}">${cardHtml(c)}<span class="copies">${count(c.id)}/${cap(c)}</span></div>`;
+  const n = ownedCount(inventory(), c.id);
+  const fresh = !options.admin && n > 0 && !isSeen(c.id);
+  return `<div class="handcard dbcard${check.ok ? "" : " dim"}" data-add="${c.id}" title="${title}">${cardHtml(c)}<span class="owned" title="Exemplaires possédés">×${n}</span>${fresh ? '<span class="newdot" title="Nouvelle carte">NEW</span>' : ""}<span class="copies" title="Dans le deck / maximum">${count(c.id)}/${cap(c)}</span></div>`;
+}
+
+/** Cards of a set the player has, over the cards of the set (tokens left out). */
+function progress(set: SetName | null, label?: string): string {
+  const cards = COLLECTION.filter((c) => !c.token && (set ? archetypesOf(c).some((a) => a.set === set) : archetypesOf(c).length > 0) && (!label || archetypeNames(c).includes(label)));
+  const have = cards.filter((c) => owns(c)).length;
+  return `${have}/${cards.length}`;
+}
+
+const BEAST_LINES = ["Prédateurs", "Petits", "Herbivores"];
+const archetypeLabelsOf = (set: SetName): string[] => ARCHETYPES.filter((a) => a.set === set).flatMap((a) => (a.label === "Bêtes" ? BEAST_LINES : [a.label]));
+
+/** Tabs by set with their progress (locked sets greyed), then the archetypes of the chosen set. */
+function setTabsHtml(): string {
+  const tab = (value: string, label: string, extra = "", locked = false): string =>
+    `<button class="settab${filters.set === value ? " on" : ""}${locked ? " locked" : ""}" data-set="${value}" ${locked ? "disabled" : ""}>${locked ? "🔒 " : ""}${label} <small>${extra}</small></button>`;
+  const sets = SETS.map((s) => tab(s, s, progress(s), !isOpen(s)));
+  const chips = filters.set
+    ? `<div class="archchips">${[`<button class="settab chip${filters.archetype === "" ? " on" : ""}" data-arch="">Tous <small>${progress(filters.set as SetName)}</small></button>`, ...archetypeLabelsOf(filters.set as SetName).map((a) => `<button class="settab chip${filters.archetype === a ? " on" : ""}" data-arch="${a}">${a} <small>${progress(filters.set as SetName, a)}</small></button>`)].join("")}</div>`
+    : "";
+  return `<div class="settabs">${tab("", "Toutes mes cartes", progress(null))}${sets.join("")}</div>${chips}`;
 }
 
 function section(title: string, cards: CardDef[]): string {
@@ -146,13 +179,11 @@ function collectionHtml(): string {
     .map(([t, n]) => `<span class="tier tier-${t} inline" title="${TIER_LABEL[t]}">${t}</span> ${n}`)
     .join(" ");
   const changed = (Object.keys(FILTER_DEFAULTS) as (keyof typeof FILTER_DEFAULTS)[]).some((k) => filters[k] !== FILTER_DEFAULTS[k]);
-  return `<div class="filters">
+  return `${setTabsHtml()}<div class="filters">
       <input data-filter="text" placeholder="Rechercher : nom, effet, mot-clé (vol de vie, pioche…)" value="${filters.text.replace(/"/g, "&quot;")}" class="search">
       ${select("kind", filters.kind, [pair("", "Tous genres"), ...(Object.keys(KIND_LABEL) as Kind[]).map((k) => pair(k, `${KIND_LABEL[k]}s`))])}
       ${select("rank", filters.rank, [pair("", "Tous grades"), pair("general", "Généraux"), pair("colonel", "Colonels"), pair("lieutenant", "Lieutenants"), pair("none", "Sans grade")])}
-      ${select("set", filters.set, [pair("", "Tous les sets"), ...SETS.map((n) => pair(n, n)), pair("other", "Hors sets (test)")])}
-      ${select("archetype", filters.archetype, [pair("", "Tous archétypes"), ...ARCHETYPES.map((a) => pair(a.label, a.label)), pair("other", "Autres (test)")])}
-      ${options.admin ? select("own", filters.own, [pair("", "Toutes les cartes"), pair("owned", "Que celles que j'ai"), pair("missing", "Celles qui me manquent")]) : ""}
+      ${select("own", filters.own, [pair("owned", "Mes cartes"), pair("", "Toutes (manquantes en silhouette)"), pair("missing", "Celles qui me manquent"), pair("extra", "Doublons à vendre")])}
       ${select("tier", filters.tier, [pair("", "Toutes raretés"), ...TIER_ORDER.map((t) => pair(t, `${TIER_LABEL[t]} (${t})`))])}
       ${select("race", filters.race, [pair("", "Toutes races"), ...races.map((r) => pair(r, RACE[r]))])}
       ${select("cost", filters.cost, [pair("", "Tout coût"), ...[1, 2, 3, 4, 5].map((n) => pair(String(n), `Coût ${n}`)), pair("6", "Coût 6+")])}
@@ -213,6 +244,7 @@ export function deckbuilderHtml(): string {
 export function deckbuilderClick(t: HTMLElement): "duel" | "render" | null {
   const add = t.closest<HTMLElement>("[data-add]")?.dataset.add;
   if (add) {
+    markSeen(add);
     const card = cardById(add)!;
     const check = addCheck(card);
     notice = check.ok ? "" : check.reason;
@@ -237,6 +269,17 @@ export function deckbuilderClick(t: HTMLElement): "duel" | "render" | null {
     return "render";
   }
   const act = t.closest<HTMLElement>("[data-act]")?.dataset.act;
+  const setTab = t.closest<HTMLElement>("[data-set]");
+  if (setTab && setTab.dataset.set !== undefined) {
+    filters.set = setTab.dataset.set;
+    filters.archetype = "";
+    return "render";
+  }
+  const archTab = t.closest<HTMLElement>("[data-arch]");
+  if (archTab && archTab.dataset.arch !== undefined) {
+    filters.archetype = archTab.dataset.arch;
+    return "render";
+  }
   if (act === "filters-reset") {
     Object.assign(filters, FILTER_DEFAULTS);
     return "render";
@@ -269,4 +312,12 @@ export function deckbuilderFilter(el: HTMLInputElement | HTMLSelectElement): boo
   if (!key) return false;
   filters[key] = el.value;
   return true;
+}
+
+/** Hovering a card of the collection counts as seeing it: its "new" dot goes away. */
+export function deckbuilderSeen(el: HTMLElement): void {
+  const card = el.closest<HTMLElement>("[data-add]");
+  if (!card) return;
+  markSeen(card.dataset.add!);
+  card.querySelector(".newdot")?.remove();
 }

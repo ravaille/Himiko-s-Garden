@@ -13,6 +13,7 @@ import { currentDeck } from "./deckbuilder";
 import { grantCards, inventory, removeCard } from "./inventorystore";
 import { PERSONALITY, RACE, keywordLabels } from "./labels";
 import { options, saveOptions } from "./options";
+import { markSeen } from "./seenstore";
 import { saveStory, story } from "./storystore";
 
 /**
@@ -266,6 +267,7 @@ function autoFlip(): void {
       window.setTimeout(() => {
         if (view === v) {
           v.shown[i] = true;
+          markSeen(v.cards[i].id);
           render();
         }
       }, 175 + i * 160),
@@ -309,6 +311,7 @@ function onClick(e: MouseEvent): void {
   if (act === "flip-all" && view.v === "reveal") {
     clearAuto();
     view.shown = view.shown.map(() => true);
+    for (const c of view.cards) markSeen(c.id);
     return render();
   }
   if (act === "sell-excess" && view.v === "shop") {
@@ -331,6 +334,7 @@ function onClick(e: MouseEvent): void {
   const flip = t.closest<HTMLElement>("[data-flip]")?.dataset.flip;
   if (flip !== undefined && view.v === "reveal") {
     view.shown[Number(flip)] = true;
+    markSeen(view.cards[Number(flip)].id);
     return render();
   }
   const buy = t.closest<HTMLElement>("[data-buy]")?.dataset.buy as SetName | undefined;

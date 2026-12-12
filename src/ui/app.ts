@@ -12,7 +12,7 @@ import { arrow, clearArrows } from "./fx";
 import { grantCards } from "./inventorystore";
 import { MAPS, seededDeck, starterDeck } from "../data/world";
 import { cardHtml } from "./card";
-import { currentDeck, deckbuilderClick, deckbuilderFilter, deckbuilderHtml, duelBlockers, setDeck } from "./deckbuilder";
+import { currentDeck, deckbuilderClick, deckbuilderSeen, deckbuilderFilter, deckbuilderHtml, duelBlockers, setDeck } from "./deckbuilder";
 import { playCinematic } from "./cinematic";
 import { markDefeated, mountWorld, placeAt, sceneDuelResult, teleportTo, unmountWorld, worldState } from "./overworld";
 import { CHAMPIONS, CHAMPION_DECKS, duelistName, disciplesOf, STATUS_TEXT, TICKET_PRICE, championStatus, cityOfMap, deriveFlags, inbox, stations, unreadCount } from "../data/league";
@@ -602,6 +602,7 @@ function clearPreview(): void {
 
 /** Hovering an empty slot with a card selected shows who it would attack. */
 function onHover(e: MouseEvent): void {
+  if (screen === "deck") deckbuilderSeen(e.target as HTMLElement);
   clearPreview();
   if (selected === null || busy || game.current !== HUMAN || game.winner !== null) return;
   const slotEl = (e.target as HTMLElement).closest<HTMLElement>('.slot[data-side="0"]');

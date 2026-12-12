@@ -381,3 +381,21 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .card .tier { top: 21.5cqw; left: 6.75cqw; right: auto; width: 7cqw; height: 7cqw; font-size: 4.2cqw; }
 .card .sign { display: inline-flex; align-items: center; font-size: 9cqw; cursor: help; }
 .card .sign .rankic { width: 8cqw; }
+
+/* ---------- Collection: tabs by set, silhouettes, copies owned, new dot ---------- */
+.settabs, .archchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+.settab { background: var(--panel); color: var(--ink); border: 1px solid #3a3358; border-radius: 8px; padding: 5px 10px; font: inherit; cursor: pointer; }
+.settab small { color: var(--muted); }
+.settab.on { background: var(--accent); border-color: var(--accent); }
+.settab.on small { color: #fff; }
+.settab.locked { opacity: .45; cursor: not-allowed; }
+.settab.chip { padding: 3px 8px; font-size: .85rem; }
+.dbcard .owned { position: absolute; right: -4px; top: -6px; background: #101018; border: 1px solid #fff6; border-radius: 10px; padding: 0 6px; font-size: .75rem; font-weight: 700; z-index: 3; }
+.dbcard .newdot { position: absolute; left: -4px; top: -6px; background: #ff3d6e; color: #fff; border-radius: 10px; padding: 0 6px; font-size: .65rem; font-weight: 800; z-index: 3; }
+.dbcard.silhouette { cursor: default; }
+.dbcard.silhouette .card { filter: grayscale(.7) brightness(.45); }
+.dbcard.silhouette .sil { grid-row: 1 / -1; display: grid; place-items: center; align-content: center; gap: 3cqw; padding: 6cqw; }
+.dbcard.silhouette .sil .tier { position: static; width: 11cqw; height: 11cqw; font-size: 6cqw; }
+.dbcard.silhouette .sil-name { font-weight: 700; font-size: 9.5cqw; line-height: 1.15; }
+.dbcard.silhouette .sil-q { font-size: 34cqw; opacity: .5; line-height: 1; }
+.dbcard.silhouette .sil-kind { font-size: 7cqw; opacity: .85; }
