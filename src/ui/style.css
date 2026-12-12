@@ -496,3 +496,7 @@ button.tnode:disabled { opacity: .55; cursor: default; }
 /* the king who takes the killing blow: the bar empties, the whole line fades and drops */
 .king.kingdead { animation: kingfall .9s ease-in forwards; }
 @keyframes kingfall { 0% { filter: none; transform: none; } 30% { filter: brightness(2.2); transform: translateX(-4px); } 50% { transform: translateX(4px); } 100% { filter: grayscale(1) brightness(.5); transform: translateY(8px) scale(.98); opacity: .55; } }
+
+/* {~|text}: letters that swing slowly up and down, like a wave */
+.vt .ch.wave.on { animation: chpop .15s ease-out, wave 1.5s ease-in-out infinite calc(var(--i) * 80ms + .2s); }
+@keyframes wave { 0%, 100% { transform: translateY(-2.5px); } 50% { transform: translateY(3px); } }

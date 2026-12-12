@@ -250,8 +250,15 @@ export function silenceMusic(): void {
   wanted = null;
 }
 
+/**
+ * Tracks that are allowed to play. Romain (2026-12-12): only Himiko against the Demon has music for now; every other screen is silent
+ * until the music is defined. The generated tracks stay in the code, switched off here.
+ */
+const MUSIC_ON: ReadonlySet<Track> = new Set<Track>(["intro"]);
+
 /** Wants this music; starts at once if the browser allows sound, otherwise at the first click or key press. */
 export function playMusic(track: Track): void {
+  if (!MUSIC_ON.has(track)) return silenceMusic();
   wanted = track;
   if (playing === track) return;
   if (ac && ac.state === "running") startTrack(track);

@@ -23,9 +23,13 @@ Sans balise, c'est la **voix du personnage** (`VOICES` : ton + hauteur du son), 
 
 ## Balisage dans les textes
 - `{r|mot}` colore un mot (r rouge, y jaune, g vert, o orange, c cyan, p violet).
+- `{~|mots}` : les lettres ondulent lentement de haut en bas (sans impact ni changement de son).
 - `{!|mot}` insiste sur un mot : plus gros, secoué, TCH.
 - Un mot en MAJUSCULES (3 lettres ou plus) est automatiquement insisté.
 - `H€` s'affiche avec le symbole du jeu.
+
+## Musique
+Pour l'instant **seule la légende de Himiko contre le Démon a de la musique** ; tout le reste est silencieux jusqu'à ce que Romain définisse la musique (`MUSIC_ON` dans `src/ui/audio.ts`).
 
 ## Les deux commentateurs de la finale (Romain, 2026-12-12)
 Comme l'e-sport à la télé : **Commentateur 1** fait la hype (ton motivé, voix aiguë), **Commentateur 2** explique (ton calme, voix grave, plus lente). Ils se répondent. Les répliques du 2 dans l'arène sont des brouillons de Claude (marquées DRAFT dans `src/ui/cinematic.ts`).

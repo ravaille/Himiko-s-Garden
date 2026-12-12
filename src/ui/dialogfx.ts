@@ -48,6 +48,8 @@ interface Tok {
   html?: boolean;
   color?: string;
   em?: boolean;
+  /** Letters that swing slowly up and down (no impact, no change of sound). */
+  wave?: boolean;
   tone: Tone;
   /** Speed of the letters: 1 normal, below 1 faster (`<fast>`), above 1 slower (`<slow>`). */
   pace: number;
@@ -57,25 +59,25 @@ export function parseLine(raw: string, base: Tone): { tone: Tone; toks: Tok[] } 
   const toks: Tok[] = [];
   let tone = base;
   let pace = 1;
-  const plain = (s: string, color?: string, em?: boolean): void => {
+  const plain = (s: string, color?: string, em?: boolean, wave?: boolean): void => {
     // a word in capitals (with its elisions: C'EST, L'AMOUR) of 3 letters or more is insisted on as a whole
     const re = /H€|[A-ZÀ-ÖØ-Þ]+(?:['’][A-ZÀ-ÖØ-Þ]+)*|[^]/gu;
     let t: RegExpExecArray | null;
     while ((t = re.exec(s))) {
-      if (t[0] === "H€") toks.push({ ch: H_EURO, html: true, color, em, tone, pace });
-      else if (t[0].replace(/['’]/g, "").length >= 3 && /[A-ZÀ-ÖØ-Þ]/u.test(t[0])) for (const c of t[0]) toks.push({ ch: c, color, em: true, tone, pace });
-      else if (t[0].length > 1) for (const c of t[0]) toks.push({ ch: c, color, em, tone, pace });
-      else toks.push({ ch: t[0], color, em, tone, pace });
+      if (t[0] === "H€") toks.push({ ch: H_EURO, html: true, color, em, wave, tone, pace });
+      else if (t[0].replace(/['’]/g, "").length >= 3 && /[A-ZÀ-ÖØ-Þ]/u.test(t[0])) for (const c of t[0]) toks.push({ ch: c, color, em: true, wave, tone, pace });
+      else if (t[0].length > 1) for (const c of t[0]) toks.push({ ch: c, color, em, wave, tone, pace });
+      else toks.push({ ch: t[0], color, em, wave, tone, pace });
     }
   };
-  const marks = /\{([rygocp!])\|([^}]*)\}/g;
+  const marks = /\{([rygocp!~])\|([^}]*)\}/g;
   const segment = (s: string): void => {
     let last = 0;
     let k: RegExpExecArray | null;
     marks.lastIndex = 0;
     while ((k = marks.exec(s))) {
       plain(s.slice(last, k.index));
-      plain(k[2], COLORS[k[1]], k[1] === "!" || undefined);
+      plain(k[2], COLORS[k[1]], k[1] === "!" || undefined, k[1] === "~" || undefined);
       last = k.index + k[0].length;
     }
     plain(s.slice(last));
@@ -126,7 +128,7 @@ export function typeInto(el: HTMLElement, raw: string, voice: Voice, onDone?: ()
       el.appendChild(word);
     }
     const span = document.createElement("span");
-    span.className = `ch t-${tok.tone}${tok.em ? " em" : ""}`;
+    span.className = `ch t-${tok.tone}${tok.em ? " em" : ""}${tok.wave ? " wave" : ""}`;
     if (tok.html) span.innerHTML = tok.ch;
     else span.textContent = tok.ch;
     if (tok.color) span.style.color = tok.color;
