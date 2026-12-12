@@ -52,6 +52,8 @@ interface Tok {
   em?: boolean;
   /** Letters that swing slowly up and down (no impact, no change of sound). */
   wave?: boolean;
+  /** Part of a highlighted name or a coloured word: drawn in heavier type. */
+  hl?: boolean;
   /** A silent beat (ms) after this letter (`<pause>`). */
   pauseAfter?: number;
   tone: Tone;
@@ -119,10 +121,10 @@ export function parseLine(raw: string, base: Tone): { tone: Tone; toks: Tok[] } 
     const re = /H€|[A-ZÀ-ÖØ-Þ]+(?:['’][A-ZÀ-ÖØ-Þ]+)*|[^]/gu;
     let t: RegExpExecArray | null;
     while ((t = re.exec(s))) {
-      if (t[0] === "H€") toks.push({ ch: H_EURO, html: true, color, em, wave, tone, pace });
-      else if (t[0].replace(/['’]/g, "").length >= 3 && /[A-ZÀ-ÖØ-Þ]/u.test(t[0])) for (const c of t[0]) toks.push({ ch: c, color, em: true, wave, tone, pace });
-      else if (t[0].length > 1) for (const c of t[0]) toks.push({ ch: c, color, em, wave, tone, pace });
-      else toks.push({ ch: t[0], color, em, wave, tone, pace });
+      if (t[0] === "H€") toks.push({ ch: H_EURO, html: true, color, em, wave, tone, pace, hl: !!color });
+      else if (t[0].replace(/['’]/g, "").length >= 3 && /[A-ZÀ-ÖØ-Þ]/u.test(t[0])) for (const c of t[0]) toks.push({ ch: c, color, em: true, wave, tone, pace, hl: !!color });
+      else if (t[0].length > 1) for (const c of t[0]) toks.push({ ch: c, color, em, wave, tone, pace, hl: !!color });
+      else toks.push({ ch: t[0], color, em, wave, tone, pace, hl: !!color });
     }
   };
     const marks = new RegExp("[{]([^|}]+)[|]([^}]*)[}]", "g");
@@ -187,7 +189,7 @@ export function typeInto(el: HTMLElement, raw: string, voice: Voice, onDone?: ()
       el.appendChild(word);
     }
     const span = document.createElement("span");
-    span.className = `ch t-${tok.tone}${tok.em ? " em" : ""}${tok.wave ? " wave" : ""}`;
+    span.className = `ch t-${tok.tone}${tok.em ? " em" : ""}${tok.wave ? " wave" : ""}${tok.hl ? " hl" : ""}`;
     if (tok.html) span.innerHTML = tok.ch;
     else span.textContent = tok.ch;
     if (tok.color) span.style.color = tok.color;

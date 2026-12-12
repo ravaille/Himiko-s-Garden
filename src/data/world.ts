@@ -54,7 +54,8 @@ function hamlet(): WorldMap {
     warps,
     npcs: [
       npc("sign-hamlet", "Panneau", 9, 5, "down", "sign", "sign", ["Hameau.", "Avenue : vers l'est →"]),
-      npc("villager", "Habitant", 11, 8, "right", "talk", "villager", ["Bienvenue ! Ce quartier est un décor provisoire.", "Le vrai monde arrivera quand l'histoire sera écrite."]),
+      npc("villager", "Habitant", 11, 8, "right", "talk", "villager", // DRAFT (Romain's idea, 2026-12-12): the villager welcomes the player to the demo
+["Bienvenue dans la {g|démo} ! ;)", "Prends ton temps, regarde autour de toi… et <cheer>{!|enjoy} !"]),
       npc("vending", "Distributeur", 21, 8, "up", "vending", "vending", ["Une borne à boosters."]),
       npc("olga-out", "Olga", 20, 12, "left", "script", "olga", [], { script: "olgaOutside", unless: "olgaMet" }),
       npc("box1", "Carton", 18, 12, "down", "sign", "box", ["Un carton. Il est lourd."], { unless: "olgaMet" }),
