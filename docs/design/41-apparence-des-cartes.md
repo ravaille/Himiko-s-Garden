@@ -24,6 +24,12 @@
 
 Les valeurs exactes (codes couleur) sont dans `ARCHETYPE_COLOR` ; les ajuster après avoir vu les cartes en jeu.
 
+## Retours du 2026-12-12 (après la première version)
+- Les zones sont **régulières** : l'illustration, le texte et les stats sont toujours au même endroit, une carte sans texte laisse la zone vide.
+- **Nom sur une ligne** ; plus il est long, plus la police diminue (deux lignes seulement s'il est vraiment très long). **Texte : 2 à 3 lignes** avec la police normale, la police rétrécit au-delà.
+- **Plusieurs archétypes : parts égales côte à côte** (coupure verticale alignée sur l'image), pas en diagonale.
+- **Mots à infobulle en gras et en or** : mots-clés, grades, type de carte (Général, Colonel, Lieutenant, Créature, Bâtiment, Sort, Équipement) et personnalité. L'infobulle est une boîte flottante (`src/ui/tooltip.ts`), pas l'infobulle du navigateur, qui n'était pas fiable et que les bords de la carte coupaient.
+
 ## Gabarit
 Nom et coût en haut, pastille de rareté, illustration (environ un tiers), ligne de type (icône de grade ou de type + personnalité), bloc de texte (mots-clés puis une ligne par effet ; la police rétrécit par paliers si le texte est long), stats en bas. Sur une petite carte (moins de 108 px de large, le plateau), le texte et les libellés disparaissent : restent coût, nom, stats et icônes ; le texte complet est dans la fiche et au survol.
 

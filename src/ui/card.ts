@@ -1,6 +1,6 @@
 import type { CardDef } from "../core/types";
 import { TIER_LABEL, tierOf } from "../core/tiers";
-import { archetypeBackground, archetypeNames } from "./archetypecolors";
+import { archetypeBackground } from "./archetypecolors";
 import { KEYWORD_HELP, PERSONALITY, effectLines, keywordLabels } from "./labels";
 
 /**
@@ -21,6 +21,20 @@ const RANK_ICON = {
 };
 const RANK_NAME = { general: "Général", colonel: "Colonel", lieutenant: "Lieutenant" };
 
+/** What the type words of a card mean (shown as tooltips, in bold like the keywords). */
+const TYPE_HELP: Record<string, string> = {
+  Général: "Chef de ton deck : un seul par deck. Sa capacité définit ton style de jeu.",
+  Colonel: "Gradé : 2 au maximum par deck, 2 exemplaires d'une même carte. Il commande, souvent avec une capacité de soutien.",
+  Lieutenant: "Gradé : 4 au maximum par deck, 2 exemplaires d'une même carte.",
+  Créature: "Se pose sur l'une de tes cases et agit au tour suivant (sauf Célérité). Elle attaque seule selon sa personnalité.",
+  Bâtiment: "Se pose sur l'une de tes cases, actif tout de suite. Les attaques automatiques l'ignorent (sauf Démolisseur et Berzerk).",
+  Sort: "Se joue depuis la main, puis va au cimetière.",
+  Équipement: "Un sort qui améliore une carte alliée, et reste porté par elle.",
+};
+const tip = (text: string): string => text.replace(/"/g, "&quot;");
+/** A highlighted word with its explanation on hover. */
+const word = (label: string, help: string, extra = ""): string => `<span class="kw${extra}" data-tip="${tip(help)}">${label}</span>`;
+
 function kindChip(def: CardDef): { icon: string; label: string; art: string } {
   if (def.rank) return { icon: RANK_ICON[def.rank], label: RANK_NAME[def.rank], art: "" };
   if (def.kind === "building") return { icon: "🏯", label: "Bâtiment", art: "🏯" };
@@ -35,16 +49,18 @@ function kindChip(def: CardDef): { icon: string; label: string; art: string } {
 function textBlock(def: CardDef): { html: string; size: string } {
   const parts: string[] = [];
   const kws = keywordLabels(def.keywords).map((k) => {
-    const base = k.split(" (")[0];
-    return `<span class="kw" title="${KEYWORD_HELP[base] ?? ""}">${k}</span>`;
+    return word(k, KEYWORD_HELP[k.split(" (")[0]] ?? "");
   });
   if (kws.length) parts.push(`<div class="kwline">${kws.join(" ")}</div>`);
   for (const l of effectLines(def)) parts.push(`<div class="fx">${l}</div>`);
   if (def.text) parts.push(`<div class="fx">${def.text}</div>`);
   if ((def.offering ?? 1) > 1) parts.push(`<div class="fx">Offrande : +${def.offering}⚡</div>`);
   const plain = parts.join(" ").replace(/<[^>]*>/g, "").length;
-  return { html: parts.join(""), size: plain > 190 ? " t-xs" : plain > 120 ? " t-s" : "" };
+  return { html: parts.join(""), size: plain > 120 ? " t-xs" : plain > 80 ? " t-s" : "" };
 }
+
+/** The name stays on one line: the longer it is, the smaller the font (two lines only when it is really long). */
+const nameSize = (n: string): string => (n.length > 30 ? " n-xxs" : n.length > 22 ? " n-xs" : n.length > 16 ? " n-s" : "");
 
 /** Rarity gem (the tier belongs to the card; the player cannot change it). */
 function tierBadge(def: CardDef): string {
@@ -59,31 +75,30 @@ function tierBadge(def: CardDef): string {
 export function cardHtml(def: CardDef, hp: number = def.hp, attack: number = def.attack, maxHp: number = def.hp): string {
   const kind = kindChip(def);
   const text = textBlock(def);
-  const archs = archetypeNames(def);
-  const tip = `${archs.join(" + ") || "Sans archétype"} · ${TIER_LABEL[tierOf(def)]}`;
   const bg = `style="background:${archetypeBackground(def)}"`;
   const rank = def.rank ? ` rank-${def.rank}` : "";
   const has = text.html ? " has-text" : "";
+  const kindWord = word(kind.label, TYPE_HELP[kind.label] ?? "");
   if (def.kind === "spell" || def.kind === "building") {
     const isBuilding = def.kind === "building";
-    return `<div class="card kind-${def.kind}${rank}${has}" ${bg} title="${tip}">
+    return `<div class="card kind-${def.kind}${rank}${has}" ${bg}>
       <div class="cost">${def.cost}</div>${tierBadge(def)}
-      <div class="name">${def.name}</div>
+      <div class="name${nameSize(def.name)}">${def.name}</div>
       <div class="art">${kind.art}</div>
-      <div class="pers"><span class="ktype">${kind.icon}<span class="klabel">${kind.label}</span></span><span class="pchip"><span class="plabel">${isBuilding ? "Se pose sur une case" : def.spell?.target ? "🎯 cible" : "🌀 libre"}</span></span></div>
+      <div class="pers"><span class="ktype">${kind.icon}${kindWord}</span></div>
       <div class="text${text.size}">${text.html}</div>
-      <div class="stats">${isBuilding ? `<span class="hp">♥ ${hp}</span>` : ""}</div>
+      <div class="stats solo">${isBuilding ? `<span class="hp">♥ ${hp}</span>` : `<span>${def.spell?.target ? "🎯 cible" : "🌀 libre"}</span>`}</div>
     </div>`;
   }
   const p = PERSONALITY[def.personality];
   const damaged = hp < maxHp ? " damaged" : "";
   const buffedAtk = attack > def.attack ? " buffed" : attack < def.attack ? " damaged" : "";
   const buffedHp = maxHp > def.hp && hp >= maxHp ? " buffed" : "";
-  return `<div class="card pers-${def.personality}${rank}${has}" ${bg} title="${tip}">
+  return `<div class="card pers-${def.personality}${rank}${has}" ${bg}>
     <div class="cost">${def.cost}</div>${tierBadge(def)}
-    <div class="name">${def.name}</div>
+    <div class="name${nameSize(def.name)}">${def.name}</div>
     <div class="art">${p.icon}</div>
-    <div class="pers"><span class="ktype">${kind.icon}<span class="klabel">${kind.label}</span></span><span class="pchip" title="${p.label} : ${p.help}">${p.icon}<span class="plabel">${p.label}</span></span></div>
+    <div class="pers"><span class="ktype">${kind.icon}${kindWord}</span><span class="pchip">${p.icon}${word(p.label, `${p.label} : ${p.help}`)}</span></div>
     <div class="text${text.size}">${text.html}</div>
     <div class="stats"><span class="atk${buffedAtk}">⚔ ${attack}</span><span class="hp${damaged}${buffedHp}">♥ ${hp}</span></div>
   </div>`;

@@ -7,7 +7,9 @@ import { ARCHETYPES } from "./data/sets";
 import { archetypeNames } from "./ui/archetypecolors";
 import { cardHtml } from "./ui/card";
 import { startGame } from "./ui/app";
+import { installTooltips } from "./ui/tooltip";
 
+installTooltips();
 const app = document.querySelector<HTMLDivElement>("#app")!;
 
 if (location.hash === "#gallery") {

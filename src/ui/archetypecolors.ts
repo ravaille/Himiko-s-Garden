@@ -42,11 +42,11 @@ export function archetypeNames(def: CardDef): string[] {
   return out;
 }
 
-/** CSS `background` of a card: its colour, or equal diagonal parts of each of its archetypes' colours. */
+/** CSS `background` of a card: its colour, or equal vertical parts, aligned with the illustration of each of its archetypes' colours. */
 export function archetypeBackground(def: CardDef): string {
   const colors = archetypeNames(def).map((n) => ARCHETYPE_COLOR[n]).filter(Boolean);
   if (!colors.length) return `linear-gradient(160deg, ${DEFAULT_COLOR}, #1a1630)`;
   if (colors.length === 1) return colors[0];
   const part = 100 / colors.length;
-  return `linear-gradient(115deg, ${colors.map((c, i) => `${c} ${i * part}% ${(i + 1) * part}%`).join(", ")})`;
+  return `linear-gradient(90deg, ${colors.map((c, i) => `${c} ${i * part}% ${(i + 1) * part}%`).join(", ")})`;
 }

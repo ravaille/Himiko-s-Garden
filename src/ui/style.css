@@ -89,7 +89,7 @@ button.primary { background: var(--accent); border-color: var(--accent); font-we
 
 .card .text { font-size: 7.5cqw; line-height: 1.2; color: #d9d2f5; min-height: 0; padding: 0 1cqw; }
 .card:not(.has-text) .text { display: none; }
-.card.has-text .art { font-size: 20cqw; }
+.card.has-text .art { font-size: 22cqw; }
 
 .bottom { display: flex; align-items: flex-start; gap: 8px; }
 .bottom .hand { flex: 1; min-width: 0; }
@@ -350,32 +350,34 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .tier.inline { position: static; display: inline-grid; width: 1.7em; height: 1.7em; font-size: .9rem; vertical-align: middle; }
 
 /* ---------- Card frame: coloured by archetype, with visible blocks (docs/design/41-apparence-des-cartes.md) ---------- */
-.card { border: 2px solid rgba(0,0,0,.65); gap: 1.8cqw; padding: 3cqw; font-size: 9cqw; text-align: center;
-  grid-template-rows: auto minmax(0, 31%) auto minmax(0, 1fr) auto; color: #fff; }
-.card:not(.has-text) { grid-template-rows: auto minmax(0, 1fr) auto auto; }
-.card:not(.has-text) .text { display: none; }
+/* Fixed rows: the illustration, the text and the stats always sit at the same place, whatever the card says. */
+.card { border: 2px solid rgba(0,0,0,.65); gap: 1.8cqw; padding: 3cqw; font-size: 9cqw; text-align: center; color: #fff;
+  grid-template-rows: 14cqw 46cqw 11cqw minmax(0, 1fr) 14cqw; }
 .card.kind-spell, .card.kind-building { border-color: rgba(0,0,0,.65); }
-.card.kind-spell { grid-template-rows: auto minmax(0, 28%) auto minmax(0, 1fr); }
-.card.kind-spell:not(.has-text) { grid-template-rows: auto minmax(0, 1fr) auto; }
-.card.kind-spell .stats { display: none; }
-.card .name, .card .art, .card .pers, .card .text, .card .stats { background: rgba(8,6,16,.62); border: 1px solid rgba(255,255,255,.3); border-radius: 2cqw; }
-.card .name { color: #fff; font-weight: 700; font-size: 9.5cqw; padding: 1cqw 12cqw 1cqw 19cqw; min-height: 15cqw; }
-.card .art { background: rgba(0,0,0,.3); font-size: 22cqw; overflow: hidden; }
-.card.has-text .art { font-size: 17cqw; }
-.card .pers { display: flex; justify-content: space-between; align-items: center; gap: 2cqw; padding: 1cqw 2.5cqw; font-size: 7.2cqw; color: #eee; }
+.card .name, .card .art, .card .pers, .card .text, .card .stats { background: rgba(8,6,16,.62); border: 1px solid rgba(255,255,255,.3); border-radius: 2cqw; min-height: 0; }
+.card .name { color: #fff; font-weight: 700; font-size: 9.5cqw; line-height: 1.1; padding: 0 12cqw 0 19cqw; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+.card:not(.has-text) .text { display: block; } /* an empty text block keeps its place */
+.card .name.n-s { font-size: 8cqw; }
+.card .name.n-xs { font-size: 6.8cqw; }
+.card .name.n-xxs { font-size: 6cqw; white-space: normal; }
+.card .art { background: rgba(0,0,0,.3); font-size: 22cqw; overflow: hidden; display: grid; place-items: center; }
+.card .pers { display: flex; justify-content: space-between; align-items: center; gap: 2cqw; padding: 0 2.5cqw; font-size: 7.2cqw; color: #eee; }
 .card .ktype, .card .pchip { display: inline-flex; align-items: center; gap: 1.5cqw; white-space: nowrap; }
 .card .rankic { width: 7cqw; height: auto; color: #ffd24a; flex: none; }
-.card .text { background: rgba(8,6,16,.74); padding: 1.8cqw 2.4cqw; text-align: left; font-size: 7.4cqw; line-height: 1.22; color: #f4f0ff; overflow: hidden; }
+.card .text { background: rgba(8,6,16,.74); padding: 1.6cqw 2.4cqw; text-align: left; font-size: 7.4cqw; line-height: 1.22; color: #f4f0ff; overflow: hidden; }
 .card .text.t-s { font-size: 6.6cqw; }
 .card .text.t-xs { font-size: 5.8cqw; }
-.card .kwline { margin-bottom: 1cqw; }
-.card .kw { display: inline-block; background: rgba(255,255,255,.18); border-radius: 1.5cqw; padding: 0 1.8cqw; margin: 0 1cqw .6cqw 0; font-weight: 700; cursor: help; border-bottom: 1px dotted #fff9; }
-.card .fx { margin-top: .6cqw; }
-.card .stats { background: rgba(8,6,16,.74); padding: 1cqw 4cqw; font-size: 10.5cqw; font-weight: 700; }
+.card .kwline { margin-bottom: .6cqw; }
+.card .fx { margin-top: .4cqw; }
+/* The words with a tooltip: bold and coloured, so they are recognised (docs/design/41). */
+.kw { font-weight: 800; color: #ffd966; cursor: help; }
+.card .kw + .kw { margin-left: 1.4cqw; }
+.card .stats { background: rgba(8,6,16,.74); padding: 0 4cqw; font-size: 10.5cqw; font-weight: 700; align-items: center; }
+.card .stats.solo { justify-content: center; }
 .card .cost { width: 17cqw; height: 17cqw; font-size: 10.5cqw; border: 1.5px solid rgba(255,255,255,.7); box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+#tip { position: fixed; z-index: 100; display: none; max-width: 260px; background: #0e0b1a; color: #f4f0ff; border: 1px solid #ffd966; border-radius: 6px; padding: 6px 9px; font-size: .8rem; line-height: 1.3; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.6); }
 @container (max-width: 108px) {
+  .card { grid-template-rows: 14cqw minmax(0, 1fr) 11cqw 14cqw; }
   .card .text { display: none; }
-  .card .klabel, .card .plabel { display: none; }
-  .card.has-text { grid-template-rows: auto minmax(0, 1fr) auto auto; }
-  .card.has-text .art { font-size: 22cqw; }
+  .card .pers .kw { display: none; }
 }
