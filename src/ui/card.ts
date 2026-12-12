@@ -44,7 +44,7 @@ function kindChip(def: CardDef): { icon: string; label: string; art: string } {
     const equip = def.equipment ?? (def.spell?.target === "allyUnit" && def.spell.do.some((a) => a.kind === "buff"));
     return { icon: equip ? "🧰" : "✨", label: equip ? "Équipement" : "Sort", art: equip ? "🧰" : "✨" };
   }
-  return { icon: "🐱", label: "Créature", art: "" };
+  return { icon: "🐾", label: "Créature", art: "" };
 }
 
 /**
@@ -111,7 +111,7 @@ export function cardHtml(def: CardDef, hp: number = def.hp, attack: number = def
       <div class="art">${kind.art}</div>
       <div class="pers"><span class="ktype">${kindSign}</span></div>
       <div class="text${text.size}">${text.html}</div>
-      <div class="stats solo">${isBuilding ? `<span class="hp">♥ ${hp}</span>` : `<span>${def.spell?.target ? "🎯 cible" : "🌀 libre"}</span>`}</div>
+      <div class="stats solo">${isBuilding ? `<span class="hp">♥ ${hp}</span>` : `<span>${def.spell?.target ? "Cible" : "Libre"}</span>`}</div>
     </div>`;
   }
   const p = PERSONALITY[def.personality];
