@@ -7,12 +7,16 @@ import { ARCHETYPES } from "./data/sets";
 import { archetypeNames } from "./ui/archetypecolors";
 import { cardHtml } from "./ui/card";
 import { startGame } from "./ui/app";
+import { startArtViewer } from "./ui/artviewer";
 import { installTooltips } from "./ui/tooltip";
 
 installTooltips();
 const app = document.querySelector<HTMLDivElement>("#app")!;
 
-if (location.hash === "#gallery") {
+if (location.hash === "#art") {
+  // Art viewer: characters (classic and proposal) and towns seen from above (docs/design/43).
+  startArtViewer(app);
+} else if (location.hash === "#gallery") {
   // Card gallery: all test cards, for checking the generic card layout.
   const first = (test: (c: CardDef) => boolean): CardDef | undefined => COLLECTION.find((c) => !c.token && test(c));
   // One common (D) card per archetype, the colours of docs/design/41, then the grades and the kinds of card.

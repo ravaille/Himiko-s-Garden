@@ -51,6 +51,7 @@
 | [design/38-petits-plan.md](design/38-petits-plan.md) | Petits : essaims d'insectes et de rats, cachettes, métamorphoses, évolution (lots D et C) | ✅ codé (55 cartes) |
 | [design/39-herbivores-plan.md](design/39-herbivores-plan.md) | Herbivores : troupeau, pâture, ferme, mastodontes (lots D à A) | ✅ codé (54 cartes (D, C, B, A, 4 S)) |
 | [design/40-boosters-et-boutique.md](design/40-boosters-et-boutique.md) | Boosters, machine, boutique, collection (écrans et règles) | 🔨 codé, à regarder dans un navigateur |
+| [design/43-visualiseur-d-art.md](design/43-visualiseur-d-art.md) | Visualiseur d'art (#art) : personnages classique vs proposition « mignonne », éditeur de look, villes vues du dessus avec grille | 🔨 v1, proposition à juger |
 | [design/42-dialogues-vivants.md](design/42-dialogues-vivants.md) | Bulles de dialogue et texte animé (tons, sons, balisage), façon Katana Zero | 🔨 codé, sons à écouter |
 | [TODO-DEMO-ACTE1.md](TODO-DEMO-ACTE1.md) | Tout ce qui n'est pas prêt pour la démo de l'acte 1 (audit du 2026-12-12) | 🔨 liste de travail |
 | [GLOSSARY.md](GLOSSARY.md) | Vocabulaire du jeu (termes FR/EN) | 🟡 à remplir |

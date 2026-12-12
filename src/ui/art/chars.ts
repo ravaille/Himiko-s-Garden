@@ -1,4 +1,5 @@
 import { BOTTOM_COLORS, HAIR_COLORS, SKINS, TOP_COLORS, type Look } from "../../core/look";
+import { drawCuteCharacter } from "./cute";
 import { Surface, shade } from "./surface";
 
 /**
@@ -401,12 +402,19 @@ export function setCharacterOverride(id: string, facing: Facing, frame: number, 
 
 export const characterOverride = (id: string, facing: Facing, frame: number): Surface | undefined => charOverrides.get(`${id}|${facing}|${frame}`);
 
+/** "classic": the 16x24 drawing doubled (the game today). "cute": the proposal drawn straight on 32x48 (ui/art/cute.ts, viewer #art). */
+export type CharStyle = "classic" | "cute";
+let charStyle: CharStyle = "classic";
+export const setCharStyle = (s: CharStyle): void => {
+  charStyle = s;
+};
+
 /** A character's frame, cached by look. */
 export function characterFrame(look: Look, facing: Facing, frame: number): Surface {
-  const key = `${look.sex}${look.hair}${look.hairColor}${look.skin}${look.top}${look.bottom}${look.bottomStyle}${(look.extras ?? []).join("+")}|${facing}${frame}`;
+  const key = `${charStyle}${look.sex}${look.hair}${look.hairColor}${look.skin}${look.top}${look.bottom}${look.bottomStyle}${(look.extras ?? []).join("+")}|${facing}${frame}`;
   let s = frameCache.get(key);
   if (!s) {
-    s = drawCharacter(look, facing, frame);
+    s = (charStyle === "cute" ? drawCuteCharacter : drawCharacter)(look, facing, frame);
     frameCache.set(key, s);
   }
   return s;

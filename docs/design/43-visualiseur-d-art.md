@@ -1,0 +1,21 @@
+# Visualiseur d'art (`#art`) et proposition de personnages « mignons »
+
+> Source : demande de Romain (2026-12-12) : mieux définir les personnages et les villes comme on l'a fait pour les cartes ; personnages plus mignons, plus définis (entre Pokémon et Animal Crossing) ; un visualiseur séparé pour avancer à tâtons.
+
+## Le visualiseur
+Ouvrir **`/#art`** (local : http://127.0.0.1:5173/#art, en ligne : …/Himiko-s-Garden/#art). Outil pour Romain et les artistes, hors jeu.
+- **Personnage** : au choix le joueur (garçon / fille) ou n'importe quel PNJ existant (`NPC_LOOKS`).
+- **Deux styles côte à côte** : *Actuel* (16×24 doublé) et *Proposition « mignonne »* (32×48 dessiné directement). Pour chacun : 4 directions × (immobile, pas 1, pas 2) et une ligne **Marche** animée.
+- **Éditeur de look** façon création de personnage (sexe, coiffure, couleurs, tenue, accessoires). « Copier le look » met le JSON dans le presse-papiers, à me coller pour l'enregistrer.
+- Zoom, fond (herbe, trottoir, clair, sombre, damier), **grille de pixels**.
+- **Villes vues du dessus** : toutes les cartes du jeu, avec leurs PNJ dessinés dans le style choisi ; un clic pose le personnage choisi sur la carte. Grille fine des **blocs** (32 px) et demi-blocs ; une **loupe** (4×4 blocs) au survol montre les blocs, les demi-blocs et les pixels natifs du dessin actuel (2 px).
+
+## Ce que dit la grille (précision possible)
+Les tuiles sont dessinées en 16×16 puis doublées en 32×32 : **un bloc = 32 px à l'écran = 16 pixels natifs**. Les personnages actuels sont aussi en 16×24 doublés. La proposition mignonne est dessinée à la **résolution de l'écran (32×48)**, soit deux fois plus fine que le reste : plus de détails (yeux, joues, volumes), mais un mélange de résolutions avec les décors. Si elle plaît, on pourra affiner aussi les tuiles.
+
+## La proposition (`src/ui/art/cute.ts`)
+Même format que l'actuel (32×48, 4 directions, 3 images, mêmes `Look`), donc remplaçable sans toucher au reste : `setCharStyle("cute")` dans `chars.ts` (le jeu reste en « classic » tant que Romain n'a pas choisi). Caractéristiques : tête ronde presque la moitié du corps, grands yeux brillants, joues roses, sourcils, mains rondes, volumes avec lumière en haut à gauche et ombre en bas à droite, contour doux de la couleur de la forme, 8 coiffures, tous les accessoires existants.
+
+## À décider (Romain)
+- Garder l'actuel, adopter la proposition, ou la faire évoluer (proportions, yeux, taille de tête) ?
+- Si adoptée : affiner les tuiles à 32×32 natif ? Ajuster la taille de la case à l'écran ?

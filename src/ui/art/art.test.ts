@@ -3,6 +3,7 @@ import { BOTTOM_COLORS, HAIR_COLORS, HAIR_STYLES, SKINS, TOP_COLORS, defaultLook
 import { TILES } from "../../core/world";
 import { MAPS } from "../../data/world";
 import { CHAR_H, CHAR_W, FACINGS, characterFrame, drawProp, propNames } from "./chars";
+import { drawCuteCharacter } from "./cute";
 import { NPC_LOOKS, PROP_LOOKS } from "./looks";
 import { paintScene } from "./scene";
 import { CHARACTER_ORDER, TILE_ORDER, applyCharacterSheet, applyTileSheet, buildCharacterSheet, buildTileSheet } from "./sheets";
@@ -61,6 +62,18 @@ describe("world art", () => {
     for (const bottomStyle of [0, 1, 2] as const) pics.add(characterFrame({ ...base, bottomStyle }, "down", 0).data.join());
     for (const sex of ["m", "f"] as const) expect(painted(characterFrame(defaultLook(sex), "up", 2))).toBe(true);
     expect(pics.size).toBeGreaterThan(HAIR_STYLES + 20);
+  });
+  it("the cute proposal draws every character in every direction and frame, at the same size", () => {
+    for (const look of [...Object.values(NPC_LOOKS), defaultLook("m"), defaultLook("f")]) {
+      for (const f of FACINGS) {
+        for (const fr of [0, 1, 2]) {
+          const s = drawCuteCharacter(look, f, fr);
+          expect([s.w, s.h]).toEqual([CHAR_W, CHAR_H]);
+          expect(painted(s)).toBe(true);
+        }
+      }
+    }
+    for (let hair = 0; hair < HAIR_STYLES; hair++) expect(painted(drawCuteCharacter({ ...defaultLook("m"), hair }, "left", 1))).toBe(true);
   });
   it("an old or damaged save gets a valid look", () => {
     const look: Look = sanitizeLook({ sex: "x", hair: 99, hairColor: -1, skin: "a", top: 3.5, bottom: 2, bottomStyle: 9 });
