@@ -51,7 +51,7 @@ export function optionsHtml(): string {
     <label><input type="checkbox" data-opt="sfx" ${options.sfx ? "checked" : ""}> Effets sonores</label>
     <label><input type="checkbox" data-opt="speed" ${options.speed === 2 ? "checked" : ""}> Duels rapides (animations ×2)</label>
     <label><input type="checkbox" data-opt="hideArrows" ${options.hideArrows ? "checked" : ""}> Cacher les intentions au repos <small class="muted">(flèches « qui frappera qui »)</small></label>
-    <label><input type="checkbox" data-opt="autoReveal" ${options.autoReveal ? "checked" : ""}> Révéler les boosters automatiquement</label>
+    <label><input type="checkbox" data-opt="autoReveal" ${options.autoReveal ? "checked" : ""}> Mode turbo des boosters (cartes révélées seules, très vite)</label>
     <label title="Test : toutes les cartes du jeu sont disponibles pour construire un deck, même celles que tu ne possèdes pas."><input type="checkbox" data-opt="admin" ${options.admin ? "checked" : ""}> Mode admin <small class="muted">(toutes les cartes)</small></label>
     <div class="savebox"><b>Sauvegarde</b>
       <button data-act="save-export">⬇ Exporter</button>

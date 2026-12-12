@@ -156,7 +156,7 @@ function inspectHtml(c: CardDef): string {
 }
 
 // ------------------------------------------------------------------ screens
-const autoBox = (): string => `<label class="autobox"><input type="checkbox" data-auto="1" ${options.autoReveal ? "checked" : ""}> Révéler les cartes automatiquement</label>`;
+const autoBox = (): string => `<label class="autobox"><input type="checkbox" data-auto="1" ${options.autoReveal ? "checked" : ""}> Mode turbo : révéler les cartes automatiquement et vite</label>`;
 
 function machineHtml(): string {
   const wait = freeWait();
@@ -179,7 +179,7 @@ function revealHtml(v: Extract<View, { v: "reveal" }>): string {
     return `<div class="rv-slot"><div class="rv-front rv-${t}">${wrapCard(c)}${v.isNew[i] ? '<div class="new-badge">NOUVEAU</div>' : ""}<div class="rv-rarity">${TIER_LABEL[t]}</div></div></div>`;
   });
   return `<div class="packs-head"><h2>${v.set}</h2><div>${money(story.money)}</div></div>
-    <div class="rv-row">${cards.join("")}</div>
+    <div class="rv-row${options.autoReveal ? " turbo" : ""}">${cards.join("")}</div>
     <p class="muted">${all ? "Clique sur une carte pour l'observer." : "Clique sur une carte pour la retourner."}</p>
     ${autoBox()}
     <div class="rv-actions">${all ? '<button data-act="again">Continuer</button>' : '<button data-act="flip-all">Tout retourner</button>'}</div>`;
@@ -268,7 +268,7 @@ function autoFlip(): void {
           v.shown[i] = true;
           render();
         }
-      }, 350 + i * 320),
+      }, 175 + i * 160),
     );
   });
 }

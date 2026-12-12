@@ -136,6 +136,7 @@ function thermal(): WorldMap {
       npc("st-thermal", "Station", 4, 5, "down", "sign", "sign", ["Station de tram : Ville thermale."]),
       npc("sign-spa", "Panneau", 13, 5, "down", "sign", "sign", ["Bains de Lucius Confu. Silence et sérénité, s'il vous plaît."]),
       npc("tourn-thermal", "Organisateur de tournoi", 22, 5, "down", "script", "shopkeeper", [], { script: "tourn_thermal" }),
+      npc("shop-thermal", "Vendeuse de cartes", 18, 5, "down", "shop", "shopkeeper", ["Des cartes douces comme un bain chaud, ça vous dit ?"]),
       npc("thermal-talk", "Curiste", 8, 6, "right", "talk", "villager", ["Un bain chaud, une tasse de thé… et on ressort prêt à tout. Même à perdre."]),
       npc("dog", "Carton", 24, 12, "down", "script", "box", [], { script: "findDog", unless: "dogFound" }),
       npc("t-steam", "Baigneuse", 20, 6, "left", "trainer", "student", ["Tu viens te détendre ? Détends-toi donc contre moi !"], { sight: 5, reward: 80, defeatedLines: ["Quel bon duel ! Ça fait du bien."] }),
@@ -219,6 +220,7 @@ function casinoCity(): WorldMap {
       npc("st-casino", "Station", 4, 5, "down", "sign", "sign", ["Station de tram : Ville des néons."]),
       npc("sign-casino2", "Panneau", 13, 5, "down", "sign", "sign", ["Casino de l'Étoile. Ouvert jour et nuit. Sortie de service : ruelle du fond."]),
       npc("tourn-casino", "Organisateur de tournoi", 8, 5, "down", "script", "shopkeeper", [], { script: "tourn_casino" }),
+      npc("shop-casino", "Vendeur de cartes", 11, 5, "down", "shop", "shopkeeper", ["Psst… Des cartes qui ne se trouvent pas à la table de jeu."]),
       npc("casino-talk", "Portier", 15, 5, "left", "talk", "guard", ["Le patron du casino ? Il a perdu ses lentilles de télescope, il est de mauvaise humeur. Cherche-les en haut du mont, à l'est, si tu veux qu'il te reçoive."]),
       npc("alley-talk", "Silhouette", 5, 11, "right", "talk", "hiker", ["Chut. Ici, il se passe des choses qu'on ne raconte pas aux touristes."]),
       npc("t-croupier", "Croupier", 20, 6, "left", "trainer", "guard", ["Faites vos jeux !"], { sight: 5, reward: 115, defeatedLines: ["Rien ne va plus… pour moi."] }),
@@ -318,6 +320,7 @@ function seaCity(): WorldMap {
       npc("st-sea", "Station", 4, 5, "down", "sign", "sign", ["Station de tram : Port-aux-Fléchettes."]),
       npc("sign-darts", "Panneau", 13, 5, "down", "sign", "sign", ["Salle de fléchettes d'Henri tôtes. Ici, tout ce qu'on lance a un but."]),
       npc("tourn-sea", "Organisateur de tournoi", 22, 5, "down", "script", "shopkeeper", [], { script: "tourn_sea" }),
+      npc("shop-sea", "Marchand de cartes", 9, 5, "down", "shop", "shopkeeper", ["Fraîches du jour, comme le poisson. Jetez un œil !"]),
       npc("sea-talk", "Pêcheur", 8, 9, "down", "talk", "hiker", ["On dit qu'Henri pêche mieux qu'il ne joue. Je n'en crois pas un mot."]),
       npc("farmer", "Fermier", 24, 6, "left", "script", "villager", [], { script: "farmer" }),
       npc("t-fair", "Forain", 19, 5, "left", "trainer", "guard", ["Un duel contre un lancer de fléchette ? Pourquoi pas les deux !"], { sight: 5, reward: 105, defeatedLines: ["Dans le mille… pour toi."] }),
@@ -383,6 +386,7 @@ function countryside(): WorldMap {
     npcs: [
       npc("st-country", "Station", 4, 5, "down", "sign", "sign", ["Station de tram : Campagne."]),
       npc("sign-barn", "Panneau", 12, 5, "down", "sign", "sign", ["Ferme de Pluto. Les loups sont en repos. Le patron aussi."]),
+      npc("shop-country", "Vendeur de cartes", 16, 5, "down", "shop", "shopkeeper", ["Des cartes de la ferme, bonnes et robustes."]),
       npc("country-talk", "Fermière", 8, 6, "right", "talk", "shopkeeper", ["Pluto a pris une élève, ces temps-ci. Elle parle fort et elle perd gentiment."]),
     ],
   };

@@ -125,8 +125,8 @@ function champScript(c: ChampScript): Step[] {
     },
   ];
   const rematch: Step[] = [
-    say(c.name, "Te revoilà. Une revanche, sans argent en jeu, juste l'envie d'apprendre ? Ou mes cartes maîtresses, pour leur juste prix."),
-    { t: "choice", options: [{ label: "Voir ses cartes maîtresses", then: [{ t: "prompt", kind: "shop", arg: `champ:${c.id}` }] }, { label: "Une revanche", then: [{ t: "prompt", kind: "duel", arg: c.id }, { t: "if", flag: "lastDuelWon", then: [say(c.name, "Bien joué. Tu progresses.")], else: lost }] }, { label: "Rien", then: [say(c.name, "À bientôt, alors.")] }] },
+    say(c.name, "Tiens, te revoilà. Pourquoi es-tu là ?"),
+    { t: "choice", options: [{ label: "Acheter ses cartes maîtresses", then: [{ t: "prompt", kind: "shop", arg: `champ:${c.id}` }] }, { label: "Revanche", then: [{ t: "prompt", kind: "duel", arg: c.id }, { t: "if", flag: "lastDuelWon", then: [say(c.name, "Bien joué. Tu progresses.")], else: lost }] }, { label: "Rien", then: [say(c.name, "À bientôt, alors.")] }] },
   ];
   const needDisciples: Step[] = [{ t: "if", flag: `disciples_${c.id}`, then: fight, else: [say(c.name, "Mes disciples d'abord : bats mon bras droit et mon élève, et je te recevrai.")] }];
   const open: Step[] = c.gate ? [{ t: "if", flag: c.gate.flag, then: needDisciples, else: c.gate.closed }] : needDisciples;
@@ -192,8 +192,8 @@ const CHAMPION_SCENES: Record<string, Step[]> = {
       t: "if",
       flag: "beat_fullcrate",
       then: [
-        say("Full Crate", "Une revanche ? Une vie sans examen ne vaut pas d'être vécue. Ou bien mes cartes maîtresses, pour leur juste prix."),
-        { t: "choice", options: [{ label: "Voir ses cartes maîtresses", then: [{ t: "prompt", kind: "shop", arg: "champ:fullcrate" }] }, { label: "Une revanche", then: [{ t: "prompt", kind: "duel", arg: "fullcrate" }, { t: "if", flag: "lastDuelWon", then: [say("Full Crate", "Bien. Tu continues de t'examiner.")], else: lost }] }, { label: "Rien", then: [say("Full Crate", "Comme tu veux.")] }] },
+        say("Full Crate", "Te revoilà. Pourquoi es-tu là ? Une vie sans examen ne vaut pas d'être vécue."),
+        { t: "choice", options: [{ label: "Acheter ses cartes maîtresses", then: [{ t: "prompt", kind: "shop", arg: "champ:fullcrate" }] }, { label: "Revanche", then: [{ t: "prompt", kind: "duel", arg: "fullcrate" }, { t: "if", flag: "lastDuelWon", then: [say("Full Crate", "Bien. Tu continues de t'examiner.")], else: lost }] }, { label: "Rien", then: [say("Full Crate", "Comme tu veux.")] }] },
       ],
       else: [
         {

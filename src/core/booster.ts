@@ -16,8 +16,8 @@ export const FREE_PACK_MINUTES = 20;
 export type Odds = Record<Tier, number>;
 /**
  * Chances (%) of each tier for one card of a pack, by game stage (Romain, 2026-12-12): at the start S 0.01, A 1, B 5, C 30, the rest D.
- * Each important trainer beaten (right hands and champions) adds S +0.02, A +0.2, B +0.5; C and D shrink or grow together,
- * keeping their starting proportion. After 5 right hands and 5 champions: S 0.21, A 3, B 10.
+ * Each important trainer beaten (right hands and champions) adds S +0.02, A +0.2, B +0.5; C stays at 30 and only D absorbs the change.
+ * After 5 right hands and 5 champions: S 0.21, A 3, B 10, D 56.79.
  */
 export const START_ODDS = { S: 0.01, A: 1, B: 5, C: 30 };
 export const ODDS_STEP = { S: 0.02, A: 0.2, B: 0.5 };
@@ -26,10 +26,8 @@ export function packOdds(importantBeaten: number): Odds {
   const S = START_ODDS.S + ODDS_STEP.S * n;
   const A = START_ODDS.A + ODDS_STEP.A * n;
   const B = START_ODDS.B + ODDS_STEP.B * n;
-  const rest = Math.max(0, 100 - S - A - B);
-  const startRest = 100 - START_ODDS.S - START_ODDS.A - START_ODDS.B;
-  const C = (rest * START_ODDS.C) / startRest;
-  return { D: rest - C, C, B, A, S };
+  const C = START_ODDS.C; // C stays at 30 %: only D absorbs what the rarer tiers take (Romain, 2026-12-12)
+  return { D: Math.max(0, 100 - S - A - B - C), C, B, A, S };
 }
 /** Romain also said "no S cards in boosters" (2026-12-12) next to the S odds above: set to false to take S out of the packs. */
 export const MYTHIC_IN_PACKS = true;

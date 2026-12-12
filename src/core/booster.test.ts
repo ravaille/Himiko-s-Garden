@@ -32,6 +32,8 @@ describe("boosters", () => {
     expect(start).toMatchObject({ S: 0.01, A: 1, B: 5, C: 30 });
     expect(start.D).toBeCloseTo(63.99, 5);
     const ten = packOdds(10);
+    expect(ten.C).toBe(30);
+    expect(ten.D).toBeCloseTo(56.79, 5);
     expect(ten.S).toBeCloseTo(0.21, 5);
     expect(ten.A).toBeCloseTo(3, 5);
     expect(ten.B).toBeCloseTo(10, 5);
@@ -44,8 +46,8 @@ describe("boosters", () => {
     const rng = { rngState: 1 };
     for (let i = 0; i < 2000; i++) for (const c of openPack(pool, rng, packOdds(10))) count[tierOf(c)]++;
     const total = 2000 * PACK_SIZE;
-    expect(count.D / total).toBeGreaterThan(0.54);
-    expect(count.D / total).toBeLessThan(0.65);
+    expect(count.D / total).toBeGreaterThan(0.52);
+    expect(count.D / total).toBeLessThan(0.62);
     expect(count.S / total).toBeLessThan(0.01);
     expect(count.A).toBeGreaterThan(0);
   });

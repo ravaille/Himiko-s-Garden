@@ -327,6 +327,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .rv-B { box-shadow: 0 0 18px 4px #4aa3ff; }
 .rv-A { box-shadow: 0 0 24px 7px #ffd93b; animation: rvflip .55s ease-out both, rvpulse 1.6s ease-in-out infinite .6s; }
 .rv-S { box-shadow: 0 0 30px 10px #ff8a1f; animation: rvflip .8s ease-out both, rvpulse 1.1s ease-in-out infinite .8s; }
+.turbo .rv-front { animation-duration: .25s !important; }
 .autobox { display: block; margin: 8px 0; font-size: .9rem; }
 @keyframes rvpulse { 50% { filter: brightness(1.35); } }
 .new-badge { position: absolute; top: -10px; right: -10px; background: #ff3d6e; color: #fff; font-weight: 800; font-size: .7rem; padding: 3px 8px; border-radius: 12px; transform: rotate(8deg); z-index: 3; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
