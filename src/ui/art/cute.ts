@@ -325,12 +325,12 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
     paint(fig, box(mask(), shoeX, 44 - l, shoeW, 3), far ? shade(SHOE, 0.7) : SHOE, 1);
   };
   if (side) {
-    // seen from the side: the legs scissor a few pixels, the foot in front points forward (left), the one behind is lifted
-    const nearX = frame === 0 ? 14 : frame === 1 ? 11 : 17;
-    const farX = frame === 0 ? 15 : frame === 1 ? 17 : 11;
-    const nearL = frame === 2 ? 2 : 0;
-    const farL = frame === 1 ? 2 : 0;
-    if (look.bottomStyle < 2) paint(fig, box(mask(), 13, 36, 7, 3), look.bottomStyle === 0 ? p.bottom : p.skin, 1); // hips
+    // seen from the side: the legs scissor a few pixels, the foot in front points forward (left)
+    const nearX = frame === 0 ? 14 : frame === 1 ? 12 : 16;
+    const farX = frame === 0 ? 15 : frame === 1 ? 16 : 12;
+    const nearL = 0; // both feet stay on the ground: a moderate stride, one leg then the other in front
+    const farL = 0;
+    if (look.bottomStyle < 2) paint(fig, box(mask(), 12, 36, 8, 3), look.bottomStyle === 0 ? p.bottom : p.skin, 1); // hips
     leg(farX, farL, true, farX - 2, 6);
     leg(nearX, nearL, false, nearX - 2, 6);
   } else {
