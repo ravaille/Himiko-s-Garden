@@ -142,7 +142,7 @@ export function startArtViewer(root: HTMLElement): void {
     root.innerHTML = `<header><a href="./">← Le jeu</a><h1>Visualiseur d'art</h1><span class="note">Persos : ${Object.keys(NPC_LOOKS).length} · cliquer sur la carte pose le personnage choisi</span></header>
       <div class="top">${controls()}
         ${showClassic ? charSection("classic", "Actuel", "Dessiné en 16×24 puis doublé (32×48 à l'écran).") : ""}
-        ${showCute ? charSection("cute", "Proposition « mignonne »", "Dessiné directement en 32×48 : grosse tête, grands yeux, joues, volumes, contour doux.") : ""}
+        ${showCute ? charSection("cute", "Proposition « mignonne »", "Dessiné directement en 32×48 : grosse tête, grands yeux, volumes, contour doux.") : ""}
       </div>
       <h2>Les villes vues du dessus</h2>
       ${cityControls()}

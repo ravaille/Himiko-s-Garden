@@ -5,7 +5,7 @@ import { Surface, mix, shade } from "./surface";
 /**
  * PROPOSAL (Romain, 2026-12-12: "plus mignons, plus définis, entre Pokémon et Animal Crossing"): the same looks as
  * ui/art/chars.ts, drawn directly on the 32x48 grid of the screen instead of 16x24 doubled. Big round head (almost half of
- * the body), large shiny eyes, blushing cheeks, rounded shapes with a light and a shadow side, soft coloured outline.
+ * the body), large shiny eyes, rounded shapes with a light and a shadow side, soft coloured outline.
  * Same sizes and frames as the classic drawing (4 directions, 3 frames), so it can replace it without touching anything else.
  * Shown side by side with the classic one in the art viewer (#art).
  */
@@ -134,11 +134,32 @@ function hairFront(st: HairStyle): Hair {
   return { behind: back, top: merge(cap, extras) };
 }
 
+/** Thin darker lines inside a hair shape: strands, the whorl at the back of the head, the parting. Each line is [x0, y0, x1, y1]. */
+function strands(fig: Surface, m: Surface, color: string, ls: number[][]): void {
+  const c = shade(color, 0.78);
+  for (const [x0, y0, x1, y1] of ls) {
+    const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+    for (let i = 0; i <= n; i++) {
+      const x = Math.round(x0 + ((x1 - x0) * i) / n);
+      const y = Math.round(y0 + ((y1 - y0) * i) / n);
+      if (m.opaque(x, y) && m.opaque(x, y - 1) && m.opaque(x, y + 1)) fig.set(x, y, c);
+    }
+  }
+}
+
+/** The mask moved by (dx, dy). */
+function shift(m: Surface, dx: number, dy: number): Surface {
+  if (!dx && !dy) return m;
+  const out = mask();
+  out.blit(m, dx, dy);
+  return out;
+}
+
 function hairBack(st: HairStyle): Hair {
   const big = st.curly ? 1.5 : 0;
   const back = st.longTo ? clip(ell(mask(), 16, 25, 13, 12), (_x, y) => y >= 16 && y < st.longTo) : mask();
   if (st.tail) ell(back, 16, 31, 3, 7);
-  const cap = clip(ell(mask(), 16, 16.5, 12 + big, 11.5 + big), (_x, y) => y < 26);
+  const cap = clip(ell(mask(), 16, 16.5, 12 + big, 11.5 + big), (_x, y) => y < (st.longTo || st.sides >= 24 ? 26 : 24));
   const extras = mask();
   if (st.bun) ell(extras, 16, 5.5, 4.5, 4);
   if (st.spikes) for (const sx of [8, 12, 16, 20, 24]) tri(extras, sx, 8, 5, sx === 16 ? 7 : 5);
@@ -151,7 +172,8 @@ function hairSide(st: HairStyle): Hair {
   const back = mask();
   if (st.longTo) clip(ell(back, 20, 25, 7.5, 12), (_x, y) => y >= 16 && y < st.longTo);
   if (st.tail) ell(back, 25, 21, 3.5, 8);
-  const cap = clip(ell(mask(), 15, 16, 11 + big, 11.5 + big), (x, y) => (x >= 14 && y < 26) || y < st.fringe(x + 3) + (st.fringe(x + 3) > 17 ? -1 : 0));
+  // the hair covers the top and the back of the head; the ear and the cheek stay free
+  const cap = clip(ell(mask(), 15, 16, 11 + big, 11.5 + big), (x, y) => y < 26 && (x >= (y < 17 ? 12 : 19.5) || y < st.fringe(x + 10)));
   const extras = mask();
   if (st.bun) ell(extras, 19, 5.5, 4.5, 4);
   if (st.spikes) for (const sx of [9, 13, 17, 21]) tri(extras, sx, 8, 5, 5);
@@ -198,7 +220,10 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   const coatColor = A.get("coat") === true || !A.has("coat") ? shade(p.top, 0.88) : (A.get("coat") as string);
 
   // ---- hair that falls behind everything
-  if (hasHair) paint(fig, hairShape.behind, p.hair);
+  // the hair moves with the walk: what hangs (long hair, ponytail) sways, the rest follows the bobbing head
+  const sway = frame === 0 ? 0 : side ? frame : frame === 1 ? 1 : -1;
+  const hangs = shift(hairShape.behind, sway, 0);
+  if (hasHair && !back) paint(fig, hangs, p.hair);
 
   // ---- legs and shoes
   if (side) {
@@ -284,15 +309,15 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   // ---- head
   const hy = 17 + bob; // centre of the head (the head bobs a little when walking)
   if (side) {
+    // profile: round head, a small round nose in front, one big eye well inside the face, the ear is drawn after the hair
     paint(fig, ell(mask(), 15, hy, 10, 10), p.skin);
-    paint(fig, box(mask(), 4, hy + 2, 2, 3), p.skin, 1);
-    fig.set(4, hy + 4, p.skinShade);
-    fig.rect(5, hy - 1, 3, 5, EYE);
-    fig.rect(5, hy + 2, 3, 2, EYE_LOW);
-    fig.set(5, hy - 1, WHITE);
-    fig.set(6, hy + 3, "#ffffffb0");
-    paint(fig, ell(mask(), 18.5, hy + 1, 2, 3), p.skinShade, 1);
-    for (const [x, y] of [[9, hy + 5], [10, hy + 5], [9, hy + 6]]) fig.set(x, y, "#ff7a8a70");
+    paint(fig, ell(mask(), 4.6, hy + 3.4, 1.7, 1.7), p.skin, 1);
+    fig.rect(8, hy - 1, 3, 5, EYE);
+    fig.rect(8, hy + 2, 3, 2, EYE_LOW);
+    fig.set(8, hy - 1, WHITE);
+    fig.set(9, hy - 1, "#ffffff90");
+    fig.set(10, hy + 3, "#ffffffb0");
+    fig.rect(8, hy - 3, 3, 1, shade(p.hair, 0.7));
     fig.rect(6, hy + 7, 2, 1, "#9a4a46");
   } else {
     paint(fig, ell(mask(), 16, hy, 11, 10), p.skin);
@@ -309,11 +334,6 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
       fig.set(ex + 1, hy - 1, "#ffffff90");
       fig.set(ex + 2, hy + 3, "#ffffffb0");
     }
-    const blush = look.sex === "f" ? "#ff6a82a0" : "#ff7a8a70";
-    for (const bx of [7, 22]) {
-      fig.rect(bx, hy + 5, 3, 1, blush);
-      fig.rect(bx + 1, hy + 6, 1, 1, blush);
-    }
     fig.rect(15, hy + 6, 2, 1, "#9a4a46");
     fig.set(14, hy + 5, "#9a4a46");
     fig.set(17, hy + 5, "#9a4a46");
@@ -323,19 +343,29 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   }
 
   // ---- hair on top
-  if (hasHair) paint(fig, hairShape.top, p.hair);
+  if (hasHair) {
+    const top = shift(back ? merge(hairShape.top, hangs) : hairShape.top, 0, bob);
+    paint(fig, top, p.hair);
+    const ls = side ? [[9, 6, 15, 21], [12, 5, 18, 22], [15, 5, 21, 22], [18, 6, 23, 20]] : back ? [[16, 7, 16, 25], [16, 7, 10, 24], [16, 7, 22, 24], [16, 7, 6, 19], [16, 7, 26, 19], [16, 7, 12, 11], [16, 7, 20, 11]] : [[10, 5, 9, 13], [16, 4, 15, 12], [22, 5, 23, 13]];
+    if (back && hairSt.longTo) ls.push([11, 26, 10 + sway, hairSt.longTo - 2], [16, 26, 16 + sway, hairSt.longTo - 1], [21, 26, 22 + sway, hairSt.longTo - 2]);
+    strands(fig, top, p.hair, ls);
+  }
+  if (side) {
+    paint(fig, ell(mask(), 17, hy + 3, 1.8, 2.8), p.skin, 1);
+    fig.set(17, hy + 3, p.skinShade);
+    fig.set(17, hy + 4, p.skinShade);
+  }
 
   // ---- things on the face and on the head
   if (!back && A.has("glasses")) {
     const g = "#2a2230";
     if (side) {
-      fig.rect(4, hy - 2, 8, 1, g);
-      fig.rect(4, hy + 4, 8, 1, g);
-      fig.rect(4, hy - 2, 1, 7, g);
-      fig.rect(11, hy - 2, 1, 7, g);
-      fig.rect(5, hy - 1, 6, 5, "#bfe6ff40");
-      fig.rect(5, hy - 1, 3, 5, EYE);
-      fig.set(5, hy - 1, WHITE);
+      fig.rect(7, hy - 2, 7, 1, g);
+      fig.rect(7, hy + 4, 7, 1, g);
+      fig.rect(7, hy - 2, 1, 7, g);
+      fig.rect(13, hy - 2, 1, 7, g);
+      fig.rect(8, hy - 1, 5, 5, "#bfe6ff40");
+      fig.rect(14, hy - 1, 5, 1, g);
     } else {
       for (const ex of [8, 17]) {
         fig.rect(ex, hy - 2, 7, 1, g);
@@ -361,7 +391,7 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   }
   if (!back && A.has("beard")) {
     const c = "#e4e4ea";
-    if (side) paint(fig, clip(ell(mask(), 11, hy + 8, 6, 4.5), (_x, y) => y >= hy + 4), c, 1);
+    if (side) paint(fig, clip(ell(mask(), 9.5, hy + 8, 5.5, 4.5), (_x, y) => y >= hy + 4), c, 1);
     else paint(fig, clip(ell(mask(), 16, hy + 7, 8.5, 5.5), (_x, y) => y >= hy + 5), c, 1);
     if (!side) fig.rect(15, hy + 6, 2, 1, "#9a4a46");
   }
