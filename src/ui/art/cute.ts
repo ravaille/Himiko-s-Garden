@@ -14,7 +14,6 @@ const W = 32;
 const H = 48;
 const WHITE = "#ffffff";
 const EYE = "#2b2233";
-const EYE_LOW = "#6a5a86";
 const SHOE = "#3a3346";
 
 // ------------------------------------------------------------------ small shape tools (masks are white-on-transparent surfaces)
@@ -304,31 +303,35 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
 
   // ---- head
   const hy = 17 + bob; // centre of the head (the head bobs a little when walking)
+  // big eye with a coloured iris: dark lash on top, two dark rows, the iris, a pale row, and two glints (Hetalia-like chibi)
+  const iris = ["#5a7ad0", "#8a5a34", "#3f9a6a", "#7a5ad0"][(look.skin + look.hair + look.hairColor) % 4];
+  const drawEye = (ex: number, ey: number): void => {
+    fig.rect(ex, ey - 1, 3, 1, EYE);
+    fig.rect(ex, ey, 3, 2, shade(iris, 0.62));
+    fig.rect(ex, ey + 2, 3, 1, iris);
+    fig.rect(ex, ey + 3, 3, 1, shade(iris, 1.4));
+    fig.set(ex, ey, WHITE);
+    fig.set(ex + 1, ey, "#ffffffb0");
+    fig.set(ex + 2, ey + 3, "#ffffff");
+    if (look.sex === "f" && !side) fig.set(ex === 10 ? ex - 1 : ex + 3, ey - 1, EYE);
+  };
   if (side) {
     // profile: round head, a small round nose in front, one big eye well inside the face, the ear is drawn after the hair
     paint(fig, ell(mask(), 15, hy, 10, 10), p.skin);
     paint(fig, ell(mask(), 5.4, hy + 3, 1.2, 1.4), p.skin, 1);
-    fig.rect(8, hy - 1, 3, 5, EYE);
-    fig.rect(8, hy + 2, 3, 2, EYE_LOW);
-    fig.set(8, hy - 1, WHITE);
-    fig.set(9, hy - 1, "#ffffff90");
-    fig.set(10, hy + 3, "#ffffffb0");
+    drawEye(8, hy);
     fig.rect(8, hy - 3, 3, 1, shade(p.hair, 0.7));
     fig.rect(9, hy + 6, 2, 1, "#9a4a46");
   } else {
     paint(fig, ell(mask(), 16, hy, 11, 10), p.skin);
-    if (!back) {
+    if (!back && !hairSt.tail) {
       paint(fig, ell(mask(), 5.2, hy + 3, 1.6, 2.2), p.skinShade, 1);
       paint(fig, ell(mask(), 26.8, hy + 3, 1.6, 2.2), p.skinShade, 1);
     }
   }
   if (!side && !back) {
     for (const ex of [10, 19]) {
-      fig.rect(ex, hy - 1, 3, 5, EYE);
-      fig.rect(ex, hy + 2, 3, 2, EYE_LOW);
-      fig.set(ex, hy - 1, WHITE);
-      fig.set(ex + 1, hy - 1, "#ffffff90");
-      fig.set(ex + 2, hy + 3, "#ffffffb0");
+      drawEye(ex, hy);
     }
     fig.rect(15, hy + 6, 2, 1, "#9a4a46");
     fig.set(14, hy + 5, "#9a4a46");
@@ -342,6 +345,15 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   if (hasHair) {
     const top = shift(back ? merge(hairShape.top, hangs) : hairShape.top, 0, bob);
     paint(fig, top, p.hair);
+    if (!back && !hairSt.tail) {
+      // the fringe throws a little shadow on the forehead
+      const sh = shade(p.skin, 0.86);
+      for (let y = 0; y < hy - 2; y++) for (let x = 7; x < 25; x++) if (top.opaque(x, y) && !top.opaque(x, y + 1) && fig.opaque(x, y + 1) && !hairShape.behind.opaque(x, y + 1)) {
+        const c = fig.get(x, y + 1);
+        const sk = shade(p.skin, 1);
+        if (c[3] > 0 && Math.abs(c[0] - parseInt(sk.slice(1, 3), 16)) < 40) fig.set(x, y + 1, sh);
+      }
+    }
     glint(fig, top, side ? 9 : back ? 9 : 9, p.hair);
   }
   if (side) {
@@ -369,10 +381,7 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
         fig.rect(ex + 1, hy - 1, 5, 5, "#bfe6ff40");
       }
       fig.rect(15, hy, 2, 1, g);
-      for (const ex of [10, 19]) {
-        fig.rect(ex, hy - 1, 3, 5, EYE);
-        fig.set(ex, hy - 1, WHITE);
-      }
+      for (const ex of [10, 19]) drawEye(ex, hy);
     }
   }
   if (!back && A.has("mustache")) {
