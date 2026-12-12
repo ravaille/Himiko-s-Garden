@@ -57,3 +57,9 @@
 3. **Équilibrer les prix** (7), puis une session de test humain (9) avec les simulations de départ (8).
 4. **Fin d'acte et tutoriel** (10, 11).
 5. **Textes et art** quand Romain les écrit (16 à 21).
+
+## Idée à cadrer : minicarte (proposée par Romain le 2026-12-12)
+Une minicarte que le joueur utilise pour naviguer vers une ville déjà visitée. Questions ouvertes avant de coder :
+- Voyage rapide direct (comme le tram du téléphone) ou simple repère de position ?
+- Remplace-t-elle l'app « Transport » (billets 40 H#, gratuit pour les champions) ou s'y ajoute-t-elle ?
+- Où l'ouvrir (touche, bouton, téléphone) ? Villes visibles : seulement celles déjà visitées ?
