@@ -378,6 +378,6 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 }
 
 /* Rarity gem: small, under the energy cost. */
-.card .tier { top: 19cqw; left: 6cqw; right: auto; width: 8.5cqw; height: 8.5cqw; font-size: 5cqw; }
+.card .tier { top: 21.5cqw; left: 6.75cqw; right: auto; width: 7cqw; height: 7cqw; font-size: 4.2cqw; }
 .card .sign { display: inline-flex; align-items: center; font-size: 9cqw; cursor: help; }
 .card .sign .rankic { width: 8cqw; }
