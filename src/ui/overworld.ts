@@ -52,6 +52,9 @@ function loadState(): WorldState {
 
 let state: WorldState = loadState();
 
+// Dev only: lets scripts/playthrough.mjs read the position and the maps (not shipped in the production build).
+if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__himiko = { get state() { return state; }, MAPS, story };
+
 /** Puts the player somewhere (new game, scripted teleport). */
 export function placeAt(map: string, x: number, y: number, dir: Dir): void {
   state = { ...state, map, x, y, dir, flags: story.flags };
