@@ -130,9 +130,9 @@ function tch(at: number, gain: number, pitch: number): void {
 }
 /** A word landing on the bubble: a deep impact and a short crash. */
 function impact(at: number, gain: number, pitch: number): void {
-  tonePublic(120 * pitch, at, 0.34, "sine", gain, 38 * pitch);
-  tonePublic(62 * pitch, at, 0.3, "triangle", gain * 0.6, 42 * pitch);
-  burst(at, gain * 0.55, 900 * pitch, "lowpass", 0.16);
+  tonePublic(115 * pitch, at, 0.55, "sine", gain, 34 * pitch);
+  tonePublic(60 * pitch, at, 0.5, "triangle", gain * 0.6, 38 * pitch);
+  burst(at, gain * 0.5, 700 * pitch, "lowpass", 0.28);
 }
 
 /**
@@ -151,12 +151,12 @@ export function voiceTick(tone: string, pitch: number, strong: boolean, code: nu
     return;
   }
   if (strong && wordStart) {
-    if (tone === "cheer") impact(t + 0.18, 0.5 * V, pitch);
+    if (tone === "cheer") impact(t + 0.5, 0.55 * V, pitch); // lands with the word (it falls for about half a second)
     else tch(t, 0.4 * V, pitch);
   }
   const q = strong ? 0.6 : 1;
   switch (tone) {
-    case "cheer": tonePublic(f(430), t, 0.05, "square", 0.11 * V * q); break;
+    case "cheer": break; // hype has no bips (Romain): only the impact of the insisted words
     case "nervous": tonePublic(f(720) * (0.9 + Math.random() * 0.2), t, 0.03, "square", 0.09 * V * q); break;
     case "solemn": tonePublic(f(150), t, 0.1, "sine", 0.24 * V * q); break;
     default: tonePublic(f(270), t, 0.06, "triangle", 0.2 * V * q);

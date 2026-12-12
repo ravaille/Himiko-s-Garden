@@ -8,6 +8,7 @@ import { TILE } from "./art/tiles";
 import { drawAlert, paintScene, vignette, type Actor } from "./art/scene";
 import { sfx } from "./audio";
 import { H_EURO } from "./currency";
+import { sentencesForBubbles } from "../core/sentences";
 import { NARRATION, THOUGHT, typeInto, voiceOf, type Typing } from "./dialogfx";
 
 /** Story texts write "H€"; on screen it is the game's own symbol. */
@@ -289,7 +290,7 @@ function action(): void {
 function runEvent(ev: WorldEvent): void {
   switch (ev.type) {
     case "dialog":
-      dialog = { speaker: ev.speaker, lines: ev.lines, i: 0, then: ev.then };
+      dialog = { speaker: ev.speaker, lines: ev.lines.flatMap(sentencesForBubbles), i: 0, then: ev.then };
       showDialog();
       return;
     case "script":
@@ -442,9 +443,11 @@ function stepScript(): void {
   if (!out) return endScene();
   switch (out.t) {
     case "say":
-      lastSaid = fill(out.text, story);
+      // one bubble per sentence (rhythm); a choice that follows repeats only the last one
+      const pieces = sentencesForBubbles(fill(out.text, story));
+      lastSaid = pieces[pieces.length - 1];
       lastSaidWho = out.who;
-      dialog = { speaker: out.who, lines: [lastSaid], i: 0, scripted: true };
+      dialog = { speaker: out.who, lines: pieces, i: 0, scripted: true };
       return showDialog();
     case "choice":
       dialog = { speaker: undefined, lines: [lastSaid], i: 0, choice: { out, sel: 0 } };

@@ -8,6 +8,7 @@
 const W = 384;
 const H = 216;
 
+import { sentencesForBubbles } from "../core/sentences";
 import { silenceMusic } from "./audio";
 import { typeInto, voiceOf, type Typing, type Voice } from "./dialogfx";
 
@@ -24,7 +25,7 @@ interface Beat {
   choice?: { label: string; reply?: string[] }[];
 }
 
-export const BEATS: Beat[] = [
+const RAW_BEATS: Beat[] = [
   // the legend keeps its narrator (the only place of the game, Romain 2026-12-12) and the strange music; the world final is silent, then the crowd and the commentator
   { scene: "legend", who: "narrator", text: "<solemn>Une légende dit que la princesse {y|Himiko} affrontait les {r|Démons} pour sauver le monde." },
   { scene: "legend", who: "narrator", text: "<solemn>La légende a donné un jeu de cartes, que le monde entier a adopté." },
@@ -51,6 +52,13 @@ export const BEATS: Beat[] = [
     ],
   },
 ];
+
+/** One bubble per sentence, for the rhythm; the choice stays on the last piece. */
+export const BEATS: Beat[] = RAW_BEATS.flatMap((b) => {
+  if (!b.text) return [b];
+  const parts = sentencesForBubbles(b.text);
+  return parts.map((t, i) => ({ ...b, text: t, choice: i === parts.length - 1 ? b.choice : undefined }));
+});
 
 const ZOOM_MS = 2600;
 

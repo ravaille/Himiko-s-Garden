@@ -28,6 +28,12 @@ Sans balise, c'est la **voix du personnage** (`VOICES` : ton + hauteur du son), 
 - Un mot en MAJUSCULES (3 lettres ou plus) est automatiquement insisté.
 - `H€` s'affiche avec le symbole du jeu.
 
+## Rythme (Romain, 2026-12-12)
+- **Les mots qui comptent sont plus lents que le reste** (en hype, le reste est rapide). Les lettres répétées (OOOO) sont étirées, une courte pause suit le mot.
+- **Hype : pas de bips** (ni aigus, ni rapides) : seulement l'impact grave quand un mot insisté tombe sur la bulle (chute d'environ une demi-seconde, l'impact arrive avec elle).
+- **Une vraie pause à chaque point** (. ! ? …) dans le son et le texte.
+- **Une bulle par phrase** (`src/core/sentences.ts`, testé) : les répliques de plusieurs phrases sont coupées automatiquement, les balises de ton se poursuivent d'une bulle à l'autre, les pensées gardent leurs parenthèses, les morceaux trop courts (« Hé ! ») sont recollés à la suite.
+
 ## Musique
 Pour l'instant **seule la légende de Himiko contre le Démon a de la musique** ; tout le reste est silencieux jusqu'à ce que Romain définisse la musique (`MUSIC_ON` dans `src/ui/audio.ts`).
 

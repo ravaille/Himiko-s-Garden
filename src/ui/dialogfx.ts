@@ -106,7 +106,7 @@ export interface Typing {
   stop(): void;
 }
 
-const BASE_MS: Record<Tone, number> = { calm: 34, cheer: 22, angry: 27, nervous: 17, solemn: 55 };
+const BASE_MS: Record<Tone, number> = { calm: 34, cheer: 20, angry: 27, nervous: 17, solemn: 55 };
 
 /** Types `raw` into `el` letter by letter. */
 export function typeInto(el: HTMLElement, raw: string, voice: Voice, onDone?: () => void, instant = false): Typing {
@@ -167,17 +167,18 @@ export function typeInto(el: HTMLElement, raw: string, voice: Voice, onDone?: ()
     // an insisted word is slowed down so it lands (hype: twice as slow, stretched letters drawn out, a beat after the word)
     let ms = BASE_MS[tone];
     if (tok.em) {
-      ms *= tone === "cheer" ? 2.1 : 1.4;
+      // the words that matter are clearly slower than the rest (the rest of a hype line is quick)
+      ms = Math.max(ms * 3, tone === "cheer" ? 105 : 85);
       if (prevCh === c) ms *= 1.45;
     }
     const nxt = letters[i]?.tok;
-    if (tok.em && tone === "cheer" && (!nxt || letters[i].span.parentElement !== span.parentElement)) ms += 170;
+    if (tok.em && tone === "cheer" && (!nxt || letters[i].span.parentElement !== span.parentElement)) ms += 220;
     prevCh = c;
     ms *= tok.pace;
     ms *= 1 + (Math.random() - 0.5) * (tone === "nervous" ? 0.9 : 0.35);
-    if (c === ",") ms += 110;
-    else if (c === "…") ms += 260;
-    else if (".!?:;".includes(c)) ms += 210;
+    if (c === ",") ms += 150;
+    else if (c === "…") ms += 450;
+    else if (".!?:;".includes(c)) ms += 420; // a real pause at each full stop
     timer = window.setTimeout(step, ms);
   };
   if (instant) {
