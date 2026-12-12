@@ -15,7 +15,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Earth invader | Démons | 94 | 27/28/20/10/9 | 27/14/10/5/4 | 0/14/10/5/5 | 8/25/17/10/9 |
 | Beast and creature | Prédateurs | 55 | 18/14/11/8/4 | 18/7/7/4/2 | 0/7/4/4/2 | 1/10/9/7/4 |
 | Beast and creature | Petits | 55 | 19/14/11/7/4 | 19/9/7/3/3 | 0/5/4/4/1 | 15/12/10/7/4 |
-| Beast and creature | Herbivores | 51 | 18/15/10/7/1 | 18/9/8/4/1 | 0/6/2/3/0 | 15/15/10/7/1 |
+| Beast and creature | Herbivores | 53 | 18/15/10/7/3 | 18/9/8/4/2 | 0/6/2/3/1 | 15/15/10/7/3 |
 | Beast and creature | Bêtes (sans ligne) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | Folklore Folks | Yūrei | 3 | 3/0/0/0/0 | 3/0/0/0/0 | 0/0/0/0/0 | 3/0/0/0/0 |
 | Folklore Folks | Tsukumogami | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
@@ -25,7 +25,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Modern phantasy | Robots | 2 | 1/1/0/0/0 | 1/0/0/0/0 | 0/1/0/0/0 | 1/1/0/0/0 |
 | Modern phantasy | Modern | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
-|  | **Total** | 579 | 202/156/118/65/38 | 202/81/66/33/20 | 0/75/52/32/18 | 96/127/94/61/38 |
+|  | **Total** | 581 | 202/156/118/65/40 | 202/81/66/33/21 | 0/75/52/32/19 | 96/127/94/61/40 |
 
 ## Samouraïs : liste exhaustive (84 cartes)
 
@@ -419,7 +419,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Le Joueur de flûte | créature | 6 | 60/150 | Général | S | Depuis le deck · Passif : les effets « À la pose » des cartes [rat] s'activent 2 fois. | **hors decks** |
 | Ver des sables | créature | 6 | 45/125 |  | S |  | **hors decks** |
 
-## Herbivores : liste exhaustive (51 cartes)
+## Herbivores : liste exhaustive (53 cartes)
 
 | Carte | Type | Coût | ATQ/PV | Grade | Tier | Effet | Decks |
 |---|---|---|---|---|---|---|---|
@@ -474,3 +474,5 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | La Matriarche | créature | 5 | 40/100 | Général | B | À la pose : ajoute Prairie à ta main. Début de tour : invoque Veau, tous les alliés [herbivore] : +2♥. Depuis le deck · Début de tour : tous les alliés [herbivore] : +2♥. | **hors decks** |
 | Mammouth des steppes | créature | 5 | 16/100 |  | A | Début de tour : elle-même : +15♥. Passif : elle-même frappent 1 par carte alliée coût ≤ 2 (autres) fois de plus. | **hors decks** |
 | Le Roi des savanes | créature | 6 | 50/130 | Général | A | Quand un allié est posé (cartes [herbivore]) : pioche 1. | **hors decks** |
+| Le Cerf blanc | créature | 7 | 60/200 | Général | S | Début de tour : pose gratuitement au hasard une carte de ta pioche ([herbivore] coût ≤ 3). | **hors decks** |
+| Mastodonte primordial | créature | 7 | 24/190 |  | S | Début de tour : elle-même : +25♥. Passif : elle-même frappent 1 par carte alliée coût ≤ 2 (autres) fois de plus. | **hors decks** |

@@ -27,6 +27,8 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "he-white-fawn": "A", "he-gnu-leader": "B", "he-kangaroo": "B", "he-yak": "B", "he-bull": "B", "he-elephant": "B", "he-gorilla": "B", "he-oasis": "B", "he-transhumance": "B", "he-musk-ox": "B", "gen-matriarch": "B",
   // Herbivores, lot A (+ the S spell, + the Alpaca).
   "he-alpaca": "C", "gen-savanna-king": "A", "he-steppe-mammoth": "A", "he-war-elephant": "A", "he-cape-buffalo": "A", "he-sacred-cow": "A", "he-baobab": "A", "he-eternal-pasture": "S",
+  // Herbivores, lot S.
+  "gen-white-stag": "S", "he-primordial-mastodon": "S",
   // Predators, lot S.
   "gen-lion-king": "S", "pr-leviathan": "S", "pr-hunger": "S", "pr-winter-bear": "S",
   // Skeletons: cards kept out of the starter deck (a common, weaker version stands in the deck).

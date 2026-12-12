@@ -139,7 +139,17 @@ export const ETERNAL_PASTURE = herb("he-eternal-pasture", "Pâturage éternel", 
   spell: { do: [{ kind: "buff", to: "allies", where: { type: "herbivore" }, hp: 10 }, { kind: "heal", to: "allies", where: { type: "herbivore" }, amount: { pct: 100, of: "targetMaxHp" } }, { kind: "draw", count: 2 }] },
 });
 
+
+// ------------------------------------------------------------------ tier S (Romain validates each one)
+/** General S: each turn a herbivore of cost 3 or less comes out of the deck for free. */
+export const WHITE_STAG = herb("gen-white-stag", "Le Cerf blanc", 7, 60, 200, "brave", {
+  rank: "general",
+  effects: [{ on: "turnStart", do: [{ kind: "freePlay", filter: { type: "herbivore", maxCost: 3 }, from: "deck", random: true }] }],
+});
+export const PRIMORDIAL_MASTODON = herb("he-primordial-mastodon", "Mastodonte primordial", 7, 24, 190, "brave", { effects: [{ on: "turnStart", do: [{ kind: "buff", to: "self", hp: 25 }] }, mastodonMultihit] });
+
 export const HERBIVORE_CARDS: CardDef[] = [
+  WHITE_STAG, PRIMORDIAL_MASTODON,
   ALPACA, SAVANNA_KING, STEPPE_MAMMOTH, WAR_ELEPHANT, CAPE_BUFFALO, SACRED_COW, BAOBAB, ETERNAL_PASTURE,
   WHITE_FAWN, WILDEBEEST_LEADER, KANGAROO, YAK, RAGING_BULL, ELEPHANT, GORILLA, OASIS, TRANSHUMANCE, MUSK_OX, MATRIARCH,
   LAMB, FAWN, SHEEP, MARMOT, STUBBORN_KID, GUINEA_PIG, KOALA, DOE_DEER, ZEBRA, ANTELOPE, IBEX, LLAMA, BISON,

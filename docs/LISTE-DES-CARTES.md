@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 579 cartes.
+Total : 581 cartes.
 
 ## Oni (20)
 
@@ -426,7 +426,7 @@ Total : 579 cartes.
 - Pacte du Prince (6, sort, S)
 - Seigneur démon (6, 64/46, D)
 
-## Bêtes (161)
+## Bêtes (163)
 
 - Chasseur de la meute (3, 20/22, C, Lieutenant)
 - Cyclope (3, 27/21, C, Lieutenant)
@@ -468,6 +468,7 @@ Total : 579 cartes.
 - Fenrir (6, 56/90, A, Général)
 - Le Joueur de flûte (6, 60/150, S, Général)
 - Le Roi des savanes (6, 50/130, A, Général)
+- Le Cerf blanc (7, 60/200, S, Général)
 - Roi lion (7, 70/110, S, Général)
 - Léviathan des mers (8, 90/130, S, Colonel)
 - Agneau (0, 4/6, D)
@@ -589,6 +590,7 @@ Total : 579 cartes.
 - Mammouth des steppes (5, 16/100, A)
 - Requin blanc (5, 52/46, A)
 - Ver des sables (6, 45/125, S)
+- Mastodonte primordial (7, 24/190, S)
 
 ## Yūrei (3)
 

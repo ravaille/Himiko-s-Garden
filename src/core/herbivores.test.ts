@@ -205,3 +205,23 @@ describe("herbivores, lot A", () => {
     expect(h.CAPE_BUFFALO.personality).toBe("berserk");
   });
 });
+
+describe("herbivores, lot S", () => {
+  it("the White Stag puts a herbivore from the deck on the board each turn; the primordial mastodon swells by 25", async () => {
+    const h = await import("../data/herbivores");
+    const s = newGame([[h.WHITE_STAG, ...filler], filler], 5);
+    beginTurn(s);
+    put(s, h.WHITE_STAG, 0);
+    const deck = s.players[0].deck.length;
+    round(s);
+    expect(mine(s).length).toBeGreaterThan(1);
+    expect(s.players[0].deck.length).toBeLessThan(deck);
+    const s2 = game();
+    put(s2, h.PRIMORDIAL_MASTODON, 0);
+    const m = find(s2, h.PRIMORDIAL_MASTODON.id);
+    const before = m.maxHp;
+    round(s2);
+    expect(m.maxHp).toBe(before + 25);
+    expect(tierOf(h.WHITE_STAG)).toBe("S");
+  });
+});

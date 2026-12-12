@@ -66,6 +66,13 @@ Transhumance remplace la Ruée du troupeau (Romain voulait plus de pioche dans l
 
 Romain a arrêté les D et C ici : « on a déjà beaucoup de cartes, on va certainement en supprimer à un moment ».
 
-## 5. Moteur
+## 5. Lot S (2 cartes validées, 1 en attente)
+| Carte | Type | Grade | Coût | ATQ/PV | Perso | Effet |
+|---|---|---|---|---|---|---|
+| Le Cerf blanc | créature | Général | 7 | 60/200 | brave | Début de tour : pose gratuitement un herbivore de coût 3 ou moins tiré du deck. |
+| Mastodonte primordial | créature | - | 7 | 24/190 | brave | +25 PV max par tour ; multihit +1 par petite carte. |
+| (en attente) | sort permanent | - | ? | - | - | Romain veut un sort qui reste actif en permanence et donne le passif de la Sage Tortue (3 cartes du même coût : l'une évolue). Concept de sort permanent à définir. |
+
+## 6. Moteur
 `CardDef.costAs` : coût compté pour les effets et filtres (Faon blanc : 0 PA, compte comme 1 : petite carte, évolution, proies). `placeFromHand {maxCost}` : pose gratuitement les créatures de la main. 
 Aussi : `heal` accepte désormais un filtre `where` (la Prairie ne soigne que les herbivores). Le multihit variable utilise `grantMultihit` avec un compteur.
