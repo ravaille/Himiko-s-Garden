@@ -16,7 +16,7 @@ export interface StoryState {
   objective: string | null;
 }
 
-export type PromptKind = "name" | "general" | "duel" | "teleport";
+export type PromptKind = "name" | "general" | "duel" | "teleport" | "shop";
 
 export type Step =
   | { t: "say"; who?: string; text: string }

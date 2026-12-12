@@ -370,3 +370,15 @@ describe("the maps are well built", () => {
     }
   });
 });
+
+describe("boutiques et cartes maîtresses (design/40)", () => {
+  it("chaque champion a des cartes maîtresses et chaque ville vend le set de son champion", async () => {
+    const { CHAMPIONS, masterCards, shopSetOf, importantBeaten } = await import("./league");
+    for (const c of CHAMPIONS) expect(masterCards(c).length).toBeGreaterThan(0);
+    expect(shopSetOf("shop")).toBe("Himiko's protector");
+    expect(shopSetOf("casino")).toBe("Earth invader");
+    expect(shopSetOf("countryside")).toBe("Beast and creature");
+    expect(importantBeaten({})).toBe(0);
+    expect(importantBeaten({ beat_confu: true, beat_hippo: true, beat_lyn: true })).toBe(2); // a pupil does not count
+  });
+});

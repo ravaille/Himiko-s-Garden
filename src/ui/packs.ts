@@ -1,29 +1,34 @@
-import { PACK_PRICE, SELL_PRICE, freePackWait, nextFreePackAt, openPack, shopSeed, shopStock, type ShopItem } from "../core/booster";
+import { BUY_PRICE, PACK_PRICE, SELL_PRICE, freePackWait, nextFreePackAt, openPack, packOdds, shopSeed, shopStock, type ShopItem } from "../core/booster";
+import { maxCopies } from "../core/deckrules";
 import { ownedCount } from "../core/inventory";
 import { TIER_LABEL, tierIndex, tierOf } from "../core/tiers";
 import type { CardDef } from "../core/types";
 import { OPEN_SETS, archetypesOfSet, cardsOfSet, isOpen, setsOf, type SetName } from "../data/boosters";
 import { COLLECTION } from "../data/collection";
+import { CHAMPIONS, importantBeaten, masterCards, shopSetOf } from "../data/league";
 import { SETS } from "../data/sets";
 import { cardHtml } from "./card";
 import { money } from "./currency";
 import { currentDeck } from "./deckbuilder";
 import { grantCards, inventory, removeCard } from "./inventorystore";
 import { PERSONALITY, RACE, keywordLabels } from "./labels";
+import { options, saveOptions } from "./options";
 import { saveStory, story } from "./storystore";
 
 /**
  * Pack machine and shop screens (docs/design/40-boosters-et-boutique.md): a full-screen overlay with its own events.
- * Covers of the sets, reveal animation of the five cards, "new" markers, and a card viewer.
+ * Covers of the sets, reveal of the five cards (by hand or automatic), "new" markers, a card viewer, shops and the champions' master cards.
  */
 
-type View = { v: "machine" } | { v: "reveal"; set: SetName; cards: CardDef[]; isNew: boolean[]; shown: boolean[]; free: boolean } | { v: "shop"; shopId: string; tab: "buy" | "sell" };
+type Shop = { v: "shop"; shopId: string; title: string; tab: "buy" | "sell"; set?: SetName; master?: CardDef[]; excessOnly: boolean };
+type View = { v: "machine" } | { v: "reveal"; set: SetName; cards: CardDef[]; isNew: boolean[]; shown: boolean[] } | Shop;
 
 let root: HTMLElement | null = null;
 let view: View = { v: "machine" };
 let note = "";
 let inspect: CardDef | null = null;
 let timer: number | undefined;
+let autoTimers: number[] = [];
 let onCloseCb: (() => void) | undefined;
 
 export const packsOpen = (): boolean => root !== null;
@@ -42,14 +47,21 @@ function ensureRoot(): HTMLElement {
   root = document.createElement("div");
   root.id = "packs";
   root.addEventListener("click", onClick);
+  root.addEventListener("change", onChange);
   document.body.appendChild(root);
   window.addEventListener("keydown", onKey, true);
   timer = window.setInterval(tick, 1000);
   return root;
 }
 
+function clearAuto(): void {
+  for (const t of autoTimers) window.clearTimeout(t);
+  autoTimers = [];
+}
+
 export function closePacks(): void {
   if (!root) return;
+  clearAuto();
   window.removeEventListener("keydown", onKey, true);
   window.clearInterval(timer);
   root.remove();
@@ -66,8 +78,10 @@ function onKey(e: KeyboardEvent): void {
   e.stopImmediatePropagation();
   e.preventDefault();
   if (inspect) inspect = null;
-  else if (view.v === "reveal") view = { v: "machine" };
-  else return closePacks();
+  else if (view.v === "reveal") {
+    clearAuto();
+    view = { v: "machine" };
+  } else return closePacks();
   render();
 }
 
@@ -80,10 +94,20 @@ export function openMachine(onClose?: () => void): void {
   render();
 }
 
-/** A shop: the stock of the 20-minute slot, plus selling. */
-export function openShop(shopId: string, onClose?: () => void): void {
+/** The shop of a map: it sells the set of its city's champion. */
+export function openShop(map: string, onClose?: () => void): void {
   onCloseCb = onClose;
-  view = { v: "shop", shopId, tab: "buy" };
+  view = { v: "shop", shopId: map, title: "Boutique", tab: "buy", set: shopSetOf(map), excessOnly: false };
+  note = "";
+  ensureRoot();
+  render();
+}
+
+/** A champion's master cards, at the normal shop price (no limit on copies, no selling here). */
+export function openMasterShop(championId: string, onClose?: () => void): void {
+  const champ = CHAMPIONS.find((c) => c.id === championId);
+  onCloseCb = onClose;
+  view = { v: "shop", shopId: `champ:${championId}`, title: `Cartes maîtresses de ${champ?.name ?? "?"}`, tab: "buy", master: champ ? masterCards(champ) : [], excessOnly: false };
   note = "";
   ensureRoot();
   render();
@@ -96,10 +120,9 @@ const fmtWait = (ms: number): string => `${Math.floor(ms / 60000)}:${String(Math
 
 function cover(set: SetName): string {
   const c = COVER[set];
-  const open = isOpen(set);
   const arch = archetypesOfSet(set).join(" · ");
   const count = cardsOfSet(set, COLLECTION).length;
-  if (!open) return `<div class="pack locked" aria-disabled="true"><div class="pk-icon">🔒</div><div class="pk-name">${set}</div><div class="pk-arch">${arch}</div><div class="pk-lock">TO BE ADDED LATER</div></div>`;
+  if (!isOpen(set)) return `<div class="pack locked" aria-disabled="true"><div class="pk-icon">🔒</div><div class="pk-name">${set}</div><div class="pk-arch">${arch}</div><div class="pk-lock">TO BE ADDED LATER</div></div>`;
   return `<button class="pack" data-buy="${set}" style="--pa:${c.a};--pb:${c.b}" ${story.money < PACK_PRICE ? "disabled" : ""}>
     <div class="pk-icon">${c.icon}</div><div class="pk-name">${set}</div><div class="pk-arch">${arch}</div>
     <div class="pk-count">${count} cartes</div><div class="pk-price">${money(PACK_PRICE)}</div></button>`;
@@ -107,16 +130,12 @@ function cover(set: SetName): string {
 
 const wrapCard = (c: CardDef, extra = ""): string => `<div class="handcard rvcard ${extra}" data-inspect="${c.id}">${cardHtml(c)}</div>`;
 
-function ownedLine(c: CardDef): string {
-  const n = ownedCount(inventory(), c.id);
-  return n ? `Tu en possèdes ${n}.` : "Tu ne la possèdes pas encore.";
-}
-
 function inspectHtml(c: CardDef): string {
   const p = PERSONALITY[c.personality];
   const kws = keywordLabels(c.keywords);
   const sets = setsOf(c).join(", ") || "-";
   const kind = c.kind === "spell" ? "Sort" : c.kind === "building" ? "Bâtiment" : "Créature";
+  const n = ownedCount(inventory(), c.id);
   return `<div class="inspect" data-act="close-inspect"><div class="inspect-box">
     <div class="inspect-card">${cardHtml(c)}</div>
     <div class="inspect-info">
@@ -130,21 +149,23 @@ function inspectHtml(c: CardDef): string {
         ${c.types?.length ? `<dt>Types</dt><dd>${c.types.join(", ")}</dd>` : ""}
         ${kws.length ? `<dt>Mots-clés</dt><dd>${kws.join(" · ")}</dd>` : ""}
         <dt>Set</dt><dd>${sets}</dd>
-        <dt>Collection</dt><dd>${ownedLine(c)}</dd>
+        <dt>Collection</dt><dd>${n ? `Tu en possèdes ${n} (maximum ${maxCopies(c.rank)} par deck).` : "Tu ne la possèdes pas encore."}</dd>
       </dl>
       <p class="muted">Clique n'importe où pour fermer.</p>
     </div></div></div>`;
 }
 
 // ------------------------------------------------------------------ screens
+const autoBox = (): string => `<label class="autobox"><input type="checkbox" data-auto="1" ${options.autoReveal ? "checked" : ""}> Révéler les cartes automatiquement</label>`;
+
 function machineHtml(): string {
   const wait = freeWait();
   const free = wait === 0
     ? `<button class="freepack" data-free="1">🎁 Booster gratuit : prêt ! (set tiré au hasard)</button>`
-    : `<button class="freepack" disabled id="freebtn">🎁 Booster gratuit dans <b id="freewait">${fmtWait(wait)}</b></button>`;
+    : `<button class="freepack" disabled>🎁 Booster gratuit dans <b id="freewait">${fmtWait(wait)}</b></button>`;
   return `<div class="packs-head"><h2>Machine à boosters</h2><div>${money(story.money)}</div></div>
-    <p class="muted">Un booster = 5 cartes du set choisi, ${money(PACK_PRICE)}. Deux sets partageant une carte peuvent la donner tous les deux.</p>
-    ${free}
+    <p class="muted">Un booster = 5 cartes du set choisi, ${money(PACK_PRICE)}. Les chances de belles cartes montent avec chaque dresseur important vaincu.</p>
+    ${free}${autoBox()}
     <div class="packs-row">${SETS.map(cover).join("")}</div>
     <p class="notice">${note}</p>
     <button data-act="leave">Quitter</button>`;
@@ -154,44 +175,55 @@ function revealHtml(v: Extract<View, { v: "reveal" }>): string {
   const all = v.shown.every(Boolean);
   const cards = v.cards.map((c, i) => {
     const t = tierOf(c);
-    if (!v.shown[i]) return `<div class="rv-slot"><button class="rv-back rv-${t}-hint" data-flip="${i}" aria-label="Retourner la carte"><span>?</span></button></div>`;
-    return `<div class="rv-slot"><div class="rv-front rv-${t}">${wrapCard(c)}${v.isNew[i] ? '<div class="new-badge">NOUVEAU</div>' : ""}<div class="rv-rarity tier-${t}">${TIER_LABEL[t]}</div></div></div>`;
+    if (!v.shown[i]) return `<div class="rv-slot"><button class="rv-back" data-flip="${i}" aria-label="Retourner la carte"><span>?</span></button></div>`;
+    return `<div class="rv-slot"><div class="rv-front rv-${t}">${wrapCard(c)}${v.isNew[i] ? '<div class="new-badge">NOUVEAU</div>' : ""}<div class="rv-rarity">${TIER_LABEL[t]}</div></div></div>`;
   });
   return `<div class="packs-head"><h2>${v.set}</h2><div>${money(story.money)}</div></div>
     <div class="rv-row">${cards.join("")}</div>
     <p class="muted">${all ? "Clique sur une carte pour l'observer." : "Clique sur une carte pour la retourner."}</p>
-    <div class="rv-actions">${all ? "" : '<button data-act="flip-all">Tout retourner</button>'}${all ? '<button data-act="again">Continuer</button>' : ""}</div>`;
+    ${autoBox()}
+    <div class="rv-actions">${all ? '<button data-act="again">Continuer</button>' : '<button data-act="flip-all">Tout retourner</button>'}</div>`;
 }
 
-function shopItems(shopId: string): ShopItem[] {
-  const pool = OPEN_SETS.flatMap((s) => cardsOfSet(s, COLLECTION)).filter((c, i, a) => a.indexOf(c) === i);
-  return shopStock(pool, { rngState: shopSeed(shopId, Date.now()) });
+function shopItems(v: Shop): ShopItem[] {
+  if (v.master) return v.master.map((card) => ({ card, price: BUY_PRICE[tierOf(card)] }));
+  return shopStock(cardsOfSet(v.set ?? OPEN_SETS[0], COLLECTION), { rngState: shopSeed(v.shopId, Date.now()) });
 }
-const soldKey = (shopId: string, i: number): string => `shopSold_${shopSeed(shopId, Date.now())}_${i}`;
+const soldKey = (v: Shop, i: number): string => `shopSold_${shopSeed(v.shopId, Date.now())}_${i}`;
 
-function shopHtml(v: Extract<View, { v: "shop" }>): string {
-  const tabs = `<div class="tabs"><button data-tab="buy" class="${v.tab === "buy" ? "sel" : ""}">Acheter</button><button data-tab="sell" class="${v.tab === "sell" ? "sel" : ""}">Vendre</button></div>`;
+/** Copies the player may sell: not the ones of the active deck, or, in "excess only" mode, only what goes past the deck limit. */
+function sellable(c: CardDef, v: Shop, inDeck: Map<string, number>): number {
+  const owned = ownedCount(inventory(), c.id);
+  return v.excessOnly ? Math.max(0, owned - maxCopies(c.rank)) : Math.max(0, owned - (inDeck.get(c.id) ?? 0));
+}
+
+function shopHtml(v: Shop): string {
+  const tabs = v.master ? "" : `<div class="tabs"><button data-tab="buy" class="${v.tab === "buy" ? "sel" : ""}">Acheter</button><button data-tab="sell" class="${v.tab === "sell" ? "sel" : ""}">Vendre</button></div>`;
   let body = "";
   if (v.tab === "buy") {
-    const items = shopItems(v.shopId);
-    body = `<p class="muted">Le stock change toutes les 20 minutes. Prix selon la rareté ; la revente vaut un quart ou moins.</p><div class="shop-grid">${items
+    const items = shopItems(v);
+    body = `<p class="muted">${v.master ? "Ses cartes de prédilection, au prix normal de la boutique (autant d'exemplaires que tu veux)." : `Cette boutique vend le set ${v.set}. Le stock change toutes les 20 minutes ; la revente vaut un quart du prix ou moins.`}</p><div class="shop-grid">${items
       .map((it, i) => {
-        const sold = !!story.flags[soldKey(v.shopId, i)];
+        const sold = !v.master && !!story.flags[soldKey(v, i)];
         const cant = story.money < it.price;
-        return `<div class="shop-item${sold ? " sold" : ""}">${wrapCard(it.card)}<button data-bu="${i}" ${sold || cant ? "disabled" : ""}>${sold ? "Vendu" : `Acheter ${money(it.price)}`}</button></div>`;
+        return `<div class="shop-item${sold ? " sold" : ""}">${wrapCard(it.card)}<div class="muted">${ownedCount(inventory(), it.card.id)} possédée(s)</div><button data-bu="${i}" ${sold || cant ? "disabled" : ""}>${sold ? "Vendu" : `Acheter ${money(it.price)}`}</button></div>`;
       })
       .join("")}</div>`;
   } else {
     const inDeck = new Map<string, number>();
     for (const c of currentDeck()) inDeck.set(c.id, (inDeck.get(c.id) ?? 0) + 1);
-    const rows = COLLECTION.filter((c) => !c.token && ownedCount(inventory(), c.id) - (inDeck.get(c.id) ?? 0) > 0).sort((a, b) => tierIndex(tierOf(b)) - tierIndex(tierOf(a)) || a.name.localeCompare(b.name));
-    body = `<p class="muted">Seuls les exemplaires qui ne sont pas dans ton deck actuel peuvent être vendus.</p><div class="shop-grid">${
-      rows.length
-        ? rows.map((c) => `<div class="shop-item">${wrapCard(c)}<div class="muted">×${ownedCount(inventory(), c.id) - (inDeck.get(c.id) ?? 0)}</div><button data-sell="${c.id}">Vendre ${money(SELL_PRICE[tierOf(c)])}</button></div>`).join("")
-        : "<p>Rien à vendre.</p>"
-    }</div>`;
+    const rows = COLLECTION.filter((c) => !c.token && sellable(c, v, inDeck) > 0).sort((a, b) => tierIndex(tierOf(b)) - tierIndex(tierOf(a)) || a.name.localeCompare(b.name));
+    const total = rows.reduce((n, c) => n + sellable(c, v, inDeck) * SELL_PRICE[tierOf(c)], 0);
+    body = `<label class="autobox"><input type="checkbox" data-excess="1" ${v.excessOnly ? "checked" : ""}> Seulement les exemplaires en trop (au-delà de la limite du deck : 3 par carte, 2 pour un gradé, 1 pour un Général)</label>
+      ${v.excessOnly ? "" : '<p class="muted">Sans cette case, tu peux vendre tout exemplaire qui n\'est pas dans ton deck actif.</p>'}
+      <button data-act="sell-excess" ${rows.length && v.excessOnly ? "" : "disabled"}>Vendre tous les doublons ${v.excessOnly && rows.length ? money(total) : ""}</button>
+      <div class="shop-grid">${
+        rows.length
+          ? rows.map((c) => `<div class="shop-item">${wrapCard(c)}<div class="muted">×${sellable(c, v, inDeck)} à vendre</div><button data-sell="${c.id}">Vendre ${money(SELL_PRICE[tierOf(c)])}</button></div>`).join("")
+          : "<p>Rien à vendre.</p>"
+      }</div>`;
   }
-  return `<div class="packs-head"><h2>Boutique</h2><div>${money(story.money)}</div></div>${tabs}${body}<p class="notice">${note}</p><button data-act="leave">Quitter</button>`;
+  return `<div class="packs-head"><h2>${v.title}</h2><div>${money(story.money)}</div></div>${tabs}${body}<p class="notice">${note}</p><button data-act="leave">Quitter</button>`;
 }
 
 function render(): void {
@@ -209,9 +241,10 @@ function tick(): void {
 }
 
 // ------------------------------------------------------------------ actions
-function openAndGrant(set: SetName, free: boolean): void {
+/** Draws the pack with the odds of the current stage of the story, grants the cards and shows five hidden backs. */
+function openAndGrant(set: SetName): void {
   const pool = cardsOfSet(set, COLLECTION);
-  const cards = openPack(pool, { rngState: (Date.now() ^ (Math.random() * 0xffffffff)) >>> 0 }).sort((a, b) => tierIndex(tierOf(a)) - tierIndex(tierOf(b)));
+  const cards = openPack(pool, { rngState: (Date.now() ^ (Math.random() * 0xffffffff)) >>> 0 }, packOdds(importantBeaten(story.flags)));
   const seen = new Set<string>();
   const isNew = cards.map((c) => {
     const first = ownedCount(inventory(), c.id) === 0 && !seen.has(c.id);
@@ -219,11 +252,44 @@ function openAndGrant(set: SetName, free: boolean): void {
     return first;
   });
   grantCards(cards);
-  view = { v: "reveal", set, cards, isNew, shown: cards.map(() => false), free };
+  view = { v: "reveal", set, cards, isNew, shown: cards.map(() => false) };
+  if (options.autoReveal) autoFlip();
+}
+
+/** Turns the five cards over, one after the other, quickly. */
+function autoFlip(): void {
+  clearAuto();
+  const v = view;
+  if (v.v !== "reveal") return;
+  v.shown.forEach((_, i) => {
+    autoTimers.push(
+      window.setTimeout(() => {
+        if (view === v) {
+          v.shown[i] = true;
+          render();
+        }
+      }, 350 + i * 320),
+    );
+  });
+}
+
+function onChange(e: Event): void {
+  const t = e.target as HTMLInputElement;
+  if (t.dataset.auto) {
+    options.autoReveal = t.checked;
+    saveOptions();
+    if (t.checked && view.v === "reveal") autoFlip();
+    return render();
+  }
+  if (t.dataset.excess && view.v === "shop") {
+    view.excessOnly = t.checked;
+    return render();
+  }
 }
 
 function onClick(e: MouseEvent): void {
   const t = e.target as HTMLElement;
+  if (t.closest("input, label")) return;
   if (inspect) {
     inspect = null;
     return render();
@@ -236,11 +302,30 @@ function onClick(e: MouseEvent): void {
   const act = t.closest<HTMLElement>("[data-act]")?.dataset.act;
   if (act === "leave") return closePacks();
   if (act === "again") {
+    clearAuto();
     view = { v: "machine" };
     return render();
   }
   if (act === "flip-all" && view.v === "reveal") {
+    clearAuto();
     view.shown = view.shown.map(() => true);
+    return render();
+  }
+  if (act === "sell-excess" && view.v === "shop") {
+    const inDeck = new Map<string, number>();
+    let n = 0;
+    let gain = 0;
+    for (const c of COLLECTION) {
+      if (c.token) continue;
+      for (let k = sellable(c, view, inDeck); k > 0; k--) {
+        removeCard(c.id);
+        gain += SELL_PRICE[tierOf(c)];
+        n++;
+      }
+    }
+    story.money += gain;
+    saveStory();
+    note = n ? `${n} carte(s) vendue(s) pour ${gain} H#.` : "Aucun doublon à vendre.";
     return render();
   }
   const flip = t.closest<HTMLElement>("[data-flip]")?.dataset.flip;
@@ -257,32 +342,33 @@ function onClick(e: MouseEvent): void {
     }
     story.money -= PACK_PRICE;
     saveStory();
-    openAndGrant(buy, false);
+    openAndGrant(buy);
     return render();
   }
   if (t.closest("[data-free]") && view.v === "machine") {
     if (freeWait() > 0) return;
     story.flags[FREE_FLAG] = nextFreePackAt(Date.now());
     saveStory();
-    openAndGrant(OPEN_SETS[Math.floor(Math.random() * OPEN_SETS.length)], true);
+    openAndGrant(OPEN_SETS[Math.floor(Math.random() * OPEN_SETS.length)]);
     return render();
   }
   const tab = t.closest<HTMLElement>("[data-tab]")?.dataset.tab as "buy" | "sell" | undefined;
   if (tab && view.v === "shop") {
     view.tab = tab;
+    note = "";
     return render();
   }
   const bu = t.closest<HTMLElement>("[data-bu]")?.dataset.bu;
   if (bu !== undefined && view.v === "shop") {
     const i = Number(bu);
-    const it = shopItems(view.shopId)[i];
-    if (!it || story.flags[soldKey(view.shopId, i)]) return;
+    const it = shopItems(view)[i];
+    if (!it || (!view.master && story.flags[soldKey(view, i)])) return;
     if (story.money < it.price) {
       note = "Pas assez de Heuros.";
       return render();
     }
     story.money -= it.price;
-    story.flags[soldKey(view.shopId, i)] = true;
+    if (!view.master) story.flags[soldKey(view, i)] = true;
     grantCards([it.card]);
     saveStory();
     note = `${it.card.name} rejoint ta collection.`;

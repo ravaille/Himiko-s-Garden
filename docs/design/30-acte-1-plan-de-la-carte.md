@@ -92,7 +92,7 @@ Raccourci de test : ouvrir le jeu avec `#act1` à la fin de l'adresse (début d'
 | **Tournois** | prix 60/140 et 50/100/250, une fois par heure réelle, pas d'inscription | à valider ; les prix ne donnent pas encore de cartes |
 | **Ordre des disciples** | élève et bras droit dans n'importe quel ordre, les deux avant le champion | Romain : « le bras droit, parfois un élève » (l'ordre n'est pas imposé) |
 | **Les disciples et la porte du maître** | même porte que le maître (quête, repos, reconnaissance) | à confirmer, notamment pour Full Crate (ses disciples attendent aussi) |
-| **Phrases des disciples** | brouillons de Claude (Hippo, Lyn Cena, Xéno, Mike, Xela, etc.) | à réécrire |
+| **Phrases des disciples** | validées avec Romain (2026-12-12 : « on avait tout validé ensemble ») | ✅ |
 | **Mots d'Olga** | trois brouillons | à réécrire dans son ton |
 | **La maman** | 200 puis 50 Heuros | conforme ; les dialogues sont des brouillons |
 | **L'ouverture** | le centre-ville est fermé tant que Réo n'est pas passé | validé comme idée, à vérifier en jeu |

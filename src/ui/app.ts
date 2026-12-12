@@ -21,7 +21,7 @@ import { playMusic, sfx, type Track } from "./audio";
 import { options, optionsHtml, optionsInput, saveOptions } from "./options";
 import { NEW_GAME_FLAG, exportSave, hasSave, importSave, startNewGame } from "./savefile";
 import { saveStory, story } from "./storystore";
-import { openMachine, openShop, packsOpen } from "./packs";
+import { openMachine, openMasterShop, openShop, packsOpen } from "./packs";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -452,6 +452,10 @@ function renderWorld(): void {
           newDuel(seededDeck(arg ?? "olga"), arg ?? "olga");
           return null;
         }
+        if (kind === "shop" && arg?.startsWith("champ:")) {
+          openMasterShop(arg.slice(5), resume);
+          return null;
+        }
         return null;
       },
     });
@@ -524,6 +528,7 @@ function render(): void {
     else if (game.winner !== HUMAN && currentTrainer) {
       const lostMoney = Math.ceil(story.money * 0.15);
       story.money -= lostMoney;
+      story.flags.freePackAt = 0; // a defeat gives the free pack back (docs/design/40)
       saveStory();
       placeAt("hamlet", 4, 5, "down");
       defeatNote = `Tu perds ${lostMoney}${H_EURO} et tu rentres chez toi.`;

@@ -1,5 +1,7 @@
 import type { CardDef } from "../core/types";
 import type { Dir, Flags } from "../core/world";
+import type { SetName } from "./boosters";
+import { tierIndex, tierOf } from "../core/tiers";
 import { ALEX_DECK, ALPHA_DECK, CONFU_DECK, CRATE_DECK, GALL_DECK, HENRI_DECK, HIPPO_DECK, LEVIA_DECK, LILI_DECK, LYN_DECK, MIKE_DECK, PLUTO_DECK, THEO_DECK, XELA_DECK, XENO_DECK } from "./champions";
 
 /**
@@ -47,14 +49,16 @@ export interface Champion {
   deck: CardDef[];
   /** H-euros for the first victory (provisional). */
   reward: number;
+  /** The set their city's shop sells (the champion's archetype set). */
+  set: SetName;
 }
 
 export const CHAMPIONS: Champion[] = [
-  { id: "fullcrate", name: "Full Crate", archetype: "Ronins", city: "start", deck: CRATE_DECK, reward: 500 },
-  { id: "confu", name: "Lucius Confu", archetype: "Samouraïs (soins)", city: "thermal", deck: CONFU_DECK, reward: 350 },
-  { id: "gall", name: "Gall Ill laid", archetype: "Démons (alchimiste)", city: "casino", deck: GALL_DECK, reward: 350 },
-  { id: "henri", name: "Henri tôtes", archetype: "Ninjas (lancer)", city: "sea", deck: HENRI_DECK, reward: 350 },
-  { id: "pluto", name: "Pluto", archetype: "Bêtes (meute de loups)", city: "country", deck: PLUTO_DECK, reward: 450 },
+  { id: "fullcrate", name: "Full Crate", archetype: "Ronins", city: "start", deck: CRATE_DECK, reward: 500, set: "Himiko's protector" },
+  { id: "confu", name: "Lucius Confu", archetype: "Samouraïs (soins)", city: "thermal", deck: CONFU_DECK, reward: 350, set: "Himiko's protector" },
+  { id: "gall", name: "Gall Ill laid", archetype: "Démons (alchimiste)", city: "casino", deck: GALL_DECK, reward: 350, set: "Earth invader" },
+  { id: "henri", name: "Henri tôtes", archetype: "Ninjas (lancer)", city: "sea", deck: HENRI_DECK, reward: 350, set: "Himiko's protector" },
+  { id: "pluto", name: "Pluto", archetype: "Bêtes (meute de loups)", city: "country", deck: PLUTO_DECK, reward: 450, set: "Beast and creature" },
 ];
 
 export const championById = (id: string): Champion | undefined => CHAMPIONS.find((c) => c.id === id);
@@ -81,6 +85,24 @@ export const DISCIPLES: Disciple[] = [
   { id: "theo", name: "Théo raste", champion: "henri", role: "right", deck: THEO_DECK, reward: 200 },
   { id: "alex", name: "Alex mandre", champion: "henri", role: "pupil", deck: ALEX_DECK, reward: 150 },
 ];
+
+/** How many "important trainers" the player has beaten: the five right hands and the five champions (it raises the pack odds). */
+export const importantBeaten = (f: Flags): number =>
+  CHAMPIONS.filter((c) => !!f[`beat_${c.id}`]).length + DISCIPLES.filter((d) => d.role === "right" && !!f[`beat_${d.id}`]).length;
+
+/** The set the shop of a map sells: the set of its city's champion. */
+export const shopSetOf = (map: string): SetName => {
+  const city = cityOfMap(map);
+  return CHAMPIONS.find((c) => c.city === city?.id)?.set ?? "Himiko's protector";
+};
+
+/** A champion's master cards (docs/design/40): the cards of his deck of tier A or S, else his three best. He sells them at the normal shop price. */
+export function masterCards(champion: Champion): CardDef[] {
+  const distinct = champion.deck.filter((c, i, a) => a.findIndex((x) => x.id === c.id) === i && !c.token);
+  const top = distinct.filter((c) => tierIndex(tierOf(c)) >= tierIndex("A"));
+  if (top.length) return top.sort((a, b) => tierIndex(tierOf(b)) - tierIndex(tierOf(a)) || a.name.localeCompare(b.name));
+  return distinct.sort((a, b) => tierIndex(tierOf(b)) - tierIndex(tierOf(a)) || b.cost - a.cost).slice(0, 3);
+}
 
 export const disciplesOf = (champion: Champion["id"]): Disciple[] => DISCIPLES.filter((d) => d.champion === champion);
 

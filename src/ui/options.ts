@@ -13,9 +13,11 @@ export interface Options {
   admin: boolean;
   /** Duels: hide the arrows that show who will hit whom when nothing is moving (shown by default). */
   hideArrows: boolean;
+  /** Packs: the five cards turn over by themselves, quickly, when a pack is opened. */
+  autoReveal: boolean;
 }
 
-const DEFAULTS: Options = { volume: 60, music: true, sfx: true, speed: 1, admin: false, hideArrows: false };
+const DEFAULTS: Options = { volume: 60, music: true, sfx: true, speed: 1, admin: false, hideArrows: false, autoReveal: false };
 
 function load(): Options {
   try {
@@ -49,6 +51,7 @@ export function optionsHtml(): string {
     <label><input type="checkbox" data-opt="sfx" ${options.sfx ? "checked" : ""}> Effets sonores</label>
     <label><input type="checkbox" data-opt="speed" ${options.speed === 2 ? "checked" : ""}> Duels rapides (animations ×2)</label>
     <label><input type="checkbox" data-opt="hideArrows" ${options.hideArrows ? "checked" : ""}> Cacher les intentions au repos <small class="muted">(flèches « qui frappera qui »)</small></label>
+    <label><input type="checkbox" data-opt="autoReveal" ${options.autoReveal ? "checked" : ""}> Révéler les boosters automatiquement</label>
     <label title="Test : toutes les cartes du jeu sont disponibles pour construire un deck, même celles que tu ne possèdes pas."><input type="checkbox" data-opt="admin" ${options.admin ? "checked" : ""}> Mode admin <small class="muted">(toutes les cartes)</small></label>
     <div class="savebox"><b>Sauvegarde</b>
       <button data-act="save-export">⬇ Exporter</button>
@@ -69,6 +72,7 @@ export function optionsInput(el: HTMLInputElement): boolean {
   else if (k === "speed") options.speed = el.checked ? 2 : 1;
   else if (k === "admin") options.admin = el.checked;
   else if (k === "hideArrows") options.hideArrows = el.checked;
+  else if (k === "autoReveal") options.autoReveal = el.checked;
   else return false;
   saveOptions();
   for (const fn of listeners) fn();

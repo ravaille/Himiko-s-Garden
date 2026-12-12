@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BUY_PRICE, FREE_PACK_MINUTES, PACK_SIZE, freePackWait, nextFreePackAt, openPack, shopSeed, shopStock } from "./booster";
+import { BUY_PRICE, FREE_PACK_MINUTES, PACK_SIZE, freePackWait, nextFreePackAt, openPack, packOdds, shopSeed, shopStock } from "./booster";
 import { tierOf } from "./tiers";
 import { COLLECTION } from "../data/collection";
 import { OPEN_SETS, cardsOfSet, isOpen, setsOf } from "../data/boosters";
@@ -27,14 +27,25 @@ describe("boosters", () => {
     for (let seed = 0; seed < 300; seed++) expect(openPack(pool, { rngState: seed }).some((c) => tierOf(c) !== "D")).toBe(true);
   });
 
-  it("over many packs the tiers follow the odds roughly (D about half, S very rare)", () => {
+  it("the odds follow the story: start 0.01/1/5/30, +0.02/+0.2/+0.5 per important trainer, always 100 %", () => {
+    const start = packOdds(0);
+    expect(start).toMatchObject({ S: 0.01, A: 1, B: 5, C: 30 });
+    expect(start.D).toBeCloseTo(63.99, 5);
+    const ten = packOdds(10);
+    expect(ten.S).toBeCloseTo(0.21, 5);
+    expect(ten.A).toBeCloseTo(3, 5);
+    expect(ten.B).toBeCloseTo(10, 5);
+    for (const n of [0, 3, 10, 40]) expect(Object.values(packOdds(n)).reduce((a, b) => a + b, 0)).toBeCloseTo(100, 5);
+  });
+
+  it("over many packs the tiers follow the odds roughly", () => {
     const pool = cardsOfSet("Himiko's protector", COLLECTION);
     const count: Record<string, number> = { D: 0, C: 0, B: 0, A: 0, S: 0 };
     const rng = { rngState: 1 };
-    for (let i = 0; i < 2000; i++) for (const c of openPack(pool, rng)) count[tierOf(c)]++;
+    for (let i = 0; i < 2000; i++) for (const c of openPack(pool, rng, packOdds(10))) count[tierOf(c)]++;
     const total = 2000 * PACK_SIZE;
-    expect(count.D / total).toBeGreaterThan(0.45);
-    expect(count.D / total).toBeLessThan(0.6);
+    expect(count.D / total).toBeGreaterThan(0.54);
+    expect(count.D / total).toBeLessThan(0.65);
     expect(count.S / total).toBeLessThan(0.01);
     expect(count.A).toBeGreaterThan(0);
   });
