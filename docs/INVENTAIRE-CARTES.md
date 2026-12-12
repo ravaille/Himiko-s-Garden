@@ -15,7 +15,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Earth invader | Démons | 94 | 27/28/20/10/9 | 27/14/10/5/4 | 0/14/10/5/5 | 8/25/17/10/9 |
 | Beast and creature | Prédateurs | 55 | 18/14/11/8/4 | 18/7/7/4/2 | 0/7/4/4/2 | 1/10/9/7/4 |
 | Beast and creature | Petits | 55 | 19/14/11/7/4 | 19/9/7/3/3 | 0/5/4/4/1 | 15/12/10/7/4 |
-| Beast and creature | Herbivores | 53 | 18/15/10/7/3 | 18/9/8/4/2 | 0/6/2/3/1 | 15/15/10/7/3 |
+| Beast and creature | Herbivores | 54 | 18/15/10/7/4 | 18/9/8/4/3 | 0/6/2/3/1 | 15/15/10/7/4 |
 | Beast and creature | Bêtes (sans ligne) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | Folklore Folks | Yūrei | 3 | 3/0/0/0/0 | 3/0/0/0/0 | 0/0/0/0/0 | 3/0/0/0/0 |
 | Folklore Folks | Tsukumogami | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
@@ -25,7 +25,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Modern phantasy | Robots | 2 | 1/1/0/0/0 | 1/0/0/0/0 | 0/1/0/0/0 | 1/1/0/0/0 |
 | Modern phantasy | Modern | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
-|  | **Total** | 581 | 202/156/118/65/40 | 202/81/66/33/21 | 0/75/52/32/19 | 96/127/94/61/40 |
+|  | **Total** | 582 | 202/156/118/65/41 | 202/81/66/33/22 | 0/75/52/32/19 | 96/127/94/61/41 |
 
 ## Samouraïs : liste exhaustive (84 cartes)
 
@@ -419,7 +419,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Le Joueur de flûte | créature | 6 | 60/150 | Général | S | Depuis le deck · Passif : les effets « À la pose » des cartes [rat] s'activent 2 fois. | **hors decks** |
 | Ver des sables | créature | 6 | 45/125 |  | S |  | **hors decks** |
 
-## Herbivores : liste exhaustive (53 cartes)
+## Herbivores : liste exhaustive (54 cartes)
 
 | Carte | Type | Coût | ATQ/PV | Grade | Tier | Effet | Decks |
 |---|---|---|---|---|---|---|---|
@@ -469,6 +469,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Éléphant | créature | 4 | 12/72 |  | B | Début de tour : elle-même : +10♥. Passif : elle-même frappent 1 par carte alliée coût ≤ 2 (autres) fois de plus. | **hors decks** |
 | Gorille | créature | 4 | 38/72 |  | B | Quand un allié meurt (cartes [herbivore]) : elle-même : +10⚔. | **hors decks** |
 | Mastodonte laineux | créature | 4 | 12/60 | Colonel | C | Début de tour : elle-même : +10♥. Passif : elle-même frappent 1 par carte alliée coût ≤ 2 (autres) fois de plus. Passif : tous les alliés [herbivore] : +10♥. | **hors decks** |
+| Rituel de la Tortue | sort | 4 | - |  | S | Se joue n'importe où. Enchantement : reste actif jusqu'à la fin du duel. Début de tour : si 3 de tes cartes (autres qu'elle) ont le même coût, l'une d'elles, au hasard, devient une carte de coût +1 et de même tier. | **hors decks** |
 | Transhumance | sort | 4 | - |  | B | Se joue n'importe où. pioche 6, pose gratuitement les créatures de coût 2 ou moins de ta main. | **hors decks** |
 | Éléphant de guerre | créature | 5 | 20/100 | Lieutenant | A | Début de tour : elle-même : +15♥. Quand elle tue une carte au combat : elle-même : +15♥. Passif : elle-même frappent 1 par carte alliée coût ≤ 2 (autres) fois de plus. | **hors decks** |
 | La Matriarche | créature | 5 | 40/100 | Général | B | À la pose : ajoute Prairie à ta main. Début de tour : invoque Veau, tous les alliés [herbivore] : +2♥. Depuis le deck · Début de tour : tous les alliés [herbivore] : +2♥. | **hors decks** |

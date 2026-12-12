@@ -148,8 +148,16 @@ export const WHITE_STAG = herb("gen-white-stag", "Le Cerf blanc", 7, 60, 200, "b
 });
 export const PRIMORDIAL_MASTODON = herb("he-primordial-mastodon", "Mastodonte primordial", 7, 24, 190, "brave", { effects: [{ on: "turnStart", do: [{ kind: "buff", to: "self", hp: 25 }] }, mastodonMultihit] });
 
+/** Tier S enchantment (Romain, 2026-12-12): the Sage Tortoise's passive for the rest of the duel. Three cards of the same cost: one becomes a card of cost + 1. */
+export const GREAT_TORTOISE_RITE = herb("he-tortoise-rite", "Rituel de la Tortue", 4, 0, 0, "none", {
+  kind: "spell",
+  enchantment: true,
+  spell: { do: [] },
+  effects: [{ on: "turnStart", do: [{ kind: "evolve" }] }],
+});
+
 export const HERBIVORE_CARDS: CardDef[] = [
-  WHITE_STAG, PRIMORDIAL_MASTODON,
+  GREAT_TORTOISE_RITE, WHITE_STAG, PRIMORDIAL_MASTODON,
   ALPACA, SAVANNA_KING, STEPPE_MAMMOTH, WAR_ELEPHANT, CAPE_BUFFALO, SACRED_COW, BAOBAB, ETERNAL_PASTURE,
   WHITE_FAWN, WILDEBEEST_LEADER, KANGAROO, YAK, RAGING_BULL, ELEPHANT, GORILLA, OASIS, TRANSHUMANCE, MUSK_OX, MATRIARCH,
   LAMB, FAWN, SHEEP, MARMOT, STUBBORN_KID, GUINEA_PIG, KOALA, DOE_DEER, ZEBRA, ANTELOPE, IBEX, LLAMA, BISON,

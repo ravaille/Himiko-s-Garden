@@ -225,3 +225,21 @@ describe("herbivores, lot S", () => {
     expect(tierOf(h.WHITE_STAG)).toBe("S");
   });
 });
+
+describe("Rite of the Tortoise (enchantment)", () => {
+  it("stays active after being cast: three cards of the same cost make one evolve each turn", async () => {
+    const h = await import("../data/herbivores");
+    const s = game();
+    s.players[0].hand = [h.GREAT_TORTOISE_RITE];
+    playCard(s, 0, 0);
+    expect(s.players[0].enchantments).toHaveLength(1);
+    put(s, h.LAMB, 1);
+    put(s, h.FAWN, 2);
+    put(s, h.LAMB, 3);
+    const before = mine(s).map((u) => u.def.id).sort().join();
+    round(s);
+    const after = mine(s).map((u) => u.def.id).sort().join();
+    expect(after).not.toBe(before);
+    expect(tierOf(h.GREAT_TORTOISE_RITE)).toBe("S");
+  });
+});

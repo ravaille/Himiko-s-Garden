@@ -24,6 +24,7 @@ function newPlayer(deck: CardDef[], state: { rngState: number }, cfg: Config): P
     deck: shuffled.slice(cfg.handSize),
     decklist: deck.slice(),
     freePlays: [],
+    enchantments: [],
     hand: shuffled.slice(0, cfg.handSize),
     graveyard: [],
     fatigued: false,
@@ -265,6 +266,7 @@ export function playCard(state: GameState, handIndex: number, slot: number, choi
     }
     p.hand.splice(handIndex, 1);
     p.energy -= card.cost;
+    if (card.enchantment) p.enchantments.push(card);
     castSpell(state, side, card, chosen, choice2 ?? null);
     p.graveyard.push(card);
     emit(state, { type: "spell", side, card });

@@ -765,6 +765,8 @@ function carriersOf(state: GameState, ev: GameEvent | null): Ctx[] {
       if (building) out.push({ ...base(side, slot), unit: null, building, def: building.def });
       else if (ev?.type === "buildingDestroyed" && ev.side === side && ev.slot === slot) out.push({ ...base(side, slot), unit: null, building: ev.building, def: ev.building.def });
     }
+    // Enchantments already cast: their effects stay active for the rest of the duel.
+    for (const def of p.enchantments) out.push({ ...base(side, -1), unit: null, building: null, def });
     // Cards of the deck list whose effects work from the deck, wherever the card is right now.
     for (const def of p.decklist) {
       if (def.effects?.some((e) => e.zone === "deck")) out.push({ ...base(side, -1), deck: true, unit: null, building: null, def });
@@ -828,7 +830,7 @@ function runEffects(state: GameState, ev: GameEvent): void {
       if (state.winner !== null) return;
       if (!zoneOk(c, e)) continue;
       const p = state.players[c.side];
-      const alive = c.deck || (c.unit ? p.board[c.slot] === c.unit : p.buildings[c.slot] === c.building);
+      const alive = c.deck || c.slot < 0 || (c.unit ? p.board[c.slot] === c.unit : p.buildings[c.slot] === c.building);
       if (!alive && e.on !== "death") continue;
       if (!(matches(state, e, c, ev) && holds(state, c, e.if) && subjectOk(state, e, ev))) continue;
       const age = c.unit?.age ?? c.building?.age ?? 0;

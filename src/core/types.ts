@@ -341,6 +341,8 @@ export interface CardDef {
   /** A spell that buffs a card and counts as equipment worn by it. */
   equipment?: boolean;
   spell?: Spell;
+  /** A spell that stays active for the rest of the duel: once cast, its `effects` work like a permanent passive of the player. */
+  enchantment?: boolean;
   /** Cost the card counts as for every effect and filter (energy to play it stays `cost`). E.g. a 0-cost card that counts as 1. */
   costAs?: number;
   /** Tokens are summoned by effects and never appear in the collection. */
@@ -426,6 +428,8 @@ export interface PlayerState {
   decklist: CardDef[];
   /** Free placements granted this turn (see the freePlay action); they expire at the end of the turn. */
   freePlays: CardFilter[];
+  /** Enchantments played by this player: their effects stay active until the end of the duel. */
+  enchantments: CardDef[];
   hand: CardDef[];
   /** Dead and sacrificed cards. */
   graveyard: CardDef[];

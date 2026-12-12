@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 581 cartes.
+Total : 582 cartes.
 
 ## Oni (20)
 
@@ -426,7 +426,7 @@ Total : 581 cartes.
 - Pacte du Prince (6, sort, S)
 - Seigneur démon (6, 64/46, D)
 
-## Bêtes (163)
+## Bêtes (164)
 
 - Chasseur de la meute (3, 20/22, C, Lieutenant)
 - Cyclope (3, 27/21, C, Lieutenant)
@@ -584,6 +584,7 @@ Total : 581 cartes.
 - Gorille (4, 38/72, B)
 - Grande migration (4, sort, S)
 - Ours de l'hiver (4, 20/80, S)
+- Rituel de la Tortue (4, sort, S)
 - Tigre (4, 36/31, D)
 - Transhumance (4, sort, B)
 - L'Arbre-monde (5, bât. 90, S)

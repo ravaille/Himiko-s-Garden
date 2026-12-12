@@ -216,7 +216,9 @@ export function effectLines(def: CardDef): string[] {
       duel: "Cibles : un allié, puis un ennemi.",
     };
     const first = def.spell.target ? who[def.spell.target] : "Se joue n'importe où.";
-    lines.push(`${first} ${def.spell.do.map(actionText).join(", ")}.`);
+    if (def.spell.do.length) lines.push(`${first} ${def.spell.do.map(actionText).join(", ")}.`);
+    else lines.push(first);
+    if (def.enchantment) lines.push("Enchantement : reste actif jusqu'à la fin du duel.");
   }
   return lines.concat((def.effects ?? []).map((e: Effect) => `${e.zone === "deck" ? "Depuis le deck · " : ""}${TRIGGER[e.on]}${e.subject ? ` (cartes ${filterText(e.subject)})` : ""}${e.replaces === "fatigue" ? " (au lieu de perdre 10 PV)" : ""}${e.every ? ` (tous les ${e.every} tours)` : ""}${e.oncePerTurn ? " (une fois par tour)" : ""}${e.spellId ? ` (seulement : ${SPELL_NAMES[e.spellId] ?? e.spellId})` : ""}${e.if?.length ? ` (si ${e.if.map(conditionText).join(" et ")})` : ""} : ${e.do.map(actionText).join(", ")}.`));
 }
