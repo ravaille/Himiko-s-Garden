@@ -12,6 +12,8 @@ let ac: AudioContext | null = null;
 let master: GainNode | null = null;
 let musicBus: GainNode | null = null;
 let sfxBus: GainNode | null = null;
+/** The sounds of the dialogues have their own level (options: voices). */
+let voiceBus: GainNode | null = null;
 let wanted: Track | null = null;
 let playing: Track | null = null;
 let timer = 0;
@@ -25,6 +27,8 @@ function ready(): AudioContext | null {
   master = ac.createGain();
   musicBus = ac.createGain();
   sfxBus = ac.createGain();
+  voiceBus = ac.createGain();
+  voiceBus.connect(master);
   musicBus.connect(master);
   sfxBus.connect(master);
   master.connect(ac.destination);
@@ -40,9 +44,10 @@ export function duckMusic(on: boolean): void {
 }
 
 function applyVolumes(): void {
-  if (!ac || !master || !musicBus || !sfxBus) return;
+  if (!ac || !master || !musicBus || !sfxBus || !voiceBus) return;
+  voiceBus.gain.setTargetAtTime(options.voiceVolume / 100, ac.currentTime, 0.05);
   master.gain.setTargetAtTime((options.volume / 100) * 0.5, ac.currentTime, 0.05);
-  musicBus.gain.setTargetAtTime(options.music ? (ducked ? 0.18 : 0.5) : 0, ac.currentTime, ducked ? 0.08 : 0.5);
+  musicBus.gain.setTargetAtTime(options.music ? (ducked ? 0.18 : 0.5) * (options.musicVolume / 100) : 0, ac.currentTime, ducked ? 0.08 : 0.5);
   sfxBus.gain.setTargetAtTime(options.sfx ? 1 : 0, ac.currentTime, 0.05);
 }
 onOptionsChange(applyVolumes);
@@ -104,7 +109,7 @@ function noiseBuffer(): AudioBuffer {
 }
 /** A burst of filtered noise. */
 function burst(at: number, gain: number, freq: number, type: BiquadFilterType, dur: number): void {
-  if (!ac || !sfxBus) return;
+  if (!ac || !voiceBus) return;
   const src = ac.createBufferSource();
   src.buffer = noiseBuffer();
   const f = ac.createBiquadFilter();
@@ -114,7 +119,7 @@ function burst(at: number, gain: number, freq: number, type: BiquadFilterType, d
   const env = ac.createGain();
   env.gain.setValueAtTime(gain, at);
   env.gain.exponentialRampToValueAtTime(0.0001, at + dur);
-  src.connect(f).connect(env).connect(sfxBus);
+  src.connect(f).connect(env).connect(voiceBus);
   src.start(at);
   src.stop(at + dur + 0.02);
 }
@@ -136,7 +141,7 @@ function impact(at: number, gain: number, pitch: number): void {
  * Any other insisted word starts with a TCH. `pitch` below 1 is a deep voice.
  */
 export function voiceTick(tone: string, pitch: number, strong: boolean, code: number, vol = 1, wordStart = false): void {
-  if (!options.sfx || !ready() || !ac || !sfxBus) return;
+  if (options.voiceVolume <= 0 || !ready() || !ac || !voiceBus) return;
   const t = ac.currentTime;
   const step = [0, 2, 4, 7, 9, 12][code % 6];
   const f = (base: number) => base * pitch * Math.pow(2, step / 12);
@@ -158,7 +163,7 @@ export function voiceTick(tone: string, pitch: number, strong: boolean, code: nu
   }
 }
 function tonePublic(freq: number, at: number, dur: number, type: OscillatorType, gain: number, slideTo?: number): void {
-  if (sfxBus) tone(freq, at, dur, type, gain, sfxBus, slideTo);
+  if (voiceBus) tone(freq, at, dur, type, gain, voiceBus, slideTo);
 }
 
 // ------------------------------------------------------------------ music
@@ -237,6 +242,12 @@ export function stopMusic(): void {
   drone?.stop();
   drone = null;
   playing = null;
+}
+
+/** Silence: stops the music and forgets which one was wanted (the next screen asks for its own). */
+export function silenceMusic(): void {
+  stopMusic();
+  wanted = null;
 }
 
 /** Wants this music; starts at once if the browser allows sound, otherwise at the first click or key press. */

@@ -1,4 +1,5 @@
 import type { Step } from "../core/story";
+import type { Dir } from "../core/world";
 import { DISCIPLES, type CityId, type Disciple } from "./league";
 
 /**
@@ -6,18 +7,26 @@ import { DISCIPLES, type CityId, type Disciple } from "./league";
  * which Claude wrote to connect the scenes and which are to be rewritten by Romain.
  */
 
+// Acted steps: no narrator, the characters do what the story says (Romain, 2026-12-12).
+const walk = (who: string, ...path: [number, number][]): Step => ({ t: "act", act: { k: "walk", who, path } });
+const face = (who: string, dir: Dir): Step => ({ t: "act", act: { k: "face", who, dir } });
+const wait = (ms: number): Step => ({ t: "act", act: { k: "wait", ms } });
+const toast = (text: string): Step => ({ t: "act", act: { k: "toast", text } });
+
 const olga = (text: string): Step => ({ t: "say", who: "Olga", text });
 const mom = (text: string): Step => ({ t: "say", who: "Maman", text });
 
 /** DRAFT (docs/design/29): Reo, the childhood friend, comes in; they look the league up on the net; the phone gets its "Ligue" app. */
 const reo = (text: string): Step => ({ t: "say", who: "Réo", text });
 const reoArrives: Step[] = [
-  { t: "cut", text: "Un peu plus tard…" },
+  { t: "cut" },
+  { t: "set", flag: "reoHere" },
   reo("Hé, {name} ! Ça fait une heure que je t'attends dans ton salon. Ta maman m'a laissé entrer."),
   reo("Alors, il paraît que le vieux t'a laissé des cartes ? Montre ! …Pas mal, pas mal du tout."),
   reo("Écoute, j'ai fouillé sur le net : il y a une ligue de cartes, avec des champions de département. Cinq noms, leurs villes, leurs disponibilités. Tout est dans l'appli « Ligue » de ton téléphone."),
   reo("Je serai ton manager ! (Ne dis pas non, je suis déjà en train de te faire un planning.) Je t'enverrai des messages pour te guider."),
   mom("Eh bien ! Vous avez l'air de songer sérieusement à votre avenir. Faites ce que vous voulez, je vous laisse libres."),
+  { t: "set", flag: "reoHere", value: false },
   { t: "set", flag: "reoMet" },
   { t: "set", flag: "leagueKnown" },
   { t: "objective", text: "Aller voir Full Crate, au centre-ville (avenue vers l'est)." },
@@ -36,10 +45,9 @@ const afterDuel: Step[] = [
       olga("Mais je suis impressionné, vraiment. Tu as un vrai talent."),
       // DRAFT (docs/design/29): the old man leaves to train, with a knowing wink; his note is on the table
       olga("Hehehe… Une défaite, ça me donne envie de m'entraîner comme au premier jour. Ne me cherche pas : je file !"),
+      walk("olga-in", [3, 3], [3, 4], [3, 5], [3, 6], [4, 6], [4, 7]),
       { t: "set", flag: "olgaBeaten" },
       { t: "set", flag: "olgaGone" },
-      { t: "cut", text: "…" },
-      { t: "say", text: "Le vieil homme a disparu avec une énergie surprenante pour son âge. Il a laissé un mot sur la table." },
     ],
     else: [
       olga("Tu as encore beaucoup à apprendre ! Hehehe, ce vieil homme en a encore sous le coude !"),
@@ -89,7 +97,6 @@ const say = (who: string, text: string): Step => ({ t: "say", who, text });
 /** A defeat costs a part of the money and sends the player home (docs/design/29). */
 const lost: Step[] = [
   { t: "penalty" },
-  { t: "say", text: "Tu perds un peu d'argent dans la défaite, et tu rentres chez toi, la tête basse." },
   { t: "prompt", kind: "teleport", arg: "hamlet:4:5:down" },
 ];
 
@@ -118,7 +125,7 @@ function champScript(c: ChampScript): Step[] {
         { t: "set", flag: `beat_${c.id}` },
         { t: "set", flag: `cert_${c.id}` },
         { t: "gold", amount: c.reward },
-        { t: "say", text: `Tu reçois ${c.reward} H€ et le certificat de ${c.name} !` },
+        toast(`+${c.reward} H€ · Certificat de ${c.name}`),
         ...(c.after ?? []),
       ],
       else: [say(c.name, "Tu as encore du chemin. Reviens quand tu veux : une revanche est toujours possible, pour apprendre."), ...lost],
@@ -215,7 +222,7 @@ const CHAMPION_SCENES: Record<string, Step[]> = {
                 { t: "set", flag: "beat_fullcrate" },
                 { t: "set", flag: "cert_fullcrate" },
                 { t: "gold", amount: 500 },
-                { t: "say", text: "Tu reçois 500 H€ et le certificat de Full Crate !" },
+                toast("+500 H€ · Certificat de Full Crate"),
                 { t: "set", flag: "act1Done" },
                 { t: "say", text: "Les cinq certificats ouvrent l'accès permanent à la ligue régionale. Fin de l'acte 1… à suivre !" },
                 { t: "objective", text: "Fin de l'acte 1. (La suite arrive.)" },
@@ -249,12 +256,12 @@ const CHAMPION_SCENES: Record<string, Step[]> = {
   ],
   // quests (docs/design/29: money and a duel as rewards)
   findLenses: [
-    { t: "say", text: "Sous un buisson, quelque chose brille : les lentilles du télescope de Gall Ill laid ! La quête du Gall touche à sa fin." },
+    toast("Les lentilles du télescope de Gall Ill laid !"),
     { t: "set", flag: "lenses" },
     { t: "objective", text: "La quête du Gall : rapporter les lentilles à Gall Ill laid (casino)." },
   ],
   findDog: [
-    { t: "say", text: "Un carton qui remue… Un chien s'y est installé. Il porte un collier : « Ferme du bout de la route ». Il te suit en remuant la queue." },
+    toast("Le chien de la ferme te suit"),
     { t: "set", flag: "dogFound" },
   ],
   farmer: [
@@ -271,7 +278,7 @@ const CHAMPION_SCENES: Record<string, Step[]> = {
             say("Fermier", "Le portail est à toi. Passe, jeune joueur."),
             { t: "set", flag: "farmOpen" },
             { t: "gold", amount: 100 },
-            { t: "say", text: "Tu reçois 100 H€ !" },
+            toast("+100 H€"),
           ],
           else: [
             say("Fermier", "Ce portail est fermé, je le garde. Mon chien s'est sauvé hier du côté de la ville thermale… Si tu le retrouves, je t'ouvre."),
@@ -318,7 +325,7 @@ function discipleScript(d: Disciple): Step[] {
         say(d.name, lines.defeat),
         { t: "set", flag: `beat_${d.id}` },
         { t: "gold", amount: d.reward },
-        { t: "say", text: `Tu reçois ${d.reward} H€ !` },
+        toast(`+${d.reward} H€`),
       ],
       else: [say(d.name, "Reviens quand tu veux : une revanche est toujours possible."), ...lost],
     },
@@ -355,7 +362,7 @@ function tournament(city: CityId, size: 4 | 8): Step[] {
       flag: "lastDuelWon",
       then: [
         { t: "gold", amount: prizes[r - 1] },
-        { t: "say", text: `Victoire ! Tu reçois ${prizes[r - 1]} H€.` },
+        toast(`Victoire ! +${prizes[r - 1]} H€`),
         ...(r < rounds ? round(r + 1) : [say(ORG, "Tu remportes le tournoi ! Bravo, champion !"), { t: "set", flag: `tournWon_${city}` } as Step]),
       ],
       else: [say(ORG, "Éliminé ! Ce sera pour la prochaine fois. Reviens dans une heure : un nouveau tournoi s'ouvrira.")],
@@ -387,9 +394,9 @@ export const SCENES: Record<string, Step[]> = {
   ...TOURNAMENT_SCENES,
   /** The first thing the player sees in the world: the night of the cinematic is over. */
   wake: [
-    { t: "cut", text: "Le lendemain matin…" },
-    // DRAFT
-    { t: "say", text: "Le soleil entre par la fenêtre. Maman t'a demandé d'aller aider le nouveau voisin, au bout du chemin." },
+    { t: "cut" },
+    // DRAFT (Romain's idea: the mother says it, no narrator)
+    mom("Bien dormi ? Pense à aller voir le vieux monsieur, au bout de la rue."),
   ],
 
   /**
@@ -420,10 +427,9 @@ export const SCENES: Record<string, Step[]> = {
                       flag: "olgaChecked",
                       then: [
                         mom("Alors ? Comment va le vieux monsieur ?"),
-                        { t: "say", text: "Tu racontes à ta mère ce que tu as vu chez Olga." },
                         mom("Bon. Tant mieux. Tiens, pour ta peine : 50 H€. Et ne le dérange plus, d'accord ?"),
                         { t: "gold", amount: 50 },
-                        { t: "say", text: "Tu reçois 50 H€ !" },
+                        toast("+50 H€"),
                         { t: "set", flag: "reportDone" },
                         ...reoArrives,
                       ],
@@ -439,8 +445,7 @@ export const SCENES: Record<string, Step[]> = {
                         mom("Tu as déjà fait quelques duels, à ce que je vois ! Dis-moi, tu veux bien retourner voir Olga demain ?"),
                         mom("Je voudrais juste savoir si tout va bien chez lui. Promis, c'est la dernière fois que je t'embête avec lui."),
                         { t: "set", flag: "momCheck" },
-                        { t: "cut", text: "Le lendemain matin…" },
-                        { t: "say", text: "Tu te lèves, tu enfiles tes baskets, et tu prends le chemin de chez Olga." },
+                        { t: "cut" },
                         { t: "objective", text: "Passer chez Olga vérifier que tout va bien." },
                       ],
                       // DRAFT
@@ -456,7 +461,7 @@ export const SCENES: Record<string, Step[]> = {
             mom("Je suis fière de toi. Tiens, tu l'as bien mérité."),
             { t: "gold", amount: 200 },
             { t: "set", flag: "momGift" },
-            { t: "say", text: "Tu reçois 200 H€ !" },
+            toast("+200 H€"),
             mom("Va te faire plaisir, et reviens me raconter."),
             // DRAFT (docs/design/29): the hero wants to test the cards
             { t: "say", text: "(Maintenant que j'ai quelques cartes, autant les tester. Il paraît que les jeunes s'affrontent dans la rue, de nos jours : allons voir l'avenue, à l'est du quartier.)" },
@@ -475,17 +480,27 @@ export const SCENES: Record<string, Step[]> = {
     olga("Je dois bien avouer que quelques bras supplémentaires ne seraient pas de refus."),
     { t: "set", flag: "olgaMet" },
     { t: "prompt", kind: "teleport", arg: "olga:4:6:up" },
-    // DRAFT: the messy house, then time passes
-    { t: "say", text: "Tu entres chez Olga. Des cartons partout, des piles de livres, des câbles qui traînent… on dirait qu'un déménagement vient d'exploser." },
     olga("Hehe… Je t'avais prévenu. Allez, au travail !"),
-    { t: "say", text: "Vous portez les cartons, un par un, en les posant là où Olga vous le dit." },
-    { t: "cut", text: "…" },
+    // the player carries boxes back and forth (no narrator)
+    walk("player", [5, 6], [6, 6], [6, 5]),
+    wait(500),
+    walk("player", [6, 6], [5, 6], [4, 6], [4, 5], [3, 5]),
+    wait(500),
+    walk("player", [4, 5], [5, 5], [6, 5]),
+    wait(500),
+    { t: "cut" },
+    walk("player", [6, 6], [5, 6], [4, 6]),
     { t: "set", flag: "olgaTidy" },
     olga("Eh bien ! Voilà qui est déjà beaucoup mieux."),
     olga("Merci, jeune homme. Je commençais à me demander si j'allais devoir vivre au milieu de ces cartons jusqu'à la fin de mes jours !"),
-    { t: "say", text: "Olga se dirige vers un vieux meuble et en sort un coffret." },
+    // Olga fetches the box from the shelves himself
+    walk("olga-in", [4, 2], [3, 2], [2, 2]),
+    face("olga-in", "up"),
+    wait(900),
+    walk("olga-in", [3, 2], [4, 2], [4, 3]),
+    face("olga-in", "down"),
+    walk("player", [4, 5], [4, 4]),
     olga("Tiens, approche donc."),
-    { t: "say", text: "Il ouvre le coffret. Cinq cartes apparaissent." },
     olga("Ces cinq cartes m'ont accompagné pendant de nombreuses années."),
     olga("Chacune a une histoire, chacune a sa personnalité."),
     olga("Je ne joue plus vraiment aujourd'hui. Elles seraient probablement mieux entre les mains de quelqu'un qui saura les apprécier."),

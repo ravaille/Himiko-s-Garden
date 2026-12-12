@@ -8,6 +8,7 @@
 const W = 384;
 const H = 216;
 
+import { silenceMusic } from "./audio";
 import { typeInto, voiceOf, type Typing, type Voice } from "./dialogfx";
 
 type Scene = "legend" | "arena" | "tv" | "room";
@@ -16,14 +17,16 @@ interface Beat {
   scene: Scene;
   who: Who;
   text: string;
+  /** A beat without text lasts this long (ms): the picture tells the story, no narrator. */
+  hold?: number;
   /** Beats of this kind end with the player's choice. */
   choice?: { label: string; reply?: string[] }[];
 }
 
 export const BEATS: Beat[] = [
-  { scene: "legend", who: "narrator", text: "<solemn>Une légende dit que la princesse {y|Himiko} affrontait les {r|Démons} pour sauver le monde." },
-  { scene: "legend", who: "narrator", text: "<solemn>La légende a donné un jeu de cartes, que le monde entier a adopté." },
-  { scene: "arena", who: "narrator", text: "<calm>Aujourd'hui, chaque année, les meilleurs joueurs se retrouvent pour un seul {y|titre}." },
+  // no narrator: Himiko against the Demon (with the strange music), then the world final (silence, then the crowd and the commentator)
+  { scene: "legend", who: "narrator", text: "", hold: 5200 },
+  { scene: "arena", who: "narrator", text: "", hold: 2000 },
   { scene: "arena", who: "commentator", text: "<cheer>ET C'EST {!|AGLOOOOM} ! POUR SON {!|3E} TITRE !" },
   { scene: "tv", who: "commentator", text: "<calm>Dix titres dans une longue carrière… et le seul à en avoir {y|trois consécutifs}…" },
   { scene: "tv", who: "commentator", text: "<cheer>{!|Du jamais vu} !" },
@@ -434,8 +437,10 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
   /** The living text of the current line (letters typed one by one, tone by tone). */
   let typing: Typing | null = null;
   let started = false;
+  /** The moment a text-less beat moves on by itself. */
+  let holdUntil = 0;
 
-  const typedAll = () => started && !!typing && typing.done();
+  const typedAll = () => started && (!typing || typing.done());
   const voiceFor = (w: Who): Voice => (w === "narrator" ? { tone: "solemn", pitch: 0.8 } : w === "commentator" ? { tone: "cheer", pitch: 1.15 } : voiceOf(w));
 
   const finish = () => {
@@ -453,6 +458,7 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
       const fromTv = scene === "tv" && b.scene === "room";
       scene = b.scene;
       sceneStart = now;
+      if (b.scene !== "legend") silenceMusic(); // only Himiko against the Demon has music (Romain, 2026-12-12)
       if (fromTv) zoomStart = now;
     }
     text = b.text;
@@ -460,6 +466,8 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
     beatStart = fromZoomWait(now) ? now + ZOOM_MS : now;
     typing?.stop();
     started = false;
+    typing = null;
+    holdUntil = b.hold && !b.text ? beatStart + b.hold : 0;
   }
   /** The first line of the room waits for the camera to finish pulling back. */
   const fromZoomWait = (now: number) => scene === "room" && zoomStart === now;
@@ -521,16 +529,23 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
 
   function frame(now: number): void {
     if (finished) return;
-    if (!beatStart) beatStart = sceneStart = now;
+    if (!beatStart) {
+      beatStart = sceneStart = now;
+      if (BEATS[0].hold && !BEATS[0].text) holdUntil = now + BEATS[0].hold;
+    }
     const zooming = zoomStart > 0 && now - zoomStart < ZOOM_MS;
     if (!started && now >= beatStart && !zooming) {
       started = true;
-      typing = typeInto(line, text, voiceFor(speaker));
+      typing = text ? typeInto(line, text, voiceFor(speaker)) : null;
+    }
+    if (holdUntil && now >= holdUntil && !choosing && !ending) {
+      holdUntil = 0;
+      next(now);
     }
     who.textContent = speaker === "narrator" ? "" : speaker === "commentator" ? "COMMENTATEUR" : speaker.toUpperCase();
     box_.classList.toggle("shout", speaker === "commentator");
-    box_.style.display = zooming ? "none" : "";
-    arrow.style.visibility = typedAll() && !choosing && !ending ? "visible" : "hidden";
+    box_.style.display = zooming || !text ? "none" : "";
+    arrow.style.visibility = typedAll() && !!text && !choosing && !ending ? "visible" : "hidden";
     if (ending) {
       fade.style.opacity = String(Math.min(1, (now - ending) / 700));
       if (now - ending > 800) return finish();

@@ -488,3 +488,7 @@ button.tnode:disabled { opacity: .55; cursor: default; }
 .bubble.thought.below .tail::before { top: auto; bottom: 6px; } .bubble.thought.below .tail::after { top: auto; bottom: 26px; }
 
 .cine-text p.vt { font-family: "Courier New", ui-monospace, monospace; font-weight: 700; letter-spacing: .04em; }
+
+/* Messages on the screen (reward, item found) */
+.world .toast { position: absolute; top: 54px; right: 14px; z-index: 7; background: #14121cf2; border: 2px solid #ffd24a; border-radius: 10px; padding: 6px 14px; font-weight: 700; color: #ffe9a0; pointer-events: none; opacity: 0; transform: translateY(-8px); transition: opacity .25s, transform .25s; }
+.world .toast.show { opacity: 1; transform: none; }

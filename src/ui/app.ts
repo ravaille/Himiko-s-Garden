@@ -661,24 +661,26 @@ function placePreview(html: string, anchor: HTMLElement, mode: "above" | "side")
   prevBox.style.top = `${Math.min(Math.max(8, top), window.innerHeight - h - 8)}px`;
 }
 function previewFromTarget(t: HTMLElement): void {
+  // a card is selected: nothing may hide the board, so no preview of the selected card nor of the board cards (hand cards only, briefly)
+  if (selected !== null) {
+    const h = t.closest<HTMLElement>(".handcard[data-hand]");
+    if (!h || Number(h.dataset.hand) === selected) return hidePreview();
+  }
   const hand = t.closest<HTMLElement>(".handcard[data-hand]");
   if (hand) {
     const c = game.players[HUMAN].hand[Number(hand.dataset.hand)];
     if (c) return placePreview(cardHtml(c), hand, "above");
   }
   const slot = t.closest<HTMLElement>(".slot[data-slot]");
-  if (slot && slot.querySelector(".card")) {
+  if (slot && selected === null && slot.querySelector(".card")) {
     const u = view().players[Number(slot.dataset.side)].board[Number(slot.dataset.slot)];
     if (u) return placePreview(cardHtml(u.def, u.hp, u.attack, u.maxHp), slot, "side");
   }
   showSelectedPreview();
 }
+/** After a click or a re-render the big card goes away: it shows only while hovering (and never hides the board while a card is selected). */
 function showSelectedPreview(): void {
-  if (screen !== "duel" || selected === null) return hidePreview();
-  const el = root.querySelector<HTMLElement>(`.handcard[data-hand="${selected}"]`);
-  const c = game.players[HUMAN].hand[selected];
-  if (el && c) placePreview(cardHtml(c), el, "above");
-  else hidePreview();
+  hidePreview();
 }
 
 function clearPreview(): void {

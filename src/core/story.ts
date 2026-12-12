@@ -4,6 +4,7 @@
  */
 
 import { defaultLook, type Look } from "./look";
+import type { Dir } from "./world";
 
 export interface StoryState {
   name: string;
@@ -18,6 +19,15 @@ export interface StoryState {
 
 export type PromptKind = "name" | "general" | "duel" | "teleport" | "shop";
 
+/** Something the characters DO instead of a narrator telling it (Romain, 2026-12-12: no narrator, actions are played). */
+export type Act =
+  /** `who` is "player" or the id of an NPC of the map; the path lists the tiles to walk through, one step each. */
+  | { k: "walk"; who: string; path: [number, number][] }
+  | { k: "face"; who: string; dir: Dir }
+  | { k: "wait"; ms: number }
+  /** A short message on the screen (reward, item found); the scene goes on at once. */
+  | { k: "toast"; text: string };
+
 export type Step =
   | { t: "say"; who?: string; text: string }
   | { t: "choice"; options: { label: string; then: Step[] }[] }
@@ -31,12 +41,13 @@ export type Step =
   | { t: "stamp"; flag: string }
   /** A cut: black screen (with optional text), e.g. an ellipsis in time. */
   | { t: "cut"; text?: string }
+  | { t: "act"; act: Act }
   /** Hands control to the UI (name entry, card choice, duel, teleport to a map); the scene resumes after. */
   | { t: "prompt"; kind: PromptKind; arg?: string }
   | { t: "if"; flag: string; is?: boolean | number; min?: number; then: Step[]; else?: Step[] };
 
 /** What the UI must show next. */
-export type Output = Extract<Step, { t: "say" | "choice" | "cut" | "prompt" }>;
+export type Output = Extract<Step, { t: "say" | "choice" | "cut" | "prompt" | "act" }>;
 
 export interface Runner {
   stack: { steps: Step[]; i: number }[];

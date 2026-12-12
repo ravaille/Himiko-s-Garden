@@ -1,4 +1,4 @@
-import { advance, choose, fill, start as startScene, type Output, type PromptKind, type Runner } from "../core/story";
+import { advance, choose, fill, start as startScene, type Act, type Output, type PromptKind, type Runner } from "../core/story";
 import { DIRS, TILES, challenge, height, interact, move, spotter, visibleNpcs, width, type Dir, type Npc, type WorldEvent, type WorldState } from "../core/world";
 import { SCENES } from "../data/scenes";
 import { deriveFlags, discover } from "../data/league";
@@ -133,6 +133,10 @@ let bubbleEl: HTMLElement;
 let typing: Typing | null = null;
 let bubbleAt: { x: number; y: number } | null = null;
 let lastCam = { cx: 0, cy: 0 };
+/** Scripted positions of NPCs while a scene moves them (the data positions come back when the scene ends). */
+const npcPose = new Map<string, { x: number; y: number; fx: number; fy: number; start: number; dir: Dir }>();
+let toastEl: HTMLElement;
+let toastTimer = 0;
 let titleEl: HTMLElement;
 let raf = 0;
 let mounted = false;
@@ -170,6 +174,7 @@ export function mountWorld(stage: HTMLElement, h: WorldHooks): void {
     <div class="cut hidden"></div>
     <div class="dlg hidden"></div>
     <div class="bubble hidden"></div>
+    <div class="toast"></div>
     <div class="pad">
       <div class="dpad">
         <button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="right">▶</button><button data-dir="down">▼</button>
@@ -184,6 +189,7 @@ export function mountWorld(stage: HTMLElement, h: WorldHooks): void {
   image = ctx.createImageData(canvas.width, canvas.height);
   dialogEl = stage.querySelector(".dlg")!;
   bubbleEl = stage.querySelector(".bubble")!;
+  toastEl = stage.querySelector(".toast")!;
   bubbleEl.addEventListener("click", () => action());
   titleEl = stage.querySelector(".maptitle")!;
   hudEl = stage.querySelector(".hud")!;
@@ -313,6 +319,7 @@ function anchorFor(speaker?: string): { x: number; y: number } | null {
   // several characters can share a name ("Employé"): the closest one to the player is the one who is talking
   const dist = (o: { x: number; y: number }) => Math.abs(o.x - state.x) + Math.abs(o.y - state.y);
   const n = visibleNpcs(MAPS[state.map], story.flags)
+    .map((o) => ({ ...o, ...(npcPose.get(o.id) ?? {}) }))
     .filter((o) => o.name === speaker && o.kind !== "sign")
     .sort((p, q) => dist(p) - dist(q))[0];
   return n ? { x: n.x, y: n.y } : null;
@@ -417,6 +424,7 @@ function playScene(id: string): void {
 
 function endScene(): void {
   script = null;
+  npcPose.clear();
   dialog = null;
   showDialog();
   saveStory();
@@ -445,7 +453,63 @@ function stepScript(): void {
       return runCut(out.text);
     case "prompt":
       return runPrompt(out);
+    case "act":
+      return runAct(out.act);
   }
+}
+
+function showToast(text: string): void {
+  toastEl.innerHTML = euro(text);
+  toastEl.classList.add("show");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toastEl.classList.remove("show"), 2800);
+}
+
+/** The actions of a scene: characters walk, turn, wait; a message pops up. Each one hands back to the scene when it is over. */
+function runAct(a: Act): void {
+  switch (a.k) {
+    case "toast":
+      showToast(a.text);
+      return stepScript();
+    case "wait":
+      window.setTimeout(() => script && stepScript(), a.ms);
+      return;
+    case "face":
+      if (a.who === "player") state.dir = a.dir;
+      else {
+        const n = MAPS[state.map].npcs.find((o) => o.id === a.who);
+        const p = npcPose.get(a.who);
+        if (n) npcPose.set(a.who, { x: p?.x ?? n.x, y: p?.y ?? n.y, fx: p?.x ?? n.x, fy: p?.y ?? n.y, start: 0, dir: a.dir });
+      }
+      return stepScript();
+    case "walk": {
+      const steps = a.path.slice();
+      const go = (): void => {
+        const to = steps.shift();
+        if (!to || !script) return stepScript();
+        const now = performance.now();
+        if (a.who === "player") {
+          const dir = dirBetween(state.x, state.y, to[0], to[1], state.dir);
+          anim = { fx: state.x, fy: state.y, start: now };
+          state.x = to[0];
+          state.y = to[1];
+          state.dir = dir;
+          stepParity ^= 1;
+        } else {
+          const n = MAPS[state.map].npcs.find((o) => o.id === a.who);
+          if (!n) return stepScript();
+          const p = npcPose.get(a.who) ?? { x: n.x, y: n.y, fx: n.x, fy: n.y, start: 0, dir: n.dir };
+          npcPose.set(a.who, { x: to[0], y: to[1], fx: p.x, fy: p.y, start: now, dir: dirBetween(p.x, p.y, to[0], to[1], p.dir) });
+        }
+        window.setTimeout(go, STEP_MS);
+      };
+      return go();
+    }
+  }
+}
+
+function dirBetween(x: number, y: number, tx: number, ty: number, keep: Dir): Dir {
+  return tx > x ? "right" : tx < x ? "left" : ty > y ? "down" : ty < y ? "up" : keep;
 }
 
 function pickOption(k: number): void {
@@ -560,7 +624,12 @@ function draw(now: number): void {
   const indoors = /#/.test(m.rows[0] ?? "");
   surface.data.fill(0);
   surface.rect(0, 0, surface.w, surface.h, "#0d0b14");
-  const actors: Actor[] = visibleNpcs(m, story.flags).map((n) => ({ x: n.x, y: n.y, facing: n.dir, frame: 0, look: n.look ?? "villager" }));
+  const actors: Actor[] = visibleNpcs(m, story.flags).map((n) => {
+    const p = npcPose.get(n.id);
+    if (!p) return { x: n.x, y: n.y, facing: n.dir, frame: 0, look: n.look ?? "villager" };
+    const t = Math.min(1, (now - p.start) / STEP_MS);
+    return { x: p.fx + (p.x - p.fx) * t, y: p.fy + (p.y - p.fy) * t, facing: p.dir, frame: t < 1 ? 1 + stepParity : 0, look: n.look ?? "villager" };
+  });
   actors.push({ x: px, y: py, facing: state.dir, frame: anim ? 1 + stepParity : 0, look: story.look });
   paintScene(surface, m.rows, actors, cx, cy, Math.floor(now / 350) % 4);
   if (alert) drawAlert(surface, Math.round((alert.npc.x - cx) * TILE), Math.round((alert.npc.y - cy) * TILE) - 40);

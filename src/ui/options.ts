@@ -5,6 +5,9 @@ const KEY = "himiko.options.v1";
 export interface Options {
   /** Master volume, 0..100. */
   volume: number;
+  /** Music and voices (the dialogue sounds), 0..100: the master volume multiplies both; 100 is the full level. */
+  musicVolume: number;
+  voiceVolume: number;
   music: boolean;
   sfx: boolean;
   /** Duel animation speed: 1 normal, 2 fast. */
@@ -17,7 +20,7 @@ export interface Options {
   autoReveal: boolean;
 }
 
-const DEFAULTS: Options = { volume: 60, music: true, sfx: true, speed: 1, admin: false, hideArrows: false, autoReveal: false };
+const DEFAULTS: Options = { volume: 60, musicVolume: 100, voiceVolume: 100, music: true, sfx: true, speed: 1, admin: false, hideArrows: false, autoReveal: false };
 
 function load(): Options {
   try {
@@ -46,8 +49,9 @@ export const onOptionsChange = (fn: () => void): void => {
 export function optionsHtml(): string {
   return `<div class="overlay" data-act="options-bg"><div class="menu options">
     <h2>Options</h2>
-    <label>Volume général <input type="range" min="0" max="100" value="${options.volume}" data-opt="volume"> <b>${options.volume}</b></label>
-    <label><input type="checkbox" data-opt="music" ${options.music ? "checked" : ""}> Musique</label>
+    <label>Volume général (multiplie la musique et les voix) <input type="range" min="0" max="100" value="${options.volume}" data-opt="volume"> <b>${options.volume}</b></label>
+    <label>Musique <input type="range" min="0" max="100" value="${options.musicVolume}" data-opt="musicVolume"> <b>${options.musicVolume}</b></label>
+    <label>Voix (sons des dialogues) <input type="range" min="0" max="100" value="${options.voiceVolume}" data-opt="voiceVolume"> <b>${options.voiceVolume}</b></label>
     <label><input type="checkbox" data-opt="sfx" ${options.sfx ? "checked" : ""}> Effets sonores</label>
     <label><input type="checkbox" data-opt="speed" ${options.speed === 2 ? "checked" : ""}> Duels rapides (animations ×2)</label>
     <label><input type="checkbox" data-opt="hideArrows" ${options.hideArrows ? "checked" : ""}> Cacher les intentions au repos <small class="muted">(flèches « qui frappera qui »)</small></label>
@@ -67,6 +71,8 @@ export function optionsInput(el: HTMLInputElement): boolean {
   const k = el.dataset.opt;
   if (!k) return false;
   if (k === "volume") options.volume = Number(el.value);
+  else if (k === "musicVolume") options.musicVolume = Number(el.value);
+  else if (k === "voiceVolume") options.voiceVolume = Number(el.value);
   else if (k === "music") options.music = el.checked;
   else if (k === "sfx") options.sfx = el.checked;
   else if (k === "speed") options.speed = el.checked ? 2 : 1;

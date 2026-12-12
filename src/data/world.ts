@@ -72,6 +72,8 @@ function home(): WorldMap {
     npcs: [
       npc("pc", "PC", 8, 1, "down", "pc", "pc", ["Tu allumes le PC : c'est ici que tu gères tes decks."]),
       npc("mom", "Maman", 2, 3, "right", "script", "mom", [], { script: "mom" }),
+      // Réo is only there while the scene where he waits for the player plays
+      npc("reo", "Réo", 5, 4, "up", "talk", "alpha", ["…"], { when: "reoHere" }),
     ],
   };
 }

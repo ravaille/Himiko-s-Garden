@@ -33,3 +33,12 @@ Olga : calme, grave. Maman : calme, plus aigu. Réo : motivé. Full Crate : sole
 ## À faire
 - Marquer dans les scènes les répliques en colère ou à mots insistés (balisage) : texte à reprendre par Romain.
 - Affiner les sons à l'oreille (je ne peux pas les écouter).
+
+## Pas de narrateur (Romain, 2026-12-12)
+Le joueur ne lit pas le script : il le **voit**. Plus de texte de narrateur ; ce que le narrateur décrivait est **joué** par les personnages (`src/core/story.ts`, étapes `act`) :
+- `walk` (le joueur ou un PNJ traverse des cases), `face`, `wait`, `toast` (message court à l'écran : récompense, objet trouvé).
+- Fait : la cinématique d'ouverture (plus de narrateur : Himiko contre le Démon avec la musique étrange, puis silence pour la finale), le réveil (c'est Maman qui parle), Olga qui va chercher le coffret dans la bibliothèque, le joueur qui porte les cartons, Olga qui s'en va quand il perd, Réo présent dans le salon, tous les « Tu reçois X H€ » (message à l'écran + son de pièce).
+- À faire : les dernières scènes narrées (fin de la quête du Gall, chien de la ferme : pour l'instant un message à l'écran), des répliques de Himiko et du Démon dans la légende (idée, à voir plus tard).
+
+## Réglages sonores
+Options : volume général (multiplie le reste), musique, voix (sons des dialogues). 100 % = le niveau complet.
