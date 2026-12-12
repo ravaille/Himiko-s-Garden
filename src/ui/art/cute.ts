@@ -51,8 +51,8 @@ function merge(...ms: Surface[]): Surface {
 
 /** Paints a shape with a light edge on the upper-left and a shadow on the lower-right (what makes it look round). */
 function paint(fig: Surface, m: Surface, color: string, depth = 2): void {
-  const dark = shade(color, 0.76);
-  const light = shade(color, 1.2);
+  const dark = mix(shade(color, 0.8), "#5a3480", 0.2);
+  const light = mix(shade(color, 1.14), "#fff2c0", 0.2);
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
       if (!m.opaque(x, y)) continue;
@@ -79,7 +79,7 @@ function softOutline(fig: Surface): void {
         const c = fig.get(x + dx, y + dy);
         if (c[3] > 0) {
           const hexc = `#${[c[0], c[1], c[2]].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
-          edge.push([x, y, mix(shade(hexc, 0.42), "#1d1a2b", 0.45)]);
+          edge.push([x, y, mix(shade(hexc, 0.52), "#4a2048", 0.4)]);
           break;
         }
       }
@@ -101,16 +101,18 @@ interface HairStyle {
   tail?: boolean;
   bun?: boolean;
   curly?: boolean;
+  /** A little tuft sticking up on top. */
+  ahoge?: boolean;
 }
 
 const HAIR: HairStyle[] = [
-  { fringe: (x) => 13 + [0, 1, 2, 1][x % 4], sides: 19, longTo: 0 }, // 0 short
+  { fringe: (x) => 13 + [0, 1, 2, 1][x % 4], sides: 19, longTo: 0, ahoge: true }, // 0 short
   { fringe: (x) => 13 + ((x >> 1) % 2 ? 2 : 0), sides: 18, longTo: 0, spikes: true }, // 1 spiky
   { fringe: (x) => 14 + [0, 1, 2, 1, 0][x % 5], sides: 25, longTo: 28 }, // 2 medium
   { fringe: (x) => 14 + [0, 1, 2, 1, 0][x % 5], sides: 31, longTo: 37 }, // 3 long
   { fringe: (x) => 13 + [0, 1, 2, 1][x % 4], sides: 20, longTo: 0, tail: true }, // 4 ponytail
   { fringe: (x) => 13 + [0, 1, 2, 1][x % 4], sides: 20, longTo: 0, bun: true }, // 5 bun
-  { fringe: (x) => 12 + (27 - x) * 0.33, sides: 22, longTo: 0 }, // 6 swoop over the left eye
+  { fringe: (x) => 12 + (27 - x) * 0.33, sides: 22, longTo: 0, ahoge: true }, // 6 swoop over the left eye
   { fringe: (x) => 15 + ((x * 5) % 7 < 2 ? 1 : 0), sides: 23, longTo: 0, curly: true }, // 7 curly
 ];
 
@@ -128,6 +130,7 @@ function hairFront(st: HairStyle): Hair {
   const cap = clip(ell(mask(), 16, 16, 12 + big, 11.5 + big), (x, y) => y < st.fringe(x) || (y < st.sides && Math.abs(x + 0.5 - 16) > 9));
   const extras = mask();
   if (st.bun) ell(extras, 16, 5.5, 4.5, 4);
+  if (st.ahoge) tuft(extras, 15);
   if (st.spikes) for (const sx of [8, 12, 16, 20, 24]) tri(extras, sx, 8, 5, sx === 16 ? 7 : 5);
   if (st.curly) for (const [cx, cy] of [[7, 9], [11, 6], [16, 5], [21, 6], [25, 9], [4, 15], [28, 15]]) ell(extras, cx, cy, 3.4, 3.4);
   return { behind: back, top: merge(cap, extras) };
@@ -139,7 +142,14 @@ function glint(fig: Surface, m: Surface, x0: number, color: string): void {
   for (let y = 0; y < H && r < 0; y++) if (m.opaque(x0 + 2, y)) r = y;
   if (r < 0) return;
   const c = shade(color, 1.38);
-  for (const [dx, dy] of [[0, 3], [1, 2], [2, 2], [3, 2], [4, 3]]) if (m.opaque(x0 + dx, r + dy)) fig.set(x0 + dx, r + dy, c);
+  for (const [dx, dy] of [[0, 4], [0, 3], [1, 3], [1, 2], [2, 2], [3, 2], [4, 2], [4, 3], [5, 3], [6, 4], [8, 3], [9, 3], [10, 4]]) if (m.opaque(x0 + dx, r + dy)) fig.set(x0 + dx, r + dy, c);
+}
+
+/** A little curled tuft on top of the head, x = its left end. */
+function tuft(m: Surface, x: number): void {
+  box(m, x, 3, 2, 4);
+  box(m, x + 1, 1, 2, 2);
+  box(m, x + 3, 2, 1, 2);
 }
 
 /** The mask moved by (dx, dy). */
@@ -157,6 +167,7 @@ function hairBack(st: HairStyle): Hair {
   const cap = clip(ell(mask(), 16, 16.5, 12 + big, 11.5 + big), (_x, y) => y < (st.longTo || st.sides >= 24 ? 26 : 24));
   const extras = mask();
   if (st.bun) ell(extras, 16, 5.5, 4.5, 4);
+  if (st.ahoge) tuft(extras, 15);
   if (st.spikes) for (const sx of [8, 12, 16, 20, 24]) tri(extras, sx, 8, 5, sx === 16 ? 7 : 5);
   if (st.curly) for (const [cx, cy] of [[7, 9], [11, 6], [16, 5], [21, 6], [25, 9], [4, 16], [28, 16], [6, 23], [26, 23]]) ell(extras, cx, cy, 3.4, 3.4);
   return { behind: back, top: merge(cap, extras) };
@@ -171,6 +182,7 @@ function hairSide(st: HairStyle): Hair {
   const cap = clip(ell(mask(), 15, 16, 11 + big, 11.5 + big), (x, y) => y < 26 && (x >= (y < 17 ? 12 : 19.5) || y < st.fringe(x + 10)));
   const extras = mask();
   if (st.bun) ell(extras, 19, 5.5, 4.5, 4);
+  if (st.ahoge) tuft(extras, 13);
   if (st.spikes) for (const sx of [9, 13, 17, 21]) tri(extras, sx, 8, 5, 5);
   if (st.curly) for (const [cx, cy] of [[8, 9], [13, 6], [18, 6], [23, 10], [24, 17], [22, 23]]) ell(extras, cx, cy, 3.4, 3.4);
   return { behind: back, top: merge(cap, extras) };
@@ -187,6 +199,9 @@ interface Parts {
   extras: Map<string, string | true>;
 }
 
+/** Softer, pastel version of a colour (the chibi references are light and sweet). */
+const pastel = (c: string, k = 0.16): string => mix(c, "#fff6f0", k);
+
 function partsOf(look: Look): Parts {
   const extras = new Map<string, string | true>();
   for (const e of look.extras ?? []) {
@@ -194,7 +209,7 @@ function partsOf(look: Look): Parts {
     extras.set(k, v ?? true);
   }
   const skin = SKINS[look.skin] ?? SKINS[0];
-  return { skin, skinShade: shade(skin, 0.84), top: TOP_COLORS[look.top] ?? TOP_COLORS[0], bottom: BOTTOM_COLORS[look.bottom] ?? BOTTOM_COLORS[0], hair: HAIR_COLORS[look.hairColor] ?? HAIR_COLORS[0], extras };
+  return { skin, skinShade: shade(skin, 0.84), top: pastel(TOP_COLORS[look.top] ?? TOP_COLORS[0]), bottom: pastel(BOTTOM_COLORS[look.bottom] ?? BOTTOM_COLORS[0], 0.1), hair: pastel(HAIR_COLORS[look.hairColor] ?? HAIR_COLORS[0], 0.1), extras };
 }
 
 /** One frame of one character (32x48), outlined. frame: 0 standing, 1 and 2 walking. */
@@ -267,6 +282,13 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
     paint(fig, ell(mask(), 24.5, 38 + bob + armR, 2.1, 2.1), p.skin, 1);
     paint(fig, clip(ell(mask(), 16, 33 + bob, 7.5, 7.5), (_x, y) => y >= ty), p.top);
   }
+  if (!side && !back) {
+    // neck and a light collar
+    fig.rect(14, ty, 4, 1, p.skinShade);
+    fig.rect(13, ty, 1, 2, shade(p.top, 1.3));
+    fig.rect(18, ty, 1, 2, shade(p.top, 1.3));
+    fig.rect(14, ty + 1, 4, 1, shade(p.top, 1.12));
+  }
   if (longCoat && !A.has("coat:none")) {
     const skirt = side ? clip(ell(mask(), 16, 39, 8, 6), (_x, y) => y >= 34 && y < 44) : clip(ell(mask(), 16, 39, 10, 6), (_x, y) => y >= 34 && y < 44);
     paint(fig, skirt, coatColor);
@@ -317,13 +339,13 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   };
   if (side) {
     // profile: round head, a small round nose in front, one big eye well inside the face, the ear is drawn after the hair
-    paint(fig, ell(mask(), 15, hy, 10, 10), p.skin);
+    paint(fig, ell(mask(), 15, hy, 10.5, 10.5), p.skin);
     paint(fig, ell(mask(), 5.4, hy + 3, 1.2, 1.4), p.skin, 1);
     drawEye(8, hy);
     fig.rect(8, hy - 3, 3, 1, shade(p.hair, 0.7));
     fig.rect(9, hy + 6, 2, 1, "#9a4a46");
   } else {
-    paint(fig, ell(mask(), 16, hy, 11, 10), p.skin);
+    paint(fig, ell(mask(), 16, hy, 11.6, 10.5), p.skin);
     if (!back && !hairSt.tail) {
       paint(fig, ell(mask(), 5.2, hy + 3, 1.6, 2.2), p.skinShade, 1);
       paint(fig, ell(mask(), 26.8, hy + 3, 1.6, 2.2), p.skinShade, 1);
@@ -345,6 +367,11 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
   if (hasHair) {
     const top = shift(back ? merge(hairShape.top, hangs) : hairShape.top, 0, bob);
     paint(fig, top, p.hair);
+    if (!back) {
+      // the edge of the fringe is a little darker, so the locks read one by one
+      const edgeC = mix(shade(p.hair, 0.78), "#5a3480", 0.2);
+      for (let y = 4; y < hy - 1; y++) for (let x = 6; x < 26; x++) if (top.opaque(x, y) && !top.opaque(x, y + 1) && !hairShape.behind.opaque(x, y + 1)) fig.set(x, y, edgeC);
+    }
     if (!back && !hairSt.tail) {
       // the fringe throws a little shadow on the forehead
       const sh = shade(p.skin, 0.86);
@@ -355,6 +382,13 @@ export function drawCuteCharacter(look: Look, facing: Facing, frame: number): Su
       }
     }
     glint(fig, top, side ? 9 : back ? 9 : 9, p.hair);
+  }
+  if (A.has("bow") && hasHair) {
+    const c = pastel(A.get("bow") === true ? "#ff7aa8" : (A.get("bow") as string), 0.05);
+    const bx = side ? 21 : 24;
+    const bow = merge(ell(mask(), bx - 2.4, hy - 5.5, 2.6, 2.2), ell(mask(), bx + 2.4, hy - 5.5, 2.6, 2.2));
+    paint(fig, shift(bow, 0, 0), c, 1);
+    paint(fig, box(mask(), bx - 1, hy - 6.5, 2, 3), shade(c, 0.8), 1);
   }
   if (side) {
     paint(fig, ell(mask(), 17, hy + 3, 1.8, 2.8), p.skin, 1);

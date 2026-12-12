@@ -16,6 +16,9 @@ Les tuiles sont dessinées en 16×16 puis doublées en 32×32 : **un bloc = 32 p
 ## La proposition (`src/ui/art/cute.ts`)
 Même format que l'actuel (32×48, 4 directions, 3 images, mêmes `Look`), donc remplaçable sans toucher au reste : `setCharStyle("cute")` dans `chars.ts` (le jeu reste en « classic » tant que Romain n'a pas choisi). Caractéristiques : tête ronde presque la moitié du corps, grands yeux brillants, joues roses, sourcils, mains rondes, volumes avec lumière en haut à gauche et ombre en bas à droite, contour doux de la couleur de la forme, 8 coiffures, tous les accessoires existants.
 
+## Direction artistique (Romain, 2026-12-12)
+Références : chibis pixel-art type Hetalia (principale) et pastel (secondaire) ; le style épuré à points pour les yeux seulement en dernier recours. Principes retenus : palette pastel, ombres teintées de violet et lumières chaudes, contour plum d'une seule teinte, cheveux en grosses masses avec reflet, grands yeux à iris coloré, mèche rebelle, accessoires de cheveux (nœud : extra `bow`).
+
 ## À décider (Romain)
 - Garder l'actuel, adopter la proposition, ou la faire évoluer (proportions, yeux, taille de tête) ?
 - Si adoptée : affiner les tuiles à 32×32 natif ? Ajuster la taille de la case à l'écran ?
