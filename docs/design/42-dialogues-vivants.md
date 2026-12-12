@@ -18,7 +18,7 @@ Demande de Romain (2026-12-12), inspirée de Katana Zero : les dialogues s'affic
 | nerveux (`nervous`) | très rapide, irrégulier | tic aigu | tremblement |
 | solennel (`solemn`) | lent | boop grave | aucun |
 
-**Les émotions se mélangent dans une même réplique** : `<angry>` (ou `<cheer>`, `<calm>`, `<nervous>`, `<solemn>`) change le ton à partir de cet endroit, `</>` revient au ton du personnage. Exemple : `<calm>Entre donc. <angry>Pas avec les chaussures sales ! <cheer>Je plaisante.`
+**Les émotions se mélangent dans une même réplique** : `<angry>` (ou `<cheer>`, `<calm>`, `<nervous>`, `<solemn>`) change le ton à partir de cet endroit, `</>` revient au ton du personnage. `<fast>` et `<slow>` changent la vitesse des lettres (jusqu'à `</>`). Un mot insisté est ralenti (en hype, deux fois plus lent, lettres répétées étirées, courte pause après le mot) pour donner de l'impact. Exemple : `<calm>Entre donc. <angry>Pas avec les chaussures sales ! <cheer>Je plaisante.`
 Sans balise, c'est la **voix du personnage** (`VOICES` : ton + hauteur du son), puis « calme ».
 
 ## Balisage dans les textes

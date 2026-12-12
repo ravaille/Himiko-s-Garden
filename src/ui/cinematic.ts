@@ -27,8 +27,10 @@ export const BEATS: Beat[] = [
   // the legend keeps its narrator (the only place of the game, Romain 2026-12-12) and the strange music; the world final is silent, then the crowd and the commentator
   { scene: "legend", who: "narrator", text: "<solemn>Une légende dit que la princesse {y|Himiko} affrontait les {r|Démons} pour sauver le monde." },
   { scene: "legend", who: "narrator", text: "<solemn>La légende a donné un jeu de cartes, que le monde entier a adopté." },
-  { scene: "arena", who: "narrator", text: "", hold: 2000 },
-  { scene: "arena", who: "commentator", text: "<cheer>ET C'EST {!|AGLOOOOM} ! POUR SON {!|3E} TITRE !" },
+  // the commentator presents the final: calm, then hype on the insisted words (slowed down so they land)
+  { scene: "arena", who: "commentator", text: "<calm>Aujourd'hui s'affrontent les meilleurs joueurs de <cheer>{!|HIMIKOOO'S GARDEEN} !" },
+  { scene: "arena", who: "commentator", text: "<fast><calm>Et aujourd'hui s'affrontent <cheer>{!|LAI-SHIII} !" },
+  { scene: "arena", who: "commentator", text: "<calm>Et face à lui, mesdames et messieurs, c'est <cheer>{!|AGLOOOOOMMM} ! <calm>Il est là, pour son <cheer>{!|3E} {!|TITRE} !" },
   { scene: "tv", who: "commentator", text: "<calm>Dix titres dans une longue carrière… et le seul à en avoir {y|trois consécutifs}…" },
   { scene: "tv", who: "commentator", text: "<cheer>{!|Du jamais vu} !" },
   { scene: "room", who: "Maman", text: "Hé ! Justement, je voulais te voir." },

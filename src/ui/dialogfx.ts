@@ -49,20 +49,23 @@ interface Tok {
   color?: string;
   em?: boolean;
   tone: Tone;
+  /** Speed of the letters: 1 normal, below 1 faster (`<fast>`), above 1 slower (`<slow>`). */
+  pace: number;
 }
 
 export function parseLine(raw: string, base: Tone): { tone: Tone; toks: Tok[] } {
   const toks: Tok[] = [];
   let tone = base;
+  let pace = 1;
   const plain = (s: string, color?: string, em?: boolean): void => {
     // a word in capitals (with its elisions: C'EST, L'AMOUR) of 3 letters or more is insisted on as a whole
     const re = /H€|[A-ZÀ-ÖØ-Þ]+(?:['’][A-ZÀ-ÖØ-Þ]+)*|[^]/gu;
     let t: RegExpExecArray | null;
     while ((t = re.exec(s))) {
-      if (t[0] === "H€") toks.push({ ch: H_EURO, html: true, color, em, tone });
-      else if (t[0].replace(/['’]/g, "").length >= 3 && /[A-ZÀ-ÖØ-Þ]/u.test(t[0])) for (const c of t[0]) toks.push({ ch: c, color, em: true, tone });
-      else if (t[0].length > 1) for (const c of t[0]) toks.push({ ch: c, color, em, tone });
-      else toks.push({ ch: t[0], color, em, tone });
+      if (t[0] === "H€") toks.push({ ch: H_EURO, html: true, color, em, tone, pace });
+      else if (t[0].replace(/['’]/g, "").length >= 3 && /[A-ZÀ-ÖØ-Þ]/u.test(t[0])) for (const c of t[0]) toks.push({ ch: c, color, em: true, tone, pace });
+      else if (t[0].length > 1) for (const c of t[0]) toks.push({ ch: c, color, em, tone, pace });
+      else toks.push({ ch: t[0], color, em, tone, pace });
     }
   };
   const marks = /\{([rygocp!])\|([^}]*)\}/g;
@@ -77,12 +80,17 @@ export function parseLine(raw: string, base: Tone): { tone: Tone; toks: Tok[] } 
     }
     plain(s.slice(last));
   };
-  const tags = new RegExp("<(calm|cheer|angry|nervous|solemn|/)>", "g");
+  const tags = new RegExp("<(calm|cheer|angry|nervous|solemn|fast|slow|/)>", "g");
   let from = 0;
   let m: RegExpExecArray | null;
   while ((m = tags.exec(raw))) {
     segment(raw.slice(from, m.index));
-    tone = m[1] === "/" ? base : (m[1] as Tone);
+    if (m[1] === "/") {
+      tone = base;
+      pace = 1;
+    } else if (m[1] === "fast") pace = 0.6;
+    else if (m[1] === "slow") pace = 1.6;
+    else tone = m[1] as Tone;
     from = m.index + m[0].length;
   }
   segment(raw.slice(from));
@@ -130,6 +138,7 @@ export function typeInto(el: HTMLElement, raw: string, voice: Voice, onDone?: ()
   }
   let i = 0;
   let lastWord: HTMLElement | null = null;
+  let prevCh = "";
   let timer = 0;
   let finished = false;
   if (!voice.silent && !instant) duckMusic(true);
@@ -153,7 +162,16 @@ export function typeInto(el: HTMLElement, raw: string, voice: Voice, onDone?: ()
     const punct = /[.,!?…:;]/.test(c);
     if (!voice.silent && !punct && !tok.html) voiceTick(tone, voice.pitch, !!tok.em, c.charCodeAt(0), voice.gain ?? 1, wordStart);
     else if (!voice.silent && tok.em && punct) voiceTick(tone, voice.pitch, true, 0, voice.gain ?? 1, false);
-    let ms = BASE_MS[tone] + (tok.em ? 26 : 0);
+    // an insisted word is slowed down so it lands (hype: twice as slow, stretched letters drawn out, a beat after the word)
+    let ms = BASE_MS[tone];
+    if (tok.em) {
+      ms *= tone === "cheer" ? 2.1 : 1.4;
+      if (prevCh === c) ms *= 1.45;
+    }
+    const nxt = letters[i]?.tok;
+    if (tok.em && tone === "cheer" && (!nxt || letters[i].span.parentElement !== span.parentElement)) ms += 170;
+    prevCh = c;
+    ms *= tok.pace;
     ms *= 1 + (Math.random() - 0.5) * (tone === "nervous" ? 0.9 : 0.35);
     if (c === ",") ms += 110;
     else if (c === "…") ms += 260;
