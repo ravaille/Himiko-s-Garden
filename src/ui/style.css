@@ -39,7 +39,7 @@ button.primary { background: var(--accent); border-color: var(--accent); font-we
   container-type: inline-size; background: rgba(255,255,255,.02);
 }
 .slot.centre { border-color: #8a78d6; background: rgba(120,100,200,.16); }
-.slot.centre::after { content: "🛡️"; position: absolute; top: 2px; right: 3px; font-size: 13px; opacity: .85; z-index: 2; pointer-events: none; }
+.slot .cmark { position: absolute; top: 2px; right: 3px; font-size: 13px; opacity: .85; z-index: 3; cursor: help; }
 .slot[data-side="0"]:hover { background: rgba(232,88,122,.12); }
 .slot .zzz { position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); font-size: 14px; z-index: 2; }
 .slot.deploying .card { opacity: .6; }
@@ -295,7 +295,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .phone .badge { background: #d8453d; color: #fff; border-radius: 10px; padding: 0 7px; font-size: 0.8rem; }
 
 /* ---------- Pack machine, reveal and shop (docs/design/40-boosters-et-boutique.md) ---------- */
-#packs { position: fixed; inset: 0; z-index: 40; background: rgba(10,8,16,.94); overflow: auto; color: var(--text, #eee); }
+#packs { position: fixed; inset: 0; z-index: 40; background: radial-gradient(ellipse at 50% 30%, rgba(88,64,160,.38), rgba(10,8,16,.96) 62%), rgba(10,8,16,.96); overflow: auto; color: var(--text, #eee); }
 .packs-box { max-width: 1000px; margin: 0 auto; padding: 18px 14px 40px; text-align: center; }
 .packs-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .packs-head h2 { margin: 0; }
@@ -313,7 +313,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .pack.locked { background: #2a2733; filter: grayscale(1); cursor: default; }
 .pack .pk-lock { background: rgba(0,0,0,.55); padding: 4px 8px; border-radius: 6px; font-size: .75rem; letter-spacing: .08em; }
 .freepack { font-size: 1rem; padding: 10px 18px; border-radius: 10px; margin: 6px 0; }
-.rv-row { display: flex; flex-wrap: wrap; gap: 34px 14px; justify-content: center; margin: 20px 0; }
+.rv-row { display: flex; flex-wrap: wrap; gap: 34px 14px; justify-content: center; margin: 20px 0 46px; }
 .rv-slot { width: clamp(120px, 17vw, 176px); aspect-ratio: 5 / 7; perspective: 800px; }
 .rv-back { width: 100%; height: 100%; border-radius: 10px; border: 2px solid #8a7fd0; cursor: pointer; font-size: 3rem; color: #fff;
   background: repeating-linear-gradient(45deg, #2e2750 0 10px, #3b3170 10px 20px); box-shadow: 0 4px 14px rgba(0,0,0,.5); }
@@ -413,3 +413,36 @@ button.tnode:not(:disabled):hover { background: #33294f; border-color: #c6b8ff; 
 button.tnode:disabled { opacity: .55; cursor: default; }
 .tnode.here { border-color: #ffd93b; }
 .tnode.unseen { border-color: #3a3550; border-style: dashed; background: #1b1829; color: #7c7596; }
+
+/* ---------- Pack reveal polish (2026-12-12) ---------- */
+.rv-front.settled { animation: none; }
+.rv-A.settled { animation: rvpulse 1.6s ease-in-out infinite; }
+.rv-S.settled { animation: rvpulse 1.1s ease-in-out infinite; }
+.rv-back { display: grid; place-items: center; border-color: #c9b458; background: radial-gradient(circle at 50% 40%, #4a3d8f, #241d47 70%), repeating-linear-gradient(45deg, #2e2750 0 10px, #3b3170 10px 20px); background-blend-mode: normal; transition: transform .15s, box-shadow .15s; }
+.rv-back span { font-size: 3rem; color: #e8d27a; text-shadow: 0 0 14px #e8d27a88; }
+.rv-back:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 10px 26px rgba(232,210,122,.28); }
+.rv-slot { position: relative; }
+.rv-slot-A::before, .rv-slot-S::before { content: ""; position: absolute; inset: -40%; z-index: -1; pointer-events: none; opacity: .55; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 20deg, var(--ray) 24deg 30deg, transparent 34deg 80deg, var(--ray) 84deg 90deg, transparent 94deg 140deg, var(--ray) 144deg 150deg, transparent 154deg 200deg, var(--ray) 204deg 210deg, transparent 214deg 260deg, var(--ray) 264deg 270deg, transparent 274deg 320deg, var(--ray) 324deg 330deg, transparent 334deg);
+  -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 68%); mask-image: radial-gradient(circle, #000 20%, transparent 68%); animation: rvspin 14s linear infinite; }
+.rv-slot-A { --ray: #ffd93b; }
+.rv-slot-S { --ray: #ff8a1f; }
+@keyframes rvspin { to { transform: rotate(360deg); } }
+.rv-rarity { font-weight: 700; text-transform: uppercase; }
+.rv-D .rv-rarity { color: #aab0ba; } .rv-C .rv-rarity { color: #6fdc8c; } .rv-B .rv-rarity { color: #6db3ff; } .rv-A .rv-rarity { color: #ffd93b; } .rv-S .rv-rarity { color: #ff9a3a; }
+
+/* ---------- Duel screen: uses the whole window (2026-12-12) ---------- */
+#app.duelwide { max-width: min(1700px, 99vw); --cw: min(calc((100vw - 60px) / 7.4), calc((100vh - 290px) / 3.95)); --pw: calc(var(--cw) * .8); --bw: calc(7 * var(--cw) + 36px); }
+.duelwide .board { grid-template-columns: repeat(7, var(--cw)); justify-content: center; gap: 6px; }
+.duelwide .king, .duelwide .duelbar, .duelwide .msg, .duelwide .vs, .duelwide .bottom, .duelwide .hint { max-width: var(--bw); margin-inline: auto; }
+.duelwide .hand .handcard { max-width: var(--pw); }
+.duelwide .pile { width: var(--pw); }
+.duelwide header { display: none; }
+.duelbar { display: grid; grid-template-columns: var(--pw, 92px) 1fr auto; align-items: center; gap: 12px; margin: 4px 0; }
+.energybig { display: flex; align-items: baseline; justify-content: center; gap: 4px; background: #261f3f; border: 2px solid #f0b43a; border-radius: 14px; padding: 4px 8px; cursor: help; color: #ffd36b; }
+.energybig span { font-size: 1.4rem; }
+.energybig b { font-size: 2.2rem; line-height: 1; }
+.energybig small { font-size: .9rem; color: var(--muted); }
+.midbtns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.endturn { padding: 10px 18px; font-size: 1rem; }
+#cardprev { position: fixed; z-index: 60; display: none; width: min(300px, 24vw); aspect-ratio: 5 / 7; container-type: inline-size; pointer-events: none; filter: drop-shadow(0 12px 28px #000d); }

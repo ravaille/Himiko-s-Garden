@@ -22,7 +22,7 @@ import { saveStory, story } from "./storystore";
  */
 
 type Shop = { v: "shop"; shopId: string; title: string; tab: "buy" | "sell"; set?: SetName; master?: CardDef[]; excessOnly: boolean };
-type View = { v: "machine" } | { v: "reveal"; set: SetName; cards: CardDef[]; isNew: boolean[]; shown: boolean[] } | Shop;
+type View = { v: "machine" } | { v: "reveal"; set: SetName; cards: CardDef[]; isNew: boolean[]; shown: boolean[]; done: boolean[] } | Shop;
 
 let root: HTMLElement | null = null;
 let view: View = { v: "machine" };
@@ -176,8 +176,10 @@ function revealHtml(v: Extract<View, { v: "reveal" }>): string {
   const all = v.shown.every(Boolean);
   const cards = v.cards.map((c, i) => {
     const t = tierOf(c);
-    if (!v.shown[i]) return `<div class="rv-slot"><button class="rv-back" data-flip="${i}" aria-label="Retourner la carte"><span>?</span></button></div>`;
-    return `<div class="rv-slot"><div class="rv-front rv-${t}">${wrapCard(c)}${v.isNew[i] ? '<div class="new-badge">NOUVEAU</div>' : ""}<div class="rv-rarity">${TIER_LABEL[t]}</div></div></div>`;
+    if (!v.shown[i]) return `<div class="rv-slot"><button class="rv-back" data-flip="${i}" aria-label="Retourner la carte"><span>✦</span></button></div>`;
+    const settled = v.done[i] ? " settled" : ""; // the flip plays once: later renders (turbo, clicks) must not replay it
+    v.done[i] = true;
+    return `<div class="rv-slot rv-slot-${t}"><div class="rv-front rv-${t}${settled}">${wrapCard(c)}${v.isNew[i] ? '<div class="new-badge">NOUVEAU</div>' : ""}<div class="rv-rarity">${TIER_LABEL[t]}</div></div></div>`;
   });
   return `<div class="packs-head"><h2>${v.set}</h2><div>${money(story.money)}</div></div>
     <div class="rv-row${options.autoReveal ? " turbo" : ""}">${cards.join("")}</div>
@@ -253,7 +255,7 @@ function openAndGrant(set: SetName): void {
     return first;
   });
   grantCards(cards);
-  view = { v: "reveal", set, cards, isNew, shown: cards.map(() => false) };
+  view = { v: "reveal", set, cards, isNew, shown: cards.map(() => false), done: cards.map(() => false) };
   if (options.autoReveal) autoFlip();
 }
 

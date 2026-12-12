@@ -494,8 +494,10 @@ export const SCENES: Record<string, Step[]> = {
     olga("Excellent choix !"),
     olga("Prends-en soin. Ce n'est pas forcément la carte la plus puissante qui fait le meilleur joueur."),
     ...duelOffer(true),
+    // DRAFT (Romain, 2026-12-12): warn the player before the quest ends and the money comes in: duels happen elsewhere
+    olga("Une dernière chose avant que tu ne rentres : ne compte pas sur un vieux croûton pour t'entraîner. Les jeunes s'affrontent dans l'avenue, à l'est du quartier. Va te mesurer à eux : ce sont de vrais duels, et ils rapportent."),
     { t: "set", flag: "olgaDone" },
-    { t: "objective", text: "Retourner voir Maman." },
+    { t: "objective", text: "Retourner voir Maman. (Pense aussi à faire quelques duels dans l'avenue, à l'est du quartier.)" },
   ],
 
   /** Back in Olga's house: another duel, until he politely refuses. */

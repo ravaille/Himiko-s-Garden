@@ -414,7 +414,7 @@ function boardHtml(side: 0 | 1): string {
     const bld = b ? `<div class="bld${bOk}" data-bld="1" title="${b.def.name} : ${b.def.text ?? ""}">🏯 ${b.def.name} ♥${b.hp}</div>` : "";
     const marked = marks?.slots.has(i) ? " ordered" : "";
     const ordersNow = side === HUMAN && ordering === i ? " ordering" : "";
-    cells += `<div class="slot${centre}${wait}${ok}${marked}${ordersNow}" data-side="${side}" data-slot="${i}">${u ? cardHtml(u.def, u.hp, u.attack, u.maxHp) : ""}${bld}${wait ? '<span class="zzz">💤</span>' : ""}</div>`;
+    cells += `<div class="slot${centre}${wait}${ok}${marked}${ordersNow}" data-side="${side}" data-slot="${i}">${u ? cardHtml(u.def, u.hp, u.attack, u.maxHp) : ""}${bld}${wait ? '<span class="zzz" data-tip="Vient d\'être posée : elle agit au tour suivant (sauf effet passif).">💤</span>' : ""}${centre ? '<span class="cmark" data-tip="Case centrale : une carte sans cible en face frappe d\'abord les cartes du centre (centre, puis gauche, puis droite), puis le Roi.">🛡️</span>' : ""}</div>`;
   }
   return `<div class="board">${cells}</div>`;
 }
@@ -428,11 +428,11 @@ function kingHtml(side: 0 | 1): string {
   return `<div class="king${ok}${marked}" data-side="${side}" data-king="1">
     <b>${who}</b>
     <div class="bar"><div style="width:${pct}%"></div></div>
-    <span>♥ ${Math.max(0, p.kingHp)}</span>
-    <span>⚡ ${p.energy}/${p.maxEnergy}</span>
-    <span>🃏 ${p.hand.length}</span>
-    <span class="chip">📚 ${p.deck.length}</span>
-    <span class="chip link" data-pile="grave${side}">⚰️ ${p.graveyard.length}</span>
+    <span data-tip="Points de vie du Roi. À 0, la partie est perdue.">♥ ${Math.max(0, p.kingHp)}</span>
+    <span data-tip="Énergie disponible / énergie maximale. Le maximum augmente de façon permanente à chaque carte sacrifiée.">⚡ ${p.energy}/${p.maxEnergy}</span>
+    <span data-tip="Cartes en main.">🃏 ${p.hand.length}</span>
+    <span class="chip" data-tip="Cartes restantes dans la pioche.">📚 ${p.deck.length}</span>
+    <span class="chip link" data-pile="grave${side}" data-tip="Cimetière : clique pour voir les cartes.">⚰️ ${p.graveyard.length}</span>
   </div>`;
 }
 
@@ -487,6 +487,8 @@ function trackFor(): Track {
 
 function render(): void {
   playMusic(trackFor());
+  root.classList.toggle("duelwide", screen === "duel");
+  if (screen !== "duel") hidePreview();
   if (screen === "title") {
     if (worldOn) {
       unmountWorld();
@@ -577,12 +579,16 @@ function render(): void {
     ${boardHtml(0)}
     ${kingHtml(0)}
     <div class="msg">${message}</div>
-    <div class="actions">
-      ${myTurn && me.freePlays.length ? `<button data-act="free" class="${freeMode ? "primary" : ""}">🎁 Pose gratuite ×${me.freePlays.length}${freeMode ? " (active)" : ""}</button>` : ""}
-      <button data-act="arrows" title="Montre ou cache les flèches « qui frappera qui » (les tiennes et celles de l'adversaire)">🎯 Intentions : ${options.hideArrows ? "cachées" : "visibles"}</button>
-      <button data-act="offer" ${canOffer ? "" : "disabled"}>🔥 Sacrifier la carte (+1⚡)${me.offered ? " — déjà fait ce tour" : ""}</button>
-      ${import.meta.env.DEV ? '<button data-act="dev-win" title="Outil de développement (absent du jeu publié)">⚡ Gagner (dev)</button>' : ""}
-      <button data-act="end" class="primary" ${myTurn ? "" : "disabled"}>Fin du tour ▶</button>
+    <div class="actions duelbar">
+      <div class="energybig" data-tip="Énergie disponible ce tour. Pour en gagner, sacrifie une carte de ta main (une fois par tour)."><span>⚡</span><b>${me.energy}</b><small>/ ${me.maxEnergy}</small></div>
+      <div class="midbtns">
+        ${myTurn && me.freePlays.length ? `<button data-act="free" class="${freeMode ? "primary" : ""}">🎁 Pose gratuite ×${me.freePlays.length}${freeMode ? " (active)" : ""}</button>` : ""}
+        <button data-act="arrows" title="Montre ou cache les flèches « qui frappera qui » (les tiennes et celles de l'adversaire)">🎯 Intentions : ${options.hideArrows ? "cachées" : "visibles"}</button>
+        <button data-act="offer" ${canOffer ? "" : "disabled"}>🔥 Sacrifier la carte (+1⚡)${me.offered ? " — déjà fait ce tour" : ""}</button>
+        <button data-act="speed">Vitesse ×${options.speed}</button>
+        ${import.meta.env.DEV ? '<button data-act="dev-win" title="Outil de développement (absent du jeu publié)">⚡ Gagner (dev)</button>' : ""}
+      </div>
+      <button data-act="end" class="primary endturn" ${myTurn ? "" : "disabled"}>Fin du tour ▶</button>
     </div>
     <div class="hint" id="hint"></div>
     <div class="bottom">
@@ -597,6 +603,7 @@ function render(): void {
     ${menuHtml()}`;
   applyTutoLight();
   drawPreviewArrows();
+  showSelectedPreview();
 }
 
 function modalHtml(): string {
@@ -626,6 +633,54 @@ function openPile(pile: string): void {
   render();
 }
 
+// ---- big card preview (hand and board cards are small: hovering or selecting one shows it full size)
+let prevBox: HTMLDivElement | null = null;
+function hidePreview(): void {
+  if (prevBox) prevBox.style.display = "none";
+}
+function placePreview(html: string, anchor: HTMLElement, mode: "above" | "side"): void {
+  prevBox ??= Object.assign(document.createElement("div"), { id: "cardprev" });
+  if (!prevBox.isConnected) document.body.appendChild(prevBox);
+  prevBox.innerHTML = html;
+  prevBox.style.display = "block";
+  const w = prevBox.offsetWidth;
+  const h = prevBox.offsetHeight;
+  const r = anchor.getBoundingClientRect();
+  let left: number;
+  let top: number;
+  if (mode === "above") {
+    left = r.left + r.width / 2 - w / 2;
+    top = r.top - h - 10;
+    if (top < 8) top = r.bottom + 10;
+  } else {
+    left = r.right + 12;
+    if (left + w > window.innerWidth - 8) left = r.left - w - 12;
+    top = r.top + r.height / 2 - h / 2;
+  }
+  prevBox.style.left = `${Math.min(Math.max(8, left), window.innerWidth - w - 8)}px`;
+  prevBox.style.top = `${Math.min(Math.max(8, top), window.innerHeight - h - 8)}px`;
+}
+function previewFromTarget(t: HTMLElement): void {
+  const hand = t.closest<HTMLElement>(".handcard[data-hand]");
+  if (hand) {
+    const c = game.players[HUMAN].hand[Number(hand.dataset.hand)];
+    if (c) return placePreview(cardHtml(c), hand, "above");
+  }
+  const slot = t.closest<HTMLElement>(".slot[data-slot]");
+  if (slot && slot.querySelector(".card")) {
+    const u = view().players[Number(slot.dataset.side)].board[Number(slot.dataset.slot)];
+    if (u) return placePreview(cardHtml(u.def, u.hp, u.attack, u.maxHp), slot, "side");
+  }
+  showSelectedPreview();
+}
+function showSelectedPreview(): void {
+  if (screen !== "duel" || selected === null) return hidePreview();
+  const el = root.querySelector<HTMLElement>(`.handcard[data-hand="${selected}"]`);
+  const c = game.players[HUMAN].hand[selected];
+  if (el && c) placePreview(cardHtml(c), el, "above");
+  else hidePreview();
+}
+
 function clearPreview(): void {
   root.querySelectorAll(".target").forEach((el) => el.classList.remove("target"));
   const hint = root.querySelector<HTMLElement>("#hint");
@@ -634,6 +689,7 @@ function clearPreview(): void {
 
 /** Hovering an empty slot with a card selected shows who it would attack. */
 function onHover(e: MouseEvent): void {
+  if (screen === "duel") previewFromTarget(e.target as HTMLElement);
   if (screen === "deck") deckbuilderSeen(e.target as HTMLElement);
   clearPreview();
   if (selected === null || busy || game.current !== HUMAN || game.winner !== null) return;

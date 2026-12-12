@@ -50,6 +50,20 @@ ok(money0 - money1 === 100, `pack price charged (${money0} -> ${money1})`);
 console.log((await text()).slice(0, 400).replace(/\n+/g, " | "));
 await page.keyboard.press("Escape"); await wait(400); await shot("after-machine");
 
+// --- turbo reveal: cards already turned must not replay their animation
+await page.keyboard.press("Enter"); await wait(300);
+for (let i = 0; i < 6 && !(await page.locator(".packs-row").count()); i++) { await page.keyboard.press("Enter"); await wait(250); }
+if (await page.locator(".packs-row").count()) {
+  await page.locator('[data-auto="1"]').check();
+  await page.locator(".pack:not(.locked)").first().click();
+  await wait(2200);
+  const fronts = await page.locator(".rv-front").count(), settled = await page.locator(".rv-front.settled").count();
+  ok(fronts === 5 && settled >= 4, `turbo: ${fronts} cards, ${settled} settled (no replay)`);
+  await shot("turbo-end");
+  await page.locator('[data-auto="1"]').uncheck();
+  await page.keyboard.press("Escape"); await wait(300);
+} else ok(false, "machine did not reopen for the turbo test");
+
 // --- shop in the thermal city
 await teleportBeside("thermal", "shop-thermal");
 await page.keyboard.press("Enter"); await wait(300);
