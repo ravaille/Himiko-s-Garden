@@ -12,7 +12,7 @@ import { DEMON_H, HIMIKO_H, drawDemon, drawHimiko } from "./art/legend";
 import { AGLOM_LOOK, LAISHI_LOOK, SEAT_W, elderBelly, raisedArm, speechBubble, spectator } from "./art/arena";
 import { characterFrame } from "./art/chars";
 import { NPC_LOOKS } from "./art/looks";
-import { BOTTOM_COLORS, HAIR_COLORS, SKINS, defaultLook, type Look } from "../core/look";
+import { HAIR_COLORS, defaultLook, type Look } from "../core/look";
 import { Surface, shade } from "./art/surface";
 import { sentencesForBubbles } from "../core/sentences";
 import { silenceMusic } from "./audio";
@@ -406,8 +406,6 @@ function room(c: C, t: number, p: number): void {
   // the sofa seen from behind (Romain, 2026-12-13): someone lies on it under a blanket. The shape of the body rises above the back
   // (knees, hips, shoulder), the hair shows on a cushion at the right end, and the feet come out at the left end, resting on the armrest.
   const me = playerLook ?? defaultLook("m");
-  const skin = SKINS[me.skin] ?? SKINS[0];
-  const trousers = BOTTOM_COLORS[me.bottom] ?? BOTTOM_COLORS[0];
   box(c, 120, 164, 144, 36, "#5a2e44", "#1a0a12");
   box(c, 114, 158, 156, 20, "#6e3a54", "#1a0a12");
   dither(c, "#8a4a68", 114, 158, 156, 6);
@@ -421,23 +419,16 @@ function room(c: C, t: number, p: number): void {
   for (let y = 0; y < 20; y++) for (let x = 0; x < 30; x++) if (((x - 15) / 14) ** 2 + ((y - 14) / 12) ** 2 <= 1) head.set(x, y, y < 7 ? shade(hair, 1.15) : x > 24 ? shade(hair, 0.8) : hair);
   head.outline("#1a0a12");
   c.drawImage(cached(`head${hair}`, () => head), 236, 140);
-  // the legs, then the blanket over their start: the player's own trousers (or bare legs for shorts / skirts), socks, shoes; the feet wiggle
+  // only the shoes come out of the blanket, on the pink of the sofa (toes up); the far one wiggles
   const wiggle = Math.sin(t / 420) > 0.35 ? -1 : 0;
-  const leg = (y: number, far: boolean, foot: number): void => {
+  for (const [x, y, far] of [[118, 150 + wiggle, true], [127, 155, false]] as const) {
     const k = far ? 0.8 : 1;
-    const legCol = shade(me.bottomStyle === 0 ? trousers : skin, k);
-    box(c, 64, y, 54, 8, legCol);
-    rect(c, shade(legCol, 1.18), 66, y, 50, 1); // light on top
-    rect(c, shade(legCol, 0.78), 66, y + 7, 50, 1); // shadow under
-    if (me.bottomStyle === 1) rect(c, shade(trousers, k), 100, y, 18, 8); // shorts: trousers only on the thigh
-    rect(c, shade("#f6f1ea", k), 64, y, 7, 8); // sock
-    box(c, 54, y - 5 + foot, 12, 13, shade("#3a3346", k)); // shoe, toe up
-    rect(c, shade("#6a6078", k), 55, y - 4 + foot, 5, 1);
-  };
-  leg(150, true, wiggle);
-  leg(158, false, 0);
+    box(c, x, y, 11, 13, shade("#3a3346", k));
+    rect(c, shade("#6a6078", k), x + 1, y + 1, 5, 1);
+    rect(c, shade("#f6f1ea", k), x, y + 10, 11, 2); // a rubber sole
+  }
   // the blanket: a lump with the knees, the hips and the shoulder, from the feet to the cushion
-  const ridge: [number, number][] = [[112, 158], [124, 150], [140, 147], [158, 152], [180, 154], [204, 150], [222, 147], [236, 153]];
+  const ridge: [number, number][] = [[134, 160], [142, 151], [154, 147], [168, 152], [186, 154], [206, 150], [222, 147], [236, 153]];
   const topAt = (x: number): number => {
     for (let i = 1; i < ridge.length; i++) {
       if (x <= ridge[i][0]) {
@@ -448,7 +439,7 @@ function room(c: C, t: number, p: number): void {
     }
     return ridge[ridge.length - 1][1];
   };
-  for (let x = 112; x <= 238; x++) {
+  for (let x = 134; x <= 238; x++) {
     const y0 = topAt(x);
     const bottom = 172 + (x % 17 < 4 ? 3 : 0); // the hem hangs unevenly over the back
     rect(c, "#0a1020", x, y0 - 1, 1, 1);
@@ -457,9 +448,9 @@ function room(c: C, t: number, p: number): void {
     if ((x + 3) % 14 < 2) rect(c, "#2e4a74", x, y0 + 3, 1, bottom - y0 - 3); // folds
     rect(c, "#2e4a74", x, bottom - 3, 1, 3); // shadow at the hem
   }
-  rect(c, "#0a1020", 112, 158, 1, 15);
+  rect(c, "#0a1020", 134, 160, 1, 13);
   rect(c, "#0a1020", 239, 153, 1, 20);
-  rect(c, "#0a1020", 112, 173, 127, 1);
+  rect(c, "#0a1020", 134, 173, 105, 1);
   // Mum, drawn like in the game (same character as the world: bun, purple blouse, pink apron), twice as big
   c.drawImage(cached("mom", () => characterFrame(NPC_LOOKS.mom, "down", 0).scale2x()), 281, 76);
   c.restore();
