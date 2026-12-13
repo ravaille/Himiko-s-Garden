@@ -42,6 +42,6 @@ La scène « légende » de la cinématique (`ui/cinematic.ts`) utilisait deux s
 ## Cinématique d'intro : la finale (2026-12-13)
 La scène de l'arène (et la télé du salon, qui la montre) a deux finalistes dessinés comme les personnages du jeu (`ui/art/arena.ts`, mêmes `Look` que dans la création de personnage), vus de face de part et d'autre de la table :
 - **Aglom** : le même homme qu'Olga, dans sa force de l'âge : cheveux gris dressés, moustache, long manteau sombre, sans canne.
-- **LaiShi** : un joueur jeune, comme celui que crée le joueur : deux chignons bruns, veste bleue (look provisoire, à changer à la demande de Romain).
-- **Foule** : cinq gradins de spectateurs vus de dos, chacun avec sa peau, sa coiffure (courte, longue, chignon, queue de cheval, afro, casquette, chauve), son haut. Les fans de LaiShi (bleu) sont à gauche, ceux d'Aglom (or) à droite, une « ola » de bras levés traverse la salle, avec bâtons lumineux et drapeaux. La foule est déterministe (numéro de siège), elle ne scintille pas.
+- **LaiShi** (Romain, 2026-12-13) : un homme bien habillé avec une tresse rouge : veste sombre et cravate rouge.
+- **Foule** : cinq gradins de spectateurs vus de dos, chacun avec sa peau, sa coiffure (courte, longue, chignon, queue de cheval, afro, casquette, chauve), son haut. Les fans de LaiShi (bleu) sont à gauche, ceux d'Aglom (or) à droite, une « ola » de bras levés traverse la salle, avec bâtons lumineux et drapeaux. Quelques fans tiennent une pancarte avec un cœur, et deux parlent à la caméra par de petites bulles muettes (« Hey, je suis à la télé ! », « Coucou maman ! ») qui vont et viennent. La foule est déterministe (numéro de siège), elle ne scintille pas.
 - Capture : `scripts/arena-check.mjs`.

@@ -12,6 +12,6 @@ await wait(1500);
 for (let i = 0; i < 4; i++) { await page.keyboard.press("Enter"); await wait(150); await page.keyboard.press("Enter"); await wait(300); }
 await wait(2500);
 await page.addStyleTag({ content: ".cine-text{display:none!important}" });
-await page.locator(".cine canvas").screenshot({ path: "scripts/shots/arena.png" });
+for (let k = 0; k < 4; k++) { await page.locator(".cine canvas").screenshot({ path: `scripts/shots/arena${k}.png` }); await wait(2300); }
 console.log(errors.join("\n") || "no errors");
 await browser.close();

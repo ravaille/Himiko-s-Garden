@@ -9,7 +9,7 @@ const W = 384;
 const H = 216;
 
 import { DEMON_H, HIMIKO_H, drawDemon, drawHimiko } from "./art/legend";
-import { AGLOM_LOOK, LAISHI_LOOK, SEAT_W, spectator } from "./art/arena";
+import { AGLOM_LOOK, LAISHI_LOOK, SEAT_W, speechBubble, spectator } from "./art/arena";
 import { characterFrame } from "./art/chars";
 import { Surface } from "./art/surface";
 import { sentencesForBubbles } from "../core/sentences";
@@ -233,18 +233,26 @@ function arena(c: C, t: number): void {
   c.drawImage(cached("laishi", () => characterFrame(LAISHI_LOOK, "down", 0)), 108, 82 + breathe);
   c.drawImage(cached("aglom", () => characterFrame(AGLOM_LOOK, "down", 0)), 244, 82);
   // crowd: five rows of people seen from behind, fans of each finalist on their side, arms up in a wave
+  const talkers: [number, number, string, number][] = [];
   for (let row = 0; row < 5; row++) {
     const y = 148 + row * 14;
     rect(c, row % 2 ? "#0f0c1e" : "#14102a", 0, y + 12, W, 20);
     for (let x = ((row * 7) % SEAT_W) - 6, k = 0; x < W; x += SEAT_W + 2, k++) {
       const seat = row * 100 + k;
       const side = x < 120 ? -1 : x > 252 ? 1 : 0;
-      const up = Math.sin(t / 520 - x / 38 + row * 0.7) > 0.8 || rnd(seat * 3) > 0.93;
+      const fan = row === 1 && k === 6 ? "Hey, je suis à la télé !" : row === 2 && k === 21 ? "Coucou maman !" : "";
+      const up = !!fan || Math.sin(t / 520 - x / 38 + row * 0.7) > 0.8 || rnd(seat * 3) > 0.93;
       spectator(c, x, y, seat, side, up, t);
+      if (fan) talkers.push([x + 8, y - 9, fan, row]);
     }
     c.fillStyle = `rgba(10,6,24,${0.5 - row * 0.12})`;
     c.fillRect(0, y - 9, W, 34);
   }
+  // two fans talk to the camera ("I'm on TV"): bubbles only, no sound; they come and go
+  talkers.forEach(([x, y, text, row], n) => {
+    if ((t / 1000 + n * 4) % (9 + n * 2) < 5) speechBubble(c, x, y - 2, text);
+    void row;
+  });
   c.fillStyle = "rgba(255,255,255,.04)";
   c.fillRect(0, 0, W, H);
 }

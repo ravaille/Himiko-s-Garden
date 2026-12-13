@@ -9,8 +9,8 @@ import { mix, noise, shade } from "./surface";
 
 /** Aglom: the same man as Olga (docs/design/13), in his prime: grey swept hair, a moustache, a champion's coat. No cane, no smile. */
 export const AGLOM_LOOK: Look = { sex: "m", hair: 1, hairColor: 4, skin: 0, top: 7, bottom: 1, bottomStyle: 0, extras: ["mustache", "coat"] };
-/** LaiShi: a young player like the one the player creates, with a jacket and twin buns. */
-export const LAISHI_LOOK: Look = { sex: "f", hair: 10, hairColor: 0, skin: 1, top: 5, bottom: 2, bottomStyle: 0, extras: ["jacket"] };
+/** LaiShi (Romain, 2026-12-13): a well-dressed man with a long red braid: dark suit jacket and a red tie. */
+export const LAISHI_LOOK: Look = { sex: "m", hair: 11, hairColor: 5, skin: 1, top: 7, bottom: 1, bottomStyle: 0, extras: ["jacket", "tie:#d8453d"] };
 
 type C = CanvasRenderingContext2D;
 const px = (c: C, col: string, x: number, y: number, w = 1, h = 1) => {
@@ -19,6 +19,24 @@ const px = (c: C, col: string, x: number, y: number, w = 1, h = 1) => {
 };
 
 export const SEAT_W = 13;
+
+/** A small speech bubble with its tail pointing down at (x, y): what a fan says to the camera (no sound, only the bubble). */
+export function speechBubble(c: C, x: number, y: number, text: string): void {
+  c.font = "7px monospace";
+  c.textBaseline = "middle";
+  c.textAlign = "left";
+  const w = Math.ceil(c.measureText(text).width) + 6;
+  const h = 11;
+  const l = Math.round(x - w / 2);
+  px(c, "#0a0612", l - 1, y - h - 1, w + 2, h + 2);
+  px(c, "#ffffff", l, y - h, w, h);
+  px(c, "#0a0612", x - 2, y + 1, 5, 1);
+  px(c, "#0a0612", x - 1, y + 2, 3, 1);
+  px(c, "#ffffff", x - 1, y, 3, 1);
+  px(c, "#ffffff", x, y + 1, 1, 1);
+  c.fillStyle = "#2a2038";
+  c.fillText(text, l + 3, y - h / 2 + 0.5);
+}
 
 /**
  * One spectator seen from behind, 13 px wide, about 20 tall; (x, y) = top-left of the head box. `side` -1 = LaiShi's fans (blue),
@@ -33,6 +51,8 @@ export function spectator(c: C, x: number, y: number, seat: number, side: -1 | 0
   const kind = Math.floor(n(5) * 7); // 0 short, 1 long, 2 bun, 3 ponytail, 4 afro, 5 cap, 6 bald
   const dark = shade(top, 0.72);
   const hairDark = shade(hairCol, 0.72);
+  const sign = n(8) > 0.94; // a few fans hold a heart sign above their head
+  if (sign) up = true;
   const bob = up ? 0 : Math.sin(t / 300 + seat) > 0.8 ? -1 : 0;
   y += bob;
 
@@ -42,7 +62,20 @@ export function spectator(c: C, x: number, y: number, seat: number, side: -1 | 0
   px(c, dark, x, y + 18, 13, 2);
   px(c, dark, x + 6, y + 14, 1, 5);
   // arms: one up (cheering) or both down at the sides
-  if (up) {
+  if (sign) {
+    // both arms up, holding a board with a heart
+    px(c, top, x, y + 8, 2, 6);
+    px(c, top, x + 11, y + 8, 2, 6);
+    px(c, skin, x, y - 2, 2, 10);
+    px(c, skin, x + 11, y - 2, 2, 10);
+    const sway = Math.sin(t / 380 + seat) > 0.3 ? -1 : 0;
+    const board = side < 0 ? "#bcd4ff" : side > 0 ? "#fff0c0" : "#ffe4ec";
+    px(c, "#5a4060", x, y - 12 + sway, 13, 10);
+    px(c, board, x + 1, y - 11 + sway, 11, 8);
+    const heart = [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."];
+    const col = n(9) > 0.5 ? "#e8284c" : "#ff6aa0";
+    heart.forEach((row, j) => [...row].forEach((ch, i) => ch === "X" && px(c, col, x + 3 + i, y - 10 + j + sway)));
+  } else if (up) {
     const wave = Math.round(Math.sin(t / 130 + seat));
     px(c, top, x + 10, y + 7, 3, 7);
     px(c, skin, x + 10 + wave, y + 2, 3, 6);
