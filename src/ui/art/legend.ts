@@ -180,9 +180,9 @@ export function drawHimiko(sway: number): Surface {
   paint(fig, ell(mk(W, H), 56, 53, 4, 4), "#fff0f0", 1);
   // the card (held up), with a soft glow added by the scene
   paint(fig, box(mk(W, H), 56, 16, 18, 27), "#ffffff", 1);
-  fig.rect(58, 18, 14, 23, "#7a68d8");
-  fig.rect(58, 18, 14, 4, "#9a88f0");
-  fig.rect(58, 36, 14, 5, "#5a48b8");
+  fig.rect(58, 18, 14, 23, "#a8b0bc"); // samurai steel (colors.ts)
+  fig.rect(58, 18, 14, 4, "#e4e8ee");
+  fig.rect(58, 36, 14, 5, "#8a929c");
   paint(fig, ell(mk(W, H), 65, 28, 4, 4), "#ffd24a", 1);
   paint(fig, ell(mk(W, H), 56, 47, 3, 3), SKIN, 1); // hand
   fig.rect(56, 44, 5, 3, SKIN);

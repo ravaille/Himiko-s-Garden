@@ -173,7 +173,7 @@ function glowAt(c: C, x: number, y: number, r: number, rgb: string, a: number): 
 function himiko(c: C, x: number, y: number, t: number): void {
   const sway = Math.round(2 * Math.sin(t / 700));
   const bob = Math.sin(t / 900) > 0.6 ? -1 : 0;
-  glowAt(c, x + 30, y - 66 + bob, 30 + 3 * Math.sin(t / 300), "150,130,255", 0.35);
+  glowAt(c, x + 30, y - 66 + bob, 30 + 3 * Math.sin(t / 300), "235,240,255", 0.45);
   c.fillStyle = "rgba(10,6,18,.55)";
   c.beginPath();
   c.ellipse(x, y - 1, 24, 4, 0, 0, Math.PI * 2);
