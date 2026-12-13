@@ -11,6 +11,8 @@ const H = 216;
 import { DEMON_H, HIMIKO_H, drawDemon, drawHimiko } from "./art/legend";
 import { AGLOM_LOOK, LAISHI_LOOK, SEAT_W, elderBelly, raisedArm, speechBubble, spectator } from "./art/arena";
 import { characterFrame } from "./art/chars";
+import { NPC_LOOKS } from "./art/looks";
+import type { Look } from "../core/look";
 import { Surface } from "./art/surface";
 import { sentencesForBubbles } from "../core/sentences";
 import { silenceMusic } from "./audio";
@@ -27,6 +29,8 @@ interface Beat {
   hold?: number;
   /** The name of this finalist is called: they salute, and their fans in the crowd raise coloured heart signs. */
   cheer?: "laishi" | "aglom";
+  /** The character creator opens on this line, once it is typed (Romain, 2026-12-13); the created player then appears on the sofa. */
+  create?: boolean;
   /** A fan of the crowd talks to the camera (a bubble, no sound), once. */
   bubble?: "hey" | "coucou";
   /** Beats of this kind end with the player's choice. */
@@ -47,7 +51,7 @@ const RAW_BEATS: Beat[] = [
   { scene: "arena", who: "commentator1", text: "<calm>Et face à lui, mesdames et messieurs, c'est <cheer>{!|AGLOOOOOMMM} ! <calm>Il est là, pour son <cheer>{!|3E} {!|TITRE} !", cheer: "aglom" },
   { scene: "tv", who: "commentator2", text: "<calm>Dix titres dans une longue carrière… et le seul à en avoir {y|trois consécutifs}…" },
   { scene: "tv", who: "commentator1", text: "<cheer>{!|Du jamais vu} !" },
-  { scene: "room", who: "Maman", text: "Hé ! Justement, je voulais te voir." },
+  { scene: "room", who: "Maman", text: "Hé ! Justement, je voulais te voir.", create: true },
   { scene: "room", who: "Maman", text: "Tu as sûrement remarqué le nouveau voisin ? Le vieil homme qui vient de s'installer dans la maison au bout du chemin." },
   { scene: "room", who: "Maman", text: "Il a l'air d'avoir pas mal de difficultés à s'installer. Il y a encore des cartons partout et quelques meubles à déplacer." },
   {
@@ -65,7 +69,7 @@ const RAW_BEATS: Beat[] = [
 export const BEATS: Beat[] = RAW_BEATS.flatMap((b) => {
   if (!b.text) return [b];
   const parts = sentencesForBubbles(b.text);
-  return parts.map((t, i) => ({ ...b, text: t, choice: i === parts.length - 1 ? b.choice : undefined, cheer: i === 0 ? b.cheer : undefined, bubble: i === 0 ? b.bubble : undefined }));
+  return parts.map((t, i) => ({ ...b, text: t, choice: i === parts.length - 1 ? b.choice : undefined, cheer: i === 0 ? b.cheer : undefined, bubble: i === 0 ? b.bubble : undefined, create: i === parts.length - 1 ? b.create : undefined }));
 });
 
 const ZOOM_MS = 2600;
@@ -73,6 +77,8 @@ const ZOOM_MS = 2600;
 /** Who has just been called, and when (ms, same clock as the frames): the finalist salutes, the crowd reacts. */
 let cheer: { who: "laishi" | "aglom"; at: number } | null = null;
 const CHEER_MS = 4300;
+/** The player once created (null until then): seen from behind on the sofa. */
+let playerLook: Look | null = null;
 /** The fan who talks to the camera, shown once for a few seconds. */
 let fanSay: { which: "hey" | "coucou"; at: number } | null = null;
 const FAN_TEXT = { hey: "Hey, je suis à la télé !", coucou: "Coucou maman !" };
@@ -397,37 +403,28 @@ function room(c: C, t: number, p: number): void {
   c.clip();
   c.fillText(msg + msg + msg, TV.x - off, TV.y + TV.h - 5);
   c.restore();
-  // sofa with the player seen from behind (the protagonist, a hooded silhouette)
+  // the player, once created, seen from behind: head and shoulders stick out above the back of the sofa (drawn first, the sofa hides the rest)
+  if (playerLook) {
+    const look = playerLook;
+    c.drawImage(cached(`me${JSON.stringify(look)}`, () => characterFrame(look, "up", 0).scale2x()), 160, 104);
+  }
+  // the sofa: nobody is seen on it, but a rumpled blanket and a dented cushion say someone was lying there
+  c.save();
+  c.translate(0, 8); // the sofa sits a little lower so the player's head sticks out above its back without hiding the screen
   box(c, 120, 164, 144, 36, "#5a2e44", "#1a0a12");
   box(c, 114, 158, 156, 20, "#6e3a54", "#1a0a12");
   dither(c, "#8a4a68", 114, 158, 156, 6);
-  box(c, 176, 140, 32, 30, "#2a2a58", "#0a0a1c"); // body
-  box(c, 182, 126, 20, 18, "#e8c8a8", "#0a0a1c"); // head
-  rect(c, "#1a1030", 182, 126, 20, 8);
-  // Mum, like in the game: brown hair in a bun, purple blouse, pink apron, beige skirt
-  rect(c, "#e9b98f", 305, 156, 6, 10); // legs
-  rect(c, "#e9b98f", 315, 156, 6, 10);
-  rect(c, "#1a0a0a", 304, 164, 8, 4); // shoes
-  rect(c, "#1a0a0a", 314, 164, 8, 4);
-  box(c, 301, 134, 24, 24, "#cfc6b0", "#1a0a0a"); // skirt
-  box(c, 302, 106, 22, 32, "#6a4cc0", "#1a0a0a"); // blouse
-  box(c, 297, 108, 6, 22, "#6a4cc0", "#1a0a0a"); // sleeves
-  box(c, 323, 108, 6, 22, "#5a3eaa", "#1a0a0a");
-  rect(c, "#e9b98f", 298, 128, 4, 5); // hands
-  rect(c, "#e9b98f", 324, 128, 4, 5);
-  rect(c, "#f1d9e0", 306, 120, 14, 28); // apron
-  rect(c, "#d8bcc6", 306, 146, 14, 2);
-  rect(c, "#f1d9e0", 308, 108, 2, 12); // apron straps
-  rect(c, "#f1d9e0", 316, 108, 2, 12);
-  box(c, 304, 88, 18, 18, "#e9b98f", "#1a0a0a"); // face
-  rect(c, "#5a3a22", 303, 86, 20, 7); // hair
-  rect(c, "#5a3a22", 303, 90, 3, 9);
-  rect(c, "#5a3a22", 320, 90, 3, 9);
-  box(c, 307, 77, 12, 10, "#5a3a22", "#1a0a0a"); // bun
-  rect(c, "#2a2038", 310, 97, 2, 3); // eyes
-  rect(c, "#2a2038", 316, 97, 2, 3);
-  rect(c, "#e88a9a", 307, 101, 3, 1); // blush
-  rect(c, "#e88a9a", 318, 101, 3, 1);
+  box(c, 118, 148, 26, 12, "#d8c8e8", "#1a0a12"); // cushion against the armrest
+  rect(c, "#b8a4d0", 120, 156, 22, 3);
+  dither(c, "#f0e8fa", 120, 150, 10, 3);
+  box(c, 206, 166, 50, 16, "#3a5a8a", "#0a1020"); // blanket thrown on the seat, one corner hanging
+  rect(c, "#2e4a74", 206, 176, 50, 6);
+  for (let x = 210; x < 254; x += 8) rect(c, "#4a70a8", x, 168, 4, 2);
+  rect(c, "#3a5a8a", 244, 182, 10, 8);
+  rect(c, "#0a1020", 244, 190, 10, 1);
+  c.restore();
+  // Mum, drawn like in the game (same character as the world: bun, purple blouse, pink apron), twice as big
+  c.drawImage(cached("mom", () => characterFrame(NPC_LOOKS.mom, "down", 0).scale2x()), 281, 76);
   c.restore();
 }
 
@@ -447,8 +444,9 @@ function art(scene: Scene): HTMLImageElement | null {
 
 // ------------------------------------------------------------------ player
 /** Plays the cinematic inside `host`; calls `done` once (end or skip). Returns a function that stops it. */
-export function playCinematic(host: HTMLElement, done: () => void): () => void {
+export function playCinematic(host: HTMLElement, done: () => void, askLook?: (box: HTMLElement, resume: (look: Look) => void) => void): () => void {
   cheer = null;
+  playerLook = null;
   fanSay = null;
   host.innerHTML = `<div class="cine">
     <canvas width="${W}" height="${H}"></canvas>
@@ -457,6 +455,7 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
     <button class="cine-skip" type="button">Tout passer ▸▸ <small>(Échap)</small></button>
     <div class="cine-hint">Entrée / clic : suite</div>
     <div class="cine-fade"></div>
+    <div class="cine-creator hidden"></div>
   </div>`;
   const q = <T extends HTMLElement>(s: string) => host.querySelector<T>(s)!;
   const c = q<HTMLCanvasElement>("canvas").getContext("2d")!;
@@ -467,6 +466,11 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
   const box_ = q(".cine-text");
   const fade = q(".cine-fade");
   const choiceEl = q(".cine-choice");
+  const creatorEl = q(".cine-creator");
+  /** The creator is open: the cinematic waits (keys and clicks belong to the creator). */
+  let waiting = false;
+  let created = false;
+  let doneAt = 0;
 
   let finished = false;
   let raf = 0;
@@ -515,13 +519,14 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
     typing?.stop();
     started = false;
     typing = null;
+    doneAt = 0;
     holdUntil = b.hold && !b.text ? beatStart + b.hold : 0;
   }
   /** The first line of the room waits for the camera to finish pulling back. */
   const fromZoomWait = (now: number) => scene === "room" && zoomStart === now;
 
   function next(now: number): void {
-    if (choosing || ending) return;
+    if (choosing || ending || waiting) return;
     if (now < beatStart) return; // the camera is still moving
     if (!typedAll()) {
       typing?.skip(); // first press completes the line
@@ -544,6 +549,7 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
   }
 
   const onKey = (e: KeyboardEvent) => {
+    if (waiting) return;
     if (e.key === "Escape") {
       e.preventDefault();
       e.stopImmediatePropagation(); // Esc skips, it does not open the game menu
@@ -585,6 +591,20 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
     if (!started && now >= beatStart && !zooming) {
       started = true;
       typing = text ? typeInto(line, text, voiceFor(speaker)) : null;
+    }
+    if (typedAll() && !doneAt) doneAt = now;
+    if (askLook && !created && !waiting && !ending && BEATS[i]?.create && doneAt && now - doneAt > 700) {
+      // Mum says she wanted to see the player: now the player appears, so the character creator opens
+      created = true;
+      waiting = true;
+      creatorEl.classList.remove("hidden");
+      askLook(creatorEl, (look) => {
+        playerLook = look;
+        waiting = false;
+        creatorEl.classList.add("hidden");
+        creatorEl.innerHTML = "";
+        next(performance.now());
+      });
     }
     if (holdUntil && now >= holdUntil && !choosing && !ending) {
       holdUntil = 0;

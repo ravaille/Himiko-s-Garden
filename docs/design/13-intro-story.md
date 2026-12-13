@@ -70,7 +70,7 @@ Monnaie : le **H-euro** (Himiko's euro).
 
 ## Implémentation (étape 3)
 - Scènes en données : `src/data/scenes.ts` (interprète : `src/core/story.ts`). Les répliques marquées DRAFT (réaction d'Olga si le joueur gagne, refus après 2 duels, mot de la mère au retour) sont de Claude, à réécrire par Romain.
-- Saisie du nom après la cinématique ; nouvelle partie : le joueur commence chez lui (objectif : voir le vieil homme).
+- **Création du personnage dans la cinématique** (Romain, 2026-12-13) : dans le salon on ne voit que le canapé (couverture froissée, coussin : le joueur y était allongé). Quand Maman a dit « Hé ! Justement, je voulais te voir. », le menu de création (nom, apparence) s'ouvre par-dessus ; une fois validé, le joueur créé apparaît de dos, sa tête dépassant du canapé, et la cinématique continue. Si on passe toute la cinématique (Échap) avant ce moment, l'écran de création s'affiche à la fin comme avant. Nouvelle partie : le joueur commence chez lui (objectif : voir le vieil homme).
 - Olga : devant sa maison (présente tant que `olgaMet` est faux), puis à l'intérieur. Cartons dans le jardin jusqu'à la visite.
 - Choix du Général : **les 5 vrais Généraux** (Tomoe Gozen, Xol Tol Ok, Sylfur, Himura Kenshin, Le Grand méchant loup), chacun avec son deck de 40 cartes ([design/21](21-decks-de-depart.md), `src/data/starters.ts`, `starterDeck`).
 - Duel d'Olga : **son vrai deck** (Nobunaga, cartes rares de force brute, `OLGA_DECK`) ; elle gagne 85 à 99 % contre les decks de départ. Le résultat (`lastDuelWon`) choisit la réaction d'Olga.

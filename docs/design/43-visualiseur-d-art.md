@@ -52,3 +52,8 @@ La scène de l'arène (et la télé du salon, qui la montre) a deux finalistes d
 - Aglom est un homme : cheveux gris dressés, moustache seule (comme Olga, sans canne), veste sombre, avec un petit ventre (`elderBelly`) pour son âge. LaiShi porte du bleu (sa couleur), une tresse rouge, une cravate rouge.
 - **Salut** : le finaliste lève SON bras du côté opposé à l'adversaire : le bras du sprite est retourné autour de l'épaule (même point d'attache), plus court, collé au corps (`raisedArm`).
 - **Bulles de la foule** : « Hey, je suis à la télé ! » puis « Coucou maman ! » ne paraissent qu'une fois chacune, à deux moments de la présentation (champ `bubble` des répliques).
+
+## Cinématique d'intro : le salon (2026-12-13)
+- Maman est dessinée avec le personnage du jeu (`NPC_LOOKS.mom`, `cute.ts`, agrandi par `scale2x`), plus la silhouette de blocs.
+- Le canapé est vide au début (coussin, couverture : le joueur y était allongé). Le joueur créé (`playerLook`) apparaît ensuite de dos, la tête au-dessus du dossier.
+- Le créateur de personnage s'ouvre dans la cinématique (`create` sur la réplique de Maman, `askLook` côté `ui/app.ts`) ; pendant ce temps la cinématique attend (`waiting`) : ses touches et clics sont ignorés. Le reste du salon (télé, fenêtre, tableau) est inchangé. Capture : `scripts/room-check.mjs`.

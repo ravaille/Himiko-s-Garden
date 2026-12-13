@@ -74,7 +74,7 @@ export function startGame(el: HTMLElement): void {
   root.oninput = onFilter;
   root.onchange = onFilter;
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && screen === "name") return submitName();
+    if (e.key === "Enter" && (screen === "name" || creator)) return submitName();
     if (e.key === "Escape" && optionsOpen) {
       optionsOpen = false;
       return render();
@@ -141,18 +141,43 @@ function tramMapHtml(): string {
   return `<div class="tmap"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>${nodes}</div><p class="muted">Les villes découvertes à pied s'allument. Bats le champion d'une ville : sa ligne devient gratuite.</p>`;
 }
 
+/** The creator is open over the intro cinematic (Mum's first line): its box, and how to give the finished look back to the cinematic. */
+let creator: { box: HTMLElement; resume: (look: Look) => void } | null = null;
+/** The player was created during the cinematic: the story can start as soon as it ends. */
+let introCreated = false;
+
 function playIntro(): void {
   root.innerHTML = '<div id="stage"></div>';
+  creator = null;
+  introCreated = false;
   stopIntro = playCinematic(root.querySelector<HTMLElement>("#stage")!, () => {
     stopIntro = null;
+    creator = null;
     try {
       localStorage.setItem(INTRO_KEY, "1");
     } catch {
       /* ignore */
     }
+    if (introCreated) {
+      introCreated = false;
+      return startAdventure(story.name);
+    }
     screen = story.name ? "world" : "name";
     render();
+  }, (box, resume) => {
+    creator = { box, resume };
+    drawCreator();
   });
+}
+
+/** (Re)draws the character creator inside the cinematic. */
+function drawCreator(): void {
+  if (!creator) return;
+  creator.box.innerHTML = nameScreenHtml();
+  const input = creator.box.querySelector<HTMLInputElement>("#namein");
+  input?.focus();
+  input?.setSelectionRange(input.value.length, input.value.length);
+  startPreview();
 }
 
 /** Name entry and character creation, right after the cinematic. */
@@ -215,6 +240,7 @@ function editLook(el: HTMLElement): void {
   else if (key === "hair") draft.look.hair = (draft.look.hair + Number(el.dataset.d) + HAIR_STYLES) % HAIR_STYLES;
   else if (key === "bottomStyle") draft.look.bottomStyle = Number(el.dataset.v) as BottomStyle;
   else (draft.look[key] as number) = Number(el.dataset.v);
+  if (creator) return drawCreator();
   render();
 }
 
@@ -222,7 +248,7 @@ function editLook(el: HTMLElement): void {
 function startPreview(): void {
   const draw = () => {
     const cv = root.querySelector<HTMLCanvasElement>("#previewcv");
-    if (screen !== "name" || !cv) {
+    if ((screen !== "name" && !creator) || !cv) {
       clearInterval(previewTimer);
       previewTimer = 0;
       return;
@@ -238,6 +264,16 @@ function submitName(): void {
   const v = (root.querySelector<HTMLInputElement>("#namein")?.value ?? "").trim();
   if (!v) return;
   story.look = { ...draft.look };
+  if (creator) {
+    // created during the cinematic: the player appears on the sofa, the story starts when the cinematic ends
+    story.name = v;
+    introCreated = true;
+    const { resume } = creator;
+    creator = null;
+    clearInterval(previewTimer);
+    previewTimer = 0;
+    return resume({ ...draft.look });
+  }
   startAdventure(v);
 }
 
@@ -766,7 +802,7 @@ function onClick(e: MouseEvent): void {
   if (act === "tuto-skip") return tutoFinish();
   if (act === "name-ok") return submitName();
   const lookEl = t.closest<HTMLElement>("[data-look]");
-  if (lookEl && screen === "name") return editLook(lookEl);
+  if (lookEl && (screen === "name" || creator)) return editLook(lookEl);
   const pick = t.closest<HTMLElement>("[data-general]")?.dataset.general;
   if (pick && chooser) {
     const starter = starterDeck(pick);
