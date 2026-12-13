@@ -45,12 +45,6 @@ function horn(m: Surface, bx: number, by: number, tx: number, ty: number, baseW:
   return m;
 }
 
-function clip(m: Surface, keep: (x: number, y: number) => boolean): Surface {
-  const out = mk(m.w, m.h);
-  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (m.opaque(x, y) && keep(x, y)) out.set(x, y, WHITE);
-  return out;
-}
-
 function merge(w: number, h: number, ...ms: Surface[]): Surface {
   const out = mk(w, h);
   for (const m of ms) out.blit(m, 0, 0);
