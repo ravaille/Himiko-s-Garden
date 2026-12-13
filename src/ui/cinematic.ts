@@ -9,6 +9,8 @@ const W = 384;
 const H = 216;
 
 import { DEMON_H, HIMIKO_H, drawDemon, drawHimiko } from "./art/legend";
+import { AGLOM_LOOK, LAISHI_LOOK, SEAT_W, spectator } from "./art/arena";
+import { characterFrame } from "./art/chars";
 import { Surface } from "./art/surface";
 import { sentencesForBubbles } from "../core/sentences";
 import { silenceMusic } from "./audio";
@@ -214,38 +216,34 @@ function arena(c: C, t: number): void {
   for (let x = 0; x < W; x += 12) rect(c, "#3a3358", x, 5, 2, 4);
   // giant screen above the players: the game being played
   broadcast(boardCtx, t);
-  box(c, 126, 9, 132, 76, "#0e0c1c", "#3a3358");
+  box(c, 134, 9, 116, 67, "#0e0c1c", "#3a3358");
   c.imageSmoothingEnabled = true;
-  c.drawImage(boardCanvas, 128, 11, 128, 72);
+  c.drawImage(boardCanvas, 136, 11, 112, 63);
   c.imageSmoothingEnabled = false;
   c.fillStyle = "rgba(160,150,255,.07)";
-  c.fillRect(110, 9, 164, 100); // glow on the stage
+  c.fillRect(110, 9, 164, 120); // glow on the stage
   // stage
-  box(c, 92, 120, 200, 10, "#3a3358");
-  rect(c, "#1d1936", 92, 130, 200, 8);
-  dither(c, "#2a2548", 92, 130, 200, 8);
-  box(c, 150, 108, 84, 8, "#8a78d6"); // table
-  rect(c, "#5a4aa0", 150, 116, 84, 3);
-  box(c, 132, 82, 12, 28, "#e8587a"); // players
-  rect(c, "#f6d9c4", 133, 74, 10, 9);
-  rect(c, "#1a0f24", 133, 73, 10, 3);
-  box(c, 240, 82, 12, 28, "#5a8ad6");
-  rect(c, "#f6d9c4", 241, 74, 10, 9);
-  rect(c, "#2a2038", 241, 73, 10, 3);
-  // crowd rows, bobbing, with glow sticks
+  box(c, 92, 128, 200, 9, "#3a3358");
+  rect(c, "#1d1936", 92, 137, 200, 7);
+  dither(c, "#2a2548", 92, 137, 200, 7);
+  box(c, 150, 116, 84, 7, "#8a78d6"); // table
+  rect(c, "#5a4aa0", 150, 123, 84, 3);
+  // the two finalists, face to face across the table (LaiShi left, Aglom right)
+  const breathe = Math.sin(t / 500) > 0.5 ? -1 : 0;
+  c.drawImage(cached("laishi", () => characterFrame(LAISHI_LOOK, "down", 0)), 108, 82 + breathe);
+  c.drawImage(cached("aglom", () => characterFrame(AGLOM_LOOK, "down", 0)), 244, 82);
+  // crowd: five rows of people seen from behind, fans of each finalist on their side, arms up in a wave
   for (let row = 0; row < 5; row++) {
-    const y = 140 + row * 15;
-    rect(c, row % 2 ? "#0f0c1e" : "#14102a", 0, y + 7, W, 9);
-    for (let x = (row * 5) % 11; x < W; x += 11) {
-      const bob = Math.sin(t / 260 + x * 0.6 + row) > 0.45 ? -2 : 0;
-      const k = rnd(x * 13 + row * 7);
-      rect(c, "#0a0612", x - 1, y + bob - 1, 10, 12);
-      rect(c, k > 0.66 ? "#4a3a6a" : k > 0.33 ? "#3a2f58" : "#5a4472", x, y + 4 + bob, 8, 8);
-      rect(c, k > 0.5 ? "#c89a78" : "#e8c8a8", x + 1, y + bob, 6, 5);
-      if (rnd(x + row * 31) > 0.86) {
-        rect(c, rnd(x) > 0.5 ? "#ffd24a" : "#ff7ab8", x + 7, y - 7 + bob, 2, 8);
-      }
+    const y = 148 + row * 14;
+    rect(c, row % 2 ? "#0f0c1e" : "#14102a", 0, y + 12, W, 20);
+    for (let x = ((row * 7) % SEAT_W) - 6, k = 0; x < W; x += SEAT_W + 2, k++) {
+      const seat = row * 100 + k;
+      const side = x < 120 ? -1 : x > 252 ? 1 : 0;
+      const up = Math.sin(t / 520 - x / 38 + row * 0.7) > 0.8 || rnd(seat * 3) > 0.93;
+      spectator(c, x, y, seat, side, up, t);
     }
+    c.fillStyle = `rgba(10,6,24,${0.5 - row * 0.12})`;
+    c.fillRect(0, y - 9, W, 34);
   }
   c.fillStyle = "rgba(255,255,255,.04)";
   c.fillRect(0, 0, W, H);

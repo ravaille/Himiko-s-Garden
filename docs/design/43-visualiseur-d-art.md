@@ -38,3 +38,10 @@ La scène « légende » de la cinématique (`ui/cinematic.ts`) utilisait deux s
 - Mêmes techniques que `cute.ts` : formes peintes avec une lumière en haut à gauche et une ombre en bas à droite, contour doux coloré, lumière de lune sur le bord tourné vers elle, balancement qui garde le même nombre de pixels.
 - Les figures sont dessinées une fois par pose puis mises en cache. Elles sont placées assez haut pour que la boîte de texte ne couvre plus leurs pieds. Chacune a une ombre au sol et sa carte rayonne (blanc et acier samouraï pour Himiko, rouge pour le Démon).
 - Script de capture : `scripts/legend-check.mjs`. Un PNG déposé dans `public/art/legend.png` remplace toujours le dessin du code.
+
+## Cinématique d'intro : la finale (2026-12-13)
+La scène de l'arène (et la télé du salon, qui la montre) a deux finalistes dessinés comme les personnages du jeu (`ui/art/arena.ts`, mêmes `Look` que dans la création de personnage), vus de face de part et d'autre de la table :
+- **Aglom** : le même homme qu'Olga, dans sa force de l'âge : cheveux gris dressés, moustache, long manteau sombre, sans canne.
+- **LaiShi** : un joueur jeune, comme celui que crée le joueur : deux chignons bruns, veste bleue (look provisoire, à changer à la demande de Romain).
+- **Foule** : cinq gradins de spectateurs vus de dos, chacun avec sa peau, sa coiffure (courte, longue, chignon, queue de cheval, afro, casquette, chauve), son haut. Les fans de LaiShi (bleu) sont à gauche, ceux d'Aglom (or) à droite, une « ola » de bras levés traverse la salle, avec bâtons lumineux et drapeaux. La foule est déterministe (numéro de siège), elle ne scintille pas.
+- Capture : `scripts/arena-check.mjs`.
