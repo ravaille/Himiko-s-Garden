@@ -9,9 +9,9 @@ await page.locator('[data-act="title-new"]').click(); await wait(600);
 const ok = page.locator('button:has-text("Oui"), button:has-text("Nouvelle"), button:has-text("Confirmer")');
 if (await ok.count()) await ok.first().click().catch(() => {});
 await wait(1500);
-for (let i = 0; i < 4; i++) { await page.keyboard.press("Enter"); await wait(150); await page.keyboard.press("Enter"); await wait(300); }
+for (let i = 0; i < Number(process.argv[2] ?? 4); i++) { await page.keyboard.press("Enter"); await wait(150); await page.keyboard.press("Enter"); await wait(300); }
 await wait(2500);
 await page.addStyleTag({ content: ".cine-text{display:none!important}" });
-for (let k = 0; k < 4; k++) { await page.locator(".cine canvas").screenshot({ path: `scripts/shots/arena${k}.png` }); await wait(2300); }
+for (let k = 0; k < 3; k++) { await page.locator(".cine canvas").screenshot({ path: `scripts/shots/arena${k}.png` }); await wait(1000); }
 console.log(errors.join("\n") || "no errors");
 await browser.close();

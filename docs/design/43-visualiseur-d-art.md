@@ -45,3 +45,8 @@ La scène de l'arène (et la télé du salon, qui la montre) a deux finalistes d
 - **LaiShi** (Romain, 2026-12-13) : un homme bien habillé avec une tresse rouge : veste sombre et cravate rouge.
 - **Foule** : cinq gradins de spectateurs vus de dos, chacun avec sa peau, sa coiffure (courte, longue, chignon, queue de cheval, afro, casquette, chauve), son haut. Les fans de LaiShi (bleu) sont à gauche, ceux d'Aglom (or) à droite, une « ola » de bras levés traverse la salle, avec bâtons lumineux et drapeaux. Quelques fans tiennent une pancarte avec un cœur, et deux parlent à la caméra par de petites bulles muettes (« Hey, je suis à la télé ! », « Coucou maman ! ») qui vont et viennent. La foule est déterministe (numéro de siège), elle ne scintille pas.
 - Capture : `scripts/arena-check.mjs`.
+
+## Couleurs de la création de personnage et réactions de la foule (2026-12-13)
+- **Peau** : 16 teintes (8 naturelles, puis vert, bleu, rose, lavande, gris, jaune, rouge, turquoise). **Haut et bas** : les 8 couleurs d'origine puis les 20 couleurs de cheveux. Les nouvelles couleurs sont ajoutées à la fin des listes : les sauvegardes gardent leurs indices.
+- **Noms appelés** (cinématique) : quand le commentateur appelle LaiShi ou Aglom (`cheer` sur la réplique), le finaliste salue (bras en l'air). Dans la foule, du côté de ses fans, 4 à 6 pancartes à cœur se lèvent, bleues pour LaiShi, grises pour Aglom, et beaucoup de fans lèvent le bras ; tout redescend après environ 4 s. **Code couleurs** : fans de LaiShi en bleu, fans d'Aglom en gris (vêtements, drapeaux, bâtons, cœurs).
+- Aglom est un homme : cheveux gris dressés, moustache et barbe (Olga n'a que la moustache).

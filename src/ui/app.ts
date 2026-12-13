@@ -2,7 +2,7 @@ import { poseAI } from "../core/ai";
 import { BOARD_SIZE, KING_START_HP, actionPhase, beginTurn, canOrder, endTurn, giveOrder, isDeploying, newGame, offer, orderTargets, playCard, playFree, predictTarget, previewTargets, spellSecondTargets, spellTargets } from "../core/engine";
 import type { CardDef, Choice, GameEvent, GameState } from "../core/types";
 import { cardMatchesFilter } from "../core/effects";
-import { BOTTOM_COLORS, BOTTOM_NAMES, HAIR_COLORS, HAIR_COLOR_NAMES, ACCENT_COLORS, HAIR_NAMES, HAIR_STYLES, PLAYER_ITEMS, SKINS, TOP_COLORS, defaultLook, type BottomStyle, type Look } from "../core/look";
+import { BOTTOM_COLORS, BOTTOM_NAMES, HAIR_COLORS, HAIR_COLOR_NAMES, ACCENT_COLORS, HAIR_NAMES, HAIR_STYLES, PLAYER_ITEMS, SKINS, SKIN_NAMES, TOP_COLORS, defaultLook, type BottomStyle, type Look } from "../core/look";
 import { STARTERS } from "../data/starters";
 import { TUTORIAL_STEPS, type TutoWait } from "./tutorial";
 import { characterFrame } from "./art/chars";
@@ -176,7 +176,7 @@ function nameScreenHtml(): string {
         <div class="row"><span>Coupe</span>
           <button data-look="hair" data-d="-1">◀</button><b>${HAIR_NAMES[l.hair]}</b><button data-look="hair" data-d="1">▶</button></div>
         <div class="row"><span>Cheveux</span>${swatches("hairColor", HAIR_COLORS, HAIR_COLOR_NAMES)}</div>
-        <div class="row"><span>Peau</span>${swatches("skin", SKINS)}</div>
+        <div class="row"><span>Peau</span>${swatches("skin", SKINS, SKIN_NAMES)}</div>
         <div class="row"><span>Haut</span>${swatches("top", TOP_COLORS)}</div>
         <div class="row"><span>Objets</span>${PLAYER_ITEMS.map((i) => `<button class="${hasItem(i.key) ? "on" : ""}" data-look="item" data-v="${i.key}">${i.label}</button>`).join("")}</div>
         ${PLAYER_ITEMS.some((i) => i.colored && hasItem(i.key)) ? `<div class="row"><span>Couleur</span><div class="swatches">${ACCENT_COLORS.map((c) => `<button class="sw${PLAYER_ITEMS.some((i) => i.colored && itemColor(i.key) === c) ? " on" : ""}" style="background:${c}" data-look="accent" data-v="${c}"></button>`).join("")}</div></div>` : ""}

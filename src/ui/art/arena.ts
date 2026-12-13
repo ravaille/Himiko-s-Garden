@@ -7,8 +7,12 @@ import { mix, noise, shade } from "./surface";
  * and some cheer with a raised arm, a glow stick or a flag. Deterministic from the seat number, so the crowd does not flicker.
  */
 
+/** The colour code of the final: LaiShi's fans are blue, Aglom's fans are grey. */
+export const FAN_BLUE = "#4a7ad8";
+export const FAN_GREY = "#9aa2ae";
+
 /** Aglom: the same man as Olga (docs/design/13), in his prime: grey swept hair, a moustache, a champion's coat. No cane, no smile. */
-export const AGLOM_LOOK: Look = { sex: "m", hair: 1, hairColor: 4, skin: 0, top: 7, bottom: 1, bottomStyle: 0, extras: ["mustache", "coat"] };
+export const AGLOM_LOOK: Look = { sex: "m", hair: 1, hairColor: 4, skin: 0, top: 7, bottom: 1, bottomStyle: 0, extras: ["mustache", "beard", "coat"] };
 /** LaiShi (Romain, 2026-12-13): a well-dressed man with a long red braid: dark suit jacket and a red tie. */
 export const LAISHI_LOOK: Look = { sex: "m", hair: 11, hairColor: 5, skin: 1, top: 7, bottom: 1, bottomStyle: 0, extras: ["jacket", "tie:#d8453d"] };
 
@@ -42,16 +46,16 @@ export function speechBubble(c: C, x: number, y: number, text: string): void {
  * One spectator seen from behind, 13 px wide, about 20 tall; (x, y) = top-left of the head box. `side` -1 = LaiShi's fans (blue),
  * 1 = Aglom's fans (gold), 0 = neutral. `up` raises an arm.
  */
-export function spectator(c: C, x: number, y: number, seat: number, side: -1 | 0 | 1, up: boolean, t: number): void {
+export function spectator(c: C, x: number, y: number, seat: number, side: -1 | 0 | 1, up: boolean, t: number, event?: { heart: string; board: string; rise: number }): void {
   const n = (k: number) => noise(seat, k, 7);
-  const skin = SKINS[Math.floor(n(1) * 4)];
+  const skin = SKINS[Math.floor(n(1) * 8)];
   const hairCol = HAIR_COLORS[Math.floor(n(2) * HAIR_COLORS.length)];
   const fan = side !== 0 && n(3) > 0.35;
-  const top = fan ? (side < 0 ? "#4a7ad8" : "#e8b83a") : TOP_COLORS[Math.floor(n(4) * TOP_COLORS.length)];
+  const top = fan ? (side < 0 ? FAN_BLUE : FAN_GREY) : TOP_COLORS[Math.floor(n(4) * 8)];
   const kind = Math.floor(n(5) * 7); // 0 short, 1 long, 2 bun, 3 ponytail, 4 afro, 5 cap, 6 bald
   const dark = shade(top, 0.72);
   const hairDark = shade(hairCol, 0.72);
-  const sign = n(8) > 0.94; // a few fans hold a heart sign above their head
+  const sign = event ? event.rise > 0.02 : n(8) > 0.94; // a few fans hold a heart sign above their head
   if (sign) up = true;
   const bob = up ? 0 : Math.sin(t / 300 + seat) > 0.8 ? -1 : 0;
   y += bob;
@@ -63,27 +67,28 @@ export function spectator(c: C, x: number, y: number, seat: number, side: -1 | 0
   px(c, dark, x + 6, y + 14, 1, 5);
   // arms: one up (cheering) or both down at the sides
   if (sign) {
-    // both arms up, holding a board with a heart
+    // both arms up, holding a board with a heart (a called name: the board rises from the crowd, `lift` is how far it still is)
+    const lift = event ? Math.round((1 - event.rise) * 16) : 0;
     px(c, top, x, y + 8, 2, 6);
     px(c, top, x + 11, y + 8, 2, 6);
-    px(c, skin, x, y - 2, 2, 10);
-    px(c, skin, x + 11, y - 2, 2, 10);
-    const sway = Math.sin(t / 380 + seat) > 0.3 ? -1 : 0;
-    const board = side < 0 ? "#bcd4ff" : side > 0 ? "#fff0c0" : "#ffe4ec";
+    px(c, skin, x, y - 2 + lift, 2, 10 - lift);
+    px(c, skin, x + 11, y - 2 + lift, 2, 10 - lift);
+    const sway = (Math.sin(t / 380 + seat) > 0.3 ? -1 : 0) + lift;
+    const board = event?.board ?? (side < 0 ? "#bcd4ff" : side > 0 ? "#e4e8ee" : "#ffe4ec");
     px(c, "#5a4060", x, y - 12 + sway, 13, 10);
     px(c, board, x + 1, y - 11 + sway, 11, 8);
     const heart = [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."];
-    const col = n(9) > 0.5 ? "#e8284c" : "#ff6aa0";
+    const col = event?.heart ?? (side > 0 ? "#8a929c" : side < 0 ? "#3a64e8" : n(9) > 0.5 ? "#e8284c" : "#ff6aa0");
     heart.forEach((row, j) => [...row].forEach((ch, i) => ch === "X" && px(c, col, x + 3 + i, y - 10 + j + sway)));
   } else if (up) {
     const wave = Math.round(Math.sin(t / 130 + seat));
     px(c, top, x + 10, y + 7, 3, 7);
     px(c, skin, x + 10 + wave, y + 2, 3, 6);
     if (n(6) > 0.5) {
-      px(c, side < 0 ? "#7ab4ff" : "#ffd24a", x + 11 + wave, y - 7, 1, 9); // glow stick
+      px(c, side < 0 ? "#7ab4ff" : side > 0 ? "#d8dde6" : "#ffd24a", x + 11 + wave, y - 7, 1, 9); // glow stick
       px(c, "#ffffff", x + 11 + wave, y - 7, 1, 2);
     } else if (n(6) > 0.25) {
-      const flag = side < 0 ? "#3a64c8" : side > 0 ? "#d8a02a" : "#d9486c";
+      const flag = side < 0 ? "#3a64c8" : side > 0 ? "#8a929c" : "#d9486c";
       px(c, "#e8e4d6", x + 12 + wave, y - 8, 1, 11); // pole
       px(c, flag, x + 12 + wave + (Math.sin(t / 200 + seat) > 0 ? 1 : 0), y - 8, 5, 4);
     }

@@ -31,9 +31,12 @@ export const HAIR_STYLES = HAIR_NAMES.length;
 
 export const HAIR_COLORS = ["#2a2019", "#5a3a22", "#8e5a2e", "#cfa24c", "#d8d8dc", "#b8402e", "#3a5aa8", "#e48ab4", "#f4efe0", "#f0dc94", "#6a3a8a", "#3a9a5a", "#7ad0e0", "#e8783a", "#a8d8a0", "#c8a0e8", "#7a2a3a", "#4a4a5a", "#f0a8a0", "#d8b890"];
 export const HAIR_COLOR_NAMES = ["Noir", "Brun", "Châtain", "Blond", "Gris", "Roux", "Bleu", "Rose", "Blanc", "Blond platine", "Violet", "Vert", "Turquoise", "Orange", "Menthe", "Lavande", "Bordeaux", "Ardoise", "Corail", "Sable"];
-export const SKINS = ["#f7d9c0", "#e9b98f", "#c68b5e", "#8a583a"];
-export const TOP_COLORS = ["#e8e4d6", "#d8453d", "#e8913a", "#e8c93a", "#4fae5a", "#3d8fd8", "#7a5ad0", "#3a3a48"];
-export const BOTTOM_COLORS = ["#3a4a78", "#2a2a34", "#6b4a2e", "#6b7a8a", "#8a3a3a", "#3a6b4a", "#d8d2c0", "#5a3a78"];
+/** 8 natural tones, then fantasy ones (green, blue, pink...: Romain, 2026-12-13). New colours go at the END: saves keep their index. */
+export const SKINS = ["#f7d9c0", "#e9b98f", "#c68b5e", "#8a583a", "#fde8d8", "#f2c9a0", "#a8683e", "#5e3a26", "#8fd18a", "#7ab8e8", "#e8a0c8", "#c4b0e8", "#b8bcc4", "#f2dc7a", "#e0705a", "#7ad8c0"];
+export const SKIN_NAMES = ["Clair", "Beige", "Hâlé", "Brun", "Très clair", "Doré", "Cuivré", "Foncé", "Vert", "Bleu", "Rose", "Lavande", "Gris", "Jaune", "Rouge", "Turquoise"];
+/** The 8 first clothes colours, then every hair colour (Romain, 2026-12-13: all colours for the clothes too). */
+export const TOP_COLORS = ["#e8e4d6", "#d8453d", "#e8913a", "#e8c93a", "#4fae5a", "#3d8fd8", "#7a5ad0", "#3a3a48", ...HAIR_COLORS];
+export const BOTTOM_COLORS = ["#3a4a78", "#2a2a34", "#6b4a2e", "#6b7a8a", "#8a3a3a", "#3a6b4a", "#d8d2c0", "#5a3a78", ...HAIR_COLORS];
 export const BOTTOM_NAMES = ["Pantalon", "Short", "Jupe"];
 
 /** Items the player can wear (character creator); the people of the world have a few more (apron, cane, coat...). */

@@ -11,6 +11,7 @@ const H = 216;
 import { DEMON_H, HIMIKO_H, drawDemon, drawHimiko } from "./art/legend";
 import { AGLOM_LOOK, LAISHI_LOOK, SEAT_W, speechBubble, spectator } from "./art/arena";
 import { characterFrame } from "./art/chars";
+import { SKINS, TOP_COLORS, type Look } from "../core/look";
 import { Surface } from "./art/surface";
 import { sentencesForBubbles } from "../core/sentences";
 import { silenceMusic } from "./audio";
@@ -25,6 +26,8 @@ interface Beat {
   text: string;
   /** A beat without text lasts this long (ms): the picture tells the story, no narrator. */
   hold?: number;
+  /** The name of this finalist is called: they salute, and their fans in the crowd raise coloured heart signs. */
+  cheer?: "laishi" | "aglom";
   /** Beats of this kind end with the player's choice. */
   choice?: { label: string; reply?: string[] }[];
 }
@@ -37,10 +40,10 @@ const RAW_BEATS: Beat[] = [
   { scene: "arena", who: "commentator1", text: "<calm>Aujourd'hui s'affrontent les meilleurs joueurs de <cheer>{!|HIMIKOOO'S GARDEEN} !" },
   // DRAFT
   { scene: "arena", who: "commentator2", text: "<calm>Comme chaque année, la finale du championnat du monde. Un seul titre en jeu." },
-  { scene: "arena", who: "commentator1", text: "<fast><calm>Et aujourd'hui s'affrontent <cheer>{!|LAI-SHIII} !" },
+  { scene: "arena", who: "commentator1", text: "<fast><calm>Et aujourd'hui s'affrontent <cheer>{!|LAI-SHIII} !", cheer: "laishi" },
   // DRAFT
   { scene: "arena", who: "commentator2", text: "<calm>Deux styles que tout oppose. Ça promet." },
-  { scene: "arena", who: "commentator1", text: "<calm>Et face à lui, mesdames et messieurs, c'est <cheer>{!|AGLOOOOOMMM} ! <calm>Il est là, pour son <cheer>{!|3E} {!|TITRE} !" },
+  { scene: "arena", who: "commentator1", text: "<calm>Et face à lui, mesdames et messieurs, c'est <cheer>{!|AGLOOOOOMMM} ! <calm>Il est là, pour son <cheer>{!|3E} {!|TITRE} !", cheer: "aglom" },
   { scene: "tv", who: "commentator2", text: "<calm>Dix titres dans une longue carrière… et le seul à en avoir {y|trois consécutifs}…" },
   { scene: "tv", who: "commentator1", text: "<cheer>{!|Du jamais vu} !" },
   { scene: "room", who: "Maman", text: "Hé ! Justement, je voulais te voir." },
@@ -61,10 +64,16 @@ const RAW_BEATS: Beat[] = [
 export const BEATS: Beat[] = RAW_BEATS.flatMap((b) => {
   if (!b.text) return [b];
   const parts = sentencesForBubbles(b.text);
-  return parts.map((t, i) => ({ ...b, text: t, choice: i === parts.length - 1 ? b.choice : undefined }));
+  return parts.map((t, i) => ({ ...b, text: t, choice: i === parts.length - 1 ? b.choice : undefined, cheer: i === 0 ? b.cheer : undefined }));
 });
 
 const ZOOM_MS = 2600;
+
+/** Who has just been called, and when (ms, same clock as the frames): the finalist salutes, the crowd reacts. */
+let cheer: { who: "laishi" | "aglom"; at: number } | null = null;
+const CHEER_MS = 4300;
+/** 0..1: how far the heart signs of the called finalist's fans have risen (up quickly, down gently at the end). */
+const cheerRise = (t: number): number => (cheer ? Math.max(0, Math.min(1, (t - cheer.at) / 350, (CHEER_MS - (t - cheer.at)) / 500)) : 0);
 
 // ------------------------------------------------------------------ pixel toolkit
 type C = CanvasRenderingContext2D;
@@ -232,6 +241,17 @@ function arena(c: C, t: number): void {
   const breathe = Math.sin(t / 500) > 0.5 ? -1 : 0;
   c.drawImage(cached("laishi", () => characterFrame(LAISHI_LOOK, "down", 0)), 108, 82 + breathe);
   c.drawImage(cached("aglom", () => characterFrame(AGLOM_LOOK, "down", 0)), 244, 82);
+  const salute = (look: Look, x: number, y: number) => {
+    // an arm up in the air, waving: sleeve, then the hand
+    const wave = Math.round(Math.sin(t / 110));
+    box(c, x + 26, y + 17, 4, 13, TOP_COLORS[look.top]);
+    box(c, x + 26 + wave, y + 10, 4, 5, SKINS[look.skin]);
+  };
+  const rise = cheerRise(t);
+  if (cheer && rise > 0) {
+    if (cheer.who === "laishi") salute(LAISHI_LOOK, 108, 82 + breathe);
+    else salute(AGLOM_LOOK, 244, 82);
+  }
   // crowd: five rows of people seen from behind, fans of each finalist on their side, arms up in a wave
   const talkers: [number, number, string, number][] = [];
   for (let row = 0; row < 5; row++) {
@@ -241,8 +261,11 @@ function arena(c: C, t: number): void {
       const seat = row * 100 + k;
       const side = x < 120 ? -1 : x > 252 ? 1 : 0;
       const fan = row === 1 && k === 6 ? "Hey, je suis à la télé !" : row === 2 && k === 21 ? "Coucou maman !" : "";
-      const up = !!fan || Math.sin(t / 520 - x / 38 + row * 0.7) > 0.8 || rnd(seat * 3) > 0.93;
-      spectator(c, x, y, seat, side, up, t);
+      // the called finalist's fans: some raise a heart sign (blue for LaiShi, grey for Aglom), many more cheer
+      const mine = !!cheer && ((cheer.who === "laishi" && x < 190) || (cheer.who === "aglom" && x >= 190));
+      const ev = mine && rnd(seat * 5 + 3) > 0.88 ? { heart: cheer!.who === "laishi" ? "#3a64e8" : "#8a929c", board: cheer!.who === "laishi" ? "#e6f0ff" : "#eef0f4", rise: cheerRise(t) } : undefined;
+      const up = !!fan || (mine && rise > 0 && rnd(seat * 7) > 0.5) || Math.sin(t / 520 - x / 38 + row * 0.7) > 0.8 || rnd(seat * 3) > 0.93;
+      spectator(c, x, y, seat, side, up, t, ev);
       if (fan) talkers.push([x + 8, y - 9, fan, row]);
     }
     c.fillStyle = `rgba(10,6,24,${0.5 - row * 0.12})`;
@@ -429,6 +452,7 @@ function art(scene: Scene): HTMLImageElement | null {
 // ------------------------------------------------------------------ player
 /** Plays the cinematic inside `host`; calls `done` once (end or skip). Returns a function that stops it. */
 export function playCinematic(host: HTMLElement, done: () => void): () => void {
+  cheer = null;
   host.innerHTML = `<div class="cine">
     <canvas width="${W}" height="${H}"></canvas>
     <div class="cine-text"><b></b><p></p><i>▶</i></div>
@@ -488,6 +512,7 @@ export function playCinematic(host: HTMLElement, done: () => void): () => void {
     }
     text = b.text;
     speaker = b.who;
+    if (b.cheer) cheer = { who: b.cheer, at: now };
     beatStart = fromZoomWait(now) ? now + ZOOM_MS : now;
     typing?.stop();
     started = false;
