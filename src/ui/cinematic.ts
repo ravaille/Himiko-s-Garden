@@ -421,7 +421,7 @@ function room(c: C, t: number, p: number): void {
   c.drawImage(cached(`head${hair}`, () => head), 236, 140);
   // only the shoes come out of the blanket, on the pink of the sofa (toes up); the far one wiggles
   const wiggle = Math.sin(t / 420) > 0.35 ? -1 : 0;
-  for (const [x, y, far] of [[118, 150 + wiggle, true], [127, 155, false]] as const) {
+  for (const [x, y, far] of [[124, 151 + wiggle, true], [126, 154, false]] as const) {
     const k = far ? 0.8 : 1;
     box(c, x, y, 11, 13, shade("#3a3346", k));
     rect(c, shade("#6a6078", k), x + 1, y + 1, 5, 1);
