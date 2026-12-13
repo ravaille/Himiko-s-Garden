@@ -32,3 +32,9 @@ Le style mignon est **le style du jeu** : tous les personnages (joueur et PNJ) s
 - **Création de personnage** : toutes les coiffures (18), toutes les couleurs de cheveux (20), la peau, les couleurs du haut et du bas, la tenue du bas, les **objets** (lunettes, casquette, nœud, élastiques de couettes, sac à dos, veste) avec une couleur d'accent pour la casquette, le nœud, les élastiques et le sac. Un clic sur l'aperçu le fait tourner. Les objets sont gardés par la sauvegarde (`sanitizeLook`).
 - Les PNJ gardent leurs looks provisoires (`ui/art/looks.ts`) ; le viewer permet de les retoucher et de copier le look.
 - Le viewer reste utile pour la suite : dessin des villes par-dessus la grille des blocs (tuiles en 16×16 natifs doublées, un bloc = 32 px).
+
+## Cinématique d'intro : Himiko contre le Démon (2026-12-13)
+La scène « légende » de la cinématique (`ui/cinematic.ts`) utilisait deux silhouettes de rectangles. Elle reprend maintenant le style mignon, en plus grand (`ui/art/legend.ts`) : Himiko (96 px de haut : coupe hime, nœud rouge et épingle dorée, kimono rose et obi, carte levée) et le Démon (124 px : oni rond et imposant, cornes, crocs, yeux qui pulsent, cape qui ondule, carte à la main).
+- Mêmes techniques que `cute.ts` : formes peintes avec une lumière en haut à gauche et une ombre en bas à droite, contour doux coloré, lumière de lune sur le bord tourné vers elle, balancement qui garde le même nombre de pixels.
+- Les figures sont dessinées une fois par pose puis mises en cache. Elles sont placées assez haut pour que la boîte de texte ne couvre plus leurs pieds. Chacune a une ombre au sol et sa carte rayonne (violet pour Himiko, rouge pour le Démon).
+- Script de capture : `scripts/legend-check.mjs`. Un PNG déposé dans `public/art/legend.png` remplace toujours le dessin du code.

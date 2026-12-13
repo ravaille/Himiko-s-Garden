@@ -8,6 +8,8 @@
 const W = 384;
 const H = 216;
 
+import { DEMON_H, HIMIKO_H, drawDemon, drawHimiko } from "./art/legend";
+import { Surface } from "./art/surface";
 import { sentencesForBubbles } from "../core/sentences";
 import { silenceMusic } from "./audio";
 import { typeInto, voiceOf, type Typing, type Voice } from "./dialogfx";
@@ -139,55 +141,56 @@ function legend(c: C, t: number): void {
     c.fillRect(x - 40, 70, 80, 90);
     rect(c, "#fff2b0", x - 3, 100, 7, 9);
   }
-  himiko(c, 108, 207, t);
-  demon(c, 276, 207, t);
+  himiko(c, 112, 166, t);
+  demon(c, 278, 166, t);
 }
 
-/** Himiko: long dark hair, ribbon, pink kimono, a card held out. (x = centre, y = feet) */
-function himiko(c: C, x: number, y: number, t: number): void {
-  const sway = Math.round(Math.sin(t / 700));
-  rect(c, "#0a0612", x - 15, y - 2, 30, 3); // shadow
-  box(c, x - 11, y - 38, 22, 36, "#d9486c"); // kimono
-  rect(c, "#b03056", x - 11, y - 20, 22, 18);
-  dither(c, "#e8587a", x - 11, y - 38, 22, 12);
-  rect(c, "#ffd24a", x - 11, y - 28, 22, 3); // obi
-  rect(c, "#fff0f0", x - 3, y - 38, 6, 12); // collar
-  box(c, x - 6, y - 54, 12, 13, "#f6d9c4"); // face
-  rect(c, "#1a0f24", x - 6, y - 52, 12, 2);
-  rect(c, "#2a2038", x + 1, y - 48, 2, 2); // eye
-  box(c, x - 9, y - 58 + sway, 18, 8, "#1a0f24"); // hair top
-  rect(c, "#1a0f24", x - 10, y - 52, 5, 34 + sway); // long hair
-  rect(c, "#3a2c50", x - 9, y - 56 + sway, 5, 1);
-  rect(c, "#ffd24a", x + 4, y - 62, 4, 4); // ornament
-  rect(c, "#e8587a", x - 12, y - 56, 3, 3); // ribbon
-  box(c, x + 8, y - 30, 9, 5, "#f6d9c4"); // arm, bent, hand near the chest
-  box(c, x + 14, y - 42, 11, 16, "#ffffff"); // the card, held up, not thrown
-  rect(c, "#8a78d6", x + 16, y - 40, 7, 12);
-  rect(c, "#ffd24a", x + 18, y - 36, 3, 4);
-}
-
-/** The Demon: horns, red skin, glowing eyes, dark cape. */
-function demon(c: C, x: number, y: number, t: number): void {
-  rect(c, "#0a0612", x - 20, y - 2, 40, 3);
-  box(c, x - 16, y - 62, 32, 60, "#4a0f2c"); // cape / body
-  rect(c, "#2e0a1c", x - 16, y - 34, 32, 32);
-  dither(c, "#6a1838", x - 16, y - 62, 32, 20);
-  box(c, x - 8, y - 78, 17, 17, "#b8283f"); // head
-  rect(c, "#8a1a30", x - 8, y - 66, 17, 4);
-  const glow = Math.sin(t / 200) > 0 ? "#ffe066" : "#ffb020";
-  rect(c, glow, x - 6, y - 73, 4, 3);
-  rect(c, glow, x + 2, y - 73, 4, 3);
-  rect(c, "#1a0610", x - 4, y - 66, 9, 2); // mouth
-  rect(c, "#fff", x - 3, y - 66, 1, 2);
-  rect(c, "#fff", x + 2, y - 66, 1, 2);
-  for (const d of [-1, 1]) { // horns
-    box(c, x + d * 8 - 2, y - 88, 4, 12, "#efe6d4");
-    box(c, x + d * 11 - 2, y - 92, 3, 6, "#efe6d4");
+/** A Surface drawn once per pose and kept (the figures are about 100x100 pixels: cheap to cache, slow to redraw every frame). */
+const figCache = new Map<string, HTMLCanvasElement>();
+function cached(key: string, make: () => Surface): HTMLCanvasElement {
+  let cv = figCache.get(key);
+  if (!cv) {
+    const s = make();
+    cv = document.createElement("canvas");
+    cv.width = s.w;
+    cv.height = s.h;
+    cv.getContext("2d")!.putImageData(new ImageData(new Uint8ClampedArray(s.data), s.w, s.h), 0, 0);
+    figCache.set(key, cv);
   }
-  box(c, x - 22, y - 42, 8, 5, "#b8283f"); // arm, bent
-  box(c, x - 33, y - 52, 11, 16, "#ffffff"); // card held at his side
-  rect(c, "#e03a3a", x - 31, y - 50, 7, 12);
-  rect(c, "#ffd24a", x - 29, y - 46, 3, 4);
+  return cv;
+}
+
+/** A soft round glow (the card's magic). */
+function glowAt(c: C, x: number, y: number, r: number, rgb: string, a: number): void {
+  const g = c.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(${rgb},${a})`);
+  g.addColorStop(1, `rgba(${rgb},0)`);
+  c.fillStyle = g;
+  c.fillRect(x - r, y - r, r * 2, r * 2);
+}
+
+/** Himiko (chibi, art/legend.ts): x = centre of the feet, y = feet. Her card glows. */
+function himiko(c: C, x: number, y: number, t: number): void {
+  const sway = Math.round(2 * Math.sin(t / 700));
+  const bob = Math.sin(t / 900) > 0.6 ? -1 : 0;
+  glowAt(c, x + 30, y - 66 + bob, 30 + 3 * Math.sin(t / 300), "150,130,255", 0.35);
+  c.fillStyle = "rgba(10,6,18,.55)";
+  c.beginPath();
+  c.ellipse(x, y - 1, 24, 4, 0, 0, Math.PI * 2);
+  c.fill();
+  c.drawImage(cached(`h${sway}`, () => drawHimiko(sway)), x - 34, y - HIMIKO_H + bob);
+}
+
+/** The Demon (chibi, art/legend.ts): x = centre, y = feet. His eyes pulse and the cape moves. */
+function demon(c: C, x: number, y: number, t: number): void {
+  const sway = Math.round(2 * Math.sin(t / 800 + 1));
+  const glow = Math.sin(t / 200) > 0;
+  glowAt(c, x - 36, y - 78, 30 + 3 * Math.sin(t / 260), "255,90,90", 0.32);
+  c.fillStyle = "rgba(10,6,18,.6)";
+  c.beginPath();
+  c.ellipse(x, y - 1, 36, 5, 0, 0, Math.PI * 2);
+  c.fill();
+  c.drawImage(cached(`d${sway}${glow}`, () => drawDemon(sway, glow)), x - 52, y - DEMON_H + 4);
 }
 
 /** Championship arena: giant screen above, two players at the centre, crowd around, stage lights. */
