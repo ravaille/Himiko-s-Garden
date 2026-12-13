@@ -55,5 +55,5 @@ La scène de l'arène (et la télé du salon, qui la montre) a deux finalistes d
 
 ## Cinématique d'intro : le salon (2026-12-13)
 - Maman est dessinée avec le personnage du jeu (`NPC_LOOKS.mom`, `cute.ts`, agrandi par `scale2x`), plus la silhouette de blocs.
-- Le canapé est vide au début (coussin, couverture : le joueur y était allongé). Le joueur créé (`playerLook`) apparaît ensuite de dos, la tête au-dessus du dossier.
+- Le canapé est vu de dos. Le joueur y est allongé, on ne voit que ses jambes et ses pieds qui dépassent sur l'accoudoir gauche (la droite est pour Maman) : pantalon ou jambes nues, chaussettes, chaussures, pieds qui remuent. Avant la création c'est un personnage par défaut, ensuite le look créé (`playerLook`).
 - Le créateur de personnage s'ouvre dans la cinématique (`create` sur la réplique de Maman, `askLook` côté `ui/app.ts`) ; pendant ce temps la cinématique attend (`waiting`) : ses touches et clics sont ignorés. Le reste du salon (télé, fenêtre, tableau) est inchangé. Capture : `scripts/room-check.mjs`.

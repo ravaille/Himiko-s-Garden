@@ -12,8 +12,8 @@ import { DEMON_H, HIMIKO_H, drawDemon, drawHimiko } from "./art/legend";
 import { AGLOM_LOOK, LAISHI_LOOK, SEAT_W, elderBelly, raisedArm, speechBubble, spectator } from "./art/arena";
 import { characterFrame } from "./art/chars";
 import { NPC_LOOKS } from "./art/looks";
-import type { Look } from "../core/look";
-import { Surface } from "./art/surface";
+import { BOTTOM_COLORS, SKINS, defaultLook, type Look } from "../core/look";
+import { Surface, shade } from "./art/surface";
 import { sentencesForBubbles } from "../core/sentences";
 import { silenceMusic } from "./audio";
 import { typeInto, voiceOf, type Typing, type Voice } from "./dialogfx";
@@ -403,26 +403,39 @@ function room(c: C, t: number, p: number): void {
   c.clip();
   c.fillText(msg + msg + msg, TV.x - off, TV.y + TV.h - 5);
   c.restore();
-  // the player, once created, seen from behind: head and shoulders stick out above the back of the sofa (drawn first, the sofa hides the rest)
-  if (playerLook) {
-    const look = playerLook;
-    c.drawImage(cached(`me${JSON.stringify(look)}`, () => characterFrame(look, "up", 0).scale2x()), 160, 104);
-  }
-  // the sofa: nobody is seen on it, but a rumpled blanket and a dented cushion say someone was lying there
-  c.save();
-  c.translate(0, 8); // the sofa sits a little lower so the player's head sticks out above its back without hiding the screen
+  // the sofa seen from behind (Romain, 2026-12-13): nobody is visible, but the legs of the player, lying on it, stick out over the left armrest
   box(c, 120, 164, 144, 36, "#5a2e44", "#1a0a12");
   box(c, 114, 158, 156, 20, "#6e3a54", "#1a0a12");
   dither(c, "#8a4a68", 114, 158, 156, 6);
-  box(c, 118, 148, 26, 12, "#d8c8e8", "#1a0a12"); // cushion against the armrest
-  rect(c, "#b8a4d0", 120, 156, 22, 3);
-  dither(c, "#f0e8fa", 120, 150, 10, 3);
-  box(c, 206, 166, 50, 16, "#3a5a8a", "#0a1020"); // blanket thrown on the seat, one corner hanging
+  box(c, 206, 166, 50, 16, "#3a5a8a", "#0a1020"); // a blanket thrown on the seat, one corner hanging
   rect(c, "#2e4a74", 206, 176, 50, 6);
   for (let x = 210; x < 254; x += 8) rect(c, "#4a70a8", x, 168, 4, 2);
   rect(c, "#3a5a8a", 244, 182, 10, 8);
   rect(c, "#0a1020", 244, 190, 10, 1);
-  c.restore();
+  box(c, 100, 166, 16, 38, "#7a4260", "#1a0a12"); // armrests
+  box(c, 268, 166, 16, 38, "#7a4260", "#1a0a12");
+  // the legs: the player's own trousers (or bare legs for shorts and skirts), socks and shoes; the feet wiggle a little
+  const me = playerLook ?? defaultLook("m");
+  const skin = SKINS[me.skin] ?? SKINS[0];
+  const trousers = BOTTOM_COLORS[me.bottom] ?? BOTTOM_COLORS[0];
+  const wiggle = Math.sin(t / 420) > 0.35 ? -1 : 0;
+  const leg = (y: number, far: boolean, foot: number): void => {
+    const k = far ? 0.8 : 1;
+    const legCol = shade(me.bottomStyle === 0 ? trousers : skin, k);
+    box(c, 64, y, 50, 8, legCol);
+    rect(c, shade(legCol, 1.18), 66, y, 46, 1); // light on top
+    rect(c, shade(legCol, 0.78), 66, y + 7, 46, 1); // shadow under
+    if (me.bottomStyle === 1) {
+      rect(c, shade(trousers, k), 96, y, 18, 8); // shorts: trousers only on the thigh
+      rect(c, shade(trousers, k * 0.78), 96, y + 7, 18, 1);
+    }
+    rect(c, shade("#f6f1ea", k), 64, y, 7, 8); // sock
+    box(c, 54, y - 5 + foot, 12, 13, shade("#3a3346", k)); // shoe, toe up
+    rect(c, shade("#6a6078", k), 55, y - 4 + foot, 5, 1);
+  };
+  leg(150, true, wiggle);
+  leg(158, false, 0);
+  box(c, 100, 166, 16, 38, "#7a4260", "#1a0a12"); // the armrest hides where the legs start
   // Mum, drawn like in the game (same character as the world: bun, purple blouse, pink apron), twice as big
   c.drawImage(cached("mom", () => characterFrame(NPC_LOOKS.mom, "down", 0).scale2x()), 281, 76);
   c.restore();
