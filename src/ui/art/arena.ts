@@ -1,5 +1,5 @@
 import { HAIR_COLORS, SKINS, TOP_COLORS, type Look } from "../../core/look";
-import { mix, noise, shade } from "./surface";
+import { Surface, mix, noise, shade } from "./surface";
 
 /**
  * People of the championship final (ui/cinematic.ts): the two finalists as characters (same drawing as the game's, ui/art/cute.ts)
@@ -11,10 +11,10 @@ import { mix, noise, shade } from "./surface";
 export const FAN_BLUE = "#4a7ad8";
 export const FAN_GREY = "#9aa2ae";
 
-/** Aglom: the same man as Olga (docs/design/13), in his prime: grey swept hair, a moustache, a champion's coat. No cane, no smile. */
-export const AGLOM_LOOK: Look = { sex: "m", hair: 1, hairColor: 4, skin: 0, top: 7, bottom: 1, bottomStyle: 0, extras: ["mustache", "beard", "coat"] };
-/** LaiShi (Romain, 2026-12-13): a well-dressed man with a long red braid: dark suit jacket and a red tie. */
-export const LAISHI_LOOK: Look = { sex: "m", hair: 11, hairColor: 5, skin: 1, top: 7, bottom: 1, bottomStyle: 0, extras: ["jacket", "tie:#d8453d"] };
+/** Aglom: the same man as Olga (docs/design/13), in his prime: grey spiky hair and a moustache, a dark jacket. No cane. */
+export const AGLOM_LOOK: Look = { sex: "m", hair: 1, hairColor: 4, skin: 0, top: 7, bottom: 1, bottomStyle: 0, extras: ["mustache", "jacket"] };
+/** LaiShi (Romain, 2026-12-13): a well-dressed man with a long red braid: a blue jacket (his colour) and a red tie. */
+export const LAISHI_LOOK: Look = { sex: "m", hair: 11, hairColor: 5, skin: 1, top: 5, bottom: 1, bottomStyle: 0, extras: ["jacket", "tie:#d8453d"] };
 
 type C = CanvasRenderingContext2D;
 const px = (c: C, col: string, x: number, y: number, w = 1, h = 1) => {
@@ -132,4 +132,63 @@ export function spectator(c: C, x: number, y: number, seat: number, side: -1 | 0
       }
     }
   }
+}
+
+/**
+ * The finalist's own arm raised in a salute (Romain's idea): the arm on the side AWAY from the opponent, drawn upside down around its
+ * shoulder (same attachment point), a bit shorter and stuck to the body. `wave` (-1..1) swings the hand. Front view, 32x48 sprite
+ * of ui/art/cute.ts: the left sleeve is at x 7..9, the right one at x 22..24, the shoulder line at y 29, the torso edge at 10 and 21.
+ */
+export function raisedArm(sprite: Surface, side: "left" | "right", wave: number): Surface {
+  const out = new Surface(sprite.w, sprite.h);
+  out.blit(sprite, 0, 0);
+  const x0 = side === "left" ? 6 : 22;
+  const x1 = side === "left" ? 9 : 25;
+  const torsoX = side === "left" ? 10 : 21; // the torso column next to the arm
+  const gapX = side === "left" ? 9 : 22; // the column the arm covered: it becomes the torso's edge
+  const SHOULDER = 29;
+  // 1. take the arm out (it hung from the shoulder down to y 39)
+  for (let y = SHOULDER; y <= 39; y++) for (let x = x0; x <= x1; x++) out.data.fill(0, (y * out.w + x) * 4, (y * out.w + x) * 4 + 4);
+  // 2. the torso gets its dark edge back where the arm was
+  for (let y = SHOULDER; y <= 38; y++) {
+    const c = sprite.get(torsoX, y);
+    if (c[3] === 0) continue;
+    const hexc = "#" + [c[0], c[1], c[2]].map((v) => v.toString(16).padStart(2, "0")).join("");
+    out.set(gapX, y, mix(shade(hexc, 0.52), "#4a2048", 0.4));
+  }
+  // 3. put it back upside down, around the shoulder, 7 rows tall instead of 10, swinging a little at the top
+  const H = 7;
+  for (let k = 0; k <= H; k++) {
+    const yd = SHOULDER - k;
+    const ys = SHOULDER + Math.round((k * 9) / H);
+    const dx = Math.round((wave * k) / H) * 1;
+    for (let x = x0; x <= x1; x++) {
+      const c = sprite.get(x, ys);
+      if (c[3] === 0) continue;
+      out.set(x + dx, yd, "#" + [c[0], c[1], c[2]].map((v) => v.toString(16).padStart(2, "0")).join(""));
+    }
+  }
+  return out;
+}
+
+/** A little belly for an older man: the middle rows of the torso are one pixel wider on each side. */
+export function elderBelly(sprite: Surface): Surface {
+  const out = new Surface(sprite.w, sprite.h);
+  out.blit(sprite, 0, 0);
+  for (let y = 32; y <= 37; y++) {
+    for (let x = 10; x <= 15; x++) {
+      const c = sprite.get(x, y);
+      if (c[3] === 0) continue;
+      out.data.set(sprite.data.subarray((y * sprite.w + x) * 4, (y * sprite.w + x) * 4 + 4), (y * out.w + x - 1) * 4);
+    }
+    for (let x = 16; x <= 21; x++) {
+      const c = sprite.get(x, y);
+      if (c[3] === 0) continue;
+      out.data.set(sprite.data.subarray((y * sprite.w + x) * 4, (y * sprite.w + x) * 4 + 4), (y * out.w + x + 1) * 4);
+    }
+    // the two middle columns (15, 16) are copied into the gap
+    out.data.set(sprite.data.subarray((y * sprite.w + 15) * 4, (y * sprite.w + 15) * 4 + 4), (y * out.w + 15) * 4);
+    out.data.set(sprite.data.subarray((y * sprite.w + 16) * 4, (y * sprite.w + 16) * 4 + 4), (y * out.w + 16) * 4);
+  }
+  return out;
 }

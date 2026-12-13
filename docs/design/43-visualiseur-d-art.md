@@ -49,4 +49,6 @@ La scène de l'arène (et la télé du salon, qui la montre) a deux finalistes d
 ## Couleurs de la création de personnage et réactions de la foule (2026-12-13)
 - **Peau** : 16 teintes (8 naturelles, puis vert, bleu, rose, lavande, gris, jaune, rouge, turquoise). **Haut et bas** : les 8 couleurs d'origine puis les 20 couleurs de cheveux. Les nouvelles couleurs sont ajoutées à la fin des listes : les sauvegardes gardent leurs indices.
 - **Noms appelés** (cinématique) : quand le commentateur appelle LaiShi ou Aglom (`cheer` sur la réplique), le finaliste salue (bras en l'air). Dans la foule, du côté de ses fans, 4 à 6 pancartes à cœur se lèvent, bleues pour LaiShi, grises pour Aglom, et beaucoup de fans lèvent le bras ; tout redescend après environ 4 s. **Code couleurs** : fans de LaiShi en bleu, fans d'Aglom en gris (vêtements, drapeaux, bâtons, cœurs).
-- Aglom est un homme : cheveux gris dressés, moustache et barbe (Olga n'a que la moustache).
+- Aglom est un homme : cheveux gris dressés, moustache seule (comme Olga, sans canne), veste sombre, avec un petit ventre (`elderBelly`) pour son âge. LaiShi porte du bleu (sa couleur), une tresse rouge, une cravate rouge.
+- **Salut** : le finaliste lève SON bras du côté opposé à l'adversaire : le bras du sprite est retourné autour de l'épaule (même point d'attache), plus court, collé au corps (`raisedArm`).
+- **Bulles de la foule** : « Hey, je suis à la télé ! » puis « Coucou maman ! » ne paraissent qu'une fois chacune, à deux moments de la présentation (champ `bubble` des répliques).
