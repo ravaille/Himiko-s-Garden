@@ -14,7 +14,7 @@ export const DEFAULT_CONFIG: Config = {
   kingHp: KING_START_HP,
   deckSize: 30,
   handSize: 7,
-  maxRounds: 60,
+  maxRounds: 100,
 };
 
 function newPlayer(deck: CardDef[], state: { rngState: number }, cfg: Config): PlayerState {
@@ -290,12 +290,13 @@ export function playCard(state: GameState, handIndex: number, slot: number, choi
 
 /** The keywords a unit has right now. */
 export const kw = (u: Unit): Keywords => {
+  if (u.silenced) return {};
   const base = u.keywords ?? u.def.keywords ?? {};
   return u.auraKw ? { ...base, ...u.auraKw } : base;
 };
 
 /** Lifesteal from the card itself, or granted for this turn only. */
-export const lifesteals = (state: GameState, u: Unit): boolean => !!kw(u).lifesteal || u.lifestealTurn === state.turn;
+export const lifesteals = (state: GameState, u: Unit): boolean => !!kw(u).lifesteal || (u.lifestealTurn === state.turn && !u.silenced);
 
 /** Deployment delay: a unit placed this turn does not act, unless it has Haste. */
 export const isDeploying = (p: PlayerState, u: Unit): boolean => u.deployedOn >= p.turnsPlayed && !kw(u).haste;
@@ -541,7 +542,7 @@ export function hurtUnit(
   if (killed && p.board[slot] === unit) {
     p.board[slot] = null;
     // Revive: only combat or the owner's own effects (a sacrifice) count; the enemy must use effects to kill for good.
-    const revives = (unit.revives ?? 0) > 0 && (viaEffect === undefined || viaEffect === side);
+    const revives = (unit.revives ?? 0) > 0 && !unit.silenced && (viaEffect === undefined || viaEffect === side);
     if (!revives) p.graveyard.push(unit.summoned ? { ...unit.def, token: true } : unit.def);
     emit(state, { type: "died", side, slot, uid: unit.uid, card: unit.def, unit, killerUid: viaEffect === undefined ? (source?.uid ?? null) : null });
     if (revives) {

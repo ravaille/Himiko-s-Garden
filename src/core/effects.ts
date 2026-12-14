@@ -75,7 +75,7 @@ function matches(state: GameState, e: Effect, c: Ctx, ev: GameEvent): boolean {
     case "hit":
       return ev.type === "damaged" && ev.sourceUid === uid && uid !== undefined;
     case "death":
-      return (ev.type === "died" || ev.type === "buildingDestroyed") && ev.uid === uid && !deathSilenced(state, c.side);
+      return (ev.type === "died" || ev.type === "buildingDestroyed") && ev.uid === uid;
     case "kill":
       return ev.type === "died" && ev.killerUid === uid && ev.side !== c.side;
     case "allyKill":
@@ -658,8 +658,8 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
     }
     case "noKingHeal":
       return; // passive only: see kingHealBlocked
-    case "silenceDeath":
-      return; // passive only: see deathSilenced
+    case "silence":
+      return; // passive only: see sideSilenced
     case "grantLifestealTurn":
       for (const r of resolve(state, c, action.to, ev, false, action.where)) if (r.kind === "unit" && unitMatches(r.unit, action.where)) r.unit.lifestealTurn = state.turn;
       return;
@@ -751,9 +751,12 @@ export function kingHealBlocked(state: GameState, side: 0 | 1): boolean {
   return carriersOf(state, null).some((c) => c.side === side && (c.def.effects ?? []).some((e) => e.on === "passive" && zoneOk(c, e) && holds(state, c, e.if) && e.do.some((a) => a.kind === "noKingHeal")));
 }
 
-/** Does a passive "silenceDeath" of the opponent (e.g. Sylfur ascendant, on the board) stop the side's "death" effects? */
-export function deathSilenced(state: GameState, side: 0 | 1): boolean {
-  return carriersOf(state, null).some((c) => c.side !== side && (c.def.effects ?? []).some((e) => e.on === "passive" && zoneOk(c, e) && holds(state, c, e.if) && e.do.some((a) => a.kind === "silenceDeath")));
+const hasSilencer = (state: GameState, side: 0 | 1): boolean =>
+  state.players[side].board.some((u) => !!u && (u.def.effects ?? []).some((e) => e.on === "passive" && e.do.some((x) => x.kind === "silence")));
+
+/** Are the creatures of `side` silenced (no text at all) by a "silence" passive of the opponent's board? Two silencers cancel each other. */
+export function sideSilenced(state: GameState, side: 0 | 1): boolean {
+  return hasSilencer(state, side === 0 ? 1 : 0) && !hasSilencer(state, side);
 }
 
 /** Every card and building that carries effects, in resolution order (active player first, left to right). */
@@ -763,11 +766,13 @@ function carriersOf(state: GameState, ev: GameEvent | null): Ctx[] {
   const base = (side: 0 | 1, slot: number) => ({ side, slot, spell: false, chosen: null, deck: false });
   for (const side of order) {
     const p = state.players[side];
+    const silenced = sideSilenced(state, side);
     for (let slot = 0; slot < BOARD_SIZE; slot++) {
       const unit = p.board[slot];
-      if (unit) out.push({ ...base(side, slot), unit, building: null, def: unit.def });
+      if (unit && silenced) { /* a silenced creature has no text: it carries no effect */ }
+      else if (unit) out.push({ ...base(side, slot), unit, building: null, def: unit.def });
       // A card that just died is already off the board but must still resolve its own "death" effects.
-      else if (ev?.type === "died" && ev.side === side && ev.slot === slot) out.push({ ...base(side, slot), unit: ev.unit, building: null, def: ev.unit.def });
+      else if (!silenced && ev?.type === "died" && ev.side === side && ev.slot === slot) out.push({ ...base(side, slot), unit: ev.unit, building: null, def: ev.unit.def });
       const building = p.buildings[slot];
       if (building) out.push({ ...base(side, slot), unit: null, building, def: building.def });
       else if (ev?.type === "buildingDestroyed" && ev.side === side && ev.slot === slot) out.push({ ...base(side, slot), unit: null, building: ev.building, def: ev.building.def });
@@ -816,13 +821,13 @@ const echoTimes = (echoes: Echo[], c: Ctx, e: Effect): number =>
 
 /** Fires the "death" effects of a card still on the board, as if it had just died (Pita, Fournaise...). */
 function fireDeath(state: GameState, side: 0 | 1, unit: Unit): void {
+  if (sideSilenced(state, side)) return; // a silenced creature has no text
   const slot = state.players[side].board.indexOf(unit);
   const c: Ctx = { side, slot, unit, building: null, spell: false, chosen: null, def: unit.def, deck: false };
   const ev: GameEvent = { type: "died", side, slot, uid: unit.uid, card: unit.def, unit, killerUid: null };
   const echoes = activeEchoes(state);
-  const silenced = deathSilenced(state, side);
   for (const e of [...(unit.def.effects ?? []), ...grantedFor(state, c)]) {
-    if (e.on !== "death" || silenced || !zoneOk(c, e) || !holds(state, c, e.if)) continue;
+    if (e.on !== "death" || !zoneOk(c, e) || !holds(state, c, e.if)) continue;
     for (let k = echoTimes(echoes, c, e); k > 0; k--) for (const action of e.do) if (state.winner === null) apply(state, c, action, ev);
   }
 }
@@ -859,6 +864,10 @@ function runEffects(state: GameState, ev: GameEvent): void {
  */
 export function refreshAuras(state: GameState): void {
   const all = ([0, 1] as const).flatMap((side) => units(state, side));
+  for (const side of [0, 1] as const) {
+    const silenced = sideSilenced(state, side);
+    for (const u of units(state, side)) if (!!u.silenced !== silenced) u.silenced = silenced;
+  }
   const carriers = carriersOf(state, null).filter((c) => c.def.effects?.some((e) => e.on === "passive"));
   const passives = (c: Ctx) => (c.def.effects ?? []).filter((e) => e.on === "passive" && zoneOk(c, e) && holds(state, c, e.if));
 

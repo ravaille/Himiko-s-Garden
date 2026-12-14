@@ -240,8 +240,8 @@ export type Action =
   | { kind: "discard"; count: Amount | "all"; of?: "enemy" | "own"; /** The discarding player then draws as many cards as they discarded. */ redraw?: boolean }
   /** Passive only: the owner's king cannot be healed. */
   | { kind: "noKingHeal" }
-  /** Passive only, on the board: the "death" effects of the opponent's cards do not fire (Sylfur ascendant). */
-  | { kind: "silenceDeath" }
+  /** Passive only, on the board: the opponent's creatures on the board lose all their text (effects and keywords): they are plain creatures (Sylfur ascendant). If both sides have one, they cancel out. */
+  | { kind: "silence" }
   /** Fires the "death" effects of the targets as if they had just died (they stay on the board). */
   | { kind: "triggerDeath"; to: Selector }
   /** The carrying card absorbs the stats of its adjacent friendly cards and destroys them. */
@@ -396,6 +396,8 @@ export interface Unit {
   auraTypes?: string[];
   /** Keywords granted by passive effects. */
   auraKw?: Keywords;
+  /** True while an enemy "silence" passive is on the board: no effects, no keywords (recomputed by refreshAuras). */
+  silenced?: boolean;
   /** Passive effects let the player order this card like a Strategist. */
   auraOrders?: boolean;
   /** Passive effects make this card finish off any reachable card it can kill (see "grantFinisher"). */

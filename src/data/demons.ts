@@ -165,8 +165,8 @@ export const FORGETTING_MERCHANT = demon("dm-forgetting-merchant", "Marchande d'
 export const BELL_OF_REGRET = building("dm-bell-regret", "Cloche des regrets", 2, 12, [{ on: "play", do: [REROLL(2)] }, { on: "turnStart", do: [REROLL(2)] }]);
 export const NIGHTMARE_MERCHANT = demon("dm-nightmare-merchant", "Marchand de cauchemars", 4, 30, 40, "assassin", { effects: [{ on: "turnStart", do: [REROLL(1)] }] });
 
-/** Doc 17 (tier A, Romain): Sylfur's own card; while it stands, the death effects of the enemy cards are silenced. */
-export const SYLFUR_ASCENDANT = demon("dm-sylfur-ascendant", "Sylfur ascendant", 6, 30, 60, "defensive", { effects: [{ on: "passive", do: [{ kind: "silenceDeath" }] }] });
+/** Doc 17 (tier A, Romain): Sylfur's own card; while it stands, the enemy creatures on the board have no text at all (no effects, no keywords). */
+export const SYLFUR_ASCENDANT = demon("dm-sylfur-ascendant", "Sylfur ascendant", 6, 30, 60, "defensive", { effects: [{ on: "passive", do: [{ kind: "silence" }] }] });
 
 export const DEMON_EXTRA_CARDS: CardDef[] = [
   LUCIFER, SATAN, BELZEBUTH, MAMMON, LEVIATHAN, BELIAL, KIKTH,

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import * as D from "../data/demons";
 import { COLLECTION } from "../data/collection";
 import { archetypeOf } from "../data/sets";
-import { actionPhase, beginTurn, isDeploying, endTurn, hurtKing, hurtUnit, newGame, offer, playCard, summonUnit } from "./engine";
+import { kw, actionPhase, beginTurn, isDeploying, endTurn, hurtKing, hurtUnit, newGame, offer, playCard, summonUnit } from "./engine";
 import { tierOf } from "./tiers";
 import type { CardDef, GameState } from "./types";
 
@@ -501,29 +501,46 @@ describe("demon batch: Sylfur ascendant", () => {
     kill(s, 1, m);
     expect(s.players[0].kingHp).toBe(before - 15);
   });
-  it("while it stands, the enemy death effects do not fire; its owner's still do", () => {
+  it("while it stands, enemy creatures are plain: no death effect, no keywords; its owner's cards keep their text", () => {
     const s = game();
     summonUnit(s, 0, D.SYLFUR_ASCENDANT, 3);
+    const fast: CardDef = { ...demonCard("fast", 10, 10), keywords: { haste: true, lifesteal: true, multihit: 3, revive: 2 } };
+    const f = summonUnit(s, 1, fast, 1)!;
     const m = summonUnit(s, 1, martyr(), 3)!;
+    expect(kw(f)).toEqual({});
+    const mine = summonUnit(s, 0, { ...demonCard("mine", 10, 10), keywords: { haste: true } }, 5)!;
+    expect(kw(mine).haste).toBe(true);
     const before = s.players[0].kingHp;
     kill(s, 1, m);
     expect(s.players[0].kingHp).toBe(before);
-    const mine = summonUnit(s, 0, martyr(), 2)!;
+    kill(s, 1, f);
+    expect(s.players[1].board.includes(f)).toBe(false); // no revive either
+    const mart = summonUnit(s, 0, martyr(), 2)!;
     const enemyBefore = s.players[1].kingHp;
-    kill(s, 0, mine);
+    kill(s, 0, mart);
     expect(s.players[1].kingHp).toBe(enemyBefore - 15);
   });
-  it("triggerDeath is silenced too, and the silence ends when it dies", () => {
+  it("enemy auras and turn effects are silenced too, and the text comes back when it dies", () => {
     const s = game();
     const syl = summonUnit(s, 0, D.SYLFUR_ASCENDANT, 3)!;
-    summonUnit(s, 1, martyr(), 3);
-    const before = s.players[0].kingHp;
+    const boss: CardDef = { ...demonCard("boss", 10, 10), effects: [{ on: "passive", do: [{ kind: "aura", to: "self", attack: 40 }] }] };
+    const b = summonUnit(s, 1, boss, 3)!;
+    expect(b.attack).toBe(10);
     s.players[0].hand = [{ id: "furn", name: "f", cost: 0, attack: 0, hp: 0, personality: "none", kind: "spell", spell: { do: [{ kind: "triggerDeath", to: "enemies" }] } }];
+    summonUnit(s, 1, martyr(), 4);
+    const before = s.players[0].kingHp;
     playCard(s, 0, 0);
     expect(s.players[0].kingHp).toBe(before);
     kill(s, 0, syl);
-    const m2 = summonUnit(s, 1, martyr(), 4)!;
-    kill(s, 1, m2);
+    expect(b.attack).toBe(50);
+  });
+  it("two Sylfur ascendant cancel each other out", () => {
+    const s = game();
+    summonUnit(s, 0, D.SYLFUR_ASCENDANT, 3);
+    summonUnit(s, 1, D.SYLFUR_ASCENDANT, 3);
+    const m = summonUnit(s, 1, martyr(), 4)!;
+    const before = s.players[0].kingHp;
+    kill(s, 1, m);
     expect(s.players[0].kingHp).toBe(before - 15);
   });
 });
