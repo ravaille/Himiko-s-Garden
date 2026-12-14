@@ -11,7 +11,7 @@ Aucune pour l'instant (les 4 questions du 2026-12-14 sont tranchées, voir ci-de
 ## Décisions closes (2026-12-14)
 - **Disciples** : ils ont la même porte que leur maître, **et le maître n'est battable qu'après ses disciples** (déjà le cas).
 - **Sylfur ascendant** : personnalité et stats restent ; **les bâtiments ne sont pas touchés** ; **si les deux joueurs en posent une, les silences s'annulent** (codé).
-- **Duellistes de rue** : ce sont des **placeholders** (chacun joue un des 5 decks de départ, sans identité). Décision : **un deck dessiné à la main par duelliste**, avec un gameplay spécifique, pour qu'on puisse prendre sa revanche. Vérifié dans le code : la liste des cartes est fixe par duelliste (), seul l'ordre de pioche change.
+- **Duellistes de rue** : ce sont des **placeholders** (chacun joue un des 5 decks de départ, sans identité). Décision : **un deck dessiné à la main par duelliste**, avec un gameplay spécifique, pour qu'on puisse prendre sa revanche. Vérifié dans le code : la liste des cartes est fixe par duelliste (fonction seededDeck), seul l'ordre de pioche change.
 - **Tuiles / personnages « au natif »** : on attend d'avoir mieux dessiné les villes.
 - **Spectral** : ciblable par les Spectraux et par les sorts, pas par les effets de cartes (codé).
 - **Grade** : **fixe, écrit sur la carte**, jamais changé (code vérifié ; docs 02 et 05 corrigés). Le deck limite seulement 1 Général / 2 Colonels / 4 Lieutenants.
