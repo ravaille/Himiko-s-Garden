@@ -1,5 +1,5 @@
 /**
- * Overworld rules (docs/design/12-world-and-campaign.md): a character walks on tile maps, Pokémon style.
+ * Overworld rules (docs/design/storytelling/12-world-and-campaign.md): a character walks on tile maps, Pokémon style.
  * Pure logic, no DOM: the UI (ui/overworld.ts) draws the map and feeds key presses to these functions.
  */
 

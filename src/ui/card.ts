@@ -4,7 +4,7 @@ import { archetypeBackground } from "./archetypecolors";
 import { KEYWORD_HELP, PERSONALITY, effectLines, keywordLabels } from "./labels";
 
 /**
- * Card layout (docs/design/41-apparence-des-cartes.md): a coloured frame (the colour of the archetype, split when there are several)
+ * Card layout (docs/design/art/41-apparence-des-cartes.md): a coloured frame (the colour of the archetype, split when there are several)
  * with visible blocks, like most card games: cost + name, illustration, type line (kind or rank icon + personality), rules text, stats.
  */
 
@@ -95,7 +95,7 @@ function tierBadge(def: CardDef): string {
 }
 
 /**
- * Generic card layout (see docs/design/06-card-layout.md, 41-apparence-des-cartes.md).
+ * Generic card layout (see docs/design/art/06-card-layout.md, 41-apparence-des-cartes.md).
  * `hp` overrides the printed HP (damaged unit on the board).
  */
 export function cardHtml(def: CardDef, hp: number = def.hp, attack: number = def.attack, maxHp: number = def.hp): string {

@@ -2,7 +2,7 @@ import type { CardDef, Personality, Rank } from "../core/types";
 
 /**
  * TEST POOL ONLY: placeholder cards used to validate rules and balance by simulation.
- * Budget: ~20 stat points per energy (docs/design/01-rules.md); `share` = fraction going to attack.
+ * Budget: ~20 stat points per energy (docs/design/gameplay/01-rules.md); `share` = fraction going to attack.
  */
 function unit(
   id: string,

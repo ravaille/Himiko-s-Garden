@@ -1,7 +1,7 @@
 import type { CardDef, Effect, Keywords, Personality } from "../core/types";
 
 /**
- * Herbivores (docs/design/39-herbivores-plan.md): flocks of cheap grazers, pastures that heal and grow them, farm economy
+ * Herbivores (docs/design/gameplay/39-herbivores-plan.md): flocks of cheap grazers, pastures that heal and grow them, farm economy
  * (draw, milk) and mastodons that grow every turn and strike more often with each small card (cost 2 or less) beside them.
  */
 

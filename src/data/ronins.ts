@@ -1,7 +1,7 @@
 import type { CardDef, Effect, Keywords, Personality } from "../core/types";
 
 /**
- * Ronin archetype (docs/design/19-archetype-ronins.md): duelists who want to stand alone.
+ * Ronin archetype (docs/design/gameplay/19-archetype-ronins.md): duelists who want to stand alone.
  * Names, traits and the generals' effects come from Romain; stats, the other effects and the spells are Claude's
  * proposals, to be tuned by simulation.
  */

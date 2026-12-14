@@ -3,7 +3,7 @@ import { border, grid, house, npc, put, rect, rows, street } from "./mapkit";
 
 /**
  * Act 1: the five cities of the department champions and the roads between them
- * (docs/design/29-acte-1-experience-de-jeu.md, 30-acte-1-plan-de-la-carte.md). Layouts, names and dialogues are PROVISIONAL
+ * (docs/design/storytelling/29-acte-1-experience-de-jeu.md, 30-acte-1-plan-de-la-carte.md). Layouts, names and dialogues are PROVISIONAL
  * (drawn with the tiles that exist today): the real art and writing come later. Each city has its own feeling
  * (office district, spa, casino, seaside, countryside), tied to the archetype of its champion.
  *

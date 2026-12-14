@@ -44,7 +44,7 @@
 | 23 | Symbole H# en texte brut dans les dialogues |
 | 24 | Animation des attaques du Cyclope hors de son tour |
 | 25 | Mini-quêtes des PNJ, pêche, échanges |
-| 26 | Page itch.io : captures et images (docs/ITCH-PAGE.md) |
+| 26 | Page itch.io : captures et images (docs/technique/ITCH-PAGE.md) |
 | 27 | Commandes tactiles |
 
 ## 5. Plus tard (décidé)

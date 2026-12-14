@@ -1,6 +1,6 @@
 import type { CardDef, Rank, Tier } from "./types";
 
-/** Tiers from the most common to the rarest (docs/design/15-tiers-sets-acquisition.md). */
+/** Tiers from the most common to the rarest (docs/design/economie/15-tiers-sets-acquisition.md). */
 export const TIER_ORDER: Tier[] = ["D", "C", "B", "A", "S"];
 
 /** Rarity names, in French, for the interface. */

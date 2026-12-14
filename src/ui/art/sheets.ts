@@ -4,7 +4,7 @@ import { Surface } from "./surface";
 import { PAINTERS, TILE, renderTile, setTileOverride } from "./tiles";
 
 /**
- * PNG sheets that replace the code-drawn art (docs/design/23-art-et-monde.md). `npm run art:export` writes the current
+ * PNG sheets that replace the code-drawn art (docs/design/art/23-art-et-monde.md). `npm run art:export` writes the current
  * art in exactly this layout (folder art-export/template/), so an artist can start from it. Dropped into
  * public/art/world/, the files take over without touching the code.
  *

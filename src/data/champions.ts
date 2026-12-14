@@ -6,7 +6,7 @@ import * as S from "./samurai";
 import { RAT_SWARM } from "./smalls";
 
 /**
- * Decks and cards of the league champions (docs/design/26-storyboard-ligue-et-organisations.md, 28-decks-des-champions.md).
+ * Decks and cards of the league champions (docs/design/storytelling/26-ligue-et-chronologie.md, 28-decks-des-champions.md).
  * A champion's deck is the base deck of its archetype plus a few cards of its own. Names are validated by Romain.
  */
 

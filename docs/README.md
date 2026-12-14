@@ -1,60 +1,81 @@
 # Documentation — index
 
-| Document | Rôle | État |
-|---|---|---|
-| [design/00-vision.md](design/00-vision.md) | Pitch, public, piliers, ton | 🟡 à remplir avec Romain |
-| [design/01-rules.md](design/01-rules.md) | Règles du jeu complètes | 🟡 à remplir |
-| [design/02-cards.md](design/02-cards.md) | Types de cartes, catalogue | 🟡 à remplir |
-| [design/03-world-and-art.md](design/03-world-and-art.md) | Univers, direction artistique, audio | 🟡 à remplir |
-| [design/04-ui-ux.md](design/04-ui-ux.md) | Écrans, interactions, mobile | 🟡 à remplir |
-| [design/05-hierarchy.md](design/05-hierarchy.md) | Roi, Général, Colonels, Lieutenants | 🟡 principes validés |
-| [design/06-card-layout.md](design/06-card-layout.md) | Anatomie d'une carte générique | 🟢 v0 |
-| [design/07-keywords-and-effects.md](design/07-keywords-and-effects.md) | Mots-clés et effets de cartes | 🟡 liste de départ |
-| [design/08-effects-format.md](design/08-effects-format.md) | Format des effets (brouillon) | 🟡 brouillon |
-| [design/09-archetypes.md](design/09-archetypes.md) | Archétypes et types | 🟡 brouillon |
-| [design/10-deckbuilding.md](design/10-deckbuilding.md) | Deck-building | 🟢 spec v0 |
-| [design/11-first-set.md](design/11-first-set.md) | Premier set de test | 🟡 brouillon |
-| [design/12-world-and-campaign.md](design/12-world-and-campaign.md) | Monde et campagne (modèle Pokémon) | 🟡 cadrage |
-| [design/13-intro-story.md](design/13-intro-story.md) | Introduction : scénario de Romain (Olga/Aglom) | 🟡 écrit, pas implémenté |
-| [design/14-art-standard.md](design/14-art-standard.md) | Standard graphique (réf. Katana ZERO) | 🟡 décidé |
-| [design/15-tiers-sets-acquisition.md](design/15-tiers-sets-acquisition.md) | Tiers, sets, obtention des cartes, plan de production | 🟡 cadre validé |
-| [design/16-archetype-squelettes.md](design/16-archetype-squelettes.md) | Archétype Squelettes (Xol Tol Ok), premier deck de départ | 🟡 brouillon |
-| [design/17-archetype-demons.md](design/17-archetype-demons.md) | Archétype Démons / sacrifices (Sylfur), deck de départ n°2 | 🟡 brouillon |
-| [design/18-archetype-samourais.md](design/18-archetype-samourais.md) | Archétype Samouraïs (Olga, Nobunaga, Tomoe), propositions | 🟡 brouillon |
-| [design/19-archetype-ronins.md](design/19-archetype-ronins.md) | Archétype Ronins (duels, isolement), propositions | 🟡 brouillon |
-| [design/20-archetype-betes.md](design/20-archetype-betes.md) | Archétype Bêtes (meute, reproduction), propositions | 🟡 brouillon |
-| [design/21-decks-de-depart.md](design/21-decks-de-depart.md) | Decks de départ des cinq Généraux (général + 39 communes) | 🟡 brouillon |
-| [design/22-visualiseur-de-cartes.md](design/22-visualiseur-de-cartes.md) | Visualiseur de cartes du deck-building : recherche, filtres, tris, rareté | ✅ v1 |
-| [design/23-art-et-monde.md](design/23-art-et-monde.md) | Art du monde : ville moderne en pixel art, personnages, créateur, remplacement par PNG | ✅ premier jet |
-| [design/24-tutoriel-premier-duel.md](design/24-tutoriel-premier-duel.md) | Tutoriel guidé du premier duel | ✅ premier jet |
-| [design/25-lisibilite-des-combats.md](design/25-lisibilite-des-combats.md) | Combats lisibles : rejeu synchronisé, flèches « qui frappe qui » | ✅ premier jet |
-| [design/26-storyboard-ligue-et-organisations.md](design/26-storyboard-ligue-et-organisations.md) | Storyboard : 3 organisations, ligue département → monde, chronologie | 📝 décidé, pas codé |
-| [design/27-todo-personnages-et-decks.md](design/27-todo-personnages-et-decks.md) | TODO des personnages, decks et cartes à valider un par un | ✅ validé (94 cartes) |
-| [design/28-decks-des-champions.md](design/28-decks-des-champions.md) | Decks des champions validés (Lucius Confu : Kōshi) | ✅ premier champion codé |
-| [design/29-acte-1-experience-de-jeu.md](design/29-acte-1-experience-de-jeu.md) | Acte 1 : maps, quêtes secondaires, transports, pêche (préceptes de Romain) | 📝 idées en vrac, à trier |
-| [design/30-acte-1-plan-de-la-carte.md](design/30-acte-1-plan-de-la-carte.md) | Acte 1 : schéma de la carte, écrans, trams, déroulement | 🟡 proposition de Claude |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Structure du code, choix techniques | 🟢 initial |
-| [DEPLOYMENT.md](DEPLOYMENT.md) | Publier sur GitHub Pages et itch.io | 🟢 initial |
-| [ITCH-PAGE.md](ITCH-PAGE.md) | Texte et réglages de la page itch.io | 🟢 |
-| [ROADMAP.md](ROADMAP.md) | Jalons et suivi | 🟡 à remplir après les specs |
-| [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) | Décisions prises et questions ouvertes | 🟢 vivant |
-| [BALANCE.md](BALANCE.md) | Résultats de simulation d'équilibrage | 🟢 vivant |
-| [INVENTAIRE-CARTES.md](INVENTAIRE-CARTES.md) | Inventaire des cartes par archétype (tiers, grades, hors decks), généré par `scripts/inventory.ts` | 🟢 vivant |
-| [LISTE-DES-CARTES.md](LISTE-DES-CARTES.md) | Toutes les cartes par archétype, pour éviter les doublons de noms (généré par `scripts/card-list.ts`) | 🟢 vivant |
-| [design/31-sets-et-objectifs-de-cartes.md](design/31-sets-et-objectifs-de-cartes.md) | Six sets, archétypes et objectifs de cartes | 🟢 vivant |
-| [design/32-samourais-lot-1.md](design/32-samourais-lot-1.md) | Samouraïs : lot 1 de 9 cartes C proposées | ✅ lot 1 implémenté |
-| [design/33-ronins-plan-et-lot-1.md](design/33-ronins-plan-et-lot-1.md) | Ronins : plan de complétion et lot 1 (C) | ✅ lot 1 implémenté |
-| [design/34-ninjas-plan-et-lot-1.md](design/34-ninjas-plan-et-lot-1.md) | Ninjas : plan de complétion et lot 1 (D et C) | ✅ lot 1 implémenté |
-| [design/35-squelettes-plan.md](design/35-squelettes-plan.md) | Squelettes : état des lieux et plan de complétion | ✅ validé (77 cartes) |
-| [design/36-demons-plan.md](design/36-demons-plan.md) | Démons : état des lieux, 7 péchés, défausse (Kikth), plan | ✅ validé (94 cartes) |
-| [design/37-betes-plan.md](design/37-betes-plan.md) | Bêtes : répartition des sans-lignée, prédateurs (55 cartes, terminés) | ✅ prédateurs codés |
-| [design/38-petits-plan.md](design/38-petits-plan.md) | Petits : essaims d'insectes et de rats, cachettes, métamorphoses, évolution (lots D et C) | ✅ codé (55 cartes) |
-| [design/39-herbivores-plan.md](design/39-herbivores-plan.md) | Herbivores : troupeau, pâture, ferme, mastodontes (lots D à A) | ✅ codé (54 cartes (D, C, B, A, 4 S)) |
-| [design/40-boosters-et-boutique.md](design/40-boosters-et-boutique.md) | Boosters, machine, boutique, collection (écrans et règles) | 🔨 codé, à regarder dans un navigateur |
-| [design/43-visualiseur-d-art.md](design/43-visualiseur-d-art.md) | Visualiseur d'art (#art) : personnages classique vs proposition « mignonne », éditeur de look, villes vues du dessus avec grille | 🔨 v1, proposition à juger |
-| [design/42-dialogues-vivants.md](design/42-dialogues-vivants.md) | Bulles de dialogue et texte animé (tons, sons, balisage), façon Katana Zero | 🔨 codé, sons à écouter |
-| [TODO-DEMO-ACTE1.md](TODO-DEMO-ACTE1.md) | Tout ce qui n'est pas prêt pour la démo de l'acte 1 (audit du 2026-12-12) | 🔨 liste de travail |
-| [GLOSSARY.md](GLOSSARY.md) | Vocabulaire du jeu (termes FR/EN) | 🟡 à remplir |
-| [decisions/](decisions/) | Décisions structurantes (ADR) | 🟢 |
+> Réorganisée le 2026-12-14 par catégorie. **Règle : le code fait foi sur l'état des lieux ; Romain fait foi sur le design.**
+> Chaque doc de design a une ligne « Catégorie » en tête. Les numéros de fichier sont conservés (ils sont cités partout : « design/30 »).
+> Légende des statuts : ✅ validé / codé · 🟡 proposition à valider · 🗄️ historique (gardé pour mémoire) · 📌 référence générée.
 
-Légende : 🟢 à jour · 🟡 squelette à compléter.
+## À la racine
+| Document | Rôle |
+|---|---|
+| [design/00-vision.md](design/00-vision.md) | Pitch, piliers, ton, « le TCG avant le lore » |
+| [GLOSSARY.md](GLOSSARY.md) | Vocabulaire (un terme = un sens) |
+| [ROADMAP.md](ROADMAP.md), [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md), [TODO-DEMO-ACTE1.md](TODO-DEMO-ACTE1.md) | ⏳ **En cours de remplacement par `STATUS.md`** (audit : [AUDIT-2026-12-14.md](AUDIT-2026-12-14.md)) ; ne plus les mettre à jour, ils seront archivés |
+| [decisions/](decisions/) | Décisions techniques structurantes (ADR) |
+
+## Lore — `design/lore/`
+| Document | Contenu | État |
+|---|---|---|
+| [03-monde-et-lore.md](design/lore/03-monde-et-lore.md) | Deux mondes (réel / Himiko), principe « pas de camps », lore par carte | ✅ |
+| [26-organisations.md](design/lore/26-organisations.md) | Les 3 organisations, Himiko, Ter Ming Yinator | ✅ décidé, pas codé |
+
+## Gameplay — `design/gameplay/`
+| Document | Contenu | État |
+|---|---|---|
+| [01-rules.md](design/gameplay/01-rules.md) | Règles du duel | ✅ valeurs mises à jour d'après le code |
+| [02-cards.md](design/gameplay/02-cards.md) | Types de cartes, races, raretés | ✅ (catalogue : voir `generated/`) |
+| [05-hierarchy.md](design/gameplay/05-hierarchy.md) | Roi, Général, Colonels, Lieutenants | ✅ |
+| [07-keywords-and-effects.md](design/gameplay/07-keywords-and-effects.md) | Mots-clés, effets, journal du moteur | ✅ codé |
+| [08-effects-format.md](design/gameplay/08-effects-format.md) | Format des effets | ✅ codé |
+| [09-archetypes.md](design/gameplay/09-archetypes.md) | Archétypes et types | 🟡 liste ouverte |
+| [10-deckbuilding.md](design/gameplay/10-deckbuilding.md) | Règles de construction (40–50, copies, gradés) | ✅ |
+| [11-first-set.md](design/gameplay/11-first-set.md) | Premier set de test | 🗄️ |
+| [16](design/gameplay/16-archetype-squelettes.md) · [17](design/gameplay/17-archetype-demons.md) · [18](design/gameplay/18-archetype-samourais.md) · [19](design/gameplay/19-archetype-ronins.md) · [20](design/gameplay/20-archetype-betes.md) | Identité des cinq archétypes de départ | ✅ codé |
+| [21-decks-de-depart.md](design/gameplay/21-decks-de-depart.md) | Decks de départ des cinq Généraux (source unique : `src/data/starters.ts`) | ✅ |
+| [25-lisibilite-des-combats.md](design/gameplay/25-lisibilite-des-combats.md) | Rejeu synchronisé, flèches « qui frappe qui » | ✅ |
+| [32](design/gameplay/32-samourais-lot-1.md) · [33](design/gameplay/33-ronins-plan-et-lot-1.md) · [34](design/gameplay/34-ninjas-plan-et-lot-1.md) · [35](design/gameplay/35-squelettes-plan.md) · [36](design/gameplay/36-demons-plan.md) · [37](design/gameplay/37-betes-plan.md) · [38](design/gameplay/38-petits-plan.md) · [39](design/gameplay/39-herbivores-plan.md) | Plans et lots de cartes par archétype | ✅ codés |
+| [BALANCE.md](design/gameplay/BALANCE.md) | Simulations d'équilibrage (n°1 à 4 à refaire à 250 PV) | 🟡 vivant |
+
+## Économie et progression — `design/economie/`
+| Document | Contenu | État |
+|---|---|---|
+| [15-tiers-sets-acquisition.md](design/economie/15-tiers-sets-acquisition.md) | Tiers D→S, prix, sets (§ 3 remplacé par 40) | ✅ |
+| [31-sets-et-objectifs-de-cartes.md](design/economie/31-sets-et-objectifs-de-cartes.md) | Six sets, objectifs de cartes | ✅ |
+| [40-boosters-et-boutique.md](design/economie/40-boosters-et-boutique.md) | Packs, boutique, revente, booster gratuit | 🟡 codé, prix à équilibrer |
+
+## Storytelling et campagne — `design/storytelling/`
+| Document | Contenu | État |
+|---|---|---|
+| [12-world-and-campaign.md](design/storytelling/12-world-and-campaign.md) | Cadrage monde et campagne (modèle Pokémon) | ✅ |
+| [13-intro-story.md](design/storytelling/13-intro-story.md) | Scénario de l'introduction (Olga, Aglom, la maman) | ✅ implémenté |
+| [24-tutoriel-premier-duel.md](design/storytelling/24-tutoriel-premier-duel.md) | Tutoriel du premier duel | ✅ textes à réécrire |
+| [26-ligue-et-chronologie.md](design/storytelling/26-ligue-et-chronologie.md) | Ligue département → monde, chronologie, champions | ✅ acte 1 codé |
+| [27](design/storytelling/27-todo-personnages-et-decks.md) · [28](design/storytelling/28-decks-des-champions.md) | Personnages à valider · decks des champions validés | ✅ |
+| [29](design/storytelling/29-acte-1-experience-de-jeu.md) · [30](design/storytelling/30-acte-1-plan-de-la-carte.md) | Acte 1 : préceptes, plan de la carte | 🟡 choix provisoires dans 30 |
+| [42-dialogues-vivants.md](design/storytelling/42-dialogues-vivants.md) | Bulles et texte animé | ✅ sons à écouter |
+
+## Art, UI et audio — `design/art/`
+| Document | Contenu | État |
+|---|---|---|
+| [04-ui-ux.md](design/art/04-ui-ux.md) | Écran de duel, pistes UI | ✅ |
+| [06-card-layout.md](design/art/06-card-layout.md) | Anatomie d'une carte (v0) | 🗄️ remplacé par 41 |
+| [14-art-standard.md](design/art/14-art-standard.md) | Standard graphique : chibi (ton) + Katana ZERO (définition, dialogues) ; direction artistique ; audio ; licences | ✅ |
+| [22-visualiseur-de-cartes.md](design/art/22-visualiseur-de-cartes.md) | Visualiseur de cartes du deck-building | ✅ |
+| [23-art-et-monde.md](design/art/23-art-et-monde.md) | Art du monde (overworld) | ✅ ancien style 16×24 |
+| [41-apparence-des-cartes.md](design/art/41-apparence-des-cartes.md) | Apparence des cartes, couleurs d'archétypes | 🟡 à voir en jeu |
+| [43-visualiseur-d-art.md](design/art/43-visualiseur-d-art.md) | Visualiseur `#art`, style chibi, éditeur de look, cinématiques | ✅ chibi adopté |
+
+## Technique et production — `technique/` et `generated/`
+| Document | Contenu |
+|---|---|
+| [technique/ARCHITECTURE.md](technique/ARCHITECTURE.md) | Structure du code, choix techniques |
+| [technique/DEPLOYMENT.md](technique/DEPLOYMENT.md) | GitHub Pages et itch.io |
+| [technique/ITCH-PAGE.md](technique/ITCH-PAGE.md) | Texte de la page itch.io |
+| [technique/PLAYTHROUGH-ACTE1.md](technique/PLAYTHROUGH-ACTE1.md) | Parcours de l'acte 1 en test navigateur automatisé |
+| 📌 [generated/INVENTAIRE-CARTES.md](generated/INVENTAIRE-CARTES.md) | Cartes par archétype et tier (`npx tsx scripts/inventory.ts > docs/generated/INVENTAIRE-CARTES.md`) |
+| 📌 [generated/LISTE-DES-CARTES.md](generated/LISTE-DES-CARTES.md) | Toutes les cartes (`npx tsx scripts/card-list.ts > docs/generated/LISTE-DES-CARTES.md`) |
+
+## Où est mélangé ce qui devrait être séparé (à couper plus tard)
+- [13](design/storytelling/13-intro-story.md) : scénario + mise en scène des cinématiques (art).
+- [29](design/storytelling/29-acte-1-experience-de-jeu.md) / [30](design/storytelling/30-acte-1-plan-de-la-carte.md) : récit + prix (économie).
+- [07](design/gameplay/07-keywords-and-effects.md) : référence des mots-clés + journal de construction.
+- [40](design/economie/40-boosters-et-boutique.md) : règles (économie) + écrans (art/UI).

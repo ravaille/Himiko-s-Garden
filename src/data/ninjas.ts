@@ -2,7 +2,7 @@ import type { CardDef, Effect, Keywords, Personality } from "../core/types";
 import { KUNAI, SHURIKEN } from "./champions";
 
 /**
- * Ninja cards added after the first three ninja champions (docs/design/34-ninjas-plan-et-lot-1.md): they are in the
+ * Ninja cards added after the first three ninja champions (docs/design/gameplay/34-ninjas-plan-et-lot-1.md): they are in the
  * collection but in no deck yet. The first ninjas (Henri, Theo, Alex) live in champions.ts.
  */
 

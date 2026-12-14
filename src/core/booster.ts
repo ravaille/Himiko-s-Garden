@@ -3,7 +3,7 @@ import { TIER_ORDER, tierOf } from "./tiers";
 import { nextRandom } from "./rng";
 
 /**
- * Boosters and shops (docs/design/40-boosters-et-boutique.md). Pure logic: the pool of cards is handed in, nothing here
+ * Boosters and shops (docs/design/economie/40-boosters-et-boutique.md). Pure logic: the pool of cards is handed in, nothing here
  * knows the sets (data/boosters.ts does) and everything is seeded, so a shop stock or a pack can be replayed.
  */
 

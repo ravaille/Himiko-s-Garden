@@ -1,5 +1,5 @@
 /**
- * Scripted scenes (docs/design/13-intro-story.md). A scene is DATA (a list of steps); this file is the pure interpreter.
+ * Scripted scenes (docs/design/storytelling/13-intro-story.md). A scene is DATA (a list of steps); this file is the pure interpreter.
  * No DOM here: the UI shows what `advance` returns and calls `answer` for choices and prompts.
  */
 

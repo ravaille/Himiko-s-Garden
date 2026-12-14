@@ -15,7 +15,7 @@ import { SAMURAI_CARDS } from "./samurai";
 import { TEST_POOL } from "./cards";
 
 /**
- * Playable collection for deck-building tests (debug mode: everything is unlocked, docs/design/10-deckbuilding.md).
+ * Playable collection for deck-building tests (debug mode: everything is unlocked, docs/design/gameplay/10-deckbuilding.md).
  * Built on the placeholder TEST_POOL (stats only) plus race/type tags, officers and Oni cards.
  * Generals use passive effects; the `fx-` cards use triggered effects, conditions and scaling.
  */

@@ -2,7 +2,7 @@ import type { CardDef, Effect, Keywords, Personality } from "../core/types";
 import { BONE_TOWER, SK_GUARDIAN, SK_MAGE, SK_WARRIOR } from "./archetypes";
 
 /**
- * Skeleton cards added after Xol Tol Ok's starter (docs/design/35-squelettes-plan.md): in the collection, in no deck yet.
+ * Skeleton cards added after Xol Tol Ok's starter (docs/design/gameplay/35-squelettes-plan.md): in the collection, in no deck yet.
  * Stats follow the skeleton scale: weak for their cost, strong through numbers and effects.
  */
 

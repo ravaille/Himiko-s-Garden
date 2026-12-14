@@ -3,7 +3,7 @@ import type { Dir } from "../core/world";
 import { DISCIPLES, type CityId, type Disciple } from "./league";
 
 /**
- * Scripted scenes of the introduction (docs/design/13-intro-story.md). Dialogues are Romain's, except the ones marked DRAFT,
+ * Scripted scenes of the introduction (docs/design/storytelling/13-intro-story.md). Dialogues are Romain's, except the ones marked DRAFT,
  * which Claude wrote to connect the scenes and which are to be rewritten by Romain.
  */
 

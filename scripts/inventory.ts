@@ -1,4 +1,4 @@
-// Card inventory by archetype (Romain's overview table). Usage: npx tsx scripts/inventory.ts > docs/INVENTAIRE-CARTES.md
+// Card inventory by archetype (Romain's overview table). Usage: npx tsx scripts/inventory.ts > docs/generated/INVENTAIRE-CARTES.md
 import type { CardDef, Tier } from "../src/core/types";
 import { effectLines } from "../src/ui/labels";
 import { tierOf, TIER_ORDER } from "../src/core/tiers";

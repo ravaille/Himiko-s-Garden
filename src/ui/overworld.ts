@@ -16,7 +16,7 @@ const euro = (t: string): string => t.split("H€").join(H_EURO);
 import { saveStory, story } from "./storystore";
 
 /**
- * Overworld screen: a character walking on tile maps, Pokémon style (docs/design/12-world-and-campaign.md).
+ * Overworld screen: a character walking on tile maps, Pokémon style (docs/design/storytelling/12-world-and-campaign.md).
  * Graphics: code-drawn pixel art at 32 px per tile (ui/art/), drawn at native size and enlarged without smoothing. Rules live in core/world.ts; this file draws and handles input.
  */
 

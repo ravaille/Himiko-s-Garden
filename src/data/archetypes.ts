@@ -1,8 +1,8 @@
 import type { CardDef, Effect, Personality } from "../core/types";
 
 /**
- * Archetype cards designed by Romain (docs/design/16-archetype-squelettes.md, 17-archetype-demons.md).
- * Stats marked "~" in the design docs are provisional: they are meant to be tuned by simulation (docs/BALANCE.md).
+ * Archetype cards designed by Romain (docs/design/gameplay/16-archetype-squelettes.md, 17-archetype-demons.md).
+ * Stats marked "~" in the design docs are provisional: they are meant to be tuned by simulation (docs/design/gameplay/BALANCE.md).
  * Tokens are real cards too (summoned copies), so everything here is a normal card unless `token: true`.
  */
 

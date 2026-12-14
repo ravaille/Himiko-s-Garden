@@ -21,10 +21,10 @@ export type Rank = "general" | "colonel" | "lieutenant";
 /** Rarity tier (docs/design/15): D common, C uncommon, B rare, A legendary, S mythic. */
 export type Tier = "D" | "C" | "B" | "A" | "S";
 
-/** Races (docs/design/02-cards.md). Types are free-form strings (open list, docs/design/09-archetypes.md). */
+/** Races (docs/design/gameplay/02-cards.md). Types are free-form strings (open list, docs/design/gameplay/09-archetypes.md). */
 export type Race = "human" | "henge" | "yurei" | "tsukumogami" | "oni" | "beast" | "demon" | "robot";
 
-/** Recurring behaviours (docs/design/07-keywords-and-effects.md). Values are parameters where noted. */
+/** Recurring behaviours (docs/design/gameplay/07-keywords-and-effects.md). Values are parameters where noted. */
 export interface Keywords {
   /** Acts the turn it is placed (ignores the deployment delay). */
   haste?: boolean;
@@ -46,7 +46,7 @@ export interface Keywords {
   revive?: number;
 }
 
-/** When an effect fires (docs/design/07-keywords-and-effects.md, "Déclencheurs"). */
+/** When an effect fires (docs/design/gameplay/07-keywords-and-effects.md, "Déclencheurs"). */
 export type Trigger =
   | "play" // when placed
   | "turnStart" // start of its owner's turn
@@ -102,7 +102,7 @@ export type Selector =
   | "ownGeneral" // the friendly General on the board, if any
   | "chosen2"; // the second target picked by the player (duel spells: the enemy card)
 
-/** Things that can be counted (docs/design/08-effects-format.md: conditions and scaling). */
+/** Things that can be counted (docs/design/gameplay/08-effects-format.md: conditions and scaling). */
 export type Counter =
   | "allyUnits"
   | "enemyUnits"
@@ -332,7 +332,7 @@ export interface CardDef {
   personality: Personality;
   /** Rarity tier, intrinsic to the card; absent = the lowest tier its rank allows (see core/tiers.ts). */
   tier?: Tier;
-  /** Optional rank. Any card may have any rank for now (see docs/design/05-hierarchy.md). */
+  /** Optional rank. Any card may have any rank for now (see docs/design/gameplay/05-hierarchy.md). */
   rank?: Rank;
   race?: Race;
   /** Archetype types, shared across races (e.g. "samurai", "mage"). */
@@ -351,7 +351,7 @@ export interface CardDef {
   token?: boolean;
   /** Triggered effects (see core/effects.ts). */
   effects?: Effect[];
-  /** Deck-building constraint (see docs/design/10-deckbuilding.md). */
+  /** Deck-building constraint (see docs/design/gameplay/10-deckbuilding.md). */
   deckRule?: DeckRule;
   /** Unranked cards matching this filter that would be summoned with no free slot merge into this card instead (adding their stats). */
   absorbs?: CardFilter;

@@ -1,7 +1,7 @@
 import type { CardDef, Effect, Personality } from "../core/types";
 
 /**
- * Predators (docs/design/37-betes-plan.md): hunters that eat their weaker allies, ambush, scavenge and lead the pack.
+ * Predators (docs/design/gameplay/37-betes-plan.md): hunters that eat their weaker allies, ambush, scavenge and lead the pack.
  * The "eat" action is only one of the line's tools: speed, dodging, traps, card draw and healing give it variety.
  */
 

@@ -1,7 +1,7 @@
 import type { CardDef, Effect, Keywords, Personality } from "../core/types";
 
 /**
- * Small animals (docs/design/38-petits-plan.md): many cheap cards (0-2 energy), swarms of insects and rats,
+ * Small animals (docs/design/gameplay/38-petits-plan.md): many cheap cards (0-2 energy), swarms of insects and rats,
  * shelters (trees and bushes that take the blows for the small creature on their slot), metamorphoses and evolution.
  * Disney / Kung Fu Panda winks, without copying names.
  */

@@ -294,7 +294,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .phone-item.quest, .phone-item.rest, .phone-item.recognised { border-left: 3px solid #e8913a; }
 .phone .badge { background: #d8453d; color: #fff; border-radius: 10px; padding: 0 7px; font-size: 0.8rem; }
 
-/* ---------- Pack machine, reveal and shop (docs/design/40-boosters-et-boutique.md) ---------- */
+/* ---------- Pack machine, reveal and shop (docs/design/economie/40-boosters-et-boutique.md) ---------- */
 #packs { position: fixed; inset: 0; z-index: 40; background: radial-gradient(ellipse at 50% 30%, rgba(88,64,160,.38), rgba(10,8,16,.96) 62%), rgba(10,8,16,.96); overflow: auto; color: var(--text, #eee); }
 .packs-box { max-width: 1000px; margin: 0 auto; padding: 18px 14px 40px; text-align: center; }
 .packs-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -349,7 +349,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .inspect-info dd { margin: 0; }
 .tier.inline { position: static; display: inline-grid; width: 1.7em; height: 1.7em; font-size: .9rem; vertical-align: middle; }
 
-/* ---------- Card frame: coloured by archetype, with visible blocks (docs/design/41-apparence-des-cartes.md) ---------- */
+/* ---------- Card frame: coloured by archetype, with visible blocks (docs/design/art/41-apparence-des-cartes.md) ---------- */
 /* Fixed rows: the illustration, the text and the stats always sit at the same place, whatever the card says. */
 .card { border: 2px solid rgba(0,0,0,.65); gap: 1.8cqw; padding: 3cqw; font-size: 9cqw; text-align: center; color: #fff;
   grid-template-rows: 14cqw 46cqw 11cqw minmax(0, 1fr) 14cqw; }

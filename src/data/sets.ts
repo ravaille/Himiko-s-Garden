@@ -1,7 +1,7 @@
 import type { CardDef, Personality } from "../core/types";
 
 /**
- * Sets and archetypes (docs/design/15-tiers-sets-acquisition.md, docs/design/31-sets-et-objectifs-de-cartes.md).
+ * Sets and archetypes (docs/design/economie/15-tiers-sets-acquisition.md, docs/design/economie/31-sets-et-objectifs-de-cartes.md).
  * A booster is about one set. Six sets are planned (about 200 cards each); the player starts with the first three,
  * the next two open when they become department champion, the last one when they become region champion.
  */

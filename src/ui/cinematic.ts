@@ -1,5 +1,5 @@
 /**
- * Intro cinematic (docs/design/13-intro-story.md, art standard in docs/design/14-art-standard.md).
+ * Intro cinematic (docs/design/storytelling/13-intro-story.md, art standard in docs/design/art/14-art-standard.md).
  * Himiko vs the Demon -> world-championship arena -> the arena on a TV -> the camera pulls back into the living room, Mum speaks.
  * Native resolution 384x216, upscaled without smoothing. Pixel art is DRAWN BY CODE for now; a PNG dropped in public/art/<scene>.png
  * (384x216) replaces the drawn version of that scene. Pacing is manual: Enter / Space / click = next, Esc = skip everything.

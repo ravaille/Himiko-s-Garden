@@ -21,7 +21,7 @@ import type {
 } from "./types";
 
 /**
- * Card effects (docs/design/08-effects-format.md): trigger -> (conditions) -> action(s), resolved synchronously
+ * Card effects (docs/design/gameplay/08-effects-format.md): trigger -> (conditions) -> action(s), resolved synchronously
  * on the event bus. Resolution order when several cards react to the same event: the active player's cards left
  * to right (a card, then the building on its slot), then the opponent's. Effects of cards and buildings cannot
  * target ghostly enemy cards; spells can.

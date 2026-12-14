@@ -14,7 +14,7 @@ import { isSeen, markSeen } from "./seenstore";
 import { isOpen, type SetName } from "../data/boosters";
 
 /**
- * Deck-building screen (docs/design/10-deckbuilding.md). One deck for now (3-5 later).
+ * Deck-building screen (docs/design/gameplay/10-deckbuilding.md). One deck for now (3-5 later).
  * Left: collection with filters, officers registry on top. Right: current deck + validation.
  */
 

@@ -5,7 +5,7 @@ import * as R from "./ronins";
 import * as S from "./samurai";
 
 /**
- * Starter decks and Olga's deck (docs/design/21-decks-de-depart.md).
+ * Starter decks and Olga's deck (docs/design/gameplay/21-decks-de-depart.md).
  * A starter deck = the General + 39 common cards (13 cards x 3 copies): no colonel, no lieutenant.
  * One source of truth: the game and the balance simulation (`npm run sim:archetypes`) both read this file.
  */
@@ -17,7 +17,7 @@ export interface Starter {
   general: CardDef;
   /** Archetype shown to the player. */
   archetype: string;
-  /** The set this archetype belongs to (docs/design/15-tiers-sets-acquisition.md). */
+  /** The set this archetype belongs to (docs/design/economie/15-tiers-sets-acquisition.md). */
   set: string;
   deck: CardDef[];
 }

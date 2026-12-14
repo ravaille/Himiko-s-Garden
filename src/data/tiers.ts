@@ -1,7 +1,7 @@
 import type { Tier } from "../core/types";
 
 /**
- * Tiers of the cards that are not common (docs/design/15-tiers-sets-acquisition.md; the tier belongs to the card).
+ * Tiers of the cards that are not common (docs/design/economie/15-tiers-sets-acquisition.md; the tier belongs to the card).
  * A card absent from this table has the lowest tier its rank allows: common for ordinary cards, uncommon for colonels
  * and lieutenants, rare for Generals (the five starter Generals are rare).
  * Romain's rule: every starter-deck card is common, so none of them is listed here.

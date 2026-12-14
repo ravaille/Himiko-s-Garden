@@ -5,9 +5,9 @@ Langue de travail avec Romain : **français**. Code, identifiants et commits : *
 
 ## Où trouver quoi
 - `docs/README.md` — index de toute la documentation. **Lis-le en premier.**
-- `docs/design/` — specs du jeu (source de vérité des règles). Voir `docs/design/00-vision.md`.
-- `docs/ARCHITECTURE.md` — structure du code et choix techniques.
-- `docs/DEPLOYMENT.md` — publication GitHub Pages / itch.io.
+- `docs/design/` — specs du jeu (source de vérité des règles), rangées par catégorie : `lore/`, `gameplay/`, `economie/`, `storytelling/`, `art/`. Voir `docs/design/00-vision.md`. Le code fait foi sur l'état des lieux, Romain sur le design.
+- `docs/technique/ARCHITECTURE.md` — structure du code et choix techniques.
+- `docs/technique/DEPLOYMENT.md` — publication GitHub Pages / itch.io.
 - `docs/decisions/` — ADR : une décision structurante = un fichier court daté.
 - `docs/ROADMAP.md` — état d'avancement et prochaines étapes.
 

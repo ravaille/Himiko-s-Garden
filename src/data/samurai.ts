@@ -1,7 +1,7 @@
 import type { CardDef, Effect, Keywords, Personality } from "../core/types";
 
 /**
- * Samurai archetype (docs/design/18-archetype-samourais.md): Bushido and brute force.
+ * Samurai archetype (docs/design/gameplay/18-archetype-samourais.md): Bushido and brute force.
  * Names and traits come from Romain; stats and the effects of the officers are Claude's proposals, to be tuned by simulation.
  */
 

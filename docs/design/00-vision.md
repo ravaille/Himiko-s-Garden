@@ -13,7 +13,7 @@
 - **Ton :** Old school, ouvert à l'originalité.
 
 ## Les deux mondes
-Voir [03-world-and-art.md](03-world-and-art.md).
+Voir [03-world-and-art.md](lore/03-monde-et-lore.md).
 - **Monde réel** : monde moderne où le jeu est un phénomène mondial ; cadre de la campagne (adversaires humains).
 - **Monde d'Himiko** : Japon féodal fantasy ; **lore des cartes uniquement**, sans effet sur le gameplay. Pas de camps.
 

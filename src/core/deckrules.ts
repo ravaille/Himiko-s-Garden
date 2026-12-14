@@ -1,6 +1,6 @@
 import type { CardDef, DeckRule, Rank } from "./types";
 
-/** Deck-building rules (docs/design/10-deckbuilding.md). Pure: no DOM, no storage. */
+/** Deck-building rules (docs/design/gameplay/10-deckbuilding.md). Pure: no DOM, no storage. */
 export const DECK_MIN = 40;
 export const DECK_MAX = 50;
 

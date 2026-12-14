@@ -2,7 +2,7 @@ import type { CardDef, Effect, Personality } from "../core/types";
 import { DM_IMP } from "./archetypes";
 
 /**
- * Demon cards added after Sylfur's starter (docs/design/36-demons-plan.md): in the collection, in no deck yet.
+ * Demon cards added after Sylfur's starter (docs/design/gameplay/36-demons-plan.md): in the collection, in no deck yet.
  * The seven-sin Generals are end-game cards (tiers A and S): each effect refers to its sin.
  */
 
@@ -48,7 +48,7 @@ export const KIKTH = general("gen-kikth", "Kikth, la dévoreuse de cartes", 6, 4
   { on: "enemyDiscard", zone: "deck", do: [{ kind: "damage", to: "enemyKing", amount: 8 }] },
 ]);
 
-// ------------------------------------------------------------------ lot C (docs/design/36-demons-plan.md §7): discard, death and sacrifice, draw
+// ------------------------------------------------------------------ lot C (docs/design/gameplay/36-demons-plan.md §7): discard, death and sacrifice, draw
 const spell = (id: string, name: string, cost: number, spec: CardDef["spell"]): CardDef => ({ id, name, cost, attack: 0, hp: 0, personality: "none", kind: "spell", race: "demon", types: DM, spell: spec });
 const building = (id: string, name: string, cost: number, hp: number, effects: Effect[]): CardDef => ({ id, name, cost, attack: 0, hp, personality: "none", kind: "building", race: "demon", types: DM, effects });
 
@@ -90,7 +90,7 @@ export const GAAP = demon("dm-gaap", "Gaap, le seigneur des vœux", 4, 32, 46, "
 });
 export const FURFUR = demon("dm-furfur", "Furfur, le collecteur", 4, 28, 52, "guardian", { rank: "colonel", effects: [{ on: "enemyDiscard", do: [{ kind: "energy", amount: 1 }] }] });
 
-// ------------------------------------------------------------------ lot B (docs/design/36-demons-plan.md §8): death, sacrifice, graveyard
+// ------------------------------------------------------------------ lot B (docs/design/gameplay/36-demons-plan.md §8): death, sacrifice, graveyard
 export const PYRE_OF_THE_DAMNED = building("dm-pyre", "Bûcher des damnés", 3, 16, [{ on: "sacrifice", do: [{ kind: "damage", to: "randomEnemyAny", amount: 15 }] }]);
 /** Tier A at cost 4 (Romain: at cost 2 it was far too strong). The demon's death effect still happens. */
 export const BLOOD_RITUAL = spell("dm-blood-ritual", "Rituel de sang", 4, {
@@ -124,7 +124,7 @@ export const ZEPAR = demon("dm-zepar", "Zepar, l'affamé", 2, 20, 20, "vengeful"
   effects: [{ on: "passive", do: [{ kind: "aura", to: "self", attack: { per: 2, of: { of: "ownSacrifices" } }, hp: { per: 2, of: { of: "ownSacrifices" } } }] }],
 });
 
-// ------------------------------------------------------------------ lot A and S (docs/design/36-demons-plan.md §10)
+// ------------------------------------------------------------------ lot A and S (docs/design/gameplay/36-demons-plan.md §10)
 /** Tier A (Romain: no gain, no limit: each sacrifice simply makes him strike again). */
 export const MOLOCH = demon("dm-moloch", "Moloch, le dévoreur", 5, 45, 60, "brave", { rank: "colonel", effects: [{ on: "sacrifice", do: [{ kind: "extraAttack" }] }] });
 /** Tier A, from the deck: every spell the owner casts makes the opponent discard. */

@@ -1,4 +1,4 @@
-// Every card of the game, by archetype, to avoid duplicates. Usage: npx tsx scripts/card-list.ts > docs/LISTE-DES-CARTES.md
+// Every card of the game, by archetype, to avoid duplicates. Usage: npx tsx scripts/card-list.ts > docs/generated/LISTE-DES-CARTES.md
 import { tierOf } from "../src/core/tiers";
 import { COLLECTION } from "../src/data/collection";
 import { ARCHETYPES, archetypeOf } from "../src/data/sets";

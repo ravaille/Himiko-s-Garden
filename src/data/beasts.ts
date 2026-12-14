@@ -1,7 +1,7 @@
 import type { CardDef, Effect, Keywords, Personality } from "../core/types";
 
 /**
- * Beast archetype (docs/design/20-archetype-betes.md): volume, mass, reproduction.
+ * Beast archetype (docs/design/gameplay/20-archetype-betes.md): volume, mass, reproduction.
  * Names and the generals / colonels / lieutenants' effects come from Romain; the common cards, stats and spells are
  * Claude's proposals, to be tuned by simulation. Most beasts reward the pack with an effect when they are placed.
  */

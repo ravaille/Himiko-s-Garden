@@ -1,7 +1,7 @@
 import type { GameEvent, GameState } from "./types";
 
 /**
- * Event bus (docs/design/07-keywords-and-effects.md, "Déclencheurs").
+ * Event bus (docs/design/gameplay/07-keywords-and-effects.md, "Déclencheurs").
  * The engine emits an event for everything that matters; card effects (step 3) subscribe through `onEvent`.
  * Handlers run synchronously, so chains (a death triggering another death...) resolve immediately.
  */

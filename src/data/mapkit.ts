@@ -1,6 +1,6 @@
 import type { Dir, Npc } from "../core/world";
 
-/** Small drawing kit for the map rows (docs/design/30-acte-1-plan-de-la-carte.md). */
+/** Small drawing kit for the map rows (docs/design/storytelling/30-acte-1-plan-de-la-carte.md). */
 
 export type Grid = string[][];
 export const grid = (w: number, h: number, fill: string): Grid => Array.from({ length: h }, () => Array<string>(w).fill(fill));

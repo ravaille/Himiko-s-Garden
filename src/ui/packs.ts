@@ -17,7 +17,7 @@ import { markSeen } from "./seenstore";
 import { saveStory, story } from "./storystore";
 
 /**
- * Pack machine and shop screens (docs/design/40-boosters-et-boutique.md): a full-screen overlay with its own events.
+ * Pack machine and shop screens (docs/design/economie/40-boosters-et-boutique.md): a full-screen overlay with its own events.
  * Covers of the sets, reveal of the five cards (by hand or automatic), "new" markers, a card viewer, shops and the champions' master cards.
  */
 

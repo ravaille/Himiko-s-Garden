@@ -8,7 +8,7 @@ import { Surface } from "./art/surface";
 import { TILE } from "./art/tiles";
 
 /**
- * Art viewer (route #art, docs/design/43-visualiseur-d-art.md): the characters in the 4 directions with their walking
+ * Art viewer (route #art, docs/design/art/43-visualiseur-d-art.md): the characters in the 4 directions with their walking
  * frames, the classic drawing next to the "cute" proposal, a look editor like the character creator, and the towns seen
  * from above with the grid of blocks to draw over. A tool for Romain and the artists: nothing here is part of the game.
  */

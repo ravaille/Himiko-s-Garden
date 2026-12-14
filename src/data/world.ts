@@ -10,7 +10,7 @@ import { CHAMPION_DECKS } from "./league";
 /**
  * PLACEHOLDER WORLD: a hamlet, a house, a shop and a route, only to test walking, talking, warps and trainer duels.
  * Names, dialogues and layout are provisional: the real world, story and characters are being written by Romain
- * (docs/design/12-world-and-campaign.md).
+ * (docs/design/storytelling/12-world-and-campaign.md).
  */
 
 import { border, grid, house, npc, put, rect, rows, street } from "./mapkit";
@@ -148,7 +148,7 @@ export const MAPS: Maps = Object.fromEntries([hamlet(), home(), shop(), olga(), 
 export const START: WorldState = { map: "hamlet", x: 10, y: 5, dir: "down", defeated: [] };
 
 // ------------------------------------------------------------------ decks
-/** The five Generals in Olga's casket (docs/design/21-decks-de-depart.md). */
+/** The five Generals in Olga's casket (docs/design/gameplay/21-decks-de-depart.md). */
 export const STARTER_GENERALS = STARTER_GENERAL_IDS;
 
 /** The player's starting deck: the chosen starter General's 40-card deck (a General outside the five gets a filled-up deck). */
