@@ -6,12 +6,13 @@
 > **TODO Acte 1** = à faire bientôt, **avant de passer à l'acte 2**. **TODO Acte 2** = peu prioritaire pour l'instant.
 
 ## ❓ Questions ouvertes pour Romain
-1. **Porte des disciples** (doc 30) : aujourd'hui un disciple a la même « porte » que son maître (quête, repos, reconnaissance). À confirmer, notamment pour Full Crate dont les disciples attendent aussi.
-2. **Duels de rue : trop durs ?** (E1) À mesurer : voir TODO économie.
-3. **Sylfur ascendant** (codée 2026-12-14) : le silence retire effets **et** mots-clés des créatures adverses sur le terrain ; la personnalité (Brave, Défensif…) et les stats restent ; les bâtiments, sorts et effets « depuis le deck » ne sont pas touchés ; **deux Sylfur ascendant s'annulent**. C'est bien ça ?
-4. **Tuiles et personnages** (A3) : « harmoniser au natif » : à préciser quand on y arrivera (tout en 32×48 natif, ou tuiles en 16 natif et personnages recalés ?).
+Aucune pour l'instant (les 4 questions du 2026-12-14 sont tranchées, voir ci-dessous).
 
 ## Décisions closes (2026-12-14)
+- **Disciples** : ils ont la même porte que leur maître, **et le maître n'est battable qu'après ses disciples** (déjà le cas).
+- **Sylfur ascendant** : personnalité et stats restent ; **les bâtiments ne sont pas touchés** ; **si les deux joueurs en posent une, les silences s'annulent** (codé).
+- **Duellistes de rue** : ce sont des **placeholders** (chacun joue un des 5 decks de départ, sans identité). Décision : **un deck dessiné à la main par duelliste**, avec un gameplay spécifique, pour qu'on puisse prendre sa revanche. Vérifié dans le code : la liste des cartes est fixe par duelliste (), seul l'ordre de pioche change.
+- **Tuiles / personnages « au natif »** : on attend d'avoir mieux dessiné les villes.
 - **Spectral** : ciblable par les Spectraux et par les sorts, pas par les effets de cartes (codé).
 - **Grade** : **fixe, écrit sur la carte**, jamais changé (code vérifié ; docs 02 et 05 corrigés). Le deck limite seulement 1 Général / 2 Colonels / 4 Lieutenants.
 - **Limite de tours** : **100 tours chacun** (200 en tout), puis partie nulle (code et [01-rules](design/gameplay/01-rules.md) mis à jour ; c'était 60).
@@ -83,7 +84,8 @@
 ### Gameplay et équilibrage
 - [ ] **Refaire les simulations n°1 à 4 à 250 PV** (Assassin, durée des duels, avantage du premier joueur) et **jouer les ~160 dernières cartes en deck complet** (Prédateurs, Petits, Herbivores, Squelettes et Démons étendus). *(G2 : pas maintenant.)*
 - [ ] Ronins trop forts pour un humain ; Démons contre Bêtes à 76 % ; Olga à 86–89 % contre Ronins et Bêtes ; mesurer Bushido et Célérité ; anomalie Rancunier/Fidèle ; IA qui joue mal les sorts de sacrifice et de duel ; Stratège jamais utilisé par l'IA.
-- [ ] **Duels de rue : trop durs ?** Les mesurer (taux de victoire d'un deck de départ contre chaque duelliste de rue).
+- [ ] **Refonte de « l'entre-deux »** : l'expérience du joueur entre deux duels importants (rues, transitions, rythme).
+- [ ] **Un vrai deck par duelliste de rue** (identité et gameplay spécifique, revanche possible) à la place des 5 decks de départ réutilisés.
 
 ### Économie
 - [ ] **Tableau économique** : combien de duels (rue, disciples, tournois, champions) pour acheter quoi ; vérifier « environ 1 pack par duel » ; départ à 250 Heuros.
@@ -103,7 +105,7 @@
 ### Art, UI et audio
 - [ ] **Revoir l'art de la boutique et de la collection.**
 - [ ] **Villes vues du dessus** dans le style chibi (grille de blocs du viewer) ; **écran géant de l'arène** (cartes dessinées au lieu de rectangles) ; **portraits de dialogue**.
-- [ ] Harmoniser la résolution des tuiles et des personnages (« au natif », à préciser).
+- [ ] Harmoniser la résolution des tuiles et des personnages : **après** avoir mieux dessiné les villes.
 - [ ] **Sons et musique** : un plan (aujourd'hui générés par code).
 - [ ] Symbole H# dans les dialogues (texte brut « H€ » aujourd'hui) ; captures et images pour la page itch.io.
 - [ ] Docs 13, 29, 30, 07, 40 : encore mélangés entre catégories (voir README).
