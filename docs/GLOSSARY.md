@@ -5,7 +5,7 @@ Vocabulaire officiel : un terme = un sens, utilisé de la même façon dans les 
 | Terme (FR) | Identifiant code (EN) | Définition |
 |---|---|---|
 | Roi | `king` | Le joueur. A ses propres PV ; on perd quand ils tombent à 0. |
-| Général / Colonel / Lieutenant | `general` / `colonel` / `lieutenant` | Grades (1 / 2 / 4 par deck de 30). Désignés au deck-building. |
+| Général / Colonel / Lieutenant | `general` / `colonel` / `lieutenant` | Grades **fixes**, écrits sur la carte (au plus 1 / 2 / 4 par deck de 40 à 50). |
 | Offrande | `offer` | Sacrifier une carte de la main pour augmenter l'énergie maximale. 1 par tour. |
 | Énergie | `energy` | Ressource pour poser des cartes. Persistante. |
 | Déploiement | `deployedOn` | Une carte posée n'agit qu'au tour suivant (sauf Haste/passif). |
@@ -21,4 +21,4 @@ Vocabulaire officiel : un terme = un sens, utilisé de la même façon dans les 
 | Pack / booster | `booster` | 5 cartes d'un set ; chances selon le stade de l'histoire ([40](design/economie/40-boosters-et-boutique.md)). |
 | Champion | `champion` | Gardien d'un département (acte 1 : 5), avec bras droit et élève (« disciples »). |
 | Certificat | `flag` | Preuve d'avoir battu un champion de département. |
-| Silence des morts | `silenceDeath` | Passif de Sylfur ascendant : les effets de mort des cartes adverses ne se déclenchent pas. |
+| Silence | `silence` | Passif de Sylfur ascendant : les créatures adverses sur le terrain n'ont plus aucun texte (effets, mots-clés) : ce sont des créatures normales. |

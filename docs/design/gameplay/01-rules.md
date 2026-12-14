@@ -3,7 +3,7 @@
 > Catégorie : **gameplay** · dernière vérification des statuts : 2026-12-14
 
 > Source de vérité des règles. Le code de `src/core/` doit les refléter exactement.
-> **Statut : principes validés ; valeurs chiffrées mises à jour le 2026-12-14 d'après le code** (`src/core/engine.ts`, `deckrules.ts`) : **deck de 40 à 50 cartes**, **Roi à 250 PV**, main de départ 7, plateau de 14 cases, 60 tours maximum (`maxRounds`).
+> **Statut : principes validés ; valeurs chiffrées mises à jour le 2026-12-14 d'après le code** (`src/core/engine.ts`, `deckrules.ts`) : **deck de 40 à 50 cartes**, **Roi à 250 PV**, main de départ 7, plateau de 14 cases, limite de **100 tours chacun** (`maxRounds`).
 
 ## Principes validés
 1. **Tour par tour, proche d'un TCG classique.**
@@ -76,9 +76,11 @@ Au-delà de PV / Attaque / Coût : race, type, élément, pouvoir, effets spéci
 Si un joueur doit piocher et ne le peut pas, **son Roi perd 10 PV** (pas de blocage sans vainqueur). Sauf contre-indication d'une carte.
 **Aucune autre condition de victoire** de base (seuls les effets de Général peuvent en ajouter).
 
+## Fin de partie sans vainqueur (décidé par Romain, 2026-12-14)
+Si aucun Roi n'est tombé après **100 tours chacun** (200 tours en tout), la partie est **nulle** (`winner = "draw"`). C'est un garde-fou technique : la pioche vide (−10 PV par pioche ratée) met fin à presque toutes les parties bien avant.
+
 ## À définir
 - Règles des sorts et des bâtiments (quand, où, coût)
 - La pioche du premier joueur au tout premier tour (provisoire : aucune)
 - Effets de case (à concevoir)
-- Fin de partie, égalité, limite de tours
 - Exemple de tour commenté

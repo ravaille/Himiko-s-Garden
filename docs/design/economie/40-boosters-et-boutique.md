@@ -2,7 +2,7 @@
 
 > Catégorie : **économie et progression** · dernière vérification des statuts : 2026-12-14
 
-> Décidé par Romain le 2026-12-12 (réponses à l'audit [TODO-DEMO-ACTE1](../../TODO-DEMO-ACTE1.md)). Code : `src/core/booster.ts` (logique pure, testée), `src/data/boosters.ts` (sets), `src/ui/packs.ts` (écrans). Complète [15](15-tiers-sets-acquisition.md).
+> Décidé par Romain le 2026-12-12 (réponses à l'audit [TODO-DEMO-ACTE1](../../archive/TODO-DEMO-ACTE1.md)). Code : `src/core/booster.ts` (logique pure, testée), `src/data/boosters.ts` (sets), `src/ui/packs.ts` (écrans). Complète [15](15-tiers-sets-acquisition.md).
 
 ## 1. Ce que Romain a décidé
 1. Des **pochettes** de boosters, une par **set** (les sets combinent des archétypes). **Un pack = 100 Heuros.** Les **trois premiers sets** (Himiko's protector, Earth invader, Beast and creature) sont ouverts.

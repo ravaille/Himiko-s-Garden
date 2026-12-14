@@ -355,7 +355,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Pacte du Prince | sort | 6 | - |  | S | Se joue n'importe où. pose gratuitement au hasard une carte de ta pioche ([demon]), pose gratuitement au hasard une carte de ta pioche ([demon]), pose gratuitement au hasard une carte de ta pioche ([demon]), pose gratuitement au hasard une carte de ta pioche ([demon]). | **hors decks** |
 | Satan, l'incendie | créature | 6 | 60/80 | Général | S | Quand ton Roi est touché : elle-même : +10⚔, tous les alliés [demon] : +10⚔, attaque une seconde fois. | **hors decks** |
 | Seigneur démon | créature | 6 | 64/46 |  | D | Quand ton Roi est touché : elle-même : +10⚔. | **hors decks** |
-| Sylfur ascendant | créature | 6 | 30/60 |  | A | Passif : les effets de mort des cartes adverses ne se déclenchent pas. | **hors decks** |
+| Sylfur ascendant | créature | 6 | 30/60 |  | A | Passif : les créatures adverses sur le terrain perdent tout leur texte (effets et mots-clés) : ce sont des créatures normales. | **hors decks** |
 | Asmodée, le vide | créature | 7 | 60/80 | Général | B | Depuis le deck · Quand ta pioche est vide (au lieu de perdre 10 PV) : tu gagnes la partie. | **hors decks** |
 | Belphégor, la faim | créature | 7 | 60/80 | Général | B | Depuis le deck · Quand ta pioche est vide (au lieu de perdre 10 PV) : 10 dégâts à le Roi adverse. | **hors decks** |
 | Lucifer, l'étoile déchue | créature | 7 | 60/120 | Général | S | Depuis le deck · Passif (si % de PV de ton Roi > 75) : tous les alliés [demon] : +15⚔ +20♥. Depuis le deck · Passif : ton Roi ne peut plus être soigné. | **hors decks** |

@@ -9,7 +9,7 @@ Langue de travail avec Romain : **français**. Code, identifiants et commits : *
 - `docs/technique/ARCHITECTURE.md` — structure du code et choix techniques.
 - `docs/technique/DEPLOYMENT.md` — publication GitHub Pages / itch.io.
 - `docs/decisions/` — ADR : une décision structurante = un fichier court daté.
-- `docs/ROADMAP.md` — état d'avancement et prochaines étapes.
+- `docs/STATUS.md` — état des lieux, questions ouvertes, TODO Acte 1 / Acte 2.
 
 ## Règles de travail
 1. **Les specs priment.** Ne jamais inventer une règle de jeu : si `docs/design/` est muet, demander à Romain, puis documenter la réponse.

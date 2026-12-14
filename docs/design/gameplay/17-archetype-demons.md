@@ -73,7 +73,7 @@ Barème : D 15-20 pts/énergie sans passif · C 20-25 ou 20 + passif · B 25-30 
 | Résonance (sort) | 3 | — | déclenche **deux fois** l'effet de mort d'une unité | B |
 | Marché infernal (sort) | 3 | — | détruit jusqu'à 2 de tes unités, pioche 3, +5 énergie max ce tour | B |
 | Apocalypse (sort) | 6 | — | détruit toutes les unités (les deux camps), déclenche leurs morts | A légendaire |
-| Sylfur ascendant (carte à lui) | 6 | 30/60 | les effets de mort **adverses** ne se déclenchent pas | A |
+| Sylfur ascendant (carte à lui) | 6 | 30/60 | **silence** : les créatures adverses sur le terrain n'ont plus de texte (ni effets ni mots-clés) | A |
 
 Remarques : Dévoreur et Collecteur sont **peu communs**, un sacrifice « de voisins » ne se trouve pas en commun. Le Chat (9 vies) cesse d'être invincible dès que le Dévoreur ou un sort le détruit : à noter en simulation.
 
@@ -83,7 +83,7 @@ Remarques : Dévoreur et Collecteur sont **peu communs**, un sacrifice « de voi
 - Boucle potentielle Four infernal + Diablotin tués : limitée à une fois par tour, à tester.
 
 ## Implémentation (2026-12-02) — `src/data/archetypes.ts`
-✅ Codé et testé : Sylfur, Chat, Gardien du cimetière, Mika, Sita, Pita, les unités, les bâtiments et les sorts listés ci-dessus (Sylfur ascendant codé le 2026-12-14 : passif « silence des morts adverses »).
+✅ Codé et testé : Sylfur, Chat, Gardien du cimetière, Mika, Sita, Pita, les unités, les bâtiments et les sorts listés ci-dessus (Sylfur ascendant codé le 2026-12-14 : passif « silence » (décision de Romain : les créatures en face agissent comme si elles n'avaient pas de texte ; personnalité et stats restent ; deux Sylfur ascendant s'annulent ; les bâtiments et sorts ne sont pas concernés)).
 - **Résurrection du Chat (décidé)** : il revient en combat **et** par les effets de son propre camp (donc le **sacrifice est possible**) ; un sort ou un effet **adverse** le tue pour de bon.
 - Ajouts (demande de Romain : gros démon qui se divise) : **Brute fendue** (4 énergie, 25/45, à sa mort 2 Rejetons) et **Colosse éclaté** (6 énergie, 30/60, à sa mort 4 Rejetons), **Rejeton démon** (1 énergie, 10/10). Avec le Gardien du cimetière : 4 et 8 Rejetons.
 - Apocalypse détruit aussi les bâtiments ennemis (le sélecteur « tous les ennemis » les inclut).

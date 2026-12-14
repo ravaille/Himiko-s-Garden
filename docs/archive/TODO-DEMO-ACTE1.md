@@ -1,5 +1,7 @@
 # Ce qui n'est pas prêt pour la démo de l'acte 1
 
+> 🗄️ **Archivé le 2026-12-14** : remplacé par [STATUS.md](../STATUS.md). Gardé pour mémoire, ne plus mettre à jour.
+
 > Créé le 2026-12-12 à la demande de Romain (« mon plan : tester l'acte 1 en vrai, liste-moi tout ce qui n'est pas prêt »).
 > Objectif : un joueur qui ouvre le jeu dans un navigateur, joue l'acte 1 de bout en bout (champions de département) et peut y progresser en obtenant de nouvelles cartes.
 > **Vérifié dans le code** = relu aujourd'hui. **D'après les docs** = repris de la ROADMAP, de design/30 et de design/15, pas revérifié.

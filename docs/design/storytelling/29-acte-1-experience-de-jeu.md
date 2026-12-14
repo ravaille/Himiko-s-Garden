@@ -2,7 +2,7 @@
 
 > Catégorie : **storytelling et campagne** · dernière vérification des statuts : 2026-12-14
 
-> Source : Romain, 2026-12-04. Statut : 📝 **idées en vrac, à trier** ; elles servent de base aux questions-réponses qui codifieront le worldbuilding (étapes 1 et 2 de la [feuille de route](../../ROADMAP.md)). Rien n'est codé. Cadre : [26-storyboard-ligue-et-organisations.md](26-ligue-et-chronologie.md).
+> Source : Romain, 2026-12-04. Statut : 📝 **idées en vrac, à trier** ; elles servent de base aux questions-réponses qui codifieront le worldbuilding (étapes 1 et 2 de la [feuille de route](../../STATUS.md)). Rien n'est codé. Cadre : [26-storyboard-ligue-et-organisations.md](26-ligue-et-chronologie.md).
 
 ## 1. Villes et maps entre les villes
 - Entre chaque ville, il y a **1 ou 2 maps**. On y trouve des **duellistes aléatoires**, des **gens ouverts au duel** et des **PNJ**.

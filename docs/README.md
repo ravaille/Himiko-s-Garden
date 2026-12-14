@@ -9,7 +9,8 @@
 |---|---|
 | [design/00-vision.md](design/00-vision.md) | Pitch, piliers, ton, « le TCG avant le lore » |
 | [GLOSSARY.md](GLOSSARY.md) | Vocabulaire (un terme = un sens) |
-| [ROADMAP.md](ROADMAP.md), [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md), [TODO-DEMO-ACTE1.md](TODO-DEMO-ACTE1.md) | ⏳ **En cours de remplacement par `STATUS.md`** (audit : [AUDIT-2026-12-14.md](AUDIT-2026-12-14.md)) ; ne plus les mettre à jour, ils seront archivés |
+| [STATUS.md](STATUS.md) | **État des lieux** : fait / à valider / manque, questions pour Romain, TODO Acte 1 et Acte 2 |
+| [archive/](archive/) | Anciens ROADMAP, OPEN-QUESTIONS, TODO-DEMO-ACTE1 et audit du 2026-12-14 (remplacés par STATUS) |
 | [decisions/](decisions/) | Décisions techniques structurantes (ADR) |
 
 ## Lore — `design/lore/`

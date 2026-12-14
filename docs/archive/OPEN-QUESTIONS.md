@@ -1,5 +1,7 @@
 # Questions ouvertes & décisions
 
+> 🗄️ **Archivé le 2026-12-14** : remplacé par [STATUS.md](../STATUS.md). Gardé pour mémoire, ne plus mettre à jour.
+
 Journal vivant du cadrage. ✅ = décidé (et reporté dans design/), ❓ = ouvert.
 
 ## ✅ Décidé

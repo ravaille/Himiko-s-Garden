@@ -18,4 +18,4 @@ Voir [03-world-and-art.md](lore/03-monde-et-lore.md).
 - **Monde d'Himiko** : Japon féodal fantasy ; **lore des cartes uniquement**, sans effet sur le gameplay. Pas de camps.
 
 ## Questions ouvertes
-Suivies dans [OPEN-QUESTIONS.md](../OPEN-QUESTIONS.md).
+Suivies dans [STATUS.md](../STATUS.md).

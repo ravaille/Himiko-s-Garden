@@ -25,11 +25,11 @@
 - **Texte de carte** : les cartes doivent avoir de la place pour décrire leur effet (zone de texte prévue dans le layout).
 
 ## Grade (Général / Colonel / Lieutenant)
-- Voir [05-hierarchy.md](05-hierarchy.md). **Temporaire : toute carte peut avoir tout grade** (option 1) ; l'option 2 (catégorie à part) reste ouverte.
+- Voir [05-hierarchy.md](05-hierarchy.md). **Le grade est fixe, écrit sur la carte** (décidé).
 - Le grade est une donnée **distincte de la rareté**.
 
 ## Rareté
-Commune, Rare, Épique, Légendaire, **Mythique** (niveau ultime). **Indépendante du grade.**
+**Tiers D (commune), C (peu commune), B (rare), A (légendaire), S (mythique)** : voir [15](../economie/15-tiers-sets-acquisition.md). **Indépendante du grade.**
 
 ## Boosters
 - 5 cartes par booster, **au moins 1 gradé garanti** (Général, Colonel ou Lieutenant).
