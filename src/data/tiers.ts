@@ -52,6 +52,7 @@ export const TIER_OVERRIDES: Record<string, Tier> = {
   "gen-leviathan": "A",
   "gen-belial": "A",
   "dm-pickpocket": "A",
+  "dm-sylfur-ascendant": "A",
   "dm-oblivion-altar": "A",
   "dm-empty-hand": "B",
   "dm-pyre": "B",

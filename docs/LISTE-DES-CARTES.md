@@ -2,7 +2,7 @@
 
 > Généré par `npx tsx scripts/card-list.ts`. Sert à vérifier qu'un nom n'existe pas déjà. Format : nom (coût, ATQ/PV, tier, grade).
 
-Total : 582 cartes.
+Total : 583 cartes.
 
 ## Oni (20)
 
@@ -329,7 +329,7 @@ Total : 582 cartes.
 
 - Sabre vampirique (4, 34/36, D)
 
-## Démons (94)
+## Démons (95)
 
 - Dantalion, le lecteur d'esprits (2, 25/25, A, Lieutenant)
 - Ose, le trompeur (2, 22/20, C, Lieutenant)
@@ -425,6 +425,7 @@ Total : 582 cartes.
 - Démon invocateur dément (6, 17/50, D)
 - Pacte du Prince (6, sort, S)
 - Seigneur démon (6, 64/46, D)
+- Sylfur ascendant (6, 30/60, A)
 
 ## Bêtes (164)
 

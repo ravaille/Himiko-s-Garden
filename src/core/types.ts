@@ -240,6 +240,8 @@ export type Action =
   | { kind: "discard"; count: Amount | "all"; of?: "enemy" | "own"; /** The discarding player then draws as many cards as they discarded. */ redraw?: boolean }
   /** Passive only: the owner's king cannot be healed. */
   | { kind: "noKingHeal" }
+  /** Passive only, on the board: the "death" effects of the opponent's cards do not fire (Sylfur ascendant). */
+  | { kind: "silenceDeath" }
   /** Fires the "death" effects of the targets as if they had just died (they stay on the board). */
   | { kind: "triggerDeath"; to: Selector }
   /** The carrying card absorbs the stats of its adjacent friendly cards and destroys them. */

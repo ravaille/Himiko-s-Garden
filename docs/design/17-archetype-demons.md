@@ -81,7 +81,7 @@ Remarques : Dévoreur et Collecteur sont **peu communs**, un sacrifice « de voi
 - Boucle potentielle Four infernal + Diablotin tués : limitée à une fois par tour, à tester.
 
 ## Implémentation (2026-12-02) — `src/data/archetypes.ts`
-✅ Codé et testé : Sylfur, Chat, Gardien du cimetière, Mika, Sita, Pita, les unités, les bâtiments et les sorts listés ci-dessus (sauf Sylfur ascendant, non codé : il faut un « silence » des effets de mort adverses).
+✅ Codé et testé : Sylfur, Chat, Gardien du cimetière, Mika, Sita, Pita, les unités, les bâtiments et les sorts listés ci-dessus (Sylfur ascendant codé le 2026-12-14 : passif « silence des morts adverses »).
 - **Résurrection du Chat (décidé)** : il revient en combat **et** par les effets de son propre camp (donc le **sacrifice est possible**) ; un sort ou un effet **adverse** le tue pour de bon.
 - Ajouts (demande de Romain : gros démon qui se divise) : **Brute fendue** (4 énergie, 25/45, à sa mort 2 Rejetons) et **Colosse éclaté** (6 énergie, 30/60, à sa mort 4 Rejetons), **Rejeton démon** (1 énergie, 10/10). Avec le Gardien du cimetière : 4 et 8 Rejetons.
 - Apocalypse détruit aussi les bâtiments ennemis (le sélecteur « tous les ennemis » les inclut).

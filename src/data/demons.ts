@@ -165,6 +165,9 @@ export const FORGETTING_MERCHANT = demon("dm-forgetting-merchant", "Marchande d'
 export const BELL_OF_REGRET = building("dm-bell-regret", "Cloche des regrets", 2, 12, [{ on: "play", do: [REROLL(2)] }, { on: "turnStart", do: [REROLL(2)] }]);
 export const NIGHTMARE_MERCHANT = demon("dm-nightmare-merchant", "Marchand de cauchemars", 4, 30, 40, "assassin", { effects: [{ on: "turnStart", do: [REROLL(1)] }] });
 
+/** Doc 17 (tier A, Romain): Sylfur's own card; while it stands, the death effects of the enemy cards are silenced. */
+export const SYLFUR_ASCENDANT = demon("dm-sylfur-ascendant", "Sylfur ascendant", 6, 30, 60, "defensive", { effects: [{ on: "passive", do: [{ kind: "silenceDeath" }] }] });
+
 export const DEMON_EXTRA_CARDS: CardDef[] = [
   LUCIFER, SATAN, BELZEBUTH, MAMMON, LEVIATHAN, BELIAL, KIKTH,
   DREAM_THIEF, PICKPOCKET, ARCHIVE_CERBERUS, EMPTY_HAND, NIGHTMARE, ALTAR_OF_OBLIVION, POSSESSED, GARGOYLE, ASH_PACT, BRAZIER, SOUL_MERCHANT, HELLHOUND, INSATIABLE_HUNGER,
@@ -173,4 +176,5 @@ export const DEMON_EXTRA_CARDS: CardDef[] = [
   MOLOCH, DANTALION, GRAND_SABBAT, HELLGATE,
   BANKRUPTCY, MEPHISTO, BEHEMOTH, PRINCE_PACT,
   BROKEN_HOURGLASS, FORGETTING_MERCHANT, BELL_OF_REGRET, NIGHTMARE_MERCHANT,
+  SYLFUR_ASCENDANT,
 ];

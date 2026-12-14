@@ -157,6 +157,8 @@ function actionText(a: Action): string {
       return `${a.of === "own" ? "tu défausses" : "l'adversaire défausse"} ${a.count === "all" ? "toute sa main" : `${amountText(a.count)} carte(s) au hasard`}${a.redraw ? ", puis repioche autant de cartes" : ""}`;
     case "noKingHeal":
       return "ton Roi ne peut plus être soigné";
+    case "silenceDeath":
+      return "les effets de mort des cartes adverses ne se déclenchent pas";
     case "grantLifestealTurn":
       return `${SELECTOR[a.to]}${a.where ? ` ${filterText(a.where)}` : ""} : vol de vie jusqu'à la fin du tour`;
     case "preventDeaths":

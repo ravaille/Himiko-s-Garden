@@ -27,7 +27,7 @@ const round = (s: GameState) => {
 
 describe("demon batch: the sins and Kikth", () => {
   it("7 sin Generals in the collection, demons, tiers A and S", () => {
-    expect(D.DEMON_EXTRA_CARDS).toHaveLength(47);
+    expect(D.DEMON_EXTRA_CARDS).toHaveLength(48);
     const sins = [D.LUCIFER, D.SATAN, D.BELZEBUTH, D.MAMMON, D.LEVIATHAN, D.BELIAL, D.KIKTH];
     for (const x of sins) {
       const c = COLLECTION.find((y) => y.id === x.id)!;
@@ -482,5 +482,48 @@ describe("demon batch: rerolls", () => {
     expect(t.players[1].graveyard).toHaveLength(0);
     round(t);
     expect(t.players[1].graveyard).toHaveLength(1);
+  });
+});
+
+describe("demon batch: Sylfur ascendant", () => {
+  const martyr = (): CardDef => ({ ...demonCard("martyr", 1, 5), effects: [{ on: "death", do: [{ kind: "damage", to: "enemyKing", amount: 15 }] }] });
+  const kill = (s: GameState, side: 0 | 1, u: NonNullable<ReturnType<typeof summonUnit>>) => hurtUnit(s, side, u, 99, null, side === 0 ? 1 : 0);
+
+  it("is a tier A demon, 6 energy 30/60, in the Demons archetype", () => {
+    const c = COLLECTION.find((x) => x.id === D.SYLFUR_ASCENDANT.id)!;
+    expect(archetypeOf(c)?.label).toBe("Démons");
+    expect([c.cost, c.attack, c.hp, tierOf(c)]).toEqual([6, 30, 60, "A"]);
+  });
+  it("without it, an enemy death effect fires", () => {
+    const s = game();
+    const m = summonUnit(s, 1, martyr(), 3)!;
+    const before = s.players[0].kingHp;
+    kill(s, 1, m);
+    expect(s.players[0].kingHp).toBe(before - 15);
+  });
+  it("while it stands, the enemy death effects do not fire; its owner's still do", () => {
+    const s = game();
+    summonUnit(s, 0, D.SYLFUR_ASCENDANT, 3);
+    const m = summonUnit(s, 1, martyr(), 3)!;
+    const before = s.players[0].kingHp;
+    kill(s, 1, m);
+    expect(s.players[0].kingHp).toBe(before);
+    const mine = summonUnit(s, 0, martyr(), 2)!;
+    const enemyBefore = s.players[1].kingHp;
+    kill(s, 0, mine);
+    expect(s.players[1].kingHp).toBe(enemyBefore - 15);
+  });
+  it("triggerDeath is silenced too, and the silence ends when it dies", () => {
+    const s = game();
+    const syl = summonUnit(s, 0, D.SYLFUR_ASCENDANT, 3)!;
+    summonUnit(s, 1, martyr(), 3);
+    const before = s.players[0].kingHp;
+    s.players[0].hand = [{ id: "furn", name: "f", cost: 0, attack: 0, hp: 0, personality: "none", kind: "spell", spell: { do: [{ kind: "triggerDeath", to: "enemies" }] } }];
+    playCard(s, 0, 0);
+    expect(s.players[0].kingHp).toBe(before);
+    kill(s, 0, syl);
+    const m2 = summonUnit(s, 1, martyr(), 4)!;
+    kill(s, 1, m2);
+    expect(s.players[0].kingHp).toBe(before - 15);
   });
 });

@@ -75,7 +75,7 @@ function matches(state: GameState, e: Effect, c: Ctx, ev: GameEvent): boolean {
     case "hit":
       return ev.type === "damaged" && ev.sourceUid === uid && uid !== undefined;
     case "death":
-      return (ev.type === "died" || ev.type === "buildingDestroyed") && ev.uid === uid;
+      return (ev.type === "died" || ev.type === "buildingDestroyed") && ev.uid === uid && !deathSilenced(state, c.side);
     case "kill":
       return ev.type === "died" && ev.killerUid === uid && ev.side !== c.side;
     case "allyKill":
@@ -658,6 +658,8 @@ function apply(state: GameState, c: Ctx, action: Action, ev: GameEvent | null): 
     }
     case "noKingHeal":
       return; // passive only: see kingHealBlocked
+    case "silenceDeath":
+      return; // passive only: see deathSilenced
     case "grantLifestealTurn":
       for (const r of resolve(state, c, action.to, ev, false, action.where)) if (r.kind === "unit" && unitMatches(r.unit, action.where)) r.unit.lifestealTurn = state.turn;
       return;
@@ -749,6 +751,11 @@ export function kingHealBlocked(state: GameState, side: 0 | 1): boolean {
   return carriersOf(state, null).some((c) => c.side === side && (c.def.effects ?? []).some((e) => e.on === "passive" && zoneOk(c, e) && holds(state, c, e.if) && e.do.some((a) => a.kind === "noKingHeal")));
 }
 
+/** Does a passive "silenceDeath" of the opponent (e.g. Sylfur ascendant, on the board) stop the side's "death" effects? */
+export function deathSilenced(state: GameState, side: 0 | 1): boolean {
+  return carriersOf(state, null).some((c) => c.side !== side && (c.def.effects ?? []).some((e) => e.on === "passive" && zoneOk(c, e) && holds(state, c, e.if) && e.do.some((a) => a.kind === "silenceDeath")));
+}
+
 /** Every card and building that carries effects, in resolution order (active player first, left to right). */
 function carriersOf(state: GameState, ev: GameEvent | null): Ctx[] {
   const out: Ctx[] = [];
@@ -813,8 +820,9 @@ function fireDeath(state: GameState, side: 0 | 1, unit: Unit): void {
   const c: Ctx = { side, slot, unit, building: null, spell: false, chosen: null, def: unit.def, deck: false };
   const ev: GameEvent = { type: "died", side, slot, uid: unit.uid, card: unit.def, unit, killerUid: null };
   const echoes = activeEchoes(state);
+  const silenced = deathSilenced(state, side);
   for (const e of [...(unit.def.effects ?? []), ...grantedFor(state, c)]) {
-    if (e.on !== "death" || !zoneOk(c, e) || !holds(state, c, e.if)) continue;
+    if (e.on !== "death" || silenced || !zoneOk(c, e) || !holds(state, c, e.if)) continue;
     for (let k = echoTimes(echoes, c, e); k > 0; k--) for (const action of e.do) if (state.winner === null) apply(state, c, action, ev);
   }
 }

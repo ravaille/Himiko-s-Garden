@@ -12,7 +12,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Himiko's protector | Ninjas | 57 | 20/15/12/5/5 | 20/8/6/2/2 | 0/7/6/3/3 | 10/12/10/5/5 |
 | Earth invader | Squelettes | 77 | 21/22/19/10/5 | 21/11/10/5/3 | 0/11/9/5/2 | 8/22/18/10/5 |
 | Folklore Folks | Vampires | 1 | 1/0/0/0/0 | 1/0/0/0/0 | 0/0/0/0/0 | 1/0/0/0/0 |
-| Earth invader | Démons | 94 | 27/28/20/10/9 | 27/14/10/5/4 | 0/14/10/5/5 | 8/25/17/10/9 |
+| Earth invader | Démons | 95 | 27/28/20/11/9 | 27/14/10/6/4 | 0/14/10/5/5 | 8/25/17/11/9 |
 | Beast and creature | Prédateurs | 55 | 18/14/11/8/4 | 18/7/7/4/2 | 0/7/4/4/2 | 1/10/9/7/4 |
 | Beast and creature | Petits | 55 | 19/14/11/7/4 | 19/9/7/3/3 | 0/5/4/4/1 | 15/12/10/7/4 |
 | Beast and creature | Herbivores | 54 | 18/15/10/7/4 | 18/9/8/4/3 | 0/6/2/3/1 | 15/15/10/7/4 |
@@ -25,7 +25,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Modern phantasy | Robots | 2 | 1/1/0/0/0 | 1/0/0/0/0 | 0/1/0/0/0 | 1/1/0/0/0 |
 | Modern phantasy | Modern | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
 | - | Sans archétype (reste de test) | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
-|  | **Total** | 582 | 202/156/118/65/41 | 202/81/66/33/22 | 0/75/52/32/19 | 96/127/94/61/41 |
+|  | **Total** | 583 | 202/156/118/66/41 | 202/81/66/34/22 | 0/75/52/32/19 | 96/127/94/62/41 |
 
 ## Samouraïs : liste exhaustive (84 cartes)
 
@@ -260,7 +260,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Izanami, la reine du Yomi | créature | 6 | 40/100 | Général | A | Début de tour : ramène une carte du cimetière ([skeleton]) sur le plateau. | **hors decks** |
 | L'appel d'Enma | sort | 6 | - |  | S | Se joue n'importe où. ramène 7 cartes du cimetière ([skeleton]) sur le plateau, tous les alliés [skeleton] : +10⚔ +10♥. | **hors decks** |
 
-## Démons : liste exhaustive (94 cartes)
+## Démons : liste exhaustive (95 cartes)
 
 | Carte | Type | Coût | ATQ/PV | Grade | Tier | Effet | Decks |
 |---|---|---|---|---|---|---|---|
@@ -355,6 +355,7 @@ Colonnes D/C/B/A/S = nombre de cartes de chaque tier. Gradés = lieutenants, col
 | Pacte du Prince | sort | 6 | - |  | S | Se joue n'importe où. pose gratuitement au hasard une carte de ta pioche ([demon]), pose gratuitement au hasard une carte de ta pioche ([demon]), pose gratuitement au hasard une carte de ta pioche ([demon]), pose gratuitement au hasard une carte de ta pioche ([demon]). | **hors decks** |
 | Satan, l'incendie | créature | 6 | 60/80 | Général | S | Quand ton Roi est touché : elle-même : +10⚔, tous les alliés [demon] : +10⚔, attaque une seconde fois. | **hors decks** |
 | Seigneur démon | créature | 6 | 64/46 |  | D | Quand ton Roi est touché : elle-même : +10⚔. | **hors decks** |
+| Sylfur ascendant | créature | 6 | 30/60 |  | A | Passif : les effets de mort des cartes adverses ne se déclenchent pas. | **hors decks** |
 | Asmodée, le vide | créature | 7 | 60/80 | Général | B | Depuis le deck · Quand ta pioche est vide (au lieu de perdre 10 PV) : tu gagnes la partie. | **hors decks** |
 | Belphégor, la faim | créature | 7 | 60/80 | Général | B | Depuis le deck · Quand ta pioche est vide (au lieu de perdre 10 PV) : 10 dégâts à le Roi adverse. | **hors decks** |
 | Lucifer, l'étoile déchue | créature | 7 | 60/120 | Général | S | Depuis le deck · Passif (si % de PV de ton Roi > 75) : tous les alliés [demon] : +15⚔ +20♥. Depuis le deck · Passif : ton Roi ne peut plus être soigné. | **hors decks** |
