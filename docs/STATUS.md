@@ -79,46 +79,59 @@ Aucune pour l'instant (les 4 questions du 2026-12-14 sont tranchées, voir ci-de
 
 ---
 
-## TODO Acte 1 (avant l'acte 2)
+## TODO Acte 1 (avant l'acte 2) — par axes de travail, du plus urgent au moins urgent
 
-### Gameplay et équilibrage
-- [ ] **Refaire les simulations n°1 à 4 à 250 PV** (Assassin, durée des duels, avantage du premier joueur) et **jouer les ~160 dernières cartes en deck complet** (Prédateurs, Petits, Herbivores, Squelettes et Démons étendus). *(G2 : pas maintenant.)*
-- [ ] Ronins trop forts pour un humain ; Démons contre Bêtes à 76 % ; Olga à 86–89 % contre Ronins et Bêtes ; mesurer Bushido et Célérité ; anomalie Rancunier/Fidèle ; IA qui joue mal les sorts de sacrifice et de duel ; Stratège jamais utilisé par l'IA.
-- [ ] **Refonte de « l'entre-deux »** : l'expérience du joueur entre deux duels importants (rues, transitions, rythme).
-- [ ] **Un vrai deck par duelliste de rue** (identité et gameplay spécifique, revanche possible) à la place des 5 decks de départ réutilisés.
+> Priorités de Romain (2026-12-14). Les numéros entre parenthèses (#n) sont ceux de la liste de travail du même jour, gardés pour s'y retrouver.
+> Fait le 2026-12-14 : (#29) les 5 documents mélangés ont été coupés par catégorie (13 → 44, 29 → 29b, 30 → technique, 07 → 07b, 40 → 45).
 
-### Économie
-- [ ] **Tableau économique** : combien de duels (rue, disciples, tournois, champions) pour acheter quoi ; vérifier « environ 1 pack par duel » ; départ à 250 Heuros.
-- [ ] **Boutiques dans les autres villes** (une par ville, avec le set du champion).
-- [ ] **Quêtes** : elles donneront des **cartes et des Heuros**.
-- [ ] **Tournois** : revoir (récompenses, difficulté).
-- [ ] **Review complète des cartes et des tiers** (toute la table, d'un bloc). *Probablement la dernière tâche avant de lancer les bêta-testeurs.*
+### 🔴 Axe 1 — L'entre-deux : le monde, le rythme et les adversaires (priorité la plus haute)
+*Un seul chantier : rendre l'aventure entre deux duels importants vivante. Ces tâches sont liées et se conçoivent ensemble, d'abord sur le papier, ensuite en code.*
+- [ ] **Refonte de « l'entre-deux »** (#10) : l'expérience du joueur entre deux duels importants (rues, transitions, rythme).
+- [ ] **Écrans de transition entre les villes et thématiques par zone** (#11) : point noir des tests de la démo, l'aventure est monotone.
+- [ ] **Villes vues du dessus**, redessinées en chibi (#20) : le cadre visuel de tout ce qui précède. Harmoniser ensuite tuiles et personnages « au natif ».
+- [ ] **Un vrai deck par duelliste de rue** (#1) : identité et gameplay propres, revanche possible (aujourd'hui : 5 decks de départ réutilisés).
+- [ ] **Les quêtes** (#13) : structure, puis détail ; mini-quêtes des PNJ, pêche, échanges.
+- [ ] Dépend de cet axe : les récompenses en cartes des quêtes (axe 2).
 
-### Storytelling et contenu
-- [ ] **Fin de l'acte 1** (vraie scène).
-- [ ] **Quêtes, thématiques par zone, davantage d'écrans de transition entre les villes** (aventure moins monotone).
-- [ ] **Storytelling à compléter** : lore par archétype/carte, cartes de faction (Général + gradés A/S des 3 organisations), carte du monde, village d'Olga, mapping « chefs du jeu ».
-- [ ] Mini-quêtes des PNJ, pêche, échanges, Réo (= ShamelessR, aujourd'hui un carton).
-- [ ] **Review finale de tous les textes** (Olga : 3 brouillons ; maman ; commentateur : 2 lignes ; tutoriel ; pensées du joueur ; sortie bloquée ; vendeur ; « décor provisoire »). Tutoriel : Poison, Esquive, cartes créées en main, enchantements, coût « compte comme » ; rejeu depuis un menu ; aide sur les sorts à cible.
-- [ ] Voix / marquage d'émotion des dialogues (idée en suspens).
+### 🔴 Axe 2 — L'économie jouable de l'acte 1 (priorité la plus haute)
+- [ ] **Boutiques dans les autres villes** (#6) : une par ville, avec le set du champion.
+- [ ] **Quêtes qui donnent des cartes et des Heuros** (#7) : à brancher sur l'axe 1 (#13).
+- [ ] **Revoir les tournois** (#8) : récompenses et difficulté.
+- [ ] *(basse)* **Tableau économique** (#5) : combien de duels pour acheter quoi, « environ 1 pack par duel », départ à 250 Heuros. À faire une fois les quêtes et les boutiques posées.
 
-### Art, UI et audio
-- [ ] **Revoir l'art de la boutique et de la collection.**
-- [ ] **Villes vues du dessus** dans le style chibi (grille de blocs du viewer) ; **écran géant de l'arène** (cartes dessinées au lieu de rectangles) ; **portraits de dialogue**.
-- [ ] Harmoniser la résolution des tuiles et des personnages : **après** avoir mieux dessiné les villes.
-- [ ] **Sons et musique** : un plan (aujourd'hui générés par code).
-- [ ] Symbole H# dans les dialogues (texte brut « H€ » aujourd'hui) ; captures et images pour la page itch.io.
-- [ ] Docs 13, 29, 30, 07, 40 : encore mélangés entre catégories (voir README).
+### 🟠 Axe 3 — Cap sur la carte du monde et la présentation (priorité haute)
+- [ ] **Carte du monde du département** (#14, partie acte 1) : le plan des villes et des routes. Le reste du point 14 est dans l'acte 2.
+- [ ] **Revoir l'art de la boutique et de la collection** (#19).
+- [ ] **Portraits de dialogue** (#22).
+- [ ] **Sons et musique** (#23) : un plan (aujourd'hui générés par code).
 
-### Technique
-- [ ] **Mobile et commandes tactiles** (idée à explorer).
-- [ ] **ADR** : préparer la liste des questions, y répondre avec Romain, avancer selon les réponses (moteur d'effets en données, sauvegarde exportable, style chibi, déterminisme, remplacement d'un décor par PNG).
-- [ ] Mesurer la performance de l'écran de cartes et du constructeur de deck (583 cartes) — *pas urgent*.
-- [ ] Scène scriptée perdue au rechargement en plein duel ; animation des attaques du Cyclope hors de son tour ; revue du système de sauvegarde.
-- [ ] Parcours complet de l'acte 1 à la main, puis avec des bêta-testeurs.
+### 🟠 Axe 4 — Préparer l'avenir technique (priorité haute)
+- [ ] **ADR** (#25) : je prépare la liste des questions, tu y réponds, on avance selon les réponses (moteur d'effets en données, sauvegarde exportable, style chibi, déterminisme, remplacement d'un décor par PNG).
+- [ ] **Mobile et commandes tactiles** (#26).
 
-## TODO Acte 2 (peu prioritaire)
+### 🟡 Axe 5 — Équilibrage et intelligence des adversaires (priorité basse)
+- [ ] **Refaire les simulations n°1 à 4 à 250 PV** et jouer les ~160 dernières cartes en deck complet (#2).
+- [ ] **Corriger les déséquilibres connus** (#3) : Ronins trop forts, Démons contre Bêtes à 76 %, Olga à 86–89 % contre Ronins et Bêtes, anomalie Rancunier/Fidèle, mesurer Bushido et Célérité.
+- [ ] **IA** (#4) : elle joue mal les sorts de sacrifice et de duel, et ne donne jamais d'ordre aux Stratèges. **Ajout de Romain : adapter l'IA pour que les duellistes plus forts soient plus intelligents** (niveaux d'IA par adversaire).
+- [ ] **Tutoriel** (#17) : Poison, Esquive, cartes créées en main, enchantements, coût « compte comme » ; rejeu depuis un menu ; aide sur les sorts à cible.
+- [ ] **Voix et marquage d'émotion** des dialogues (#18).
+
+### 🟡 Axe 6 — Finitions (priorité basse)
+- [ ] **Écran géant de l'arène** (#21) : dessiner les cartes au lieu des rectangles.
+- [ ] **Symbole H# dans les dialogues et captures pour la page itch.io** (#24).
+- [ ] **Deux défauts connus** (#27) : la scène scriptée perdue au rechargement en plein duel ; l'animation des attaques du Cyclope hors de son tour. Revue de la sauvegarde.
+
+### ⚪ Axe 7 — Juste avant les bêta-testeurs (derniers)
+- [ ] **Review complète des cartes et des tiers** (#9) : toute la table, d'un bloc. Romain a plusieurs idées.
+- [ ] **Fin de l'acte 1** (#12) : une vraie scène, à la place du message.
+- [ ] **Review finale de tous les textes** (#16) : Olga (3 brouillons), maman, commentateur (2 lignes), tutoriel, pensées du joueur, vendeur, « décor provisoire ». Les textes actuels sont validés jusque-là.
+- [ ] **Mesurer la performance** avec 583 cartes (#28).
+- [ ] **Parcours complet de l'acte 1 à la main, puis avec les bêta-testeurs** (#30).
+
+## TODO Acte 2 et plus (peu prioritaire)
+- [ ] **Storytelling hors carte du département** (#14) : lore par archétype et par carte, cartes de faction (Général + gradés A/S des 3 organisations), village d'Olga, qui sont les « chefs du jeu », carte du monde au-delà du département.
+- [ ] **Réo (= ShamelessR)** (#15), aujourd'hui un carton.
 - [ ] **Acte 2 : les régions** (Spartatouille, Hayasi Mo, Shi khan, avec bras droits et aspirants) ; les 2 champions de pays (ShamelessR, Xela) ; archétypes à créer : **Guerriers, Mages, Tsukumogami**.
-- [ ] **Compléter les archétypes presque vides** : Oni, Yūrei, Vampires, Mages, Classroom, Robots, Élémentaires, Modern (G5).
+- [ ] **Compléter les archétypes presque vides** : Oni, Yūrei, Vampires, Mages, Classroom, Robots, Élémentaires, Modern.
 - [ ] **Acte 3 : les Worlds** (Lai Shi, Aglom, la ligue) et **grande finale** (choix de l'organisation, cartes de faction A/S).
 - [ ] Ouvrir les sets verrouillés (« TO BE ADDED LATER » : Folklore Folks, Magic Academy, Modern phantasy).

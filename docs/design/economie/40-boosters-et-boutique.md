@@ -25,14 +25,7 @@
 - **Booster gratuit** : toutes les 20 minutes ; **une défaite le rend disponible** (en plus des 15 % d'argent perdus).
 - **Mode turbo** (option « révéler automatiquement », dans les options et sur la borne) : les cinq cartes se retournent seules, deux fois plus vite (0,16 s d'écart) et avec une animation de 0,25 s.
 
-## 3. Écrans (`src/ui/packs.ts`)
-Une surcouche plein écran avec ses propres événements (Échap la ferme, le monde est en pause).
-- **Machine à boosters** : bouton du booster gratuit (compte à rebours), 6 pochettes (3 achetables, 3 verrouillées), argent.
-- **Révélation** : 5 dos identiques, sans ordre ; la couleur et la lueur de la rareté n'apparaissent qu'au clic (D gris, C vert, B bleu, A jaune, S orange), badge **NOUVEAU**, « Tout retourner » ou retournement automatique. Un clic sur une carte retournée ouvre la **fiche** (carte agrandie, rareté, type, coût, ATQ/PV, personnalité, race, types, mots-clés, set, exemplaires possédés).
-- **Boutique** : onglets Acheter / Vendre.
-
-## 4. Aspect visuel : à revoir (Romain)
-Romain veut revoir **l'apparence des cartes** (pas seulement l'image : **où se trouve l'information sur ce que fait la carte**) et adapter le **constructeur de deck à l'aspect collection** (exemplaires, nouveautés, progression par set). Prochaine étape après ce chantier.
+> ➜ Les écrans (machine, révélation, boutique) sont décrits dans [45](../art/45-ecrans-boutique-et-packs.md).
 
 ## 5. Ce qui n'est pas vérifié
 Les écrans n'ont **pas été regardés dans un navigateur** (tests de la logique et build seulement). Romain m'autorise à lancer le jeu pour l'étape « parcours de l'acte 1 ».

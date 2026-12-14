@@ -17,8 +17,7 @@
   - l'un d'eux vient de battre la **rivale** et de la prendre pour élève : elle s'enorgueillit d'avoir un maître, pas le joueur.
 - **Navigation** : le joueur doit pouvoir naviguer naturellement. Idée : des **arrêts de bus** qui téléportent d'une ville à l'autre une fois **découverts** (« un arrêt de la ligne X, je peux rentrer vite à la maison »). Débloquer ce transport peut être une **quête**, ou la **ligne peut être interrompue** vers la nouvelle ville tant que le champion n'est pas battu.
 
-## 3. Gagner de l'argent quand les duels sont finis
-- Quand plus personne ne veut de revanche, le joueur doit pouvoir **gagner de l'argent**. Idée : la **pêche** (classique), avec la possibilité de **pêcher des cartes** (« ça peut être drôle »). Les tuiles d'eau existent déjà sur la carte (non traversables).
+> ➜ L'argent après les duels : [29b](../economie/29b-acte-1-argent.md).
 
 ## Réponses de Romain aux questions (2026-12-04)
 **Structure**

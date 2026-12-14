@@ -26,6 +26,7 @@
 | [02-cards.md](design/gameplay/02-cards.md) | Types de cartes, races, raretés | ✅ (catalogue : voir `generated/`) |
 | [05-hierarchy.md](design/gameplay/05-hierarchy.md) | Roi, Général, Colonels, Lieutenants | ✅ |
 | [07-keywords-and-effects.md](design/gameplay/07-keywords-and-effects.md) | Mots-clés, effets, journal du moteur | ✅ codé |
+| [07b-journal-du-moteur.md](design/gameplay/07b-journal-du-moteur.md) | Journal de construction du moteur (historique) | 🗄️ |
 | [08-effects-format.md](design/gameplay/08-effects-format.md) | Format des effets | ✅ codé |
 | [09-archetypes.md](design/gameplay/09-archetypes.md) | Archétypes et types | 🟡 liste ouverte |
 | [10-deckbuilding.md](design/gameplay/10-deckbuilding.md) | Règles de construction (40–50, copies, gradés) | ✅ |
@@ -41,6 +42,7 @@
 |---|---|---|
 | [15-tiers-sets-acquisition.md](design/economie/15-tiers-sets-acquisition.md) | Tiers D→S, prix, sets (§ 3 remplacé par 40) | ✅ |
 | [31-sets-et-objectifs-de-cartes.md](design/economie/31-sets-et-objectifs-de-cartes.md) | Six sets, objectifs de cartes | ✅ |
+| [29b-acte-1-argent.md](design/economie/29b-acte-1-argent.md) | Gagner de l'argent après les duels | ✅ |
 | [40-boosters-et-boutique.md](design/economie/40-boosters-et-boutique.md) | Packs, boutique, revente, booster gratuit | 🟡 codé, prix à équilibrer |
 
 ## Storytelling et campagne — `design/storytelling/`
@@ -62,6 +64,8 @@
 | [14-art-standard.md](design/art/14-art-standard.md) | Standard graphique : chibi (ton) + Katana ZERO (définition, dialogues) ; direction artistique ; audio ; licences | ✅ |
 | [22-visualiseur-de-cartes.md](design/art/22-visualiseur-de-cartes.md) | Visualiseur de cartes du deck-building | ✅ |
 | [23-art-et-monde.md](design/art/23-art-et-monde.md) | Art du monde (overworld) | ✅ ancien style 16×24 |
+| [44-cinematique-d-intro.md](design/art/44-cinematique-d-intro.md) | Mise en scène et implémentation de la cinématique d'intro | ✅ |
+| [45-ecrans-boutique-et-packs.md](design/art/45-ecrans-boutique-et-packs.md) | Écrans machine, révélation, boutique | 🟡 art à revoir |
 | [41-apparence-des-cartes.md](design/art/41-apparence-des-cartes.md) | Apparence des cartes, couleurs d'archétypes | 🟡 à voir en jeu |
 | [43-visualiseur-d-art.md](design/art/43-visualiseur-d-art.md) | Visualiseur `#art`, style chibi, éditeur de look, cinématiques | ✅ chibi adopté |
 
@@ -71,12 +75,7 @@
 | [technique/ARCHITECTURE.md](technique/ARCHITECTURE.md) | Structure du code, choix techniques |
 | [technique/DEPLOYMENT.md](technique/DEPLOYMENT.md) | GitHub Pages et itch.io |
 | [technique/ITCH-PAGE.md](technique/ITCH-PAGE.md) | Texte de la page itch.io |
+| [technique/ACTE1-PLAN-IMPLEMENTATION.md](technique/ACTE1-PLAN-IMPLEMENTATION.md) | Systèmes demandés par l'acte 1 et état du 2026-12-04 (historique) |
 | [technique/PLAYTHROUGH-ACTE1.md](technique/PLAYTHROUGH-ACTE1.md) | Parcours de l'acte 1 en test navigateur automatisé |
 | 📌 [generated/INVENTAIRE-CARTES.md](generated/INVENTAIRE-CARTES.md) | Cartes par archétype et tier (`npx tsx scripts/inventory.ts > docs/generated/INVENTAIRE-CARTES.md`) |
 | 📌 [generated/LISTE-DES-CARTES.md](generated/LISTE-DES-CARTES.md) | Toutes les cartes (`npx tsx scripts/card-list.ts > docs/generated/LISTE-DES-CARTES.md`) |
-
-## Où est mélangé ce qui devrait être séparé (à couper plus tard)
-- [13](design/storytelling/13-intro-story.md) : scénario + mise en scène des cinématiques (art).
-- [29](design/storytelling/29-acte-1-experience-de-jeu.md) / [30](design/storytelling/30-acte-1-plan-de-la-carte.md) : récit + prix (économie).
-- [07](design/gameplay/07-keywords-and-effects.md) : référence des mots-clés + journal de construction.
-- [40](design/economie/40-boosters-et-boutique.md) : règles (économie) + écrans (art/UI).
